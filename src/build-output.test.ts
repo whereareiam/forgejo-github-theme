@@ -123,6 +123,39 @@ it("scopes the repository file grid to the optional div template", () => {
   expect(gridSelectors).toEqual(["div#repo-files-table", "div#repo-files-table"]);
 });
 
+it("sets each property once per rule in the themes", async () => {
+  // A property set twice in one rule only ever shows its last value; the first one is dead weight in every theme.
+  const { transform } = await import("lightningcss");
+  const themes = fs.readdirSync(DIST_DIR).filter(name => name.startsWith("theme-") && name.endsWith(".css"));
+  const repeated: string[] = [];
+  for (const theme of themes) {
+    transform({
+      filename: theme,
+      code: fs.readFileSync(path.join(DIST_DIR, theme)),
+      visitor: {
+        Rule: {
+          style(rule) {
+            const seen = new Set<string>();
+            for (const declaration of rule.value.declarations?.declarations ?? []) {
+              const property =
+                declaration.property === "unparsed"
+                  ? declaration.value.propertyId.property
+                  : declaration.property === "custom"
+                    ? declaration.value.name
+                    : declaration.property;
+              if (seen.has(property) && !property.startsWith("--")) {
+                repeated.push(`${theme}: ${property} in ${JSON.stringify(rule.value.selectors)}`);
+              }
+              seen.add(property);
+            }
+          },
+        },
+      },
+    });
+  }
+  expect(repeated).toEqual([]);
+});
+
 it("ships component stylesheets unchanged with valid CSS and a template reference", async () => {
   const { transform } = await import("lightningcss");
   const templates = fs
