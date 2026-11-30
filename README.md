@@ -46,22 +46,24 @@ Choose one of the following ways to obtain the assets:
 - Build the assets locally with the commands in
   [Using the Development Version](#using-the-development-version-of-the-theme).
 
-Install the resulting files using your Forgejo data directory (commonly `data/gitea` in the official container):
+The theme has three parts, each installed into your Forgejo data directory (commonly `data/gitea` in the official
+container), shown below as `<forgejo-data>`:
+
+- [Themes](#themes): the colour themes people choose in their settings.
+- [Templates](#templates-optional), optional: GitHub's page layout, on top of the themes.
+- [GitHub's wording](#githubs-wording-optional), optional: GitHub's text, on top of the templates.
+
+### Themes
 
 1. Extract `theme-github-base.tar.gz`, then place the contained `*.css` files in `<forgejo-data>/public/assets/css`
    (create the directory if necessary). This archive contains the standard light, dark, auto, and soft-dark themes.
 2. Optionally extract `theme-github-accessibility.tar.gz` for colorblind and high-contrast themes, or
    `theme-github-extras.tar.gz` for Pink, Gitea-compatible, and Catppuccin themes. Place their CSS files in the same
    `<forgejo-data>/public/assets/css` directory.
-3. Extract the optional `theme-github-templates.tar.gz` archive into `<forgejo-data>`. It includes the templates and
-   their required JavaScript and page-specific CSS assets under `public/assets`. Its text is Forgejo's translations. For
-   GitHub's wording where Forgejo has none, such as "1 failing check" in a pull request's merge box, also extract the
-   optional `theme-github-wording.tar.gz` into `<forgejo-data>` afterwards, in every language Forgejo enables by
-   default. It replaces one file of the templates, so extract it again after every templates update.
-4. Modify `<forgejo-data>/conf/app.ini` and append the CSS filename without the `theme-` prefix to `THEMES` under the
+3. Modify `<forgejo-data>/conf/app.ini` and append the CSS filename without the `theme-` prefix to `THEMES` under the
    `[ui]` section.
-5. Restart Forgejo.
-6. Select the theme in the Forgejo settings.
+4. Restart Forgejo.
+5. Select the theme in the Forgejo settings.
 
 Example: If the theme filename is `theme-github-dark.css`, add `github-dark` to the end of `THEMES`
 
@@ -82,18 +84,35 @@ THEMES = gitea-auto, gitea-light, gitea-dark, github-auto, github-light, github-
 
 For details, refer to the [Forgejo documentation](https://forgejo.org/docs/latest/administration/customizing-gitea/).
 
-### Template File Installation (Optional)
+### Templates (Optional)
+
+The templates change Forgejo's page layout to match GitHub's, beyond what CSS alone can do. Their text is Forgejo's own
+translations.
 
 > [!IMPORTANT]
 >
-> The template modifies Forgejo's layout to make it closer to GitHub's layout. Do not use template files across
-> versions, as this may lead to missing functionality, Forgejo failing to start, and other issues.
+> Install only templates from a release that names your Forgejo version in its release notes. Templates from another
+> Forgejo version may lead to missing functionality, Forgejo failing to start, and other issues.
 >
-> Template layout is bound to the Forgejo instance and will affect all themes, impacting the experience of other
-> non-project themes.
+> Templates apply to the whole Forgejo instance, so they also change the layout for people who choose a theme from
+> another project.
 
-1. Download the latest template archive from the release page and extract it into `<forgejo-data>`.
-2. Restart Forgejo
+1. Extract `theme-github-templates.tar.gz` into `<forgejo-data>`. It contains `templates` and the JavaScript and
+   page-specific CSS they need under `public/assets`.
+2. Restart Forgejo.
+
+### GitHub's Wording (Optional)
+
+The wording add-on shows GitHub's text where Forgejo has none of its own, such as "1 failing check" in a pull request's
+merge box. It covers every language Forgejo enables by default; readers in any other language see Forgejo's text.
+
+1. Install the [templates](#templates-optional) first. The add-on only works on top of them.
+2. Extract `theme-github-wording.tar.gz` into `<forgejo-data>`. It replaces `templates/theme/phrase.tmpl` from the
+   templates archive.
+3. Restart Forgejo.
+
+Each templates update restores Forgejo's wording, so extract `theme-github-wording.tar.gz` again after it. To remove the
+add-on, extract `theme-github-templates.tar.gz` again and restart Forgejo.
 
 ## Screenshots
 
