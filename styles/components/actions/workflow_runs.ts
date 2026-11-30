@@ -52,10 +52,16 @@ const jobList = css`
     margin-right: 28px;
     min-width: 224px;
     max-width: 18vw;
+    /* GitHub stacks its 32px job rows with no space between them. */
+    .job-brief-list {
+      gap: 0;
+    }
     .job-brief-item.job-brief-item {
       border-radius: ${otherThemeVars.border.radius} !important;
-      margin-left: 0.5rem;
-      padding: 8px;
+      line-height: 20px;
+      /* GitHub keeps its rows 8px in from both sides of the sidebar. */
+      margin: 0 8px;
+      padding: 6px 8px;
       position: relative;
       &:hover {
         background-color: ${themeVars.color.console.hoverBg};
@@ -65,7 +71,7 @@ const jobList = css`
         border-radius: ${otherThemeVars.border.radius};
         content: "";
         height: 24px;
-        left: -0.5rem;
+        left: -8px;
         position: absolute;
         top: calc(50% - 12px);
         width: 4px;

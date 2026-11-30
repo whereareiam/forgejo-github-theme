@@ -98,9 +98,10 @@
     gap: 48px;
     align-items: start;
   }
+  /* GitHub's sidebar starts 8px out, like the back link: its dividers span it and its rows sit 8px in from both edges. */
   .action-view-left.action-view-left.action-view-left {
     overflow: visible;
-    margin: 0;
+    margin: 0 0 0 -8px;
     width: auto;
     min-width: 0;
     max-width: none;
@@ -111,7 +112,7 @@
     align-items: center;
     gap: 8px;
     padding: 6px 8px;
-    margin: 0;
+    margin: 0 8px;
     border-radius: var(--border-radius);
     font-size: 14px;
     line-height: 20px;
@@ -145,21 +146,15 @@
     font-size: 12px;
     line-height: 18px;
     color: var(--color-text-light-1);
-    margin: 16px 0 8px;
-    padding: 16px 8px 0;
+    /* GitHub's divider sits 8px under the last job, 14px above "Run details" and 6px above its links. */
+    margin: 8px 0 6px;
+    padding: 14px 16px 0;
     border-top: 1px solid var(--color-light-border);
   }
   .actions-workflow-source > svg,
   .actions-summary-link > svg {
     flex-shrink: 0;
     color: var(--color-text-light-1);
-  }
-  .job-brief-item.job-brief-item.job-brief-item {
-    margin: 0 0 4px;
-    padding: 6px 8px;
-    min-height: 32px;
-    font-size: 14px;
-    line-height: 20px;
   }
   /* GitHub's job list carries no durations; the summary's job cards keep them. */
   .job-brief-item .step-summary-duration {
@@ -518,6 +513,7 @@
     }
     .action-view-left.action-view-left.action-view-left {
       width: 100%;
+      margin: 0;
     }
     .job-brief-list {
       display: flex;
