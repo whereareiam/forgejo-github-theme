@@ -23,7 +23,6 @@ const commitSignBadge = css`
   a.ui.label.commit-id-short.gitea-github-theme-commit-sha {
     gap: 8px;
     padding: unset;
-    margin: unset;
     height: 26px;
     margin: 0 4px;
     &:hover {

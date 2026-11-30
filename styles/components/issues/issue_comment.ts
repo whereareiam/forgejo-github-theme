@@ -133,7 +133,6 @@ const prMerge = css`
   .repository.view.issue .comment-list .timeline-item.comment.merge.box {
     /* 头像 */
     .timeline-avatar.text {
-      border-radius: 9999px;
       width: 40px;
       height: 40px;
       display: flex;

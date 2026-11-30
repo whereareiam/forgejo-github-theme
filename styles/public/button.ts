@@ -51,8 +51,9 @@ const baseButton = css`
         ${primaryButtonHoverStyle}
       }
       &:active {
-        ${primaryButtonHoverStyle}
+        color: ${themeVars.github.button.primary.fgColor.rest};
         background-color: ${themeVars.github.button.primary.bgColor.active};
+        border-color: ${themeVars.github.button.primary.borderColor.hover};
       }
       svg {
         color: inherit;
