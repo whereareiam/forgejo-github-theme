@@ -115,6 +115,14 @@ describe("构建产物基本验证", () => {
   });
 });
 
+it("scopes the repository file grid to the optional div template", () => {
+  const css = fs.readFileSync(path.join(DIST_DIR, "theme-github-light.css"), "utf-8");
+  const gridSelectors = [...css.matchAll(/([^{}]*#repo-files-table)\{([^{}]*)\}/g)]
+    .filter(([, , declarations]) => /\b(?:display:grid|grid-template-columns:)/.test(declarations))
+    .map(([, selector]) => selector.trim());
+  expect(gridSelectors).toEqual(["div#repo-files-table", "div#repo-files-table"]);
+});
+
 it("ships component stylesheets unchanged with valid CSS and a template reference", async () => {
   const { transform } = await import("lightningcss");
   const templates = fs

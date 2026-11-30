@@ -369,16 +369,20 @@ const repoFileLastCommit = css`
 const repoFileList = css`
   #repo-files-table {
     width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 136px;
     border: 1px solid ${themeVars.color.secondary.self};
     background: ${themeVars.color.box.body.self};
     border-radius: ${otherThemeVars.border.radius};
     margin: 0 0 16px;
   }
 
+  /* Stock Forgejo renders a table with the same ID. */
+  div#repo-files-table {
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 136px;
+  }
+
   @media (max-width: 767.98px) {
-    #repo-files-table {
+    div#repo-files-table {
       grid-template-columns: minmax(0, 1fr) max-content;
     }
   }
