@@ -156,6 +156,30 @@ it("sets each property once per rule in the themes", async () => {
   expect(repeated).toEqual([]);
 });
 
+it("spaces the run's job list like GitHub", () => {
+  const theme = fs.readFileSync(path.join(DIST_DIR, "theme-github-light.css"), "utf-8");
+  // Forgejo's own list has an 8px gap; the theme sheet owns the rows for both installs.
+  expect(theme).toContain(
+    ".action-view-left{min-width:224px;max-width:18vw;margin-right:28px;& .job-brief-list{gap:0}"
+  );
+  // A 20px line and 6px padding make GitHub's 32px row, held 8px in from both sides of the sidebar.
+  const row = theme.match(/\.job-brief-item\.job-brief-item\{([^{}]*)/)?.[1].split(";");
+  expect(row).toEqual(expect.arrayContaining(["line-height:20px", "padding:6px 8px", "margin:0 8px"]));
+  const templates = fs.readFileSync(path.join(ROOT_DIR, "public", "actions-run.css"), "utf-8");
+  const rowSpacing = [...templates.matchAll(/([^{};]*\.job-brief-item[^{};]*)\{([^{}]*)\}/g)]
+    .filter(([, , declarations]) => /\b(?:margin|padding|min-height)\s*:/.test(declarations))
+    .map(([, selector]) => selector.trim());
+  expect(rowSpacing).toEqual([]);
+  // The sidebar starts 8px out so its dividers span 8px past the rows, as on GitHub.
+  const sidebar = templates.match(/\.action-view-left\.action-view-left\.action-view-left \{([^{}]*)\}/)?.[1];
+  expect(sidebar).toMatch(/\bmargin: 0 0 0 -8px;/);
+  // The "Run details" divider keeps GitHub's 8px under the last job, like the one above the first,
+  // and its heading lines up with the rows' text.
+  const details = templates.match(/\.actions-details-heading \{([^{}]*)\}/)?.[1];
+  expect(details).toMatch(/\bmargin: 8px 0 6px;/);
+  expect(details).toMatch(/\bpadding: 14px 16px 0;/);
+});
+
 it("ships component stylesheets unchanged with valid CSS and a template reference", async () => {
   const { transform } = await import("lightningcss");
   const templates = fs
