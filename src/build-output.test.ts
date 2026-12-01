@@ -224,6 +224,74 @@ it("links every page stylesheet from the component assets", () => {
   }
 });
 
+/**
+ * The classes that scope the theme's rules for markup only the template pack renders, by the template stylesheet that
+ * holds those rules. Installs with only the theme stylesheets never render this markup, so its rules do not belong in
+ * the size-limited theme files.
+ */
+const TEMPLATE_ONLY_SCOPES: Record<string, string[]> = {
+  "issue-conversation.css": ["github-conversation", "github-issue-conversation", "own-conversation"],
+  "pull-review.css": ["github-pull-review"],
+  "commit.css": [
+    "commit-page",
+    "gitea-github-theme-commit",
+    "gitea-github-theme-commit-sign-badge",
+    "gitea-github-theme-templates-commits-list",
+  ],
+  "repository.css": [
+    "gitea-github-theme-templates",
+    "repo-code-dropdown",
+    "repo-about-modal-overlay",
+    "repo-latest-commit-row",
+  ],
+};
+
+it("keeps rules for template-only markup out of the theme stylesheets", () => {
+  // A class inside :not() only excludes the template markup, so the rule still styles Forgejo's own.
+  const withoutNegations = (css: string): string => {
+    let out = css;
+    for (let start = out.indexOf(":not("); start !== -1; start = out.indexOf(":not(")) {
+      let depth = 0;
+      let end = start + 4;
+      for (; end < out.length; end++) {
+        if (out[end] === "(") depth++;
+        else if (out[end] === ")" && --depth === 0) break;
+      }
+      out = out.slice(0, start) + out.slice(end + 1);
+    }
+    return out;
+  };
+  const themes = fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name) && !name.endsWith("-auto.css"));
+  expect(themes.length).toBeGreaterThan(0);
+  for (const [sheet, scopes] of Object.entries(TEMPLATE_ONLY_SCOPES)) {
+    const shipped = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", sheet),
+      "utf-8"
+    );
+    for (const scope of scopes) {
+      const selector = new RegExp(`\\.${scope}(?![\\w-])`);
+      expect(shipped, `${sheet} should style .${scope}`).toMatch(selector);
+      for (const theme of themes)
+        expect(
+          withoutNegations(fs.readFileSync(path.join(DIST_DIR, theme), "utf-8")),
+          `${theme} styles .${scope}, which only the template pack renders; move the rule to styles/pages/${sheet}`
+        ).not.toMatch(selector);
+    }
+  }
+});
+
+it("loads the template-only rules right after the theme stylesheet, in the theme's order", () => {
+  // They were part of the theme, so the component and page stylesheets must still come after them and override them.
+  const assets = fs.readFileSync(path.join(ROOT_DIR, "templates", "base", "component_assets.tmpl"), "utf-8");
+  const links = [...assets.matchAll(/<link rel="stylesheet" href="\{\{AssetUrlPrefix\}\}\/css\/([^"]+)">/g)].map(
+    match => match[1]
+  );
+  const sheets = Object.keys(TEMPLATE_ONLY_SCOPES).map(sheet => `components/pages/${sheet}`);
+  expect(links.slice(0, sheets.length)).toEqual(sheets);
+  const navbar = fs.readFileSync(path.join(ROOT_DIR, "templates", "base", "head_navbar.tmpl"), "utf-8");
+  expect(navbar.trimStart().startsWith('{{template "base/component_assets" .}}')).toBe(true);
+});
+
 it("stamps every template asset link with the hash of the shipped file", async () => {
   const { createHash } = await import("node:crypto");
   const output = path.join(DIST_DIR, "forgejo");
@@ -425,8 +493,6 @@ describe("Forgejo 15 native integration", () => {
   const requiredSelectors = [
     "--color-selection-bg",
     ".repository-tab-nav.page-content.repository",
-    ".repo-about-modal-overlay",
-    ".repo-code-navigation",
     ".button.primary:not(.ui)",
     ".total-contributions",
     ".vch__legend",
@@ -506,6 +572,17 @@ describe("Forgejo 15 native integration", () => {
 
     for (const selector of requiredSelectors) {
       expect(css, `Forgejo theme output should contain ${selector}`).toContain(selector);
+    }
+  });
+
+  it("ships the rules for the theme's repository templates with the template pack", () => {
+    const css = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "repository.css"),
+      "utf-8"
+    );
+
+    for (const selector of [".repo-about-modal-overlay", ".repo-code-navigation"]) {
+      expect(css, `the template pack's repository.css should contain ${selector}`).toContain(selector);
     }
   });
 
@@ -685,10 +762,7 @@ describe("Forgejo 15 native integration", () => {
   it("keeps header and clone interactions aligned with GitHub controls", () => {
     const navbar = fs.readFileSync(path.join(ROOT_DIR, "styles", "components", "navbar.ts"), "utf-8");
     const notification = fs.readFileSync(path.join(ROOT_DIR, "styles", "components", "notification.ts"), "utf-8");
-    const repoContentStyle = fs.readFileSync(
-      path.join(ROOT_DIR, "styles", "templates", "repo", "view_content.ts"),
-      "utf-8"
-    );
+    const repoContentStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "repository.css"), "utf-8");
     const repoContentTemplate = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "view_content.tmpl"), "utf-8");
 
     expect(navbar).toContain("> .item {\n        border-radius: ${otherThemeVars.border.radius};");
@@ -701,7 +775,7 @@ describe("Forgejo 15 native integration", () => {
     expect(repoContentStyle).toContain("border-radius: 12px;");
     expect(repoContentStyle).toContain("width: min(400px, calc(100vw - 32px));");
     expect(repoContentStyle).toContain("grid-template-rows: 32px 32px auto;");
-    expect(repoContentStyle).toContain("border-radius: ${otherThemeVars.border.radius} !important;");
+    expect(repoContentStyle).toContain("border-radius: var(--border-radius) !important;");
     expect(repoContentStyle).toContain("font-size: 14px;");
     expect(repoContentStyle).toContain("padding: 0 !important;");
     expect(repoContentStyle).toContain(".repo-code-actions > li > a:hover");
@@ -1637,7 +1711,8 @@ describe("Forgejo 15 native integration", () => {
   it("matches GitHub's repository About, visibility, and code-search details", () => {
     const headerStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "templates", "repo", "header.ts"), "utf-8");
     const headerTemplate = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "home_header.tmpl"), "utf-8");
-    const repoContentStyle = fs.readFileSync(
+    const repoContentStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "repository.css"), "utf-8");
+    const codeSearchStyle = fs.readFileSync(
       path.join(ROOT_DIR, "styles", "templates", "repo", "view_content.ts"),
       "utf-8"
     );
@@ -1652,8 +1727,8 @@ describe("Forgejo 15 native integration", () => {
     expect(repoContentStyle).toContain("font-style: italic;");
     expect(sidebarTemplate).toContain('name="topics" type="text" value="{{StringUtils.Join .Topics ","}}"');
     expect(repoContentStyle).toContain('input:is([name="description"], [name="website"], [name="topics"])');
-    expect(repoContentStyle).toContain("> .ui.dropdown.selection");
-    expect(repoContentStyle).toContain("border-radius: 0 !important;");
+    expect(codeSearchStyle).toContain("> .ui.dropdown.selection");
+    expect(codeSearchStyle).toContain("border-radius: 0 !important;");
   });
 
   it("matches GitHub's latest-commit row while preserving Forgejo commit data", () => {
@@ -1665,7 +1740,7 @@ describe("Forgejo 15 native integration", () => {
       path.join(ROOT_DIR, "styles", "components", "repo", "repo_sidebar.ts"),
       "utf-8"
     );
-    const viewListStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "templates", "repo", "view_list.ts"), "utf-8");
+    const viewListStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "repository.css"), "utf-8");
     const viewListTemplate = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "view_list.tmpl"), "utf-8");
     const latestCommitTemplate = fs.readFileSync(
       path.join(ROOT_DIR, "templates", "repo", "latest_commit_row.tmpl"),
@@ -1715,11 +1790,11 @@ describe("Forgejo 15 native integration", () => {
     expect(viewListStyle).toContain("min-height: 44px;");
     expect(viewListStyle).toContain("flex: 0 0 28px;");
     expect(viewListStyle.replace(/\s+/g, " ")).toContain(".repo-latest-commit-message > .message-wrapper a:hover");
-    expect(viewListStyle).toContain("color: ${themeVars.github.fgColor.accent};");
+    expect(viewListStyle).toContain("color: var(--github-fgColor-accent);");
     expect(viewListStyle).toContain(".repo-latest-commit-attribution:has(");
     expect(viewListStyle).toContain("margin-left: 8px;");
     expect(viewListStyle).toContain("#repo-files-table .repo-file-cell.name > svg");
-    expect(viewListStyle).toContain("color: ${themeVars.color.text.light.num1};");
+    expect(viewListStyle).toContain("color: var(--color-text-light-1);");
     expect(viewListStyle).toContain("text-transform: capitalize;");
     // GitHub's language legend: 12px between entries, an 8px dot 8px before the name, 4px before the share.
     expect(repoSidebarStyle).toContain(".language-stats-details {");
@@ -1730,10 +1805,7 @@ describe("Forgejo 15 native integration", () => {
   });
 
   it("ports the Forgejo commit page to GitHub's header, metadata card, and diff layout", () => {
-    const commitPageStyle = fs.readFileSync(
-      path.join(ROOT_DIR, "styles", "templates", "repo", "commit_page.ts"),
-      "utf-8"
-    );
+    const commitPageStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "commit.css"), "utf-8");
     const commitPageTemplate = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "commit_page.tmpl"), "utf-8");
 
     expect(commitPageTemplate).toContain('class="page-content repository diff commit-page"');
@@ -1808,18 +1880,11 @@ describe("Forgejo 15 native integration", () => {
 
   it("keeps the adapted repository and commit layouts bounded at phone breakpoints", () => {
     const headerStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "templates", "repo", "header.ts"), "utf-8");
-    const homeStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "templates", "repo", "home.ts"), "utf-8");
-    const viewContentStyle = fs.readFileSync(
-      path.join(ROOT_DIR, "styles", "templates", "repo", "view_content.ts"),
-      "utf-8"
-    );
-    const viewListStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "templates", "repo", "view_list.ts"), "utf-8");
-    const commitPageStyle = fs.readFileSync(
-      path.join(ROOT_DIR, "styles", "templates", "repo", "commit_page.ts"),
-      "utf-8"
-    );
+    // The home, file list and toolbar rules of the theme's repository templates.
+    const repositoryStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "repository.css"), "utf-8");
+    const commitPageStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "commit.css"), "utf-8");
 
-    for (const style of [headerStyle, homeStyle, viewContentStyle, viewListStyle, commitPageStyle]) {
+    for (const style of [headerStyle, repositoryStyle, commitPageStyle]) {
       expect(style).toContain("@media (max-width: 767.98px)");
     }
 
@@ -1827,12 +1892,12 @@ describe("Forgejo 15 native integration", () => {
     expect(headerStyle).not.toContain("padding-left: 8px;");
     expect(headerStyle).toContain(".overflow-menu-items > .item > svg {");
     expect(headerStyle).toContain(".repo-buttons");
-    expect(viewContentStyle).toContain("> .repo-button-row-left");
-    expect(viewContentStyle).toContain("> .repo-button-row-right");
-    expect(viewContentStyle).toContain("width: 100%;");
-    expect(viewContentStyle).toContain("max-height: calc(100vh - 48px);");
-    expect(homeStyle).toContain("grid-template-columns: 100%;");
-    expect(viewListStyle).toContain("max-width: none;");
+    expect(repositoryStyle).toContain("> .repo-button-row-left");
+    expect(repositoryStyle).toContain("> .repo-button-row-right");
+    expect(repositoryStyle).toContain("width: 100%;");
+    expect(repositoryStyle).toContain("max-height: calc(100vh - 48px);");
+    expect(repositoryStyle).toContain("grid-template-columns: 100%;");
+    expect(repositoryStyle).toContain("max-width: none;");
     expect(commitPageStyle).toContain("overflow-x: auto;");
     expect(commitPageStyle).toContain(".commit-meta-row");
     expect(commitPageStyle).toContain("flex-direction: column;");

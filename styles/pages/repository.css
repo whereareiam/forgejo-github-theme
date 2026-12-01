@@ -1,0 +1,1222 @@
+/* The repository's Code tab as the theme's templates render it: the toolbar and Code menu above the files
+   (view_content.tmpl), the file list with its latest commit (view_list.tmpl) and the overview's grid and sidebar
+   (home.tmpl). These rules were part of the theme stylesheets; they load right after the theme, before the component
+   and page stylesheets. The rules for markup Forgejo renders too stay in styles/templates/repo. */
+
+.gitea-github-theme-templates {
+  /* 仓库按钮行 */
+  &.repo-button-row {
+    margin: 0 0 16px 0;
+    & .repo-button-row-left .repository-summary {
+      /* 分支/标签样式 */
+      & > .item {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        /* GitHub: an invisible 1px border, 4px padding, a 500 label and a 600 count. */
+        border: 1px solid transparent;
+        border-radius: var(--border-radius);
+        color: var(--color-text-light-1);
+        padding: 4px;
+        height: 32px;
+        min-height: 32px;
+        font-weight: 500;
+        line-height: 21px;
+        &:hover {
+          background-color: var(--github-control-transparent-bgColor-hover);
+          box-shadow: inset 0 0 0 1px var(--github-control-transparent-borderColor-active);
+          text-decoration-line: none;
+        }
+        & svg {
+          color: var(--github-button-invisible-iconColor-rest);
+          margin-right: 4px;
+        }
+        & b {
+          color: var(--color-caret);
+        }
+      }
+    }
+  }
+}
+
+.gitea-github-theme-templates.repo-button-row {
+  /*
+ * Two-sided repository toolbar layout and its compact native controls.
+ */
+  & > .repo-button-row-left,
+  & > .repo-button-row-right {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  & > .repo-button-row-left {
+    flex-grow: 1;
+  }
+
+  & > .repo-button-row-right {
+    flex-wrap: nowrap;
+  }
+
+  & .ui.button {
+    flex-shrink: 0;
+    margin: 0;
+    min-height: 30px;
+  }
+
+  & .repo-find-file {
+    gap: 6px;
+  }
+
+  /* Compact code dropdown with protocol, URL, copy, archive, citation, and editor controls. */
+  & .repo-code-dropdown {
+    flex: 0 0 auto;
+  }
+
+  & .repo-code-dropdown > summary.ui.primary.button {
+    background: var(--github-button-primary-bgColor-rest) !important;
+    border-color: var(--github-button-primary-borderColor-rest) !important;
+    color: var(--github-button-primary-fgColor-rest) !important;
+    cursor: pointer;
+    gap: 6px;
+    height: 32px;
+    min-height: 32px;
+    padding: 5px 12px !important;
+  }
+
+  /* Beside "Add file", GitHub's Code button is just its icon and caret, 49px wide. */
+  & .repo-button-row-right:has(.repo-add-file) .repo-code-dropdown > summary.ui.primary.button {
+    gap: 2px;
+    padding: 5px 6px 5px 7px !important;
+    & > span {
+      display: none;
+    }
+  }
+
+  & .repo-code-dropdown > summary.ui.primary.button:hover {
+    background: var(--github-button-primary-bgColor-hover) !important;
+  }
+
+  & .repo-code-dropdown[open] > summary.ui.primary.button {
+    background: var(--github-button-primary-bgColor-active) !important;
+  }
+
+  & .repo-code-dropdown > summary.ui.primary.button > svg {
+    color: currentcolor;
+  }
+
+  & .repo-code-dropdown > .content {
+    background: var(--color-menu);
+    border: 0;
+    border-radius: 12px;
+    box-sizing: border-box;
+    box-shadow: var(--github-shadow-floating-small);
+    direction: ltr;
+    left: auto;
+    margin-top: 4px !important;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    right: 0;
+    width: min(400px, calc(100vw - 32px));
+  }
+
+  & .repo-code-navigation {
+    align-items: flex-start;
+    box-shadow: inset 0 -1px 0 var(--color-light-border);
+    display: flex;
+    height: 48px;
+    padding: 8px 8px 0;
+  }
+
+  & .repo-code-navigation-item {
+    align-items: center;
+    border-radius: var(--border-radius);
+    color: var(--color-text);
+    display: flex;
+    height: 32px;
+    line-height: 21px;
+    padding: 6px 8px;
+    position: relative;
+  }
+
+  & .repo-code-navigation-item.active::after {
+    background: var(--github-underlineNav-borderColor-active);
+    border-radius: var(--border-radius);
+    bottom: -8px;
+    content: "";
+    height: 2px;
+    left: 8px;
+    position: absolute;
+    right: 8px;
+  }
+
+  & .repo-code-body {
+    padding: 16px 0 8px;
+  }
+
+  & .repo-code-clone {
+    padding: 0 16px;
+  }
+
+  & .repo-code-title {
+    align-items: center;
+    display: flex;
+    font-weight: 600;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  & .repo-code-dropdown .clone-panel {
+    align-items: center;
+    column-gap: 0;
+    display: grid;
+    grid-template-columns: max-content max-content max-content minmax(0, 1fr) 36px;
+    grid-template-rows: 32px 32px auto;
+    height: auto !important;
+    min-height: 72px;
+    row-gap: 8px;
+    width: 100%;
+  }
+
+  & .repo-code-dropdown .clone-panel > #repo-clone-https,
+  & .repo-code-dropdown .clone-panel > #repo-clone-ssh,
+  & .repo-code-dropdown .clone-panel > #repo-clone-fj {
+    background: transparent !important;
+    border: 1px solid #0000 !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+    color: var(--color-text) !important;
+    font-size: 14px;
+    font-weight: 400;
+    grid-row: 1;
+    height: 32px;
+    line-height: 21px;
+    margin: 0;
+    min-height: 32px;
+    padding: 4px 12px !important;
+  }
+
+  & .repo-code-dropdown .clone-panel > #repo-clone-https {
+    grid-column: 1;
+  }
+
+  & .repo-code-dropdown .clone-panel > #repo-clone-ssh {
+    grid-column: 2;
+  }
+
+  & .repo-code-dropdown .clone-panel > #repo-clone-fj {
+    grid-column: 3;
+  }
+
+  /* GitHub explains its CLI under the field: "Work fast with our official CLI. Learn more". */
+  & .repo-code-dropdown .clone-panel > .repo-clone-hint {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0;
+    color: var(--color-text-light-1);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  & .repo-code-dropdown .clone-panel > .repo-clone-hint[hidden] {
+    display: none;
+  }
+
+  & .repo-code-dropdown .clone-panel > .primary:is(#repo-clone-https, #repo-clone-ssh, #repo-clone-fj) {
+    background: light-dark(var(--github-controlKnob-bgColor-rest), var(--color-hover)) !important;
+    border-color: var(--color-secondary) !important;
+    font-weight: 600;
+  }
+
+  & .repo-code-dropdown .clone-panel > .basic:is(#repo-clone-https, #repo-clone-ssh, #repo-clone-fj):hover {
+    background: var(--github-control-transparent-bgColor-hover) !important;
+  }
+
+  & .repo-code-dropdown .clone-panel > #repo-clone-url {
+    background: var(--color-box-header);
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--border-radius);
+    font-family: var(--fonts-monospace);
+    font-size: 12px;
+    grid-column: 1 / 5;
+    grid-row: 2;
+    height: 32px;
+    min-width: 0;
+    padding: 3px 12px;
+    width: 100%;
+  }
+
+  & .repo-code-dropdown .clone-panel > #repo-clone-url:focus {
+    border-color: var(--github-borderColor-accent-emphasis);
+  }
+
+  & .repo-code-dropdown .clone-panel > #clipboard-btn {
+    align-items: center;
+    background: transparent !important;
+    border: 1px solid #0000 !important;
+    border-radius: var(--border-radius) !important;
+    color: var(--color-text-light-1);
+    display: grid;
+    font-size: 14px;
+    gap: 0;
+    grid-column: 5;
+    grid-row: 2;
+    height: 32px;
+    justify-content: center;
+    justify-self: end;
+    margin: 0;
+    padding: 0 !important;
+    width: 32px;
+  }
+
+  & .repo-code-dropdown .clone-panel > #clipboard-btn:hover {
+    background: var(--github-control-transparent-bgColor-hover);
+    box-shadow: inset 0 0 0 1px var(--github-control-transparent-borderColor-active);
+  }
+
+  & .repo-code-body > hr {
+    margin: 12px 0 8px;
+  }
+
+  & .repo-code-body > .repo-code-search:not([open]) + hr {
+    margin-top: 0;
+  }
+
+  & .repo-code-actions {
+    list-style: none;
+    margin: 8px;
+    padding: 0;
+  }
+
+  & .repo-code-actions > li {
+    margin: 0;
+  }
+
+  & .repo-code-actions > li > a {
+    align-items: center;
+    border-radius: var(--border-radius);
+    color: var(--color-text);
+    display: flex;
+    gap: 8px;
+    height: 32px;
+    line-height: 21px;
+    padding: 6px 8px;
+    text-decoration: none;
+  }
+
+  & .repo-code-actions > li > a:hover {
+    background: var(--github-control-transparent-bgColor-hover);
+    box-shadow: inset 0 0 0 1px var(--github-control-transparent-borderColor-active);
+    text-decoration: none;
+  }
+
+  & .repo-code-actions svg {
+    color: var(--color-text-light-1) !important;
+    flex: 0 0 auto;
+    margin: 0 !important;
+  }
+}
+/*
+ * GitHub edits repository description, website, and topics from the About
+ * sidebar. Forgejo 15 exposes the same data through separate settings and
+ * topics endpoints, so present its native controls in one modal while keeping
+ * the topic dropdown markup required by repo-home.js.
+ */
+.page-content.repository.file.list .repo-home-sidebar-top > .repo-about-block {
+  gap: 0;
+  margin: 0 !important;
+  position: relative;
+}
+
+.page-content.repository.file.list .repo-about-block > .repo-about-heading {
+  height: 24px;
+  margin: 0;
+}
+
+.page-content.repository.file.list .repo-about-block > .repo-description {
+  color: var(--color-text);
+  margin: 12px 0;
+}
+
+.page-content.repository.file.list .repo-about-block > .repo-description.no-description {
+  color: var(--color-text-light-1);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 24px;
+}
+
+.page-content.repository.file.list .repo-about-settings,
+.page-content.repository.file.list .repo-about-modal-close {
+  align-items: center;
+  border-radius: var(--border-radius);
+  display: inline-flex;
+  height: 24px;
+  justify-content: center;
+  padding: 4px;
+  width: 24px;
+}
+
+/* The About gear has GitHub's bare link hover instead, in repo_sidebar.ts. */
+.page-content.repository.file.list .repo-about-modal-close:hover {
+  background: var(--github-control-transparent-bgColor-hover);
+  box-shadow: inset 0 0 0 1px var(--github-control-transparent-borderColor-active);
+}
+
+.page-content.repository.file.list .repo-about-topic-list:empty {
+  display: none;
+}
+
+html.repo-about-modal-open {
+  overflow: hidden;
+}
+
+.page-content.repository.file.list .repo-about-modal-overlay {
+  align-items: center;
+  background: var(--color-overlay-backdrop);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 16px;
+  position: fixed;
+  z-index: 1100;
+}
+
+.page-content.repository.file.list .repo-about-modal-card {
+  background: var(--color-body);
+  border: 1px solid var(--color-light-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--github-shadow-floating-small);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  width: min(640px, calc(100vw - 32px));
+}
+
+.page-content.repository.file.list .repo-about-modal-header,
+.page-content.repository.file.list .repo-about-modal-footer {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  padding: 16px;
+}
+
+.page-content.repository.file.list .repo-about-modal-header {
+  border-bottom: 1px solid var(--color-light-border);
+  font-size: 16px;
+  justify-content: space-between;
+}
+
+.page-content.repository.file.list .repo-about-modal-body {
+  overflow: auto;
+  padding: 16px;
+}
+
+.page-content.repository.file.list .repo-about-modal-body > .field:not(:last-child) {
+  margin-bottom: 24px;
+}
+
+.page-content.repository.file.list .repo-about-modal-body label {
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 21px;
+}
+
+.page-content.repository.file.list
+  .repo-about-modal-body
+  input:is([name="description"], [name="website"], [name="topics"]) {
+  box-sizing: border-box;
+  font-size: 14px;
+  height: 32px;
+  line-height: 20px;
+  padding: 5px 12px;
+}
+
+.page-content.repository.file.list .repo-about-error {
+  color: var(--color-error-text);
+  margin-top: 8px;
+}
+
+.page-content.repository.file.list .repo-about-modal-footer {
+  border-top: 1px solid var(--color-light-border);
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.page-content.repository.file.list .repo-about-modal-footer .ui.button {
+  height: 32px;
+  line-height: 20px;
+  margin: 0;
+  min-height: 32px;
+  padding: 5px 12px;
+}
+
+.page-content.repository.file.list .code-search + #repo-files-table > .repo-file-line:first-child {
+  border-radius: 0;
+}
+
+@media (max-width: 767.98px) {
+  .gitea-github-theme-templates.repo-button-row {
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .gitea-github-theme-templates.repo-button-row > .repo-button-row-left,
+  .gitea-github-theme-templates.repo-button-row > .repo-button-row-right {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .gitea-github-theme-templates.repo-button-row > .repo-button-row-left {
+    align-items: stretch;
+  }
+
+  .gitea-github-theme-templates.repo-button-row > .repo-button-row-left > .js-branch-tag-selector {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  .gitea-github-theme-templates.repo-button-row > .repo-button-row-right {
+    justify-content: flex-end;
+    overflow: visible;
+  }
+
+  .gitea-github-theme-templates.repo-button-row .repo-code-dropdown > .content {
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+
+  .page-content.repository.file.list .repo-about-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .page-content.repository.file.list .repo-about-modal-card {
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    max-height: calc(100vh - 48px);
+    width: 100%;
+  }
+
+  .page-content.repository.file.list .repo-about-modal-body > .field:not(:last-child) {
+    margin-bottom: 16px;
+  }
+}
+
+.repository.file.list :is(#repo-files-table, #repo-file-commit-box) {
+  & .gitea-github-theme-templates.repo-file-line.repo-file-last-commit {
+    gap: 0;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 52px;
+    padding: 4px;
+  }
+
+  & .repo-latest-commit-row {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    min-height: 44px;
+    min-width: 0;
+    padding: 8px;
+    width: 100%;
+  }
+
+  & .repo-latest-commit-row > .sr-only {
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  & .repo-latest-commit-primary {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  & .repo-latest-commit-attribution {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    max-width: 100%;
+    min-width: 0;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  & .repo-latest-commit-avatar {
+    align-items: center;
+    border-radius: 9999px;
+    display: flex;
+    flex: 0 0 20px;
+    height: 20px;
+    outline: none;
+    width: 20px;
+  }
+
+  & .repo-latest-commit-avatar:focus-visible {
+    outline: 2px solid var(--github-fgColor-accent);
+    outline-offset: 2px;
+  }
+
+  & .repo-latest-commit-avatar > img.ui.avatar {
+    border-radius: 9999px;
+    flex: 0 0 auto;
+    height: 20px;
+    margin: 0;
+    width: 20px;
+  }
+
+  & .repo-latest-commit-author {
+    color: var(--color-text);
+    display: block;
+    margin-left: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  & a.repo-latest-commit-author:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  & .repo-latest-commit-author-card {
+    background: var(--color-menu);
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--border-radius);
+    bottom: calc(100% + 12px);
+    box-shadow: var(--github-shadow-floating-small);
+    box-sizing: border-box;
+    color: var(--color-text);
+    left: 0;
+    opacity: 0;
+    padding: 16px;
+    pointer-events: none;
+    position: absolute;
+    transform: translateY(4px);
+    transition:
+      opacity 120ms ease 300ms,
+      transform 120ms ease 300ms,
+      visibility 0s linear 420ms;
+    visibility: hidden;
+    white-space: normal;
+    width: min(360px, calc(100vw - 64px));
+    z-index: 100;
+  }
+
+  &
+    .repo-latest-commit-attribution:has(
+      > .repo-latest-commit-avatar:hover,
+      > .repo-latest-commit-author:hover,
+      > .repo-latest-commit-author-card:hover
+    )
+    > .repo-latest-commit-author-card {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 300ms;
+    visibility: visible;
+  }
+
+  &
+    .repo-latest-commit-attribution:has(> .repo-latest-commit-avatar:focus, > .repo-latest-commit-author:focus)
+    > .repo-latest-commit-author-card {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+    visibility: visible;
+  }
+
+  & .repo-latest-commit-author-card::after {
+    bottom: -12px;
+    content: "";
+    height: 12px;
+    left: 0;
+    position: absolute;
+    width: 140px;
+  }
+
+  & .repo-latest-commit-author-card-profile {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+  }
+
+  & .repo-latest-commit-author-card-profile img.ui.avatar {
+    border-radius: 9999px;
+    flex: 0 0 48px;
+    height: 48px;
+    margin: 0;
+    width: 48px;
+  }
+
+  & .repo-latest-commit-author-card-identity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  & .repo-latest-commit-author-card-context {
+    align-items: center;
+    color: var(--color-text-light-1);
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  & .repo-latest-commit-author-card-context svg {
+    flex: 0 0 auto;
+  }
+
+  & .repo-latest-commit-message {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    gap: 8px;
+    height: 28px;
+    min-width: 0;
+    position: relative;
+  }
+
+  & .repo-latest-commit-message > .message-wrapper {
+    color: var(--color-text-light-1);
+    display: block;
+    flex: 1 1 auto;
+    line-height: 21px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .repo-latest-commit-message > .message-wrapper a {
+    color: inherit;
+  }
+
+  & .repo-latest-commit-message > .message-wrapper a:hover {
+    color: var(--github-fgColor-accent);
+    text-decoration: underline;
+  }
+
+  & .repo-latest-commit-details,
+  & .repo-latest-commit-signature,
+  & .repo-latest-commit-status > :first-child {
+    align-items: center;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--border-radius);
+    box-shadow: none !important;
+    color: var(--color-text-light-1);
+    display: inline-flex;
+    flex: 0 0 28px;
+    height: 28px;
+    justify-content: center;
+    margin: 0;
+    padding: 5px;
+    width: 28px;
+  }
+
+  & .repo-latest-commit-details:hover,
+  & .repo-latest-commit-signature:hover,
+  & .repo-latest-commit-status > :first-child:hover {
+    background: var(--github-control-transparent-bgColor-hover) !important;
+  }
+
+  & .repo-latest-commit-details svg,
+  & .repo-latest-commit-signature svg,
+  & .repo-latest-commit-status svg {
+    color: currentcolor;
+    height: 16px;
+    margin: 0;
+    width: 16px;
+  }
+
+  & .repo-latest-commit-signature .signature {
+    align-items: center;
+    background: transparent !important;
+    border: 0 !important;
+    display: flex;
+    height: 16px;
+    justify-content: center;
+    padding: 0;
+    width: 16px;
+  }
+
+  & .repo-latest-commit-signature .signature img {
+    display: none;
+  }
+
+  & .repo-latest-commit-status {
+    display: inline-flex;
+    flex: 0 0 28px;
+    height: 28px;
+  }
+
+  & .repo-latest-commit-body {
+    border-top: 1px solid var(--color-light-border);
+    margin: 0;
+    padding: 12px 16px;
+    color: var(--color-text-light-1);
+    font: 12px/18px var(--fonts-proportional);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    width: 100%;
+  }
+  & .repo-latest-commit-body[hidden] {
+    display: none;
+  }
+
+  & .repo-latest-commit-actions {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  & .gitea-github-theme-latest-time {
+    align-items: center;
+    color: var(--color-text-light-1);
+    display: flex;
+    font-size: 12px;
+    gap: 4px;
+    height: 28px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  & .gitea-github-theme-latest-commit {
+    align-items: center;
+    border-radius: var(--border-radius);
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 500;
+    gap: 4px;
+    height: 28px;
+    margin: 0;
+    min-height: 28px;
+    padding: 0 8px;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  & .gitea-github-theme-latest-commit b {
+    font-weight: 500;
+  }
+
+  & .gitea-github-theme-latest-commit:hover {
+    background: var(--github-control-transparent-bgColor-hover);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  & .gitea-github-theme-latest-commit svg {
+    color: var(--github-button-invisible-iconColor-rest);
+  }
+
+  @media (max-width: 1011.98px) {
+    & .gitea-github-theme-latest-commit {
+      justify-content: center;
+      padding: 0;
+      width: 28px;
+    }
+
+    & .gitea-github-theme-latest-commit > span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    & .repo-latest-commit-message,
+    & .gitea-github-theme-latest-time {
+      display: none;
+    }
+  }
+}
+
+#repo-files-table .repo-file-item {
+  display: contents;
+}
+
+#repo-files-table .repo-file-item:hover > .repo-file-cell,
+#repo-files-table .parent-link:hover {
+  background: var(--color-hover-opaque);
+}
+
+#repo-files-table .repo-file-line,
+#repo-files-table .repo-file-cell {
+  border-top: 1px solid var(--color-secondary);
+  padding: 8px 16px;
+}
+
+#repo-files-table .repo-file-cell {
+  min-width: 0;
+  height: 41px;
+  line-height: 24px;
+}
+
+#repo-files-table .repo-file-line:first-child {
+  border-top: none;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+#repo-files-table .repo-file-item:last-child .repo-file-cell:first-child {
+  border-bottom-left-radius: calc(var(--border-radius) - 1px);
+}
+
+#repo-files-table .repo-file-item:last-child .repo-file-cell:last-child {
+  border-bottom-right-radius: calc(var(--border-radius) - 1px);
+}
+
+#repo-files-table .repo-file-line {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#repo-files-table .repo-file-last-commit {
+  min-width: 0;
+  background: var(--color-box-header);
+}
+
+#repo-files-table .repo-file-cell.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+#repo-files-table .repo-file-cell.name > svg {
+  color: var(--color-text-light-1);
+  flex: 0 0 auto;
+}
+
+#repo-files-table .repo-file-cell.name > a,
+#repo-files-table .repo-file-cell.name > span {
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#repo-files-table .repo-file-cell.name .entry-name {
+  flex-shrink: 1;
+  min-width: 1ch;
+}
+
+@media (max-width: 767.98px) {
+  #repo-files-table .repo-file-cell.name {
+    max-width: none;
+  }
+}
+
+#repo-files-table .repo-file-cell.message {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-light-1);
+}
+
+#repo-files-table .repo-file-cell.age {
+  text-align: right;
+  white-space: nowrap;
+  color: var(--color-text-light-1);
+}
+
+#repo-files-table .repo-file-cell.notready.message .loader {
+  width: 16px;
+  height: 16px;
+}
+
+/*
+ * Repository overview grid and sidebar placement. Only repository roots
+ * receive the sidebar class; directories, files, and blame pages remain
+ * full-width.
+ */
+.page-content.repository.file.list .repo-grid-filelist-sidebar {
+  display: grid;
+  column-gap: 40px;
+  row-gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  grid-template-rows: auto auto 1fr;
+}
+
+/* GitHub's page gutter: 16px, and 32px from 1012px. */
+.page-content.repository.file.list.repo-has-sidebar > .ui.container,
+.page-content.repository.file.list.repo-has-sidebar > .repository-content-header > .ui.container {
+  width: calc(100% - 32px);
+  max-width: 1216px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 1012px) {
+  .page-content.repository.file.list.repo-has-sidebar > .ui.container,
+  .page-content.repository.file.list.repo-has-sidebar > .repository-content-header > .ui.container {
+    width: calc(100% - 64px);
+  }
+}
+.page-content.repository.file.list.repo-has-sidebar > .repository-content-header > .ui.container {
+  padding-bottom: 18px;
+}
+.page-content.repository.file.list .repo-home-sidebar-top .repo-home-sidebar-header {
+  margin-top: 0;
+  line-height: 24px;
+}
+.page-content.repository.file.list .repo-home-sidebar-top .repo-description {
+  font-size: 16px;
+  line-height: 24px;
+}
+.page-content.repository.file.list .repo-code-search {
+  border-top: 1px solid var(--color-light-border);
+  margin-top: 16px;
+}
+.page-content.repository.file.list .repo-code-search > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.page-content.repository.file.list .repo-code-search > form {
+  padding: 0 16px 16px;
+}
+.page-content.repository.file.list .repo-home-filelist {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  min-width: 0;
+}
+
+.page-content.repository.file.list .repo-home-sidebar-top {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.page-content.repository.file.list .repo-home-sidebar-bottom {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.page-content.repository.file.list .flex-relaxed-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block);
+}
+
+.page-content.repository.file.list .flex-relaxed-list > .divider {
+  margin: 0;
+}
+
+.page-content.repository.file.list .repo-home-sidebar-top,
+.page-content.repository.file.list .repo-home-sidebar-bottom {
+  padding-left: 0;
+}
+
+.page-content.repository.file.list .repo-home-sidebar-header {
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  margin-top: 0.5em;
+}
+
+.page-content.repository.file.list .repo-home-sidebar-top .repo-description {
+  line-height: 1.5;
+}
+
+.page-content.repository.file.list .repo-home-sidebar-website {
+  min-width: 0;
+}
+
+.page-content.repository.file.list .repo-home-sidebar-website > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-content.repository.file.list .repo-home-sidebar-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 767.98px) {
+  .page-content.repository.file.list.repo-has-sidebar > .repository-content-header > .ui.container {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .page-content.repository.file.list.repo-has-sidebar .repo-header > .flex-item {
+    display: none;
+  }
+  .page-content.repository.file.list.repo-has-sidebar .repo-header > .repo-buttons > a[href$=".rss"] {
+    display: none;
+  }
+  .page-content.repository.file.list.repo-has-sidebar #watch-button .text.not-mobile,
+  .page-content.repository.file.list.repo-has-sidebar a[href$="/fork"] .text.not-mobile {
+    display: inline !important;
+  }
+  .page-content.repository.file.list .repo-about-heading {
+    display: none;
+  }
+  .page-content.repository.file.list .repo-home-sidebar-top .repo-home-sidebar-metadata {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .page-content.repository.file.list .repo-home-sidebar-metadata > a:has(.octicon-star) {
+    order: 1;
+  }
+  .page-content.repository.file.list .repo-home-sidebar-metadata > a:has(.octicon-repo-forked) {
+    order: 2;
+  }
+  .page-content.repository.file.list .repo-home-sidebar-metadata > a:has(.octicon-eye) {
+    order: 3;
+  }
+  .page-content.repository.file.list .repo-mobile-summary {
+    display: flex;
+    order: 4;
+    gap: 16px;
+  }
+  .page-content.repository.file.list .repo-home-sidebar-metadata > a:has(.octicon-pulse) {
+    order: 5;
+  }
+  .page-content.repository.file.list .repo-mobile-visibility {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    order: 6;
+    width: 100%;
+    color: var(--color-text-light-1);
+  }
+  .page-content.repository.file.list .repo-home-sidebar-top {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-light-border);
+  }
+  .page-content.repository.file.list .repo-button-row > .repo-button-row-left,
+  .page-content.repository.file.list .repo-button-row > .repo-button-row-right {
+    width: auto;
+  }
+  .page-content.repository.file.list .repo-button-row > .repo-button-row-left {
+    flex-grow: 0;
+  }
+  .page-content.repository.file.list .repo-button-row > .repo-button-row-left > .js-branch-tag-selector {
+    flex: 0 0 auto;
+  }
+  .page-content.repository.file.list .repo-code-dropdown {
+    position: static;
+  }
+  .page-content.repository.file.list .repo-button-row .repo-code-dropdown > .content {
+    left: 0;
+    right: 0;
+    top: 100%;
+    width: auto;
+  }
+  .page-content.repository.file.list .repo-code-dropdown > summary > span {
+    display: none;
+  }
+  .page-content.repository.file.list .repo-mobile-actions {
+    order: 2;
+  }
+
+  .page-content.repository.file.list .repo-grid-filelist-sidebar {
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+  }
+
+  .page-content.repository.file.list .repo-home-filelist {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .page-content.repository.file.list .repo-grid-filelist-sidebar .repo-home-sidebar-top {
+    grid-column: 1;
+    grid-row: 1;
+    padding-left: 0;
+  }
+
+  .page-content.repository.file.list .repo-grid-filelist-sidebar .repo-home-sidebar-bottom {
+    grid-column: 1;
+    grid-row: 3;
+    padding-left: 0;
+  }
+}
+
+/*
+   * GitHub's branch row narrows in steps: Add file becomes a "+" below 1280px, the branch and tag counts go below
+   * 1080px, Go to file becomes a plain button below 1012px, and both leave for the "…" menu below 544px.
+   */
+@media (max-width: 1279.98px) {
+  .page-content.repository.file.list .repo-button-row .repo-add-file {
+    width: 34px;
+    min-width: 0;
+    padding: 0 !important;
+    justify-content: center;
+    & > .repo-add-file-label,
+    & > .dropdown.icon {
+      display: none;
+    }
+  }
+}
+@media (min-width: 1280px) {
+  .page-content.repository.file.list .repo-button-row .repo-add-file > .repo-add-file-icon {
+    display: none;
+  }
+}
+@media (max-width: 1011.98px) {
+  .page-content.repository.file.list .repo-button-row .repo-file-picker {
+    width: auto;
+  }
+  .page-content.repository.file.list .repo-button-row .repo-find-file {
+    width: 87px;
+    padding: 0 12px;
+    background: var(--color-button);
+    cursor: pointer;
+    & > svg,
+    & > kbd {
+      display: none;
+    }
+    & > input {
+      padding: 0;
+      text-align: center;
+      cursor: pointer;
+      &::placeholder {
+        color: var(--color-text);
+        font-weight: 500;
+      }
+    }
+  }
+}
+@media (max-width: 543.98px) {
+  .page-content.repository.file.list .repo-button-row .repo-add-file {
+    display: none;
+  }
+}
+@media (min-width: 544px) {
+  .page-content.repository.file.list .repo-mobile-actions:not(.repo-folder-actions),
+  .page-content.repository.file.list .repo-folder-actions .repo-mobile-action {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 984.98px) {
+  .page-content.repository.file.list .repo-button-row .repo-code-dropdown > .content {
+    left: 0;
+    right: auto;
+  }
+}

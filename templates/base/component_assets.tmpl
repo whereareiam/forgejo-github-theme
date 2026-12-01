@@ -1,3 +1,12 @@
+{{/*
+	The first four hold the theme's rules for markup that only the template pack renders. They were part of every theme
+	stylesheet; they load right after it, before the component and page stylesheets, so the cascade is the theme's:
+	the stylesheets below override them as they overrode the theme. A test keeps them first and in this order.
+*/}}
+<link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/pages/issue-conversation.css">
+<link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/pages/pull-review.css">
+<link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/pages/commit.css">
+<link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/pages/repository.css">
 <link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/common/box-list/box-list.css">
 <link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/common/button/button.css">
 <link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/common/counter/counter.css">

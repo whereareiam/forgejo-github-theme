@@ -120,7 +120,7 @@ visible:
 styles/index.ts
   ├── public/       base elements: buttons, inputs, dropdowns, menus, tables, modals
   ├── components/   Forgejo pages styled by Forgejo's own markup: navbar, heatmap, issues, repository, Actions
-  └── templates/    markup that only the theme's older repository templates render
+  └── templates/    the repository header and Code tab, kept in the theme stylesheets
 styles/common/      reusable fragments (cssStyle) for the files above
 styles/themes/      styles for one theme series, passed as `styles` in theme.config.ts
 ```
@@ -158,10 +158,14 @@ and scripts and the page stylesheets, so they load on every page with the navbar
 ### Page stylesheets and page assets
 
 `styles/pages/*.css` is plain CSS for the layout of one page or a family of pages, scoped by a page prefix such as
-`profile-` or `org-`. The assembly copies every file in `styles/pages` to `public/assets/css/components/pages/`; a new
-one only needs its `<link>` in `templates/base/component_assets.tmpl`, which a test checks. `public/` holds stylesheets
-and scripts that a template links itself, such as the Actions run view's; they load only on the pages that render that
-template.
+`profile-` or `org-`. `issue-conversation.css`, `pull-review.css`, `commit.css` and `repository.css` hold the rules for
+the conversation, pull request, commit and Code tab templates that used to be in every theme stylesheet; their values
+are the same theme variables, so they follow the selected theme. `component_assets.tmpl` links them first, right after
+the theme stylesheet, so the cascade is the theme's: the component and page stylesheets after them override them, as
+they overrode the theme. A test keeps that order, and another fails when a theme file styles one of their scope classes
+again. The assembly copies every file in `styles/pages` to `public/assets/css/components/pages/`; a new one only needs
+its `<link>` in `templates/base/component_assets.tmpl`, which a test checks. `public/` holds stylesheets and scripts
+that a template links itself, such as the Actions run view's; they load only on the pages that render that template.
 
 ### Browser scripts
 
@@ -233,7 +237,8 @@ except the theme stylesheets, laid out to extract into Forgejo's custom director
 Forgejo links one stylesheet for the selected theme, so the overrides in `styles/` are copied into each of the 23
 non-auto theme files. Component and page stylesheets ship once, beside the templates, but only installs with the
 template pack load them. A rule for Forgejo's own markup therefore belongs in `styles/`, where installs with only the
-stylesheets get it too, and a rule for markup that only the theme's templates render belongs beside that template.
+stylesheets get it too, and a rule for markup that only the theme's templates render belongs beside that template, where
+it costs the theme files nothing: each must stay under `SOLID_MAX` in `src/build-output.test.ts`.
 
 ### Vanilla-extract for authoring only
 
