@@ -101,6 +101,26 @@ translations.
    page-specific CSS they need under `public/assets`.
 2. Restart Forgejo.
 
+#### File Age Colors
+
+With the templates, the age column of a repository's file list can show how recent each entry is, like the
+[Refined GitHub](https://github.com/refined-github/refined-github) extension's `file-age-color`: an entry changed in the
+last 23 days is orange, fading in ten steps to the column's grey, and an entry older than four months is dimmed, more so
+after a year. Each theme's orange and grey are used. It is off by default; to turn it on for everyone, add this line to
+`<forgejo-data>/templates/custom/header.tmpl` (create the file if it does not exist; the templates archive never
+contains it, so updates keep it) and restart Forgejo:
+
+```html
+<style>
+  :root {
+    --custom-file-age-color: 1;
+  }
+</style>
+```
+
+A user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates; with the
+theme stylesheets alone the column stays as it is.
+
 ### GitHub's Wording (Optional)
 
 The wording add-on shows GitHub's text where Forgejo has none of its own, such as "1 failing check" in a pull request's
@@ -259,6 +279,7 @@ Add the following code at the beginning or end of the theme's CSS file
 | --custom-user-menu-width          | User menu width                                          | 192px   | 200px  |           | Gitea | 320px |
 | --custom-owner-switcher           | Owner switcher in the navbar; `none` hides it            | flex    | flex   |           |       |       |
 | --custom-footer-credit            | Theme name and version in the footer; `none` hides it    | inline  | inline |           |       |       |
+| --custom-file-age-color           | File list ages colored by recency; `1` turns it on       | 0       | 0      |           | 0     | 1     |
 | --custom-explore-repolist-columns | Number of repository list columns on explore page        | 2       | 2      | 2         |       |       |
 | --custom-explore-userlist-columns | Number of user/organization list columns on explore page | 3       | 1      | 2/3       |       |       |
 | --custom-user-repolist-columns    | Number of repository list columns on user page           | 2       | 2      | 1/2       |       |       |
