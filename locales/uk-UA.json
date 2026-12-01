@@ -153,6 +153,16 @@
   "issues.list.opened": "{author} відкрив(ла) {time}",
   "issues.list.closed": "від {author}, закрито {time}",
   "issues.list.merged": "від {author}, злито {time}",
+  "issues.list.tasks": {
+    "one": "{done} з {count} завдання",
+    "few": "{done} з {count} завдань",
+    "many": "{done} з {count} завдань"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} завдання виконано",
+    "few": "{count} завдання виконано",
+    "many": "{count} завдань виконано"
+  },
   "commits.committed": "закомітив(ла) {time}",
   "commits.authored": "створив(ла) {time}",
   "commits.on_date": "Коміти за {date}",

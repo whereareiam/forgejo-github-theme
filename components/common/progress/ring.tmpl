@@ -1,0 +1,18 @@
+{{- /* GitHub's progress ring, 14px, as in "◔ 1 of 3 tasks": Done of Total as a pie inside a ring, or a check in a circle
+once all are done. Decorative; the text beside it says the numbers. dict "Done" 1 "Total" 3 */ -}}
+{{- if eq .Done .Total -}}
+<svg class="theme-progress-ring theme-progress-ring-done" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path transform="rotate(-90 8 8)" d="M10.02 11.11C9.69 11.39 9.18 11.36 8.89 11.02L5.89 7.52C5.62 7.2 5.64 6.73 5.93 6.43L7.43 4.93C7.75 4.62 8.25 4.62 8.57 4.93C8.88 5.25 8.88 5.75 8.57 6.07L7.59 7.04L10.11 9.98C10.39 10.31 10.36 10.82 10.02 11.11Z"/></svg>
+{{- else -}}
+{{- /* The share left undone, in hundredths of each circle. The arc is 8 shorter than the pie and starts a little after
+the top, which leaves room for its round caps; with nothing done, only the ring shows. */ -}}
+{{- $left := Eval 100 "-" .Done "*" 100 "/" .Total -}}
+<svg class="theme-progress-ring" width="14" height="14" viewBox="0 0 100 100" aria-hidden="true">
+{{- if .Done -}}
+<circle class="theme-progress-ring-pie" cx="50" cy="50" r="20" pathLength="100" stroke-dasharray="100" stroke-dashoffset="{{$left}}"/>
+{{- end -}}
+<circle class="theme-progress-ring-track" cx="50" cy="50" r="42.5"/>
+{{- if .Done -}}
+<circle class="theme-progress-ring-arc" cx="50" cy="50" r="42.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="{{Eval $left "+" 8}}"/>
+{{- end -}}
+</svg>
+{{- end -}}

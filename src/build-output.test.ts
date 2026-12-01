@@ -1175,6 +1175,48 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("shows a pull request row's tasks as GitHub's ring before the checks, and underlines its author and tally", () => {
+    const dist = (...parts: string[]) => fs.readFileSync(path.join(DIST_DIR, "forgejo", ...parts), "utf-8");
+    const list = dist("templates", "shared", "issuelist.tmpl");
+    const tasks = list.indexOf('<span class="issue-meta-tasks">');
+    // A pull request's tasks come before its checks; an issue row keeps Forgejo's checklist, as GitHub's has no tasks.
+    expect(tasks).toBeGreaterThan(list.indexOf("{{if .IsPull}}"));
+    expect(tasks).toBeLessThan(list.indexOf('<span class="issue-meta-checks">'));
+    expect(list).toContain('{{template "components/common/progress/ring" dict "Done" $tasksDone "Total" $tasks}}');
+    expect(list).toContain(
+      '"Key" "issues.list.tasks" "Count" $tasks "Done" $tasksDone "Fallback" (print $tasksDone " / " $tasks)'
+    );
+    expect(list).toContain("{{if and (not .IsPull) (gt $tasks 0)}}");
+    expect(list.match(/<progress /g)).toHaveLength(1);
+    // The ring: a pie inside a ring with GitHub's gap at the top, or a check in a circle once all tasks are done.
+    const ring = dist("templates", "components", "common", "progress", "ring.tmpl");
+    expect(ring).toContain('{{- $left := Eval 100 "-" .Done "*" 100 "/" .Total -}}');
+    expect(ring).toContain('stroke-dashoffset="{{Eval $left "+" 8}}"');
+    expect(ring.match(/\{\{- if \.Done -\}\}/g)).toHaveLength(2);
+    expect(ring).toContain('class="theme-progress-ring theme-progress-ring-done"');
+    expect(ring).toContain('<path transform="rotate(-90 8 8)"');
+    const progress = dist("public", "assets", "css", "components", "common", "progress", "progress.css");
+    expect(progress).toContain(".theme-progress-ring-arc {\n  stroke-width: 15;\n  stroke-linecap: round;");
+    // The templates' meta line is styled by its page stylesheet; the theme files keep only what Forgejo's markup has.
+    expect(dist("templates", "base", "component_assets.tmpl")).toContain("/css/components/pages/issue-list.css");
+    const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
+    expect(page).toContain("text-decoration: underline dotted;\n  text-underline-offset: 2px;");
+    expect(page).toContain(
+      ".issue-meta-checks .commit-status-count {\n  text-decoration: underline;\n  text-underline-offset: 2px;\n}"
+    );
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain('#issue-list .issue-meta .index:after{content:" ·"}');
+    expect(css).not.toContain("issue-meta-event");
+    expect(css).not.toContain("issue-meta-checks");
+    // GitHub's wording counts the tasks; the templates pack keeps Forgejo's word-free "1 / 3".
+    const wording = fs.readFileSync(
+      path.join(DIST_DIR, "github-wording", "templates", "theme", "phrase.tmpl"),
+      "utf-8"
+    );
+    expect(wording).toContain('{{.Done}}{{" of "}}{{.Count}}{{" tasks"}}');
+    expect(wording).toContain('eq .Key "issues.list.tasks_done"');
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");

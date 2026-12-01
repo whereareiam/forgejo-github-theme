@@ -153,6 +153,16 @@
   "issues.list.opened": "{author} открыл(а) {time}",
   "issues.list.closed": "от {author}, закрыт {time}",
   "issues.list.merged": "от {author}, слит {time}",
+  "issues.list.tasks": {
+    "one": "{done} из {count} задачи",
+    "few": "{done} из {count} задач",
+    "many": "{done} из {count} задач"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} задача выполнена",
+    "few": "{count} задачи выполнены",
+    "many": "{count} задач выполнено"
+  },
   "commits.committed": "закоммитил(а) {time}",
   "commits.authored": "создал(а) {time}",
   "commits.on_date": "Коммиты за {date}",

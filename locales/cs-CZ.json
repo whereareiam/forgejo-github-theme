@@ -153,6 +153,16 @@
   "issues.list.opened": "{author} otevřel(a) {time}",
   "issues.list.closed": "od {author}, uzavřeno {time}",
   "issues.list.merged": "od {author}, sloučeno {time}",
+  "issues.list.tasks": {
+    "one": "{done} z {count} úkolu",
+    "few": "{done} z {count} úkolů",
+    "other": "{done} z {count} úkolů"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} úkol hotov",
+    "few": "{count} úkoly hotovy",
+    "other": "{count} úkolů hotovo"
+  },
   "commits.committed": "odeslal(a) {time}",
   "commits.authored": "vytvořil(a) {time}",
   "commits.on_date": "Revize z {date}",

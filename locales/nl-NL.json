@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} opende {time}",
   "issues.list.closed": "door {author} werd {time} gesloten",
   "issues.list.merged": "door {author} werd {time} samengevoegd",
+  "issues.list.tasks": {
+    "one": "{done} van {count} taak",
+    "other": "{done} van {count} taken"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} taak voltooid",
+    "other": "{count} taken voltooid"
+  },
   "commits.committed": "committe {time}",
   "commits.authored": "schreef {time}",
   "commits.on_date": "Commits op {date}",

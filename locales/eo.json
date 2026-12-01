@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} malfermis {time}",
   "issues.list.closed": "de {author} estis fermita {time}",
   "issues.list.merged": "de {author} estis kunfandita {time}",
+  "issues.list.tasks": {
+    "one": "{done} el {count} tasko",
+    "other": "{done} el {count} taskoj"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} tasko farita",
+    "other": "{count} taskoj faritaj"
+  },
   "commits.committed": "enmetis {time}",
   "commits.authored": "aŭtoris {time}",
   "commits.on_date": "Enmetoj je {date}",

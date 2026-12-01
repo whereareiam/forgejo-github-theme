@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} öppnade {time}",
   "issues.list.closed": "av {author} stängdes {time}",
   "issues.list.merged": "av {author} slogs samman {time}",
+  "issues.list.tasks": {
+    "one": "{done} av {count} uppgift",
+    "other": "{done} av {count} uppgifter"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} uppgift klar",
+    "other": "{count} uppgifter klara"
+  },
   "commits.committed": "committade {time}",
   "commits.authored": "skrev {time}",
   "commits.on_date": "Commits den {date}",

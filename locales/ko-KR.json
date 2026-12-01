@@ -133,6 +133,12 @@
   "issues.list.opened": "{author} 님이 {time} 열었습니다",
   "issues.list.closed": "{author} 님이 작성, {time} 닫힘",
   "issues.list.merged": "{author} 님이 작성, {time} 병합됨",
+  "issues.list.tasks": {
+    "other": "작업 {count}개 중 {done}개"
+  },
+  "issues.list.tasks_done": {
+    "other": "작업 {count}개 완료"
+  },
   "commits.committed": "{time} 커밋했습니다",
   "commits.authored": "{time} 작성했습니다",
   "commits.on_date": "{date}의 커밋",

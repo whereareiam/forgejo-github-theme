@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} avasi {time}",
   "issues.list.closed": "käyttäjältä {author} suljettiin {time}",
   "issues.list.merged": "käyttäjältä {author} yhdistettiin {time}",
+  "issues.list.tasks": {
+    "one": "{done}/{count} tehtävä",
+    "other": "{done}/{count} tehtävää"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} tehtävä valmis",
+    "other": "{count} tehtävää valmiina"
+  },
   "commits.committed": "kommitoi {time}",
   "commits.authored": "kirjoitti {time}",
   "commits.on_date": "Kommitit {date}",

@@ -92,6 +92,7 @@ export const github = {
       /** 完成的背景颜色
        * @issue `babel` 工单已关闭图标背景颜色
        * @issue `prMerge` 头像颜色
+       * @components `common/progress` GitHub 进度环的颜色
        */
       emphasis: null,
     },

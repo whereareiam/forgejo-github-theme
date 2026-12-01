@@ -133,6 +133,12 @@
   "issues.list.opened": "{author} が {time} にオープン",
   "issues.list.closed": "{author} が作成、{time} にクローズ",
   "issues.list.merged": "{author} が作成、{time} にマージ",
+  "issues.list.tasks": {
+    "other": "{count} 件中 {done} 件のタスク"
+  },
+  "issues.list.tasks_done": {
+    "other": "{count} 件のタスクが完了"
+  },
   "commits.committed": "{time} にコミット",
   "commits.authored": "{time} に作成",
   "commits.on_date": "{date} のコミット",

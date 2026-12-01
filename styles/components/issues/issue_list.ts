@@ -282,29 +282,11 @@ const titleLabels = css`
   }
 `;
 
-// GitHub's meta line: "#8 · [avatar] user opened yesterday · ✓ 2/2", the checks counted after the event.
+// The index's separator, which Forgejo's own meta line gets too: "#8 · opened yesterday by user". The rest of the
+// templates' meta line is styled in styles/pages/issue-list.css.
 const metaLine = css`
-  #issue-list .issue-meta {
-    & .index::after {
-      content: " ·";
-    }
-    & .issue-meta-event .author {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: inherit;
-      vertical-align: top;
-    }
-    & .issue-meta-event .author img.ui.avatar {
-      width: 16px;
-      height: 16px;
-      margin: 0;
-      border-radius: 9999px;
-    }
-    & .issue-meta-checks::before {
-      content: "·";
-      margin-right: 4px;
-    }
+  #issue-list .issue-meta .index::after {
+    content: " ·";
   }
 `;
 

@@ -153,6 +153,16 @@
   "issues.list.opened": "{author} atvēra {time}",
   "issues.list.closed": "no {author} tika aizvērts {time}",
   "issues.list.merged": "no {author} tika apvienots {time}",
+  "issues.list.tasks": {
+    "zero": "{done} no {count} uzdevumiem",
+    "one": "{done} no {count} uzdevuma",
+    "other": "{done} no {count} uzdevumiem"
+  },
+  "issues.list.tasks_done": {
+    "zero": "{count} uzdevumi izpildīti",
+    "one": "{count} uzdevums izpildīts",
+    "other": "{count} uzdevumi izpildīti"
+  },
   "commits.committed": "iesūtīja {time}",
   "commits.authored": "izveidoja {time}",
   "commits.on_date": "Iesūtījumi {date}",
