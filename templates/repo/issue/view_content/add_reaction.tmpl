@@ -1,3 +1,5 @@
+{{/* The picker's emoji are divs, not links: repo/issue/view_content/reactions renders this button before the reactions,
+and Forgejo's script finds the signed-in user's reaction as the first a[data-reaction-content] in the row. */}}
 {{if .ctxData.IsSigned}}
 <div class="item action ui dropdown jump pointing top{{if not .Footer}} right{{end}} select-reaction" data-action-url="{{.ActionURL}}" aria-label="{{ctx.Locale.Tr "repo.issues.reaction.add"}}">
 	<a class="add-reaction muted">
@@ -5,7 +7,7 @@
 	</a>
 	<div class="menu reactions-menu">
 		{{range $value := AllowedReactions}}
-			<a class="item reaction" data-tooltip-content="{{$value}}" aria-label="{{$value}}" data-reaction-content="{{$value}}">{{ReactionToEmoji $value}}</a>
+			<div class="item reaction" data-tooltip-content="{{$value}}" aria-label="{{$value}}" data-reaction-content="{{$value}}">{{ReactionToEmoji $value}}</div>
 		{{end}}
 	</div>
 </div>
