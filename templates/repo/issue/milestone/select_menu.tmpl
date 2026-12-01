@@ -1,0 +1,43 @@
+{{/* Forgejo's milestone picker with the milestones in a scrolling list (.scrolling.menu), as GitHub's panel keeps the
+filter and "Clear milestone" in place and scrolls only its choices. */}}
+{{$useHTMX := not .NewIssuePage}}
+{{if or .OpenMilestones .ClosedMilestones}}
+	<div class="ui icon search input">
+		<i class="icon">{{svg "octicon-search" 16}}</i>
+		<input type="text" placeholder="{{ctx.Locale.Tr "issues.search.filter.milestones"}}">
+	</div>
+	<div class="divider"></div>
+{{end}}
+{{template "repo/issue/milestone/clear_milestone" dict "." . "UseHTMX" $useHTMX}}
+{{if and (not .OpenMilestones) (not .ClosedMilestones)}}
+	<div class="disabled item">
+		{{ctx.Locale.Tr "repo.issues.new.no_items"}}
+	</div>
+{{else}}
+	<div class="scrolling menu">
+	{{if .OpenMilestones}}
+		<div class="divider"></div>
+		<div class="header">
+			{{ctx.Locale.Tr "repo.issues.new.open_milestone"}}
+		</div>
+		{{range .OpenMilestones}}
+			<a class="item"{{if $useHTMX}} hx-post="{{$.RepoLink}}/issues/milestone?id={{.ID}}&issue_ids={{$.Issue.ID}}&htmx=true"{{else}} data-id="{{.ID}}" data-href="{{$.RepoLink}}/issues?milestone={{.ID}}"{{end}}>
+				{{svg "octicon-milestone" 16 "tw-mr-1"}}
+				{{.Name}}
+			</a>
+		{{end}}
+	{{end}}
+	{{if .ClosedMilestones}}
+		<div class="divider"></div>
+		<div class="header">
+			{{ctx.Locale.Tr "repo.issues.new.closed_milestone"}}
+		</div>
+		{{range .ClosedMilestones}}
+			<a class="item"{{if $useHTMX}} hx-post="{{$.RepoLink}}/issues/milestone?id={{.ID}}&issue_ids={{$.Issue.ID}}&htmx=true"{{else}} data-id="{{.ID}}" data-href="{{$.RepoLink}}/issues?milestone={{.ID}}"{{end}}>
+				{{svg "octicon-milestone" 16 "tw-mr-1"}}
+				{{.Name}}
+			</a>
+		{{end}}
+	{{end}}
+	</div>
+{{end}}

@@ -110,37 +110,11 @@ export default css`
         font-size: 12px;
         font-weight: 600;
       }
-      & > .ui.dropdown,
-      & > .ui.dropdown.select-branch {
-        width: 100%;
-        padding: 0;
-      }
-      & > .ui.dropdown > :is(a, span).text {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        width: 100%;
-        height: auto;
-        min-height: 26px;
-        margin: -4px 0 4px;
-        padding: 4px 0;
-        border-radius: 0;
-        &:hover {
-          color: ${themeVars.github.fgColor.accent};
-          background: transparent;
-          box-shadow: none;
-        }
-        &:hover strong {
-          color: inherit;
-        }
-      }
-      & > .ui.list,
-      & > .ui.dropdown > .theme-issue-development-ref {
+      & > .ui.list {
         margin: 0;
         padding: 0;
       }
-      & :is(.no-select, .theme-issue-development-ref) {
+      & :is(.ui.list > .no-select, .theme-issue-development-ref) {
         padding: 0;
         font-size: 12px;
         line-height: 18px;

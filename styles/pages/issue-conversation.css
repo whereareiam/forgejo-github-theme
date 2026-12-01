@@ -75,14 +75,6 @@
       font-weight: 600;
       color: var(--color-text-light-1);
     }
-    & > .dropdown > .text,
-    & #milestone-section > .dropdown > .text {
-      width: 100%;
-    }
-    & > .dropdown,
-    & #milestone-section > .dropdown {
-      width: 100%;
-    }
     & .ui.list {
       margin: 0;
       padding: 0;
@@ -91,28 +83,11 @@
       width: 20px;
       height: 20px;
     }
-    & :is(.ui.form, .no-select, p, .text) {
+    /* The sidebar's values; the pickers' triggers and menus are the theme's issue_picker. */
+    & :is(.ui.form, .no-select, p, .text):not(.ui.dropdown > *, .ui.dropdown > .menu *) {
       font-size: 12px;
       line-height: 18px;
       color: var(--color-text-light-1);
-    }
-    & .ui.dropdown > :is(a, span).text {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      min-height: 26px;
-      padding: 4px 0;
-      margin: -4px 0 4px;
-      border-radius: 0;
-    }
-    & .ui.dropdown > :is(a, span).text:hover {
-      color: var(--github-fgColor-accent);
-      background: transparent;
-      text-decoration: none;
-    }
-    & .ui.dropdown > :is(a, span).text:hover strong {
-      color: inherit;
     }
     & > .ui.labels {
       margin: 0;
