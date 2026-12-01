@@ -306,6 +306,29 @@ it("resets Fomantic's will-change on dropdown menus and modals", () => {
   }
 });
 
+it("keeps pressed buttons and the merge menu where GitHub has them", () => {
+  // GitHub's buttons only change colour when pressed. A transform would also make the pressed button the
+  // positioning parent of a menu inside it, which moved the open merge menu while its caret was held (#198).
+  const themes = fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name) && !name.endsWith("-auto.css"));
+  expect(themes.length).toBeGreaterThan(0);
+  for (const theme of themes) {
+    const css = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");
+    const pressed = [...css.matchAll(/([^{};]*:active[^{};]*)\{[^{}]*\b(?:transform|translate):(?!none)/g)].map(
+      ([, list]) => list.trim()
+    );
+    expect(pressed, theme).toEqual([]);
+    const buttonTransition = css.match(/\.ui\.button\{transition:([^;}]*)/)?.[1];
+    expect(buttonTransition, theme).toContain("background-color");
+    expect(buttonTransition, theme).not.toContain("transform");
+    // The merge method menu hangs from the caret's outer edge, 320px wide, as on GitHub. On a phone it stays
+    // under the button group, where a 320px menu fits.
+    expect(css, theme).toContain(
+      ".merge-button>.ui.dropdown.icon.button{@media (width>=768px){position:relative;" +
+        "&>.menu{inset:calc(100% + 1px) auto auto -1px}}&>.menu{width:min(320px,100vw - 32px)}}"
+    );
+  }
+});
+
 it("keeps :has() off elements that wrap a whole page", () => {
   // Chrome re-evaluates a :has() whenever its subtree changes. On an element that wraps the page, a folded diff file,
   // an opened comment editor or a selected line in a large file restyles every element on the page.
