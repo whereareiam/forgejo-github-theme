@@ -301,9 +301,8 @@ a draft and a prerelease, packages, and finished workflow runs with logs. `alex/
 empty states. All of it is invented, and dates are written relative to the day of seeding, so the activity feed and
 contribution heatmap always look recent. No runner is configured and no workflow executes.
 
-The data is kept in the Docker volume `forgejo-github-theme_forgejo-dev-data`, and a repository that already exists is not
-seeded again.
-After changing a fixture, start from an empty volume:
+The data is kept in the Docker volume `forgejo-github-theme_forgejo-dev-data`, and a repository that already exists is
+not seeded again. After changing a fixture, start from an empty volume:
 
 ```bash
 bun dev:forgejo:reset
