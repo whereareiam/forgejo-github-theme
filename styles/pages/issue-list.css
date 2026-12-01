@@ -66,6 +66,19 @@
   text-underline-offset: 2px;
 }
 
+/* Refined GitHub's highlight of the reader's own issues and pull requests: the author's name in the highlight colours
+   GitHub gives a mention of the reader. It is off unless an admin or a user stylesheet sets --custom-own-highlight: 1
+   on :root; at 0 or unset the name keeps the colour it inherits and no background. The name is the .author link's span
+   with the theme's wording, or the link in Forgejo's sentence without it. */
+#issue-list .issue-meta .issue-meta-event.theme-own :is(.author > span, a:not(.author)) {
+  color: color-mix(in srgb, var(--color-highlight-fg) calc(100% * var(--custom-own-highlight, 0)), currentColor);
+  background-color: color-mix(
+    in srgb,
+    var(--color-highlight-bg) calc(100% * var(--custom-own-highlight, 0)),
+    transparent
+  );
+}
+
 #issue-list .issue-meta .issue-meta-tasks {
   color: var(--color-text-light-1);
   white-space: nowrap;

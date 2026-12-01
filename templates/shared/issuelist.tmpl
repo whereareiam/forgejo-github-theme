@@ -40,7 +40,9 @@
 						{{/* GitHub: "#8 · user opened yesterday", "#5 · by user was closed 2 weeks ago". */}}
 						{{$eventKey := "issues.list.opened"}}
 						{{if and .IsPull .PullRequest.HasMerged}}{{$eventKey = "issues.list.merged"}}{{else if .IsClosed}}{{$eventKey = "issues.list.closed"}}{{end}}
-						<span class="issue-meta-event">{{template "theme/phrase" dict "Key" $eventKey "Author" $author "When" .GetLastEventTimestamp "Now" $.PageStartTime "Fallback" $forgejoEvent}}</span>
+						{{/* The signed-in reader's own rows, which issue-list.css highlights while --custom-own-highlight is 1. Imported rows keep their original author's name and are never marked; signed out, SignedUserID is 0. */}}
+						{{$own := and (not .OriginalAuthor) (gt .Poster.ID 0) (eq .Poster.ID $.SignedUserID)}}
+						<span class="issue-meta-event{{if $own}} theme-own{{end}}">{{template "theme/phrase" dict "Key" $eventKey "Author" $author "When" .GetLastEventTimestamp "Now" $.PageStartTime "Fallback" $forgejoEvent}}</span>
 						{{if or (eq $.SortType "recentupdate") (eq $.SortType "leastupdate")}}
 							<span class="issue-meta-updated">{{template "theme/phrase" dict "Key" "issues.list.updated" "When" .UpdatedUnix "Now" $.PageStartTime "Fallback" (ctx.Locale.Tr "issues.updated" (DateUtils.TimeSince .UpdatedUnix))}}</span>
 						{{end}}

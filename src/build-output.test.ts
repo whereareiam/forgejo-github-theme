@@ -1443,7 +1443,7 @@ describe("Forgejo 15 native integration", () => {
     expect(list).toContain(
       '"Key" "issues.list.updated" "When" .UpdatedUnix "Now" $.PageStartTime "Fallback" (ctx.Locale.Tr "issues.updated" (DateUtils.TimeSince .UpdatedUnix))'
     );
-    expect(at('<span class="issue-meta-updated">')).toBeGreaterThan(at('<span class="issue-meta-event">'));
+    expect(at('<span class="issue-meta-updated">')).toBeGreaterThan(at('<span class="issue-meta-event'));
     expect(at('<span class="issue-meta-updated">')).toBeLessThan(at('<span class="issue-meta-tasks">'));
     expect(list).not.toContain("octicon-history");
     // The milestone follows the checks with a 16px icon.
@@ -1787,6 +1787,37 @@ describe("Forgejo 15 native integration", () => {
       '<a class="github-pull-overview-segment github-pull-overview-comments" href="#{{$target}}"'
     );
     expect(comments).toContain('"Key" "pulls.overview.unresolved" "Count" $unresolved');
+  });
+
+  it("highlights the reader's own list rows only in the templates and only while the admin's switch is on", () => {
+    const dist = (...parts: string[]) => fs.readFileSync(path.join(DIST_DIR, "forgejo", ...parts), "utf-8");
+    const list = dist("templates", "shared", "issuelist.tmpl");
+    // Marked only for a real poster who is the signed-in reader: never an imported row, which keeps its original
+    // author's name, and never signed out, when SignedUserID is 0 and no poster's ID is.
+    expect(list).toContain("{{$own := and (not .OriginalAuthor) (gt .Poster.ID 0) (eq .Poster.ID $.SignedUserID)}}");
+    expect(list).toContain('<span class="issue-meta-event{{if $own}} theme-own{{end}}">');
+    expect(list.match(/theme-own/g)).toHaveLength(1);
+    // The highlight colours the poster's name, its own element in the author link, and nothing beside it.
+    expect(list).toContain('`<a class="author" href="%s"><span>%s</span></a>` .Poster.HomeLink');
+    const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
+    const rules = page.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+    const switchOn = "calc(100% * var(--custom-own-highlight, 0))";
+    // The name with GitHub's wording, or the link in Forgejo's sentence without it. Both mix the theme's highlight
+    // colours in by the switch, so at 0 or unset they keep the inherited colour and no background.
+    expect(rules).toContain(
+      "#issue-list .issue-meta .issue-meta-event.theme-own :is(.author > span, a:not(.author)) { " +
+        `color: color-mix(in srgb, var(--color-highlight-fg) ${switchOn}, currentColor); ` +
+        `background-color: color-mix( in srgb, var(--color-highlight-bg) ${switchOn}, transparent ); }`
+    );
+    // No default of its own: loaded after custom/header.tmpl, it would override the admin's :root.
+    expect(rules).not.toMatch(/--custom-own-highlight\s*:/);
+    expect(page).not.toContain("!important");
+    // The size-limited theme files stay as they were: none of this is built into them.
+    for (const theme of fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name))) {
+      const css = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");
+      expect(css, theme).not.toContain("theme-own");
+      expect(css, theme).not.toContain("own-highlight");
+    }
   });
 
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
