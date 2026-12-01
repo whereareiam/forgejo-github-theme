@@ -169,6 +169,10 @@
     "other": "{count} tarefas concluídas"
   },
   "issues.list.updated": "Atualizado {when|em}",
+  "issues.density.issues": "Densidade de apresentação das questões",
+  "issues.density.pulls": "Densidade de apresentação dos pedidos de integração",
+  "issues.density.comfortable": "Densidade de apresentação confortável",
+  "issues.density.compact": "Densidade de apresentação compacta",
   "pulls.review.approved": "Aprovado",
   "pulls.review.changes_requested": "Alterações solicitadas",
   "commits.committed": "cometeu {time}",

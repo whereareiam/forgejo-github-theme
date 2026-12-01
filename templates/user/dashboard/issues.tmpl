@@ -88,6 +88,7 @@
 					</div>
 					{{template "components/common/overflow/overflow" .}}
 				</div>
+				{{template "components/common/density/density" dict "List" $themeList}}
 			</div>
 		</div>
 		{{template "shared/issuelist" dict "." . "listType" "dashboard" "themeList" $themeList}}

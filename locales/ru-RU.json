@@ -183,6 +183,10 @@
     "many": "{count} задач выполнено"
   },
   "issues.list.updated": "Обновлено {when}",
+  "issues.density.issues": "Плотность отображения задач",
+  "issues.density.pulls": "Плотность отображения слияний",
+  "issues.density.comfortable": "Свободная плотность отображения",
+  "issues.density.compact": "Компактная плотность отображения",
   "pulls.review.approved": "Одобрено",
   "pulls.review.changes_requested": "Запрошены изменения",
   "commits.committed": "закоммитил(а) {time}",

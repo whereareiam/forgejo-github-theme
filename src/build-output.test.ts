@@ -1424,7 +1424,10 @@ describe("Forgejo 15 native integration", () => {
     expect(list).toContain(
       '"Key" "issues.list.tasks" "Count" $tasks "Done" $tasksDone "Fallback" (print $tasksDone " / " $tasks)'
     );
-    expect(list).toContain("{{if and (not .IsPull) (gt $tasks 0)}}");
+    // An issue's checklist is rendered empty without tasks: it is the issue's tasks cell in the compact density.
+    expect(list).toMatch(
+      /\{\{if not \.IsPull\}\}\s*<span class="checklist flex-text-inline">\s*\{\{- if gt \$tasks 0 -\}\}/
+    );
     expect(list.match(/<progress /g)).toHaveLength(1);
     // The ring: a pie inside a ring with GitHub's gap at the top, or a check in a circle once all tasks are done.
     const ring = dist("templates", "components", "common", "progress", "ring.tmpl");
@@ -1470,7 +1473,7 @@ describe("Forgejo 15 native integration", () => {
     expect(at('<a class="milestone')).toBeGreaterThan(at('<span class="issue-meta-checks">'));
     expect(list).toContain('{{svg "octicon-milestone" 16}}');
     // The comment count comes before the assignees.
-    expect(at('{{svg "octicon-comment" 16}}')).toBeLessThan(at("{{range .Assignees}}"));
+    expect(at('{{svg "octicon-comment" 16}}')).toBeLessThan(at("range .Assignees"));
     // The ring's pie is a faint wash, as GitHub's.
     const progress = dist("public", "assets", "css", "components", "common", "progress", "progress.css");
     expect(progress).toContain(".theme-progress-ring-pie {\n  opacity: 0.25;");
@@ -1487,11 +1490,20 @@ describe("Forgejo 15 native integration", () => {
     // One review decision between the tasks and the checks: changes requested, else approved, else Forgejo's waiting.
     const review = list.slice(at("{{$reject := call $approvalCounts"), at('<span class="issue-meta-checks">'));
     expect(at("{{$reject := call $approvalCounts")).toBeGreaterThan(at('<span class="issue-meta-tasks">'));
-    expect(review).toContain('{{if gt $reject 0}}\n\t\t\t\t\t\t\t<span class="issue-meta-review">');
+    // One element, rendered empty without a decision for the compact review cell: the meta line shows the text, the
+    // compact cell the icon with the text as its tooltip.
+    expect(review).toMatch(/<span class="issue-meta-review">\s*\{\{- if gt \$reject 0 -\}\}/);
     expect(review).toContain('"Key" "pulls.review.changes_requested"');
-    expect(review).toContain("{{else if gt $approve 0}}");
+    expect(review).toContain("{{- else if gt $approve 0 -}}");
     expect(review).toContain('"Key" "pulls.review.approved"');
-    expect(review).toContain("{{else if gt $waiting 0}}");
+    expect(review).toContain("{{- else if gt $waiting 0 -}}");
+    expect(review.match(/<span class="issue-meta-review-text">/g)).toHaveLength(3);
+    for (const icon of [
+      '{{svg "octicon-file-diff" 16}}',
+      '{{svg "octicon-check" 16}}',
+      '{{svg "octicon-dot-fill" 16}}',
+    ])
+      expect(review).toContain(icon);
     expect(list.match(/call \$approvalCounts/g)).toHaveLength(3);
     for (const gone of ['class="approvals', 'class="rejects', 'class="waiting', "issue-meta-branch", "double-chevron"])
       expect(list).not.toContain(gone);
@@ -1523,7 +1535,9 @@ describe("Forgejo 15 native integration", () => {
       "#issue-list .issue-meta>span:first-child>a:not(.index){text-underline-offset:2px;text-decoration:underline dotted}"
     );
     // The templates' row nests its author deeper, so the rule leaves it to the page stylesheet.
-    expect(list).toMatch(/<span class="issue-meta-lead">\s*<a class="index"[^]*?<\/a>\s*\{\{\$timeStr/);
+    expect(list).toMatch(
+      /<span class="issue-meta-lead">\s*<a class="index"[^]*?<\/a>[^<]*<span class="issue-meta-event/
+    );
     // The author is dotted with GitHub's wording and with Forgejo's sentence, whose link has no class (#216).
     expect(page).toContain(
       "#issue-list .issue-meta .issue-meta-event a {\n  color: inherit;\n  text-decoration: underline dotted;\n  text-underline-offset: 2px;\n}"
@@ -1917,7 +1931,9 @@ describe("Forgejo 15 native integration", () => {
     // author's name, and never signed out, when SignedUserID is 0 and no poster's ID is.
     expect(list).toContain("{{$own := and (not .OriginalAuthor) (gt .Poster.ID 0) (eq .Poster.ID $.SignedUserID)}}");
     expect(list).toContain('<span class="issue-meta-event{{if $own}} theme-own{{end}}">');
-    expect(list.match(/theme-own/g)).toHaveLength(1);
+    // The compact density's meta names the same author.
+    expect(list).toContain('<span class="issue-meta-compact-author{{if $own}} theme-own{{end}}">{{$author}}</span>');
+    expect(list.match(/theme-own/g)).toHaveLength(2);
     // The highlight colours the poster's name, its own element in the author link, and not the opt-in avatar before it.
     expect(list).toContain('`<a class="author" href="%s">%s<span>%s</span></a>` .Poster.HomeLink');
     const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
@@ -1926,7 +1942,7 @@ describe("Forgejo 15 native integration", () => {
     // The name with GitHub's wording, or the link in Forgejo's sentence without it. Both mix the theme's highlight
     // colours in by the switch, so at 0 or unset they keep the inherited colour and no background.
     expect(rules).toContain(
-      "#issue-list .issue-meta .issue-meta-event.theme-own :is(.author > span, a:not(.author)) { " +
+      "#issue-list :is(.issue-meta .issue-meta-event, .issue-meta-compact-author).theme-own :is(.author > span, a:not(.author)) { " +
         `color: color-mix(in srgb, var(--color-highlight-fg) ${switchOn}, currentColor); ` +
         `background-color: color-mix( in srgb, var(--color-highlight-bg) ${switchOn}, transparent ); }`
     );
@@ -1938,6 +1954,66 @@ describe("Forgejo 15 native integration", () => {
       const css = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");
       expect(css, theme).not.toContain("theme-own");
       expect(css, theme).not.toContain("own-highlight");
+    }
+  });
+
+  it("offers GitHub's compact density for every issue and pull request list, chosen per browser, from 768px", () => {
+    const dist = (...parts: string[]) => fs.readFileSync(path.join(DIST_DIR, "forgejo", ...parts), "utf-8");
+    // One toggle partial, last in both filter bars after the overflowing filter row.
+    for (const [template, list] of [
+      ["repo/issue/filters.tmpl", ".themeList"],
+      ["user/dashboard/issues.tmpl", "$themeList"],
+    ]) {
+      const markup = dist("templates", ...template.split("/"));
+      const right = markup.slice(markup.indexOf('<div class="issue-list-toolbar-right">'));
+      expect(
+        right.indexOf('{{template "components/common/density/density" dict "List" ' + list + "}}")
+      ).toBeGreaterThan(right.indexOf('{{template "components/common/overflow/overflow" .}}'));
+    }
+    expect(dist("templates", "base", "component_assets.tmpl")).toContain("/css/components/common/density/density.css");
+    const toggle = dist("public", "assets", "css", "components", "common", "density", "density.css");
+    expect(toggle).toContain("border: 1px solid var(--github-controlTrack-borderColor-rest);");
+    expect(toggle).toContain("border: 1px solid var(--github-controlKnob-borderColor-rest);");
+    expect(toggle).toMatch(/@media \(max-width: 767\.98px\) \{\s*\.theme-density \{\s*display: none;/);
+    // Every compact rule sits in one block from 768px, on top of the theme files' row rules, so phones keep the
+    // comfortable rows; none needs !important.
+    const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
+    const block = page.slice(page.indexOf("@media (min-width: 768px) {"));
+    expect(page.indexOf("data-theme-list-density")).toBeGreaterThan(page.indexOf("@media (min-width: 768px) {"));
+    expect(page.match(/data-theme-list-density/g)).toHaveLength(1);
+    expect(block).toContain(
+      ':root[data-theme-list-density="compact"] .page-content.issue-list:is(.github-issues, .github-pull-list) #issue-list {'
+    );
+    expect(block).toContain("grid-template-columns: auto minmax(0, 1fr) repeat(4, 72px);");
+    expect(block).toContain("min-height: 37px;");
+    expect(block).toContain('content: "—";');
+    expect(block).not.toContain("!important");
+    // Every cell's element is rendered, empty without a value, so a compact row always has its four cells.
+    const list = dist("templates", "shared", "issuelist.tmpl");
+    expect(list).toMatch(/<span class="issue-meta-checks">\s*\{\{- if \(index \$\.CommitStatuses/);
+    expect(list).toMatch(/<div class="text grey issue-trailing-comments">\s*\{\{- if \.NumComments -\}\}/);
+    expect(list).toMatch(/<div class="text grey issue-trailing-assignees">\s*\{\{- range \.Assignees -\}\}/);
+    expect(list).toContain(
+      '<div class="text grey flex-text-block issue-trailing-time{{if .IsPull}} theme-comfortable-only{{end}}">'
+    );
+    expect(list).not.toContain("{{if or .TotalTrackedTime .Assignees .NumComments}}");
+    // The compact meta names only: the reference and the author, the same with and without the wording add-on.
+    const meta = list.slice(
+      list.indexOf('<span class="issue-meta-compact">'),
+      list.indexOf('<div class="flex-item-body')
+    );
+    expect(meta).toContain('<a class="issue-meta-compact-ref" href="{{$link}}">#{{.Index}}</a>');
+    expect(meta).toContain('<a class="issue-meta-compact-ref" href="{{.Repo.Link}}">{{.Repo.FullName}}</a>');
+    expect(meta).not.toContain("theme/phrase");
+    // The toggle's track and knob borders are theme colours, defined by every palette; the theme files hold nothing
+    // of the toggle or the compact rows, which need the templates.
+    for (const theme of fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name))) {
+      const css = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");
+      if (css.startsWith("@import")) continue;
+      expect(css, theme).toContain("--github-controlTrack-borderColor-rest:");
+      expect(css, theme).toContain("--github-controlKnob-borderColor-rest:");
+      expect(css, theme).not.toContain("theme-density");
+      expect(css, theme).not.toContain("list-density");
     }
   });
 

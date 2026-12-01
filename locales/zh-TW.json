@@ -155,6 +155,10 @@
     "other": "{count} 個任務已完成"
   },
   "issues.list.updated": "更新於 {when}",
+  "issues.density.issues": "問題顯示密度",
+  "issues.density.pulls": "合併請求顯示密度",
+  "issues.density.comfortable": "寬鬆顯示密度",
+  "issues.density.compact": "緊湊顯示密度",
   "pulls.review.approved": "已核准",
   "pulls.review.changes_requested": "已要求變更",
   "commits.committed": "於 {time} 提交",

@@ -552,10 +552,16 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
       "bgColor": {
         "rest": "#262c36",
       },
+      "borderColor": {
+        "rest": "#3d444d",
+      },
     },
     "controlTrack": {
       "bgColor": {
         "rest": "#010409",
+      },
+      "borderColor": {
+        "rest": "#3d444d",
       },
     },
     "counter": {
@@ -1168,10 +1174,16 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
       "bgColor": {
         "rest": "#ffffff",
       },
+      "borderColor": {
+        "rest": "#d1d9e0",
+      },
     },
     "controlTrack": {
       "bgColor": {
         "rest": "#e6eaef",
+      },
+      "borderColor": {
+        "rest": "#d1d9e0",
       },
     },
     "counter": {

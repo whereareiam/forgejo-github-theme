@@ -1,6 +1,27 @@
 <div id="issue-list" class="flex-list">
 	{{$approvalCounts := .ApprovalCounts}}
 	{{range .Issues}}
+		{{$link := .Link}}{{if not $link}}{{$link = print $.Link "/" .Index}}{{end}}
+		{{$timeStr := DateUtils.TimeSince .GetLastEventTimestamp}}
+		{{$forgejoEvent := ""}}{{$author := ""}}
+		{{if .OriginalAuthor}}
+			{{$forgejoEvent = ctx.Locale.Tr .GetLastEventLabelFake $timeStr .OriginalAuthor}}
+			{{$author = HTMLFormat `<span class="author"><span>%s</span></span>` .OriginalAuthor}}
+		{{else if gt .Poster.ID 0}}
+			{{$forgejoEvent = ctx.Locale.Tr .GetLastEventLabel $timeStr .Poster.HomeLink .Poster.GetDisplayName}}
+			{{/* Refined GitHub's avatar before the name, which issue-list.css shows only while --custom-list-avatars holds a display value, and never in the compact density. */}}
+			{{$author = HTMLFormat `<a class="author" href="%s">%s<span>%s</span></a>` .Poster.HomeLink (ctx.AvatarUtils.Avatar .Poster 14 "theme-list-avatar") .Poster.GetDisplayName}}
+		{{else}}
+			{{$forgejoEvent = ctx.Locale.Tr .GetLastEventLabelFake $timeStr .Poster.GetDisplayName}}
+			{{$author = HTMLFormat `<span class="author"><span>%s</span></span>` .Poster.GetDisplayName}}
+		{{end}}
+		{{/* The signed-in reader's own rows, which issue-list.css highlights while --custom-own-highlight is 1. Imported rows keep their original author's name and are never marked; signed out, SignedUserID is 0. */}}
+		{{$own := and (not .OriginalAuthor) (gt .Poster.ID 0) (eq .Poster.ID $.SignedUserID)}}
+		{{$tasks := .GetTasks}}
+		{{$tasksDone := .GetTasksDone}}
+		{{/* Each value has one element, which issue-list.css lays out for either density (components/common/density):
+		comfortable shows the meta line and the trailing column as before; compact shows the title, the short meta and
+		GitHub's four cells, where an empty cell shows "—". So a cell's element is rendered empty rather than left out. */}}
 		<div class="flex-item">
 
 			<div class="flex-item-icon">
@@ -13,43 +34,35 @@
 			<div class="flex-item-main">
 				<div class="flex-item-header">
 					<div class="flex-item-title">
-						<a class="issue-title" href="{{if .Link}}{{.Link}}{{else}}{{$.Link}}/{{.Index}}{{end}}">{{RenderRefIssueTitle $.Context .Title}}</a>
+						<a class="issue-title" href="{{$link}}">{{RenderRefIssueTitle $.Context .Title}}</a>
 					</div>
+					{{/* GitHub's compact meta beside the title, names only, so it reads the same with and without the wording add-on: "#8 • sam" for a pull request, "acme/webapp • sam" for an issue on the dashboard, else "sam". */}}
+					<span class="issue-meta-compact">
+						{{- if .IsPull -}}
+							<a class="issue-meta-compact-ref" href="{{$link}}">#{{.Index}}</a>
+						{{- else if eq $.listType "dashboard" -}}
+							<a class="issue-meta-compact-ref" href="{{.Repo.Link}}">{{.Repo.FullName}}</a>
+						{{- end -}}
+						<span class="issue-meta-compact-author{{if $own}} theme-own{{end}}">{{$author}}</span>
+					</span>
 				</div>
 				<div class="flex-item-body issue-meta">
 					<span class="issue-meta-lead">
-						<a class="index" href="{{if .Link}}{{.Link}}{{else}}{{$.Link}}/{{.Index}}{{end}}">
+						<a class="index" href="{{$link}}">
 							{{- if eq $.listType "dashboard" -}}
 								{{.Repo.FullName}}#{{.Index}}
 							{{- else -}}
 								#{{.Index}}
 							{{- end -}}
 						</a>
-						{{$timeStr := DateUtils.TimeSince .GetLastEventTimestamp}}
-						{{$forgejoEvent := ""}}{{$author := ""}}
-						{{if .OriginalAuthor}}
-							{{$forgejoEvent = ctx.Locale.Tr .GetLastEventLabelFake $timeStr .OriginalAuthor}}
-							{{$author = HTMLFormat `<span class="author"><span>%s</span></span>` .OriginalAuthor}}
-						{{else if gt .Poster.ID 0}}
-							{{$forgejoEvent = ctx.Locale.Tr .GetLastEventLabel $timeStr .Poster.HomeLink .Poster.GetDisplayName}}
-							{{/* Refined GitHub's avatar before the name, which issue-list.css shows only while --custom-list-avatars holds a display value. */}}
-							{{$author = HTMLFormat `<a class="author" href="%s">%s<span>%s</span></a>` .Poster.HomeLink (ctx.AvatarUtils.Avatar .Poster 14 "theme-list-avatar") .Poster.GetDisplayName}}
-						{{else}}
-							{{$forgejoEvent = ctx.Locale.Tr .GetLastEventLabelFake $timeStr .Poster.GetDisplayName}}
-							{{$author = HTMLFormat `<span class="author"><span>%s</span></span>` .Poster.GetDisplayName}}
-						{{end}}
 						{{/* GitHub: "#8 · user opened yesterday", "#5 · by user was closed 2 weeks ago". */}}
 						{{$eventKey := "issues.list.opened"}}
 						{{if and .IsPull .PullRequest.HasMerged}}{{$eventKey = "issues.list.merged"}}{{else if .IsClosed}}{{$eventKey = "issues.list.closed"}}{{end}}
-						{{/* The signed-in reader's own rows, which issue-list.css highlights while --custom-own-highlight is 1. Imported rows keep their original author's name and are never marked; signed out, SignedUserID is 0. */}}
-						{{$own := and (not .OriginalAuthor) (gt .Poster.ID 0) (eq .Poster.ID $.SignedUserID)}}
 						<span class="issue-meta-event{{if $own}} theme-own{{end}}">{{template "theme/phrase" dict "Key" $eventKey "Author" $author "When" .GetLastEventTimestamp "Now" $.PageStartTime "Fallback" $forgejoEvent}}</span>
 						{{if or (eq $.SortType "recentupdate") (eq $.SortType "leastupdate")}}
 							<span class="issue-meta-updated">{{template "theme/phrase" dict "Key" "issues.list.updated" "When" .UpdatedUnix "Now" $.PageStartTime "Fallback" (ctx.Locale.Tr "issues.updated" (DateUtils.TimeSince .UpdatedUnix))}}</span>
 						{{end}}
 					</span>
-					{{$tasks := .GetTasks}}
-					{{$tasksDone := .GetTasksDone}}
 					{{if .IsPull}}
 						{{/* GitHub: "· ◔ 1 of 3 tasks" before the checks, "· ✓ 3 tasks done" once all are. Issue rows keep Forgejo's checklist further on. */}}
 						{{if gt $tasks 0}}
@@ -63,20 +76,31 @@
 							</span>
 						{{end}}
 						{{/* GitHub: "Changes requested", else "Approved"; Forgejo has no "Review required" per row, so a
-						requested review keeps Forgejo's "1 waiting". */}}
+						requested review keeps Forgejo's "1 waiting". The text is the meta line's; compact shows only the
+						icon, with the text as its tooltip. */}}
 						{{$reject := call $approvalCounts .ID "reject"}}
 						{{$approve := call $approvalCounts .ID "approve"}}
 						{{$waiting := call $approvalCounts .ID "waiting"}}
-						{{if gt $reject 0}}
-							<span class="issue-meta-review">{{template "theme/phrase" dict "Key" "pulls.review.changes_requested" "Fallback" (ctx.Locale.TrN $reject "repo.pulls.reject_count_1" "repo.pulls.reject_count_n" $reject)}}</span>
-						{{else if gt $approve 0}}
-							<span class="issue-meta-review">{{template "theme/phrase" dict "Key" "pulls.review.approved" "Fallback" (ctx.Locale.TrN $approve "repo.pulls.approve_count_1" "repo.pulls.approve_count_n" $approve)}}</span>
-						{{else if gt $waiting 0}}
-							<span class="issue-meta-review">{{ctx.Locale.TrN $waiting "repo.pulls.waiting_count_1" "repo.pulls.waiting_count_n" $waiting}}</span>
-						{{end}}
-						{{if (index $.CommitStatuses .PullRequest.ID)}}
-							<span class="issue-meta-checks">{{template "repo/commit_statuses" dict "Status" (index $.CommitLastStatus .PullRequest.ID) "Statuses" (index $.CommitStatuses .PullRequest.ID) "Count" true}}</span>
-						{{end}}
+						<span class="issue-meta-review">
+							{{- if gt $reject 0 -}}
+								{{$review := ctx.Locale.TrN $reject "repo.pulls.reject_count_1" "repo.pulls.reject_count_n" $reject}}
+								<span class="issue-meta-review-icon text red" data-tooltip-content="{{template "theme/phrase" dict "Key" "pulls.review.changes_requested" "Fallback" $review}}">{{svg "octicon-file-diff" 16}}</span>
+								<span class="issue-meta-review-text">{{template "theme/phrase" dict "Key" "pulls.review.changes_requested" "Fallback" $review}}</span>
+							{{- else if gt $approve 0 -}}
+								{{$review := ctx.Locale.TrN $approve "repo.pulls.approve_count_1" "repo.pulls.approve_count_n" $approve}}
+								<span class="issue-meta-review-icon text green" data-tooltip-content="{{template "theme/phrase" dict "Key" "pulls.review.approved" "Fallback" $review}}">{{svg "octicon-check" 16}}</span>
+								<span class="issue-meta-review-text">{{template "theme/phrase" dict "Key" "pulls.review.approved" "Fallback" $review}}</span>
+							{{- else if gt $waiting 0 -}}
+								{{$review := ctx.Locale.TrN $waiting "repo.pulls.waiting_count_1" "repo.pulls.waiting_count_n" $waiting}}
+								<span class="issue-meta-review-icon text yellow" data-tooltip-content="{{$review}}">{{svg "octicon-dot-fill" 16}}</span>
+								<span class="issue-meta-review-text">{{$review}}</span>
+							{{- end -}}
+						</span>
+						<span class="issue-meta-checks">
+							{{- if (index $.CommitStatuses .PullRequest.ID) -}}
+								{{template "repo/commit_statuses" dict "Status" (index $.CommitLastStatus .PullRequest.ID) "Statuses" (index $.CommitStatuses .PullRequest.ID) "Count" true}}
+							{{- end -}}
+						</span>
 					{{end}}
 					{{if and .Milestone (ne $.listType "milestone")}}
 						<a class="milestone flex-text-inline tw-max-w-[300px]" {{if $.RepoLink}}href="{{$.RepoLink}}/milestone/{{.Milestone.ID}}"{{else}}href="{{.Repo.Link}}/milestone/{{.Milestone.ID}}"{{end}}>
@@ -96,10 +120,12 @@
 							<span class="gt-ellipsis">{{index $.IssueRefEndNames .ID}}</span>
 						</a>
 					{{end}}
-					{{if and (not .IsPull) (gt $tasks 0)}}
+					{{if not .IsPull}}
 						<span class="checklist flex-text-inline">
-							{{svg "octicon-checklist" 14}}{{$tasksDone}} / {{$tasks}}
-							<progress value="{{$tasksDone}}" max="{{$tasks}}"></progress>
+							{{- if gt $tasks 0 -}}
+								{{svg "octicon-checklist" 14}}{{$tasksDone}} / {{$tasks}}
+								<progress value="{{$tasksDone}}" max="{{$tasks}}"></progress>
+							{{- end -}}
 						</span>
 					{{end}}
 					{{if ne .DeadlineUnix 0}}
@@ -126,34 +152,33 @@
 					</div>
 				{{end}}
 			</div>
-			{{/* GitHub: a column of its own, centred beside the row. */}}
-			{{if or .TotalTrackedTime .Assignees .NumComments}}
+			{{/* GitHub: a column of its own, centred beside the row: the comment count, then the assignees. A pull
+			request's tracked time is not one of GitHub's compact cells (review, checks, comments, assignees), so it is
+			only there while it has a value; an issue's takes the first cell. */}}
 			<div class="flex-item-trailing">
-				{{if .TotalTrackedTime}}
-				<div class="text grey flex-text-block">
+				{{if or (not .IsPull) .TotalTrackedTime}}
+				<div class="text grey flex-text-block issue-trailing-time{{if .IsPull}} theme-comfortable-only{{end}}">
+					{{- if .TotalTrackedTime -}}
 						{{svg "octicon-clock" 16}}
 						{{.TotalTrackedTime | Sec2Time}}
+					{{- end -}}
 				</div>
 				{{end}}
-				{{/* GitHub: the comment count, then the assignees. */}}
-				{{if .NumComments}}
-				<div class="text grey">
-					<a class="tw-no-underline muted flex-text-block" href="{{if .Link}}{{.Link}}{{else}}{{$.Link}}/{{.Index}}{{end}}">
-						{{svg "octicon-comment" 16}}{{.NumComments}}
-					</a>
+				<div class="text grey issue-trailing-comments">
+					{{- if .NumComments -}}
+						<a class="tw-no-underline muted flex-text-block" href="{{$link}}">
+							{{svg "octicon-comment" 16}}{{.NumComments}}
+						</a>
+					{{- end -}}
 				</div>
-				{{end}}
-				{{if .Assignees}}
-				<div class="text grey">
-					{{range .Assignees}}
+				<div class="text grey issue-trailing-assignees">
+					{{- range .Assignees -}}
 						<a class="ui assignee tw-no-underline" href="{{.HomeLink}}" data-tooltip-content="{{.GetDisplayName}}">
 							{{ctx.AvatarUtils.Avatar . 20}}
 						</a>
-					{{end}}
+					{{- end -}}
 				</div>
-				{{end}}
 			</div>
-			{{end}}
 		</div>
 	{{else}}
 		<div class="tw-text-center tw-p-8{{if $.themeList}} theme-empty theme-empty-compact{{end}}">

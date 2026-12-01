@@ -263,8 +263,14 @@ export function github2ThemeColor(githubColor: GitHubColor): ThemeColor {
         },
       },
     },
-    controlTrack: { bgColor: { rest: githubColor.controlTrack.bgColor.rest } },
-    controlKnob: { bgColor: { rest: githubColor.controlKnob.bgColor.rest } },
+    controlTrack: {
+      bgColor: { rest: githubColor.controlTrack.bgColor.rest },
+      borderColor: { rest: githubColor.controlTrack.borderColor.rest },
+    },
+    controlKnob: {
+      bgColor: { rest: githubColor.controlKnob.bgColor.rest },
+      borderColor: { rest: githubColor.controlKnob.borderColor.rest },
+    },
     shadow: {
       floating: {
         small: `0px 0px 0px 1px ${themeVars.color.light.border}, 0px 6px 12px -3px ${themeVars.color.shadow.self}, 0px 6px 18px 0px ${themeVars.color.shadow.self};`,

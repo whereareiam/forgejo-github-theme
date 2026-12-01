@@ -169,6 +169,10 @@
     "other": "{count} tareas completadas"
   },
   "issues.list.updated": "Actualizado {when|el}",
+  "issues.density.issues": "Densidad de visualización de incidencias",
+  "issues.density.pulls": "Densidad de visualización de solicitudes de extracción",
+  "issues.density.comfortable": "Densidad de visualización cómoda",
+  "issues.density.compact": "Densidad de visualización compacta",
   "pulls.review.approved": "Aprobado",
   "pulls.review.changes_requested": "Cambios solicitados",
   "commits.committed": "hizo commit {time}",

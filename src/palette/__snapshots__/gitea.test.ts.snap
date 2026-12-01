@@ -552,10 +552,16 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 1`] = `
       "bgColor": {
         "rest": "#191a1c",
       },
+      "borderColor": {
+        "rest": "#3f4248",
+      },
     },
     "controlTrack": {
       "bgColor": {
         "rest": "#f3f3f424",
+      },
+      "borderColor": {
+        "rest": "#3f4248",
       },
     },
     "counter": {
@@ -1168,10 +1174,16 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 2`] = `
       "bgColor": {
         "rest": "#f8f9fb",
       },
+      "borderColor": {
+        "rest": "#d0d7de",
+      },
     },
     "controlTrack": {
       "bgColor": {
         "rest": "#00001714",
+      },
+      "borderColor": {
+        "rest": "#d0d7de",
       },
     },
     "counter": {

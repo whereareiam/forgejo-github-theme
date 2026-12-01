@@ -169,6 +169,10 @@
     "other": "{count} کار انجام شد"
   },
   "issues.list.updated": "به‌روزرسانی {when}",
+  "issues.density.issues": "تراکم نمایش مسائل",
+  "issues.density.pulls": "تراکم نمایش تقاضاهای واکشی",
+  "issues.density.comfortable": "تراکم نمایش راحت",
+  "issues.density.compact": "تراکم نمایش فشرده",
   "pulls.review.approved": "تأیید شده",
   "pulls.review.changes_requested": "درخواست تغییرات",
   "commits.committed": "{time} کامیت کرد",

@@ -169,6 +169,10 @@
     "other": "{count} görev tamamlandı"
   },
   "issues.list.updated": "{when} güncellendi",
+  "issues.density.issues": "Konuların görüntüleme yoğunluğu",
+  "issues.density.pulls": "Değişiklik isteklerinin görüntüleme yoğunluğu",
+  "issues.density.comfortable": "Rahat görüntüleme yoğunluğu",
+  "issues.density.compact": "Sıkışık görüntüleme yoğunluğu",
   "pulls.review.approved": "Onaylandı",
   "pulls.review.changes_requested": "Değişiklik istendi",
   "commits.committed": "{time} işledi",

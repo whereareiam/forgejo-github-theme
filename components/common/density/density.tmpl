@@ -1,0 +1,38 @@
+{{/* GitHub's display density toggle for issue and pull request lists (Primer's SegmentedControl with two icon
+buttons), last in the list's filter bar. List names the list for its label: "issues" or "pulls".
+
+Forgejo has no setting for it and its templates cannot read a cookie, so the choice is per browser, in localStorage
+under the key in data-theme-density, one for every list. The script runs as soon as the parser reaches it, before
+the list below it exists, so the page never paints the other density: it marks the root element with
+data-theme-list-density, which issue-list.css lays the rows out by, and presses the stored button. Without storage
+the toggle still switches the page it is on. */}}
+<ul class="theme-density" data-theme-density="theme_list_density" aria-label="{{if eq .List "pulls"}}{{template "theme/phrase" dict "Key" "issues.density.pulls" "Fallback" "Pull requests display density"}}{{else}}{{template "theme/phrase" dict "Key" "issues.density.issues" "Fallback" "Issues display density"}}{{end}}">
+	<li><button type="button" value="comfortable" aria-pressed="true" aria-label="{{template "theme/phrase" dict "Key" "issues.density.comfortable" "Fallback" "Comfortable display density"}}" data-tooltip-content="{{template "theme/phrase" dict "Key" "issues.density.comfortable" "Fallback" "Comfortable display density"}}"><span>{{svg "octicon-rows" 16}}</span></button></li>
+	<li><button type="button" value="compact" aria-pressed="false" aria-label="{{template "theme/phrase" dict "Key" "issues.density.compact" "Fallback" "Compact display density"}}" data-tooltip-content="{{template "theme/phrase" dict "Key" "issues.density.compact" "Fallback" "Compact display density"}}"><span>{{svg "octicon-three-bars" 16}}</span></button></li>
+</ul>
+<script>
+	((toggle) => {
+		const key = toggle.dataset.themeDensity;
+		const apply = (density) => {
+			document.documentElement.dataset.themeListDensity = density;
+			for (const button of toggle.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.value === density));
+		};
+		let stored = null;
+		try {
+			stored = localStorage.getItem(key);
+		} catch {
+			/* Without storage the lists stay comfortable. */
+		}
+		apply(stored === "compact" ? "compact" : "comfortable");
+		toggle.addEventListener("click", (event) => {
+			const button = event.target.closest("button");
+			if (!button || !toggle.contains(button)) return;
+			apply(button.value);
+			try {
+				localStorage.setItem(key, button.value);
+			} catch {
+				/* The choice then lasts for this page only. */
+			}
+		});
+	})(document.currentScript.previousElementSibling);
+</script>

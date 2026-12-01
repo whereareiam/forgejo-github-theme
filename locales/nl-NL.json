@@ -169,6 +169,10 @@
     "other": "{count} taken voltooid"
   },
   "issues.list.updated": "Bijgewerkt {when|op}",
+  "issues.density.issues": "Weergavedichtheid van issues",
+  "issues.density.pulls": "Weergavedichtheid van pull requests",
+  "issues.density.comfortable": "Comfortabele weergavedichtheid",
+  "issues.density.compact": "Compacte weergavedichtheid",
   "pulls.review.approved": "Goedgekeurd",
   "pulls.review.changes_requested": "Wijzigingen gevraagd",
   "commits.committed": "committe {time}",

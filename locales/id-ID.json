@@ -155,6 +155,10 @@
     "other": "{count} tugas selesai"
   },
   "issues.list.updated": "Diperbarui {when}",
+  "issues.density.issues": "Kepadatan tampilan masalah",
+  "issues.density.pulls": "Kepadatan tampilan permintaan tarik",
+  "issues.density.comfortable": "Kepadatan tampilan nyaman",
+  "issues.density.compact": "Kepadatan tampilan ringkas",
   "pulls.review.approved": "Disetujui",
   "pulls.review.changes_requested": "Perubahan diminta",
   "commits.committed": "melakukan komit {time}",

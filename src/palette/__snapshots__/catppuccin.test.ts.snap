@@ -552,10 +552,16 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
       "bgColor": {
         "rest": "#1e1e2e",
       },
+      "borderColor": {
+        "rest": "#45475a",
+      },
     },
     "controlTrack": {
       "bgColor": {
         "rest": "#313244",
+      },
+      "borderColor": {
+        "rest": "#45475a",
       },
     },
     "counter": {
@@ -1168,10 +1174,16 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
       "bgColor": {
         "rest": "#eff1f5",
       },
+      "borderColor": {
+        "rest": "#bcc0cc",
+      },
     },
     "controlTrack": {
       "bgColor": {
         "rest": "#ccd0da",
+      },
+      "borderColor": {
+        "rest": "#bcc0cc",
       },
     },
     "counter": {
@@ -1784,10 +1796,16 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
       "bgColor": {
         "rest": "#303446",
       },
+      "borderColor": {
+        "rest": "#51576d",
+      },
     },
     "controlTrack": {
       "bgColor": {
         "rest": "#414559",
+      },
+      "borderColor": {
+        "rest": "#51576d",
       },
     },
     "counter": {
@@ -2400,10 +2418,16 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
       "bgColor": {
         "rest": "#24273a",
       },
+      "borderColor": {
+        "rest": "#494d64",
+      },
     },
     "controlTrack": {
       "bgColor": {
         "rest": "#363a4f",
+      },
+      "borderColor": {
+        "rest": "#494d64",
       },
     },
     "counter": {

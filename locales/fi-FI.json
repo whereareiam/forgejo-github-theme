@@ -169,6 +169,10 @@
     "other": "{count} tehtävää valmiina"
   },
   "issues.list.updated": "Päivitetty {when}",
+  "issues.density.issues": "Ongelmien näyttötiheys",
+  "issues.density.pulls": "Vetopyyntöjen näyttötiheys",
+  "issues.density.comfortable": "Väljä näyttötiheys",
+  "issues.density.compact": "Tiivis näyttötiheys",
   "pulls.review.approved": "Hyväksytty",
   "pulls.review.changes_requested": "Muutoksia pyydetty",
   "commits.committed": "kommitoi {time}",

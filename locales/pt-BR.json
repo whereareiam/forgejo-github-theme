@@ -169,6 +169,10 @@
     "other": "{count} tarefas concluídas"
   },
   "issues.list.updated": "Atualizado {when|em}",
+  "issues.density.issues": "Densidade de exibição das issues",
+  "issues.density.pulls": "Densidade de exibição das propostas de revisão",
+  "issues.density.comfortable": "Densidade de exibição confortável",
+  "issues.density.compact": "Densidade de exibição compacta",
   "pulls.review.approved": "Aprovado",
   "pulls.review.changes_requested": "Alterações solicitadas",
   "commits.committed": "fez commit {time}",

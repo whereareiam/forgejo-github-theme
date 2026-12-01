@@ -169,6 +169,10 @@
     "other": "{count} tâches terminées"
   },
   "issues.list.updated": "Mis à jour {when|le}",
+  "issues.density.issues": "Densité d’affichage des tickets",
+  "issues.density.pulls": "Densité d’affichage des demandes d’ajout",
+  "issues.density.comfortable": "Densité d’affichage confortable",
+  "issues.density.compact": "Densité d’affichage compacte",
   "pulls.review.approved": "Approuvée",
   "pulls.review.changes_requested": "Modifications demandées",
   "commits.committed": "a validé {time}",

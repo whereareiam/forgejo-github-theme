@@ -169,6 +169,10 @@
     "other": "{count} задачи изпълнени"
   },
   "issues.list.updated": "Обновено {when}",
+  "issues.density.issues": "Плътност на показване на задачите",
+  "issues.density.pulls": "Плътност на показване на заявките за сливане",
+  "issues.density.comfortable": "Удобна плътност на показване",
+  "issues.density.compact": "Компактна плътност на показване",
   "pulls.review.approved": "Одобрено",
   "pulls.review.changes_requested": "Поискани са промени",
   "commits.committed": "подаде {time}",

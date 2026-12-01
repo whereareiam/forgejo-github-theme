@@ -169,6 +169,10 @@
     "other": "{count} εργασίες ολοκληρώθηκαν"
   },
   "issues.list.updated": "Ενημερώθηκε {when}",
+  "issues.density.issues": "Πυκνότητα εμφάνισης ζητημάτων",
+  "issues.density.pulls": "Πυκνότητα εμφάνισης pull requests",
+  "issues.density.comfortable": "Άνετη πυκνότητα εμφάνισης",
+  "issues.density.compact": "Συμπαγής πυκνότητα εμφάνισης",
   "pulls.review.approved": "Εγκρίθηκε",
   "pulls.review.changes_requested": "Ζητήθηκαν αλλαγές",
   "commits.committed": "υπέβαλε {time}",

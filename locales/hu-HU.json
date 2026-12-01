@@ -169,6 +169,10 @@
     "other": "{count} feladat kész"
   },
   "issues.list.updated": "Frissítve {when}",
+  "issues.density.issues": "Hibajegyek megjelenítési sűrűsége",
+  "issues.density.pulls": "Egyesítési kérések megjelenítési sűrűsége",
+  "issues.density.comfortable": "Kényelmes megjelenítési sűrűség",
+  "issues.density.compact": "Tömör megjelenítési sűrűség",
   "pulls.review.approved": "Jóváhagyva",
   "pulls.review.changes_requested": "Módosítás kérve",
   "commits.committed": "commitolta {time}",
