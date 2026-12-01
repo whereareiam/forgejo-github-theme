@@ -1615,14 +1615,22 @@ describe("Forgejo 15 native integration", () => {
     expect(css).not.toMatch(/\.merge\.box|pull-merge-actions|commit-status-hide-checks|pull-merge-checks/);
     expect(read("styles", "pages", "pull-request.css")).not.toContain("pull-merge-actions");
     expect(read("components", "common", "menu", "menu.css")).not.toMatch(/\.merge\.box|merge-section/);
-    // Forgejo's merge form places its own parts in the header grid: its notice of a scheduled merge takes the
-    // reason's line, its buttons the merge column and its opened form a row of its own.
+    // The header is one wrapping row. The text's track grows into the room the controls leave and shrinks to 200px
+    // before they move, together, to a row of their own, so text never sits under a control. The box's own width
+    // decides, not a breakpoint.
+    const rule = (selector: string) => css.split(`\n  & ${selector} {`)[1]?.split("\n  }")[0] ?? "";
+    expect(rule(".github-pull-overview-header")).toMatch(/display: flex;\s*flex-wrap: wrap;/);
+    expect(rule(".github-pull-overview-summary")).toMatch(/flex: 1 1 200px;\s*min-width: 0;/);
+    expect(rule(".github-pull-overview-actions")).toMatch(/display: flex;\s*flex: none;/);
+    expect(css).not.toMatch(/grid-template-areas|@container|minmax\(240px/);
+    // Forgejo's merge form's wrappers are display: contents, so its parts are controls of the group. The group opens
+    // up while the form shows its notice of a scheduled merge, the reason's line under the title, or its opened
+    // form, a row of its own.
     expect(css).toMatch(
-      /\.github-pull-overview-merge,\s*\.github-pull-overview-merge > div\s*\)\s*\{\s*display: contents;/
+      /& :is\(\.github-pull-overview-merge, \.github-pull-overview-merge > div\),\s*& \.github-pull-overview-actions:has\(\.ui\.info\.message, form\.ui\.form\) \{\s*display: contents;/
     );
-    expect(css).toContain("& .github-pull-overview-reason,\n  & .github-pull-overview-merge .ui.info.message {");
-    expect(css).toContain('"form form form form";');
-    expect(css).toContain("@container pull-overview (width < 720px)");
+    expect(css).toMatch(/& \.github-pull-overview-merge \.ui\.info\.message \{\s*order: 1;\s*flex: 0 0 100%;/);
+    expect(css).toMatch(/& \.github-pull-overview-merge form\.ui\.form \{\s*order: 2;\s*flex: 0 0 100%;/);
     // The merge menu hangs from its caret wherever Forgejo's merge form is, in the overview or its own merge box.
     const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
     expect(theme).toContain(".repository.view.issue .merge-button>.ui.dropdown.icon.button{@media (width>=768px)");
@@ -1683,6 +1691,9 @@ describe("Forgejo 15 native integration", () => {
     // An open segment's list lies over the conversation, across the whole box.
     const css = read("styles", "pages", "pull-review.css");
     expect(css).toMatch(/& \.github-pull-overview-segments \{\s*position: relative;/);
+    // The segments sit side by side while each gets 160px of the box, else they stack; no viewport breakpoint.
+    expect(css).toContain("grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));");
+    expect(css).not.toMatch(/@media[^{]*\{[^@]*\.github-pull-overview-segment/);
     expect(css).toMatch(
       /& \.github-pull-overview-panel \{\s*position: absolute;\s*z-index: 10;\s*inset: 100% -1px auto;/
     );
