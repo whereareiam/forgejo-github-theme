@@ -14,7 +14,7 @@
 | styles/common              | Reusable CSS style fragments                                          |
 | styles/public              | Base element or cross-page element styles                             |
 | styles/components          | Overrides of Forgejo pages by Forgejo's own markup                    |
-| styles/templates           | Styles for markup only the theme's older repository templates render  |
+| styles/templates           | Repository header and Code tab styles kept in the theme stylesheets   |
 | styles/pages               | Page-only CSS for the theme's templates                               |
 | components                 | Reusable UI: template partials, stylesheet, browser script and tests  |
 | templates                  | Forgejo template overrides (optional)                                 |
@@ -262,11 +262,17 @@ Choose the place by the markup a rule styles and the pages that need it:
 
 - **Forgejo's own markup, on any page:** a `css` fragment in `styles/`, under `styles/public` for base elements or
   `styles/components` for one area of Forgejo. It is built into every theme stylesheet, so installs without the
-  templates get it too.
+  templates get it too. A rule whose selector only the theme's templates or scripts can match, such as one scoped to
+  `github-pull-review`, does not belong there: installs without the templates never use it, and each theme file is
+  size-limited.
 - **Reusable UI:** a directory under `components/<group>/<name>/` with its template partials, stylesheet, script and
   tests. Link its stylesheet and script in `templates/base/component_assets.tmpl`; `bun bundle` copies the files.
-- **Layout of one page or a family of pages:** plain CSS in `styles/pages/<page>.css`. Add the file to the list in
-  `scripts/assembleForgejo.ts` and link it in `templates/base/component_assets.tmpl`.
+- **Layout of one page or a family of pages:** plain CSS in `styles/pages/<page>.css`, linked in
+  `templates/base/component_assets.tmpl`; `bun bundle` copies every file in `styles/pages`. The first four links there,
+  `issue-conversation.css`, `pull-review.css`, `commit.css` and `repository.css`, hold the rules for the theme's
+  conversation, pull request, commit and Code tab templates that were part of the theme stylesheets. They load right
+  after the theme stylesheet, so every other component and page stylesheet overrides them as it overrode the theme; add
+  a rule there when it must give way like a theme rule.
 - **An asset that one page template loads:** `public/<page>.css` or `public/assets/js/<page>.js`, linked from that
   template. Styles that several pages share belong in a component.
 
