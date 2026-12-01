@@ -55,6 +55,20 @@ describe.each(archive.repositories().map(fixture => [fixture.name, fixture] as c
       }
     });
 
+    it("gives reviews to other users, and requests them only on open pull requests", () => {
+      for (const pull of description.pulls) {
+        expect(Array.isArray(pull.reviews), pull.title).toBe(true);
+        for (const review of pull.reviews) {
+          expect(users, pull.title).toContain(review.author);
+          // Forgejo rejects a review of one's own pull request.
+          expect(review.author, pull.title).not.toBe(pull.author);
+          expect(["approved", "changes_requested", "requested"], pull.title).toContain(review.state);
+          if (review.state === "requested") expect(pull.state, pull.title).toBe("open");
+          else expect(review.body, pull.title).not.toBe("");
+        }
+      }
+    });
+
     it("gives every workflow run a commit, an actor and log sections for its jobs", () => {
       for (const { name, run, log } of fixture.actionRuns()) {
         expect(commits, name).toContain(run.commit);

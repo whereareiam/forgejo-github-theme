@@ -7,6 +7,7 @@ import type {
   FixtureIssue,
   FixturePull,
   FixtureRepositoryDescription,
+  FixtureReview,
 } from "../model/FixtureRepositoryDescription.ts";
 import { FixtureHistoryBuilder } from "./FixtureHistoryBuilder.ts";
 import { SeededRepository } from "./SeededRepository.ts";
@@ -20,6 +21,8 @@ interface Numbered extends Identified {
 }
 
 const DAY_MS = 86_400_000;
+/** The review events of Forgejo's API for a submitted fixture review. */
+const REVIEW_EVENT = { approved: "APPROVED", changes_requested: "REQUEST_CHANGES" } as const;
 const MERGE_ATTEMPTS = 20;
 const SETTLE_ATTEMPTS = 60;
 
@@ -176,6 +179,8 @@ export class FixtureRepositorySeeder {
       pull.author
     );
     await this.seedComments(path, created.number, pull.comments, seeded);
+    // Reviews come before a merge or close: Forgejo takes no review on a pull request that has ended.
+    await this.seedReviews(path, created.number, pull, seeded);
     if (pull.state === "merged") await this.merge(`${path}/pulls/${created.number}/merge`);
     if (pull.state === "closed") await this.api.patch(`${path}/pulls/${created.number}`, { state: "closed" });
     seeded.issues.push({ ...this.summary(created.number, pull), kind: "pull" });
@@ -208,6 +213,31 @@ export class FixtureRepositorySeeder {
       );
       seeded.comments.push({ id: created.id, daysAgo: comment.daysAgo });
     }
+  }
+
+  private async seedReviews(path: string, index: number, pull: FixturePull, seeded: SeededRepository): Promise<void> {
+    for (const review of pull.reviews) {
+      const created = await this.review(`${path}/pulls/${index}`, pull, review);
+      seeded.reviews.push({ id: created.id, daysAgo: review.daysAgo });
+    }
+  }
+
+  private async review(path: string, pull: FixturePull, review: FixtureReview): Promise<Identified> {
+    if (review.state === "requested") {
+      const requested = await this.api.post<readonly Identified[]>(
+        `${path}/requested_reviewers`,
+        { reviewers: [review.author] },
+        pull.author
+      );
+      const [created] = requested;
+      if (!created) throw new Error(`Forgejo did not request a review from ${review.author} on "${pull.title}".`);
+      return created;
+    }
+    return this.api.post<Identified>(
+      `${path}/reviews`,
+      { body: review.body, event: REVIEW_EVENT[review.state] },
+      review.author
+    );
   }
 
   private async seedReleases(path: string, seeded: SeededRepository): Promise<void> {

@@ -66,6 +66,15 @@ export class FixtureTimelineWriter {
       const time = this.clock.unix(comment.daysAgo, "15:00");
       this.database.run("UPDATE comment SET created_unix = ?, updated_unix = ? WHERE id = ?", [time, time, comment.id]);
     }
+    for (const review of repository.reviews) {
+      const time = this.clock.unix(review.daysAgo, "14:00");
+      this.database.run("UPDATE review SET created_unix = ?, updated_unix = ? WHERE id = ?", [time, time, review.id]);
+      this.database.run("UPDATE comment SET created_unix = ?, updated_unix = ? WHERE review_id = ?", [
+        time,
+        time,
+        review.id,
+      ]);
+    }
     for (const release of repository.releases)
       this.database.run("UPDATE release SET created_unix = ? WHERE id = ?", [
         this.clock.unix(release.daysAgo, "16:00"),

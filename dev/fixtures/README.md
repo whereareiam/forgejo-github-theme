@@ -80,6 +80,9 @@ Commit hashes differ between seeds because the dates do. Refer to commits by `id
 - `labels` and `milestone` must be declared in the same `repository.json`.
 - A pull request's `head` is a branch from `history.json`. Its `state` is `open`, `closed` or `merged`; a title starting
   with `WIP:` makes it a draft.
+- A pull request's `reviews` come from users other than its author. A `state` of `approved` or `changes_requested`
+  submits a review with its `body`; `requested` asks the user for a review that has not come yet, so it only fits an
+  open pull request and takes an empty `body`. Reviews are submitted before a pull request is merged or closed.
 - A release's `tag` may be one from `history.json` or a new one, which a draft usually wants. Each entry in `assets` is
   uploaded as a file with the given text content.
 - Packages are generic packages owned by the repository's owner.

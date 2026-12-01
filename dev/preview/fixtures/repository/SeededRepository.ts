@@ -16,6 +16,12 @@ export interface SeededComment {
   readonly daysAgo: number;
 }
 
+/** A pull request review; its time also moves the comments Forgejo records for it. */
+export interface SeededReview {
+  readonly id: number;
+  readonly daysAgo: number;
+}
+
 export interface SeededRelease {
   readonly id: number;
   readonly tag: string;
@@ -33,6 +39,7 @@ export class SeededRepository {
   public readonly actionRuns: readonly FixtureActionRunFile[];
   public readonly issues: SeededIssue[] = [];
   public readonly comments: SeededComment[] = [];
+  public readonly reviews: SeededReview[] = [];
   public readonly releases: SeededRelease[] = [];
 
   public constructor(
