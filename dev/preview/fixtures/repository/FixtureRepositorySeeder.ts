@@ -145,7 +145,7 @@ export class FixtureRepositorySeeder {
     const created = await this.api.post<Numbered>(
       `${path}/issues`,
       {
-        title: issue.title,
+        title: issue.renamedFrom ?? issue.title,
         body: issue.body,
         labels: this.identifiers(issue.labels, labels, "label"),
         milestone: issue.milestone === null ? 0 : this.identifier(issue.milestone, milestones, "milestone"),
@@ -153,6 +153,8 @@ export class FixtureRepositorySeeder {
       },
       issue.author
     );
+    if (issue.renamedFrom !== undefined)
+      await this.api.patch(`${path}/issues/${created.number}`, { title: issue.title });
     await this.seedComments(path, created.number, issue.comments, seeded);
     if (issue.state === "closed") await this.api.patch(`${path}/issues/${created.number}`, { state: "closed" });
     seeded.issues.push({ ...this.summary(created.number, issue), kind: "issue" });

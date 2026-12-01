@@ -48,7 +48,10 @@ describe.each(archive.repositories().map(fixture => [fixture.name, fixture] as c
         if (entry.milestone !== null) expect(milestones, entry.title).toContain(entry.milestone);
         for (const comment of entry.comments) expect(users, entry.title).toContain(comment.author);
       }
-      for (const issue of description.issues) for (const assignee of issue.assignees) expect(users).toContain(assignee);
+      for (const issue of description.issues) {
+        for (const assignee of issue.assignees) expect(users).toContain(assignee);
+        expect(issue.renamedFrom, issue.title).not.toBe(issue.title);
+      }
       for (const pull of description.pulls) {
         expect(branches, pull.title).toContain(pull.head);
         expect(pull.head, pull.title).not.toBe(history.defaultBranch);

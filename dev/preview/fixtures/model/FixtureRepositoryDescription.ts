@@ -35,6 +35,8 @@ export interface FixtureComment {
 
 export interface FixtureIssue {
   readonly title: string;
+  /** The title the issue was opened with. The seeder renames it to `title`, which adds a title change to the timeline. */
+  readonly renamedFrom?: string;
   readonly body: string;
   readonly author: string;
   readonly labels: readonly string[];
