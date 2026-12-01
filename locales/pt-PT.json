@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Todas as verificações foram aprovadas",
   "pulls.checks.title_pending": "Algumas verificações ainda não terminaram",
   "pulls.checks.title_failure": "Algumas verificações não foram bem-sucedidas",
-  "pulls.checks.title_conflict": "Verificações a aguardar a resolução dos conflitos",
   "pulls.checks.count_failing": "{count} falhadas",
   "pulls.checks.count_pending": "{count} pendentes",
   "pulls.checks.count_skipped": "{count} ignoradas",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Alterações pedidas",
   "pulls.overview.ready_for_review": "Pronto para revisão",
+  "pulls.overview.checks": "Verificações",
   "projects.card.move_top": "Mover para o topo",
   "projects.card.move_bottom": "Mover para o fundo",
   "projects.card.move_to_column": "Mover para a coluna",

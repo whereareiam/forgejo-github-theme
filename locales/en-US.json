@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "All checks have passed",
   "pulls.checks.title_pending": "Some checks haven't completed yet",
   "pulls.checks.title_failure": "Some checks were not successful",
-  "pulls.checks.title_conflict": "Checks awaiting conflict resolution",
   "pulls.checks.count_failing": "{count} failing",
   "pulls.checks.count_pending": "{count} pending",
   "pulls.checks.count_skipped": "{count} skipped",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Changes requested",
   "pulls.overview.ready_for_review": "Ready for review",
+  "pulls.overview.checks": "Checks",
   "projects.card.move_top": "Move to top",
   "projects.card.move_bottom": "Move to bottom",
   "projects.card.move_to_column": "Move to column",

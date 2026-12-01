@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Alle Prüfungen waren erfolgreich",
   "pulls.checks.title_pending": "Einige Prüfungen sind noch nicht abgeschlossen",
   "pulls.checks.title_failure": "Einige Prüfungen waren nicht erfolgreich",
-  "pulls.checks.title_conflict": "Prüfungen warten auf die Lösung der Konflikte",
   "pulls.checks.count_failing": "{count} fehlgeschlagen",
   "pulls.checks.count_pending": "{count} ausstehend",
   "pulls.checks.count_skipped": "{count} übersprungen",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Änderungen angefordert",
   "pulls.overview.ready_for_review": "Bereit für Review",
+  "pulls.overview.checks": "Prüfungen",
   "projects.card.move_top": "Nach oben verschieben",
   "projects.card.move_bottom": "Nach unten verschieben",
   "projects.card.move_to_column": "In Spalte verschieben",

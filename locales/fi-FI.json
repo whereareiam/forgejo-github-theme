@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Kaikki tarkistukset läpäistiin",
   "pulls.checks.title_pending": "Jotkin tarkistukset ovat vielä kesken",
   "pulls.checks.title_failure": "Jotkin tarkistukset eivät onnistuneet",
-  "pulls.checks.title_conflict": "Tarkistukset odottavat ristiriitojen ratkaisemista",
   "pulls.checks.count_failing": "{count} epäonnistunut",
   "pulls.checks.count_pending": "{count} odottaa",
   "pulls.checks.count_skipped": "{count} ohitettu",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Muutoksia pyydetty",
   "pulls.overview.ready_for_review": "Valmis katselmointiin",
+  "pulls.overview.checks": "Tarkistukset",
   "projects.card.move_top": "Siirrä ylimmäksi",
   "projects.card.move_bottom": "Siirrä alimmaksi",
   "projects.card.move_to_column": "Siirrä sarakkeeseen",

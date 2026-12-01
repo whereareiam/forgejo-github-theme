@@ -101,8 +101,8 @@ the merge box.
 				{{- else if eq $blocker "review_requests"}}{{ctx.Locale.Tr "repo.pulls.blocked_by_official_review_requests"}}
 				{{- else if eq $blocker "outdated_branch"}}{{ctx.Locale.Tr "repo.pulls.outdated_with_base_branch"}}
 				{{- else if eq $blocker "protected_files"}}{{ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n"}}
-				{{- else if eq $blocker "checks_failed"}}{{ctx.Locale.Tr "repo.pulls.required_status_check_failed"}}
-				{{- else if eq $blocker "checks_pending"}}{{ctx.Locale.Tr "repo.pulls.required_status_check_missing"}}
+				{{- else if eq $blocker "checks_failed"}}{{template "theme/phrase" dict "Key" "pulls.checks.title_failure" "Fallback" (ctx.Locale.Tr "repo.pulls.required_status_check_failed")}}
+				{{- else if eq $blocker "checks_pending"}}{{template "theme/phrase" dict "Key" "pulls.checks.title_pending" "Fallback" (ctx.Locale.Tr "repo.pulls.required_status_check_missing")}}
 				{{- else if eq $blocker "signing"}}{{ctx.Locale.Tr "repo.pulls.require_signed_wont_sign"}}
 				{{- else if eq $state "unmergeable"}}{{ctx.Locale.Tr "repo.pulls.cannot_auto_merge_desc"}}
 				{{- else}}{{template "theme/phrase" dict "Key" "pulls.merge.clean_title" "Fallback" (ctx.Locale.Tr "repo.pulls.can_auto_merge_desc")}}
@@ -229,21 +229,24 @@ the merge box.
 			{{end}}
 		</div>
 	</div>
+	{{if and (ne $state "merged") (ne $state "closed")}}
+	<div class="github-pull-overview-segments">
+		{{if or .LatestCommitStatus .MissingRequiredChecks}}
+			{{template "repo/issue/view_content/pull_overview_checks" (dict
+				"CommitStatus" .LatestCommitStatus
+				"CommitStatuses" .LatestCommitStatuses
+				"MissingRequiredChecks" .MissingRequiredChecks
+				"is_context_required" .is_context_required
+			)}}
+		{{end}}
+	</div>
+	{{end}}
 	{{if or (eq $state "merged") (eq $state "closed") (eq $state "conflict") (eq $state "draft") (eq $state "mergeable")}}
 		{{template "repo/pulls/trust" .}}
 	{{end}}
 	{{if and (ne $state "merged") (ne $state "closed")}}
 	<details class="github-pull-overview-details">
 		<summary>{{ctx.Locale.Tr "repo.pulls.status_checks_details"}}{{svg "octicon-chevron-down" 16}}</summary>
-		{{if .LatestCommitStatus}}
-			{{template "repo/issue/view_content/pull_merge_checks" (dict
-				"CommitStatus" .LatestCommitStatus
-				"CommitStatuses" .LatestCommitStatuses
-				"MissingRequiredChecks" .MissingRequiredChecks
-				"is_context_required" .is_context_required
-				"Conflicted" (eq $state "conflict")
-			)}}
-		{{end}}
 		<div class="merge-section">
 			{{if eq $state "conflict"}}
 				<div class="item pull-merge-row">

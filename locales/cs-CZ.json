@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Všechny kontroly prošly",
   "pulls.checks.title_pending": "Některé kontroly ještě neskončily",
   "pulls.checks.title_failure": "Některé kontroly nebyly úspěšné",
-  "pulls.checks.title_conflict": "Kontroly čekají na vyřešení konfliktů",
   "pulls.checks.count_failing": "neúspěšné: {count}",
   "pulls.checks.count_pending": "čekající: {count}",
   "pulls.checks.count_skipped": "přeskočené: {count}",
@@ -53,6 +51,7 @@
   },
   "pulls.overview.changes_requested_title": "Požadovány změny",
   "pulls.overview.ready_for_review": "Připraveno ke kontrole",
+  "pulls.overview.checks": "Kontroly",
   "projects.card.move_top": "Přesunout nahoru",
   "projects.card.move_bottom": "Přesunout dolů",
   "projects.card.move_to_column": "Přesunout do sloupce",

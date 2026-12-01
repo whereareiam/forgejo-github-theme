@@ -1,17 +1,15 @@
 {{/*
-The checks section of the merge box, as GitHub draws it: a status ring, a title naming the
-overall result, the counts beneath it and a chevron that folds the list. Passing checks start
-folded. Forgejo's own script toggles the list through .commit-status-hide-checks.
-GitHub's wording comes from the theme's phrases (locales/); a language without them keeps
-Forgejo's: its overall result, the counts as icons with numbers, and each group named by
-Forgejo's word for the state.
+The Checks segment of the pull request overview, as GitHub draws it: the label with the counts beside it and a bar of
+the successful, pending and failing share; opening it lists the checks, failing first, with the ones branch
+protection requires marked. It opens like the other segments, by click or keyboard, one at a time.
+GitHub's wording comes from the theme's phrases (locales/); a language without them keeps Forgejo's: the overall
+result as the label, the counts as icons with numbers, and each group named by Forgejo's word for the state.
 
 Template Attributes:
-* CommitStatus: summary of all commit status state
+* CommitStatus: summary of all commit status state, or nothing when only required checks are expected
 * CommitStatuses: all commit status elements
 * MissingRequiredChecks: commit check contexts that are required by branch protection but not present
 * is_context_required: whether a context is required by branch protection
-* Conflicted: whether the branch has conflicts, which GitHub's title names
 */}}
 {{$failing := 0}}{{$pending := 0}}{{$passing := 0}}{{$skipped := 0}}
 {{range .CommitStatuses}}
@@ -22,47 +20,34 @@ Template Attributes:
 {{end}}
 {{range .MissingRequiredChecks}}{{$pending = Eval $pending "+" 1}}{{end}}
 {{$total := Eval $failing "+" $pending "+" $passing "+" $skipped}}
-{{$state := .CommitStatus.State}}
+{{$state := ""}}
+{{if .CommitStatus}}{{$state = .CommitStatus.State}}{{end}}
 {{if .MissingRequiredChecks}}{{$state = "pending"}}{{end}}
-{{$folded := or (eq $state "success") (eq $state "skipped")}}
-{{/* The ring's arcs: successful and skipped checks, then those in progress, then the failing rest. */}}
-<div class="commit-status-panel pull-merge-checks" style="--checks-passing: {{Eval "(" $passing "+" $skipped ")" "*" 100 "/" $total}}%; --checks-pending: {{Eval "(" $passing "+" $skipped "+" $pending ")" "*" 100 "/" $total}}%">
-	<div class="commit-status-header">
-		{{if eq $state "success"}}
-			{{svg "octicon-check" 16 "pull-merge-checks-icon"}}
-		{{else}}
-			<span class="pull-merge-checks-ring" aria-hidden="true"></span>
-		{{end}}
-		<div class="pull-merge-checks-text">
-			{{$forgejoTitle := ctx.Locale.Tr "repo.pulls.status_checks_failure"}}
-			{{if eq $state "success"}}{{$forgejoTitle = ctx.Locale.Tr "repo.pulls.status_checks_success"}}
-			{{else if eq $state "pending"}}{{$forgejoTitle = ctx.Locale.Tr "repo.pulls.status_checking"}}
-			{{else if eq $state "skipped"}}{{$forgejoTitle = ctx.Locale.Tr "pulls.status_checks.skipped"}}
-			{{else if eq $state "warning"}}{{$forgejoTitle = ctx.Locale.Tr "repo.pulls.status_checks_warning"}}
-			{{else if eq $state "error"}}{{$forgejoTitle = ctx.Locale.Tr "repo.pulls.status_checks_error"}}{{end}}
-			{{$titleKey := "pulls.checks.title_failure"}}
-			{{if and .Conflicted (ne $state "success")}}{{$titleKey = "pulls.checks.title_conflict"}}
-			{{else if or (eq $state "success") (eq $state "skipped")}}{{$titleKey = "pulls.checks.title_success"}}
-			{{else if eq $state "pending"}}{{$titleKey = "pulls.checks.title_pending"}}{{end}}
-			<h3>{{template "theme/phrase" dict "Key" $titleKey "Fallback" $forgejoTitle}}</h3>
-			<p class="pull-merge-checks-counts">
+{{$forgejoTitle := ctx.Locale.Tr "repo.pulls.status_checks_failure"}}
+{{if eq $state "success"}}{{$forgejoTitle = ctx.Locale.Tr "repo.pulls.status_checks_success"}}
+{{else if eq $state "pending"}}{{$forgejoTitle = ctx.Locale.Tr "repo.pulls.status_checking"}}
+{{else if eq $state "skipped"}}{{$forgejoTitle = ctx.Locale.Tr "pulls.status_checks.skipped"}}
+{{else if eq $state "warning"}}{{$forgejoTitle = ctx.Locale.Tr "repo.pulls.status_checks_warning"}}
+{{else if eq $state "error"}}{{$forgejoTitle = ctx.Locale.Tr "repo.pulls.status_checks_error"}}{{end}}
+{{/* The bar's parts: successful and skipped checks, then those in progress, then the failing rest. */}}
+<details class="github-pull-overview-segment github-pull-overview-checks" name="pull-overview-segment" style="--segment-success: {{Eval "(" $passing "+" $skipped ")" "*" 100 "/" $total}}%; --segment-pending: {{Eval "(" $passing "+" $skipped "+" $pending ")" "*" 100 "/" $total}}%">
+	<summary>
+		<span class="github-pull-overview-segment-label">
+			<strong>{{template "theme/phrase" dict "Key" "pulls.overview.checks" "Fallback" $forgejoTitle}}</strong>
+			<span class="github-pull-overview-segment-text">
 				{{- template "theme/phrase" dict "Key" "pulls.checks.summary" "Count" $total "Failing" $failing "Pending" $pending "Skipped" $skipped "Successful" $passing "Fallback" "" -}}
-			</p>
-			<p class="pull-merge-checks-counts pull-merge-checks-icons">
+			</span>
+			<span class="github-pull-overview-segment-text github-pull-overview-segment-icons">
 				{{- if ne (print $failing) "0"}}<span data-tooltip-content="{{ctx.Locale.Tr "actions.status.failure"}}" aria-label="{{ctx.Locale.Tr "actions.status.failure"}}: {{$failing}}">{{svg "octicon-x" 16 "text red"}}{{$failing}}</span>{{end}}
 				{{- if ne (print $pending) "0"}}<span data-tooltip-content="{{ctx.Locale.Tr "actions.status.waiting"}}" aria-label="{{ctx.Locale.Tr "actions.status.waiting"}}: {{$pending}}">{{svg "octicon-dot-fill" 16 "text yellow"}}{{$pending}}</span>{{end}}
 				{{- if ne (print $skipped) "0"}}<span data-tooltip-content="{{ctx.Locale.Tr "actions.status.skipped"}}" aria-label="{{ctx.Locale.Tr "actions.status.skipped"}}: {{$skipped}}">{{svg "octicon-skip" 16 "text grey"}}{{$skipped}}</span>{{end}}
 				{{- if ne (print $passing) "0"}}<span data-tooltip-content="{{ctx.Locale.Tr "actions.status.success"}}" aria-label="{{ctx.Locale.Tr "actions.status.success"}}: {{$passing}}">{{svg "octicon-check" 16 "text green"}}{{$passing}}</span>{{end -}}
-			</p>
-		</div>
-		<button class="commit-status-hide-checks"
-			data-show-all="{{ctx.Locale.Tr "repo.pulls.status_checks_show_all"}}"
-			data-hide-all="{{ctx.Locale.Tr "repo.pulls.status_checks_hide_all"}}">
-			{{- if $folded}}{{ctx.Locale.Tr "repo.pulls.status_checks_show_all"}}{{else}}{{ctx.Locale.Tr "repo.pulls.status_checks_hide_all"}}{{end -}}
-		</button>
-		{{svg "octicon-chevron-down" 16 "pull-merge-checks-chevron"}}
-	</div>
-	<div class="commit-status-list"{{if $folded}} style="max-height: 0px"{{end}}>
+			</span>
+			{{svg "octicon-chevron-down" 16 "github-pull-overview-segment-chevron"}}
+		</span>
+		<span class="github-pull-overview-bar" aria-hidden="true"></span>
+	</summary>
+	<div class="github-pull-overview-panel">
 		{{/* GitHub groups the checks: failing first, then those in progress, skipped and successful. */}}
 		{{if ne (print $failing) "0"}}
 			<details class="pull-merge-check-group" open>
@@ -104,4 +89,4 @@ Template Attributes:
 			</details>
 		{{end}}
 	</div>
-</div>
+</details>

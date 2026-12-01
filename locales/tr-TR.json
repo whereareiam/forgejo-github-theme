@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Tüm kontroller başarılı oldu",
   "pulls.checks.title_pending": "Bazı kontroller henüz tamamlanmadı",
   "pulls.checks.title_failure": "Bazı kontroller başarılı olmadı",
-  "pulls.checks.title_conflict": "Kontroller çakışmaların çözülmesini bekliyor",
   "pulls.checks.count_failing": "{count} başarısız",
   "pulls.checks.count_pending": "{count} beklemede",
   "pulls.checks.count_skipped": "{count} atlandı",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Değişiklik istendi",
   "pulls.overview.ready_for_review": "İncelemeye hazır",
+  "pulls.overview.checks": "Kontroller",
   "projects.card.move_top": "En üste taşı",
   "projects.card.move_bottom": "En alta taşı",
   "projects.card.move_to_column": "Sütuna taşı",

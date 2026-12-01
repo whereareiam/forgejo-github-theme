@@ -15,6 +15,26 @@
 })();
 
 (() => {
+  // An open segment lies over the conversation like a menu, so Escape and a click elsewhere close it, as GitHub's do.
+  // Opening one closes the others through the <details> elements' shared name.
+  const segments = document.querySelector(".github-pull-overview-segments");
+  if (!segments) return;
+  const close = () => {
+    for (const segment of segments.querySelectorAll(":scope > details[open]")) segment.open = false;
+  };
+  document.addEventListener("click", event => {
+    if (!segments.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !segments.querySelector(":scope > details[open]")) return;
+    const focused = segments.contains(document.activeElement);
+    const open = segments.querySelector(":scope > details[open]");
+    close();
+    if (focused) open.querySelector(":scope > summary").focus();
+  });
+})();
+
+(() => {
   const actions = document.querySelector(".github-pull-overview-actions");
   const form = actions?.querySelector(":scope > #pull-request-merge-form");
   if (!form) return;

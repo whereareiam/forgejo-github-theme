@@ -1678,6 +1678,36 @@ describe("Forgejo 15 native integration", () => {
     expect(script).toContain("[data-pull-overview-reveal]");
   });
 
+  it("lists a pull request's checks in the overview's Checks segment, opened by click or keyboard", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    // An open segment's list lies over the conversation, across the whole box.
+    const css = read("styles", "pages", "pull-review.css");
+    expect(css).toMatch(/& \.github-pull-overview-segments \{\s*position: relative;/);
+    expect(css).toMatch(
+      /& \.github-pull-overview-panel \{\s*position: absolute;\s*z-index: 10;\s*inset: 100% -1px auto;/
+    );
+    const folder = path.join(ROOT_DIR, "templates", "repo", "issue", "view_content");
+    expect(fs.existsSync(path.join(folder, "pull_merge_checks.tmpl"))).toBe(false);
+    const pull = read("templates", "repo", "issue", "view_content", "pull.tmpl");
+    const segments = pull.slice(pull.indexOf('<div class="github-pull-overview-segments">'));
+    expect(segments).toContain('{{template "repo/issue/view_content/pull_overview_checks" (dict');
+    // Checks that branch protection expects but nobody reported count too.
+    expect(pull).toContain("{{if or .LatestCommitStatus .MissingRequiredChecks}}");
+    const checks = read("templates", "repo", "issue", "view_content", "pull_overview_checks.tmpl");
+    // A <details> opens by click, Enter or Space; sharing a name keeps one segment open at a time.
+    expect(checks).toContain(
+      '<details class="github-pull-overview-segment github-pull-overview-checks" name="pull-overview-segment"'
+    );
+    expect(checks.indexOf("<summary>")).toBeLessThan(checks.indexOf('<div class="github-pull-overview-panel">'));
+    expect(checks).toContain('{{template "repo/issue/view_content/pull_merge_check_row" dict "Status" .');
+    expect(checks).toContain('{{ctx.Locale.Tr "repo.pulls.status_checks_requested"}}');
+    expect(checks).toContain("{{if .CommitStatus}}{{$state = .CommitStatus.State}}{{end}}");
+    expect(checks).not.toContain("commit-status-hide-checks");
+    const script = read("public", "assets", "js", "pull-review.js");
+    expect(script).toContain('document.querySelector(".github-pull-overview-segments")');
+    expect(script).toContain('event.key !== "Escape"');
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");

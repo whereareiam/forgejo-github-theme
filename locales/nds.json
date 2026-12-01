@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "All Överprüfens sünd dörgahn",
   "pulls.checks.title_pending": "Eenige Överprüfens sünd noch nich klaar",
   "pulls.checks.title_failure": "Eenige Överprüfens weren nich mit Spood",
-  "pulls.checks.title_conflict": "Överprüfens töven up dat Lösen vun de Konflikten",
   "pulls.checks.count_failing": "{count} fehlslagen",
   "pulls.checks.count_pending": "{count} utstahnd",
   "pulls.checks.count_skipped": "{count} översprungen",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Ännerns anfraagt",
   "pulls.overview.ready_for_review": "Klaar tum Nakieken",
+  "pulls.overview.checks": "Överprüfens",
   "projects.card.move_top": "Na baven verschuuven",
   "projects.card.move_bottom": "Na unnen verschuuven",
   "projects.card.move_to_column": "In Spalt verschuuven",

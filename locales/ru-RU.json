@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Все проверки пройдены",
   "pulls.checks.title_pending": "Некоторые проверки ещё не завершены",
   "pulls.checks.title_failure": "Некоторые проверки не прошли",
-  "pulls.checks.title_conflict": "Проверки ожидают разрешения конфликтов",
   "pulls.checks.count_failing": "не пройдено: {count}",
   "pulls.checks.count_pending": "ожидает: {count}",
   "pulls.checks.count_skipped": "пропущено: {count}",
@@ -53,6 +51,7 @@
   },
   "pulls.overview.changes_requested_title": "Запрошены изменения",
   "pulls.overview.ready_for_review": "Готово к рецензии",
+  "pulls.overview.checks": "Проверки",
   "projects.card.move_top": "Переместить в начало",
   "projects.card.move_bottom": "Переместить в конец",
   "projects.card.move_to_column": "Переместить в столбец",

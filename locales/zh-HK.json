@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "所有檢查均已通過",
   "pulls.checks.title_pending": "部分檢查尚未完成",
   "pulls.checks.title_failure": "部分檢查未通過",
-  "pulls.checks.title_conflict": "檢查正在等待衝突解決",
   "pulls.checks.count_failing": "{count} 個失敗",
   "pulls.checks.count_pending": "{count} 個等待中",
   "pulls.checks.count_skipped": "{count} 個已略過",
@@ -41,6 +39,7 @@
   },
   "pulls.overview.changes_requested_title": "已要求變更",
   "pulls.overview.ready_for_review": "準備好審查",
+  "pulls.overview.checks": "檢查",
   "projects.card.move_top": "移至頂部",
   "projects.card.move_bottom": "移至底部",
   "projects.card.move_to_column": "移至欄",

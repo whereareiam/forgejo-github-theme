@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "모든 확인을 통과했습니다",
   "pulls.checks.title_pending": "일부 확인이 아직 완료되지 않았습니다",
   "pulls.checks.title_failure": "일부 확인이 성공하지 못했습니다",
-  "pulls.checks.title_conflict": "확인이 충돌 해결을 기다리고 있습니다",
   "pulls.checks.count_failing": "실패 {count}개",
   "pulls.checks.count_pending": "대기 중 {count}개",
   "pulls.checks.count_skipped": "건너뜀 {count}개",
@@ -41,6 +39,7 @@
   },
   "pulls.overview.changes_requested_title": "변경 요청됨",
   "pulls.overview.ready_for_review": "리뷰 준비 완료",
+  "pulls.overview.checks": "확인",
   "projects.card.move_top": "맨 위로 이동",
   "projects.card.move_bottom": "맨 아래로 이동",
   "projects.card.move_to_column": "열로 이동",

@@ -14,7 +14,10 @@ function fixture(label: string) {
   };
   let sync = () => {};
   runInNewContext(script, {
-    document: { querySelector: () => actions, querySelectorAll: () => [] },
+    document: {
+      querySelector: (selector: string) => (selector === ".github-pull-overview-actions" ? actions : null),
+      querySelectorAll: () => [],
+    },
     window: {
       config: {
         pageData: {
@@ -85,5 +88,38 @@ describe("pull request overview's next step", () => {
     expect(instructions.open).toBe(true);
     expect(overview.open).toBe(true);
     expect(instructions.scrolled).toBe(true);
+  });
+});
+
+describe("pull request overview's segments", () => {
+  it("close on Escape and on a click outside them, and give the focus back to the open one", () => {
+    const listeners: Record<string, (event: object) => void> = {};
+    const summary = {
+      focused: false,
+      focus() {
+        this.focused = true;
+      },
+    };
+    const open = { open: true, querySelector: () => summary };
+    const segments = {
+      contains: (node: unknown) => node === "inside",
+      querySelectorAll: () => (open.open ? [open] : []),
+      querySelector: () => (open.open ? open : null),
+    };
+    const document = {
+      activeElement: "inside",
+      querySelectorAll: () => [],
+      querySelector: (selector: string) => (selector === ".github-pull-overview-segments" ? segments : null),
+      addEventListener: (type: string, listener: (event: object) => void) => (listeners[type] = listener),
+    };
+    runInNewContext(script, { document, window: {} });
+    listeners.click({ target: "inside" });
+    expect(open.open).toBe(true);
+    listeners.keydown({ key: "Escape" });
+    expect(open.open).toBe(false);
+    expect(summary.focused).toBe(true);
+    open.open = true;
+    listeners.click({ target: "outside" });
+    expect(open.open).toBe(false);
   });
 });
