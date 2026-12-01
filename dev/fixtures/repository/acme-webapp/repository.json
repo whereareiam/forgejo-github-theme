@@ -119,7 +119,7 @@
     },
     {
       "title": "Add a dark mode toggle",
-      "body": "Adds `toggleColorScheme` and the matching styles.\n\nStill missing: remembering the choice between visits.",
+      "body": "Adds `toggleColorScheme` and the matching styles.\n\n- [x] Add the toggle\n- [ ] Remember the choice between visits\n- [ ] Follow the system preference on first load",
       "author": "sam",
       "head": "feature/dark-mode",
       "labels": ["enhancement"],
@@ -132,7 +132,7 @@
     },
     {
       "title": "WIP: Add contributing notes",
-      "body": "Draft of the contributing guide.",
+      "body": "Draft of the contributing guide.\n\n- [x] Describe the development setup\n- [x] Describe the commit style",
       "author": "sam",
       "head": "docs/contributing",
       "labels": ["documentation"],
