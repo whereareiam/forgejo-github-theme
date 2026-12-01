@@ -1677,9 +1677,17 @@ describe("Forgejo 15 native integration", () => {
       expect(pull.includes(`{{$next = "${next}"}}`), next).toBe(true);
     // Forgejo's merge box rows stay, folded away under the header.
     expect(pull).toContain('<details class="github-pull-overview-details">');
+    // Forgejo's title for changed protected files ends in a colon, so the reason line lists the files it announces.
+    const reason = pull.slice(
+      pull.indexOf('<p class="github-pull-overview-reason">'),
+      pull.indexOf("</p>", pull.indexOf('<p class="github-pull-overview-reason">'))
+    );
+    expect(reason).toContain(
+      '{{- if eq $blocker "protected_files"}}{{range $i, $file := .ChangedProtectedFiles}}{{if $i}}, {{end}}<code>{{$file}}</code>{{end}}'
+    );
     // A scheduled merge is told once: by Forgejo's merge form where it is shown, else by the reason line.
     expect(pull).toContain(
-      "{{- if .HasPendingPullRequestMerge}}{{if not $showGeneralMergeForm}}{{$hasPendingPullRequestMergeTip}}{{end}}"
+      "{{- else if .HasPendingPullRequestMerge}}{{if not $showGeneralMergeForm}}{{$hasPendingPullRequestMergeTip}}{{end}}"
     );
     const script = read("public", "assets", "js", "pull-review.js");
     expect(script).toContain('document.querySelector(".github-pull-overview-actions")');
