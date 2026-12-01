@@ -107,6 +107,7 @@
   "actions.run.details": "Detail eksekusi",
   "actions.run.more_actions": "Tindakan lainnya",
   "actions.run.triggered_by": "Dipicu oleh",
+  "actions.run.artifacts_runtime": "Dihasilkan selama eksekusi",
   "diff.loading_more": "Memuat berkas lainnya…",
   "diff.large_not_rendered": "Diff besar tidak ditampilkan secara bawaan.",
   "diff.file_deleted": "Berkas ini telah dihapus.",

@@ -119,6 +119,7 @@
   "actions.run.details": "Подробности за изпълнението",
   "actions.run.more_actions": "Още действия",
   "actions.run.triggered_by": "Стартирано от",
+  "actions.run.artifacts_runtime": "Създадени по време на изпълнението",
   "diff.loading_more": "Зареждане на още файлове…",
   "diff.large_not_rendered": "Големите разлики не се показват по подразбиране.",
   "diff.file_deleted": "Този файл е изтрит.",

@@ -131,6 +131,7 @@
   "actions.run.details": "Izpildes informācija",
   "actions.run.more_actions": "Citas darbības",
   "actions.run.triggered_by": "Palaida",
+  "actions.run.artifacts_runtime": "Izveidoti izpildes laikā",
   "diff.loading_more": "Ielādē vairāk datņu…",
   "diff.large_not_rendered": "Lielas izmaiņas pēc noklusējuma netiek attēlotas.",
   "diff.file_deleted": "Šī datne tika izdzēsta.",

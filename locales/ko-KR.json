@@ -107,6 +107,7 @@
   "actions.run.details": "실행 세부 정보",
   "actions.run.more_actions": "추가 작업",
   "actions.run.triggered_by": "실행한 사람",
+  "actions.run.artifacts_runtime": "실행 중에 생성됨",
   "diff.loading_more": "파일을 더 불러오는 중…",
   "diff.large_not_rendered": "큰 diff는 기본적으로 표시되지 않습니다.",
   "diff.file_deleted": "이 파일은 삭제되었습니다.",

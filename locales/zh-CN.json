@@ -107,6 +107,7 @@
   "actions.run.details": "运行详情",
   "actions.run.more_actions": "更多操作",
   "actions.run.triggered_by": "触发者",
+  "actions.run.artifacts_runtime": "运行期间生成",
   "diff.loading_more": "正在加载更多文件…",
   "diff.large_not_rendered": "默认不显示较大的差异。",
   "diff.file_deleted": "此文件已被删除。",

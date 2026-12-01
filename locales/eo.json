@@ -119,6 +119,7 @@
   "actions.run.details": "Detaloj de la plenumo",
   "actions.run.more_actions": "Pliaj agoj",
   "actions.run.triggered_by": "Ekigita de",
+  "actions.run.artifacts_runtime": "Produktitaj dum la plenumo",
   "diff.loading_more": "Ŝargante pliajn dosierojn…",
   "diff.large_not_rendered": "Grandaj diferencoj ne montriĝas defaŭlte.",
   "diff.file_deleted": "Ĉi tiu dosiero estis forigita.",

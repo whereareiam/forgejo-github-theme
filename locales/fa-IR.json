@@ -119,6 +119,7 @@
   "actions.run.details": "جزئیات اجرا",
   "actions.run.more_actions": "کارهای بیشتر",
   "actions.run.triggered_by": "راه‌اندازی‌شده توسط",
+  "actions.run.artifacts_runtime": "تولیدشده در حین اجرا",
   "diff.loading_more": "در حال بارگذاری فایل‌های بیشتر…",
   "diff.large_not_rendered": "تفاوت‌های بزرگ به‌طور پیش‌فرض نمایش داده نمی‌شوند.",
   "diff.file_deleted": "این فایل حذف شد.",

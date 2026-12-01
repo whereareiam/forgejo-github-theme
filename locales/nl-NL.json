@@ -119,6 +119,7 @@
   "actions.run.details": "Run-details",
   "actions.run.more_actions": "Meer acties",
   "actions.run.triggered_by": "Gestart door",
+  "actions.run.artifacts_runtime": "Gemaakt tijdens de run",
   "diff.loading_more": "Meer bestanden laden…",
   "diff.large_not_rendered": "Grote diffs worden standaard niet weergegeven.",
   "diff.file_deleted": "Dit bestand is verwijderd.",

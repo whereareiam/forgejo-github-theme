@@ -119,6 +119,7 @@
   "actions.run.details": "Çalıştırma ayrıntıları",
   "actions.run.more_actions": "Diğer eylemler",
   "actions.run.triggered_by": "Tetikleyen",
+  "actions.run.artifacts_runtime": "Çalışma sırasında üretildi",
   "diff.loading_more": "Daha fazla dosya yükleniyor…",
   "diff.large_not_rendered": "Büyük farklar varsayılan olarak gösterilmez.",
   "diff.file_deleted": "Bu dosya silindi.",

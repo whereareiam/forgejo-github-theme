@@ -131,6 +131,7 @@
   "actions.run.details": "Podrobnosti běhu",
   "actions.run.more_actions": "Další akce",
   "actions.run.triggered_by": "Spustil(a)",
+  "actions.run.artifacts_runtime": "Vytvořeno během běhu",
   "diff.loading_more": "Načítání dalších souborů…",
   "diff.large_not_rendered": "Velké rozdíly se ve výchozím stavu nezobrazují.",
   "diff.file_deleted": "Tento soubor byl smazán.",

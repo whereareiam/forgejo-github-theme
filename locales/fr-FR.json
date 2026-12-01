@@ -119,6 +119,7 @@
   "actions.run.details": "Détails de l’exécution",
   "actions.run.more_actions": "Plus d’actions",
   "actions.run.triggered_by": "Déclenché par",
+  "actions.run.artifacts_runtime": "Produits pendant l’exécution",
   "diff.loading_more": "Chargement de fichiers supplémentaires…",
   "diff.large_not_rendered": "Les diffs volumineux ne sont pas affichés par défaut.",
   "diff.file_deleted": "Ce fichier a été supprimé.",

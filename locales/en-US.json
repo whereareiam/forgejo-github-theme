@@ -119,6 +119,7 @@
   "actions.run.details": "Run details",
   "actions.run.more_actions": "More actions",
   "actions.run.triggered_by": "Triggered by",
+  "actions.run.artifacts_runtime": "Produced during runtime",
   "diff.loading_more": "Loading more files…",
   "diff.large_not_rendered": "Large diffs are not rendered by default.",
   "diff.file_deleted": "This file was deleted.",

@@ -119,6 +119,7 @@
   "actions.run.details": "Körningsdetaljer",
   "actions.run.more_actions": "Fler åtgärder",
   "actions.run.triggered_by": "Utlöst av",
+  "actions.run.artifacts_runtime": "Skapade under körningen",
   "diff.loading_more": "Läser in fler filer…",
   "diff.large_not_rendered": "Stora diffar visas inte som standard.",
   "diff.file_deleted": "Den här filen togs bort.",

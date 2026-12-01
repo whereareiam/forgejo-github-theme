@@ -131,6 +131,7 @@
   "actions.run.details": "Сведения о запуске",
   "actions.run.more_actions": "Другие действия",
   "actions.run.triggered_by": "Запущено",
+  "actions.run.artifacts_runtime": "Созданы во время выполнения",
   "diff.loading_more": "Загрузка других файлов…",
   "diff.large_not_rendered": "Большие изменения по умолчанию не показываются.",
   "diff.file_deleted": "Этот файл удалён.",
