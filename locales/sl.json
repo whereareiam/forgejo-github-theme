@@ -163,6 +163,18 @@
   "issues.list.opened": "{author} je odprl(a) {time}",
   "issues.list.closed": "od {author}, zaprto {time}",
   "issues.list.merged": "od {author}, združeno {time}",
+  "issues.list.tasks": {
+    "one": "{done} od {count} naloge",
+    "two": "{done} od {count} nalog",
+    "few": "{done} od {count} nalog",
+    "other": "{done} od {count} nalog"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} naloga opravljena",
+    "two": "{count} nalogi opravljeni",
+    "few": "{count} naloge opravljene",
+    "other": "{count} nalog opravljenih"
+  },
   "commits.committed": "je uveljavil(a) {time}",
   "commits.authored": "je ustvaril(a) {time}",
   "commits.on_date": "Uveljavitve dne {date}",

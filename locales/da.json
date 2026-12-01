@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} oprettede {time}",
   "issues.list.closed": "af {author} blev lukket {time}",
   "issues.list.merged": "af {author} blev flettet {time}",
+  "issues.list.tasks": {
+    "one": "{done} af {count} opgave",
+    "other": "{done} af {count} opgaver"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} opgave udført",
+    "other": "{count} opgaver udført"
+  },
   "commits.committed": "committede {time}",
   "commits.authored": "forfattede {time}",
   "commits.on_date": "Commits den {date}",

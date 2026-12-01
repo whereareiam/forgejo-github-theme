@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} a ouvert {time}",
   "issues.list.closed": "par {author} a été fermée {time}",
   "issues.list.merged": "par {author} a été fusionnée {time}",
+  "issues.list.tasks": {
+    "one": "{done} sur {count} tâche",
+    "other": "{done} sur {count} tâches"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} tâche terminée",
+    "other": "{count} tâches terminées"
+  },
   "commits.committed": "a validé {time}",
   "commits.authored": "a rédigé {time}",
   "commits.on_date": "Révisions du {date}",

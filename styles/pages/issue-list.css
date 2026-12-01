@@ -1,0 +1,40 @@
+/* The meta line of the templates' issue and pull request rows, kept out of the theme files, which are at their size
+   limit: "#8 · [avatar] user opened yesterday · ◔ 1 of 3 tasks · ✓ 2/2", a pull request's tasks and checks after the
+   event. The index's separator stays in the theme files, as Forgejo's own meta line has the index too. */
+#issue-list .issue-meta .issue-meta-event .author {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  vertical-align: top;
+  /* GitHub underlines the author with dots and the checks' tally with a line, as links in text. */
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+#issue-list .issue-meta .issue-meta-event .author img.ui.avatar {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 9999px;
+}
+
+#issue-list .issue-meta .issue-meta-tasks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#issue-list .issue-meta .issue-meta-tasks::before {
+  content: "·";
+}
+
+#issue-list .issue-meta .issue-meta-checks::before {
+  content: "·";
+  margin-right: 4px;
+}
+
+#issue-list .issue-meta .issue-meta-checks .commit-status-count {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

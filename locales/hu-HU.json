@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} megnyitotta {time}",
   "issues.list.closed": "{author} által, lezárva {time}",
   "issues.list.merged": "{author} által, egyesítve {time}",
+  "issues.list.tasks": {
+    "one": "{done}/{count} feladat",
+    "other": "{done}/{count} feladat"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} feladat kész",
+    "other": "{count} feladat kész"
+  },
   "commits.committed": "commitolta {time}",
   "commits.authored": "írta {time}",
   "commits.on_date": "Commitok: {date}",

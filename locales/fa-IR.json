@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} {time} باز کرد",
   "issues.list.closed": "توسط {author} {time} بسته شد",
   "issues.list.merged": "توسط {author} {time} ادغام شد",
+  "issues.list.tasks": {
+    "one": "{done} از {count} کار",
+    "other": "{done} از {count} کار"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} کار انجام شد",
+    "other": "{count} کار انجام شد"
+  },
   "commits.committed": "{time} کامیت کرد",
   "commits.authored": "{time} نوشت",
   "commits.on_date": "کامیت‌های {date}",

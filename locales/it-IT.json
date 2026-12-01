@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} ha aperto {time}",
   "issues.list.closed": "di {author} è stata chiusa {time}",
   "issues.list.merged": "di {author} è stata fusa {time}",
+  "issues.list.tasks": {
+    "one": "{done} di {count} attività",
+    "other": "{done} di {count} attività"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} attività completata",
+    "other": "{count} attività completate"
+  },
   "commits.committed": "ha fatto commit {time}",
   "commits.authored": "ha scritto {time}",
   "commits.on_date": "Commit del {date}",

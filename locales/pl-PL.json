@@ -153,6 +153,16 @@
   "issues.list.opened": "{author} otworzył(a) {time}",
   "issues.list.closed": "przez {author}, zamknięty {time}",
   "issues.list.merged": "przez {author}, scalony {time}",
+  "issues.list.tasks": {
+    "one": "{done} z {count} zadania",
+    "few": "{done} z {count} zadań",
+    "many": "{done} z {count} zadań"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} zadanie ukończone",
+    "few": "{count} zadania ukończone",
+    "many": "{count} zadań ukończonych"
+  },
   "commits.committed": "zatwierdził(a) {time}",
   "commits.authored": "utworzył(a) {time}",
   "commits.on_date": "Commity z {date}",

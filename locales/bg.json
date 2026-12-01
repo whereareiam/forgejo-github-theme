@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} отвори {time}",
   "issues.list.closed": "от {author}, затворено {time}",
   "issues.list.merged": "от {author}, слято {time}",
+  "issues.list.tasks": {
+    "one": "{done} от {count} задача",
+    "other": "{done} от {count} задачи"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} задача изпълнена",
+    "other": "{count} задачи изпълнени"
+  },
   "commits.committed": "подаде {time}",
   "commits.authored": "създаде {time}",
   "commits.on_date": "Подавания от {date}",

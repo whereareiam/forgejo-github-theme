@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} {time} açtı",
   "issues.list.closed": "{author} tarafından, {time} kapatıldı",
   "issues.list.merged": "{author} tarafından, {time} birleştirildi",
+  "issues.list.tasks": {
+    "one": "{done}/{count} görev",
+    "other": "{done}/{count} görev"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} görev tamamlandı",
+    "other": "{count} görev tamamlandı"
+  },
   "commits.committed": "{time} işledi",
   "commits.authored": "{time} yazdı",
   "commits.on_date": "{date} tarihli işlemeler",

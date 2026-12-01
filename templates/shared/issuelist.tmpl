@@ -73,7 +73,20 @@
 						{{if and .IsPull .PullRequest.HasMerged}}{{$eventKey = "issues.list.merged"}}{{else if .IsClosed}}{{$eventKey = "issues.list.closed"}}{{end}}
 						<span class="issue-meta-event">{{template "theme/phrase" dict "Key" $eventKey "Author" $author "Time" $timeStr "Fallback" $forgejoEvent}}</span>
 					</span>
+					{{$tasks := .GetTasks}}
+					{{$tasksDone := .GetTasksDone}}
 					{{if .IsPull}}
+						{{/* GitHub: "· ◔ 1 of 3 tasks" before the checks, "· ✓ 3 tasks done" once all are. Issue rows keep Forgejo's checklist further on. */}}
+						{{if gt $tasks 0}}
+							<span class="issue-meta-tasks">
+								{{template "components/common/progress/ring" dict "Done" $tasksDone "Total" $tasks}}
+								{{if eq $tasksDone $tasks}}
+									{{template "theme/phrase" dict "Key" "issues.list.tasks_done" "Count" $tasks "Fallback" (print $tasksDone " / " $tasks)}}
+								{{else}}
+									{{template "theme/phrase" dict "Key" "issues.list.tasks" "Count" $tasks "Done" $tasksDone "Fallback" (print $tasksDone " / " $tasks)}}
+								{{end}}
+							</span>
+						{{end}}
 						{{if (index $.CommitStatuses .PullRequest.ID)}}
 							<span class="issue-meta-checks">{{template "repo/commit_statuses" dict "Status" (index $.CommitLastStatus .PullRequest.ID) "Statuses" (index $.CommitStatuses .PullRequest.ID) "Count" true}}</span>
 						{{end}}
@@ -107,9 +120,7 @@
 							<span class="gt-ellipsis">{{index $.IssueRefEndNames .ID}}</span>
 						</a>
 					{{end}}
-					{{$tasks := .GetTasks}}
-					{{if gt $tasks 0}}
-						{{$tasksDone := .GetTasksDone}}
+					{{if and (not .IsPull) (gt $tasks 0)}}
 						<span class="checklist flex-text-inline">
 							{{svg "octicon-checklist" 14}}{{$tasksDone}} / {{$tasks}}
 							<progress value="{{$tasksDone}}" max="{{$tasks}}"></progress>

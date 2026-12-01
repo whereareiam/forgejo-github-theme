@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} hett {time} opmaakt",
   "issues.list.closed": "vun {author} wurr {time} tomaakt",
   "issues.list.merged": "vun {author} wurr {time} tosamenföhrt",
+  "issues.list.tasks": {
+    "one": "{done} vun {count} Upgaav",
+    "other": "{done} vun {count} Upgaven"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} Upgaav daan",
+    "other": "{count} Upgaven daan"
+  },
   "commits.committed": "hett {time} committet",
   "commits.authored": "hett {time} schreven",
   "commits.on_date": "Commits an'n {date}",

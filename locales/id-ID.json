@@ -133,6 +133,12 @@
   "issues.list.opened": "{author} membuka {time}",
   "issues.list.closed": "oleh {author} ditutup {time}",
   "issues.list.merged": "oleh {author} digabungkan {time}",
+  "issues.list.tasks": {
+    "other": "{done} dari {count} tugas"
+  },
+  "issues.list.tasks_done": {
+    "other": "{count} tugas selesai"
+  },
   "commits.committed": "melakukan komit {time}",
   "commits.authored": "menulis {time}",
   "commits.on_date": "Komit pada {date}",

@@ -143,6 +143,14 @@
   "issues.list.opened": "Binuksan ni {author} {time}",
   "issues.list.closed": "ni {author} ay isinara {time}",
   "issues.list.merged": "ni {author} ay isinali {time}",
+  "issues.list.tasks": {
+    "one": "{done} sa {count} na gawain",
+    "other": "{done} sa {count} na gawain"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} gawain ang tapos",
+    "other": "{count} gawain ang tapos"
+  },
   "commits.committed": "nag-commit {time}",
   "commits.authored": "isinulat {time}",
   "commits.on_date": "Mga commit noong {date}",

@@ -143,6 +143,14 @@
   "issues.list.opened": "{author} abrió {time}",
   "issues.list.closed": "de {author} se cerró {time}",
   "issues.list.merged": "de {author} se fusionó {time}",
+  "issues.list.tasks": {
+    "one": "{done} de {count} tarea",
+    "other": "{done} de {count} tareas"
+  },
+  "issues.list.tasks_done": {
+    "one": "{count} tarea completada",
+    "other": "{count} tareas completadas"
+  },
   "commits.committed": "hizo commit {time}",
   "commits.authored": "creó {time}",
   "commits.on_date": "Commits del {date}",
