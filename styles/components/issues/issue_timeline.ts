@@ -73,6 +73,14 @@ const timeline = css`
           &:has(> .badge > .octicon-pencil) > .text b {
             font-weight: inherit;
           }
+          /* A milestone: GitHub links it in the sentence's weight and underlines the link, where Forgejo's translation
+             puts it in <b>. People stay bold, as on GitHub, so only the milestone badge's event changes. */
+          &:has(> .badge > .octicon-milestone) > .text b {
+            font-weight: inherit;
+            a {
+              text-decoration: underline;
+            }
+          }
           .badge {
             border: 2px solid ${themeVars.color.body};
           }

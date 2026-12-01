@@ -1386,6 +1386,14 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("links a milestone in an event in the sentence's weight and underlined, as GitHub does", () => {
+    // Forgejo's translation puts the milestone link in <b>; people in other events stay bold, as on GitHub.
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain(
+      "&:has(>.badge>.octicon-milestone)>.text b{font-weight:inherit;& a{text-decoration:underline}}"
+    );
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");
