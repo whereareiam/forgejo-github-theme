@@ -37,6 +37,7 @@ export const github = {
     /** 成功的文本颜色
      * @issue `button` 重新开启按钮文本颜色
      * @label `label` 绿色标签的文本颜色
+     * @pages `commit.css` 提交列表签名标签 (Verified) 的文本颜色
      */
     success: null,
     /** 完成的文本颜色
@@ -120,12 +121,14 @@ export const github = {
     attention: {
       /** 注意的边框颜色
        * @label `label` 黄色/橙色标签的边框色
+       * @pages `commit.css` 提交列表未受信任签名标签的边框色
        */
       emphasis: null,
     },
     success: {
       /** 成功的边框颜色
        * @label `label` 绿色标签的边框色
+       * @pages `commit.css` 提交列表签名标签 (Verified) 的边框色
        */
       emphasis: null,
     },
@@ -256,6 +259,7 @@ export const github = {
          * @dashboard `dashboard` 仓库列表项目的悬停背景颜色
          * @notification `notification` 通知列表的按钮悬停背景颜色
          * @actions `actions` 列表页运行信息的三点操作按钮悬停背景颜色
+         * @button `commitBodyToggle` 提交正文展开按钮的悬停背景颜色
          */
         hover: null,
         /** 激活色
@@ -264,6 +268,7 @@ export const github = {
          * @menu `verticalMenu` 垂直菜单项的激活背景颜色
          * @issue_sidebar `issueSidebar` 操作按钮的激活背景颜色
          * @issue_comment `issueComment` 操作按钮的激活背景颜色
+         * @button `commitBodyToggle` 提交正文展开按钮按下和展开时的背景颜色
          */
         active: null,
       },

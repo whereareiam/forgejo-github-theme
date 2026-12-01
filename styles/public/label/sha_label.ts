@@ -34,76 +34,11 @@ const shaLabel = css`
       background-color: ${themeVars.color.label.hoverBg};
       box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
     }
-    /* 验证提交 SHA 标签 */
-    &.commit-is-signed {
-      border: unset !important;
-      background-color: unset !important;
-      &:hover {
-        background-color: ${themeVars.color.label.hoverBg} !important;
-      }
-      span.ui.label.commit-is-signed {
-        margin-left: 5px;
-        height: 25px;
-      }
-      img.ui.avatar {
-        border-radius: 9999px;
-      }
-    }
   }
-  /* 修复带验证的提交 SHA 标签的高度 */
+  /* 修复提交 SHA 标签的高度 */
   .ui.label.commit-id-short {
     height: 25px;
-  }
-  /* 验证提交附带的图标 */
-  span.ui.label.commit-is-signed {
-    height: 25px;
-    min-width: 35px;
-    justify-content: center;
-    /* 验证信任 */
-    &.sign-trusted {
-      border: 1.5px solid ${themeVars.color.green.badge.self} !important;
-      color: ${themeVars.color.green.badge.self} !important;
-      &:hover {
-        background-color: ${themeVars.color.green.badge.hover.bg} !important;
-      }
-    }
-    /* 验证未信任 */
-    &.sign-untrusted {
-      border: 1.5px solid ${themeVars.color.yellow.badge.self} !important;
-      color: ${themeVars.color.yellow.badge.self} !important;
-      &:hover {
-        background-color: ${themeVars.color.yellow.badge.hover.bg} !important;
-      }
-    }
-    /* 验证未匹配 */
-    &.sign-unmatched {
-      border: 1.5px solid ${themeVars.color.orange.badge.self} !important;
-      color: ${themeVars.color.orange.badge.self} !important;
-      &:hover {
-        background-color: ${themeVars.color.orange.badge.hover.bg} !important;
-      }
-    }
-    /* 验证警告 */
-    &.sign-warning {
-      border: 1.5px solid ${themeVars.color.red.badge.self} !important;
-      color: ${themeVars.color.red.badge.self} !important;
-      &:hover {
-        background-color: ${themeVars.color.red.badge.hover.bg} !important;
-      }
-    }
-    span {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-  }
-  span.ui.label.commit-is-signed,
-  .ui.label.commit-id-short,
-  .ui.label.commit-sign-badge {
     font-size: 12px;
-    .ui.avatar {
-      border-radius: 9999px;
-    }
   }
 `;
 
