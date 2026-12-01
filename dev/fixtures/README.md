@@ -80,6 +80,9 @@ Commit hashes differ between seeds because the dates do. Refer to commits by `id
 - `labels` and `milestone` must be declared in the same `repository.json`.
 - An issue's optional `renamedFrom` is the title it is opened with; the seeder then renames it to `title`, which adds a
   title change to its timeline.
+- A pull request's optional `retargetedFrom` is a branch from `history.json` it is opened against; the seeder then
+  retargets it to the default branch, which adds a target branch change to its timeline. `deleteBranch` on a merged pull
+  request deletes its branch with the merge, which adds a branch deletion.
 - A pull request's `head` is a branch from `history.json`. Its `state` is `open`, `closed` or `merged`; a title starting
   with `WIP:` makes it a draft.
 - A pull request's `reviews` come from users other than its author. A `state` of `approved` or `changes_requested`

@@ -55,6 +55,11 @@ describe.each(archive.repositories().map(fixture => [fixture.name, fixture] as c
       for (const pull of description.pulls) {
         expect(branches, pull.title).toContain(pull.head);
         expect(pull.head, pull.title).not.toBe(history.defaultBranch);
+        if (pull.retargetedFrom !== undefined) {
+          expect(branches, pull.title).toContain(pull.retargetedFrom);
+          expect(pull.retargetedFrom, pull.title).not.toBe(history.defaultBranch);
+        }
+        if (pull.deleteBranch) expect(pull.state, pull.title).toBe("merged");
       }
     });
 

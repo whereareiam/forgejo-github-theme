@@ -52,9 +52,14 @@ export interface FixturePull {
   readonly body: string;
   readonly author: string;
   readonly head: string;
+  /** The branch the pull request was opened against. The seeder retargets it to the default branch, which adds a
+   * target branch change to the timeline. */
+  readonly retargetedFrom?: string;
   readonly labels: readonly string[];
   readonly milestone: string | null;
   readonly state: "open" | "closed" | "merged";
+  /** Deletes a merged pull request's branch with the merge, which adds a branch deletion to the timeline. */
+  readonly deleteBranch?: boolean;
   readonly daysAgo: number;
   readonly comments: readonly FixtureComment[];
   readonly reviews: readonly FixtureReview[];

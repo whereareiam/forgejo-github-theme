@@ -168,31 +168,34 @@ export class FixtureRepositorySeeder {
     seeded: SeededRepository
   ): Promise<void> {
     await this.waitForBranch(path, pull.head);
+    if (pull.retargetedFrom !== undefined) await this.waitForBranch(path, pull.retargetedFrom);
     const created = await this.api.post<Numbered>(
       `${path}/pulls`,
       {
         title: pull.title,
         body: pull.body,
         head: pull.head,
-        base: seeded.history.defaultBranch,
+        base: pull.retargetedFrom ?? seeded.history.defaultBranch,
         labels: this.identifiers(pull.labels, labels, "label"),
         milestone: pull.milestone === null ? 0 : this.identifier(pull.milestone, milestones, "milestone"),
       },
       pull.author
     );
+    if (pull.retargetedFrom !== undefined)
+      await this.api.patch(`${path}/pulls/${created.number}`, { base: seeded.history.defaultBranch });
     await this.seedComments(path, created.number, pull.comments, seeded);
     // Reviews come before a merge or close: Forgejo takes no review on a pull request that has ended.
     await this.seedReviews(path, created.number, pull, seeded);
-    if (pull.state === "merged") await this.merge(`${path}/pulls/${created.number}/merge`);
+    if (pull.state === "merged") await this.merge(`${path}/pulls/${created.number}/merge`, pull.deleteBranch === true);
     if (pull.state === "closed") await this.api.patch(`${path}/pulls/${created.number}`, { state: "closed" });
     seeded.issues.push({ ...this.summary(created.number, pull), kind: "pull" });
   }
 
   /** Forgejo checks mergeability in the background, so a new pull request is not mergeable at once. */
-  private async merge(path: string): Promise<void> {
+  private async merge(path: string, deleteBranch: boolean): Promise<void> {
     for (let attempt = 1; ; attempt++) {
       try {
-        await this.api.submit(path, { Do: "merge" });
+        await this.api.submit(path, { Do: "merge", delete_branch_after_merge: deleteBranch });
         return;
       } catch (error) {
         if (attempt === MERGE_ATTEMPTS) throw error;
