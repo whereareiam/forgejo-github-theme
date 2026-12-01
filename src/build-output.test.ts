@@ -1383,14 +1383,34 @@ describe("Forgejo 15 native integration", () => {
     expect(css).toContain(" #issue-list .flex-item-title>a.issue-title:hover{color:var(--github-fgColor-accent)}");
   });
 
-  it("shows no avatar in a row's meta line, as GitHub's (#217)", () => {
-    const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
-    // One author element with the name in a single span, which an opt-in avatar can later go before.
+  it("shows no avatar in a row's meta line, as GitHub's, unless the admin's switch shows Refined GitHub's (#217)", () => {
+    const dist = (...parts: string[]) => fs.readFileSync(path.join(DIST_DIR, "forgejo", ...parts), "utf-8");
+    const list = dist("templates", "shared", "issuelist.tmpl");
+    // A real poster's link carries a 14px avatar before the name's span; imported and deleted authors have none.
     expect(list).toContain(
-      '{{$author = HTMLFormat `<a class="author" href="%s"><span>%s</span></a>` .Poster.HomeLink .Poster.GetDisplayName}}'
+      '{{$author = HTMLFormat `<a class="author" href="%s">%s<span>%s</span></a>` .Poster.HomeLink (ctx.AvatarUtils.Avatar .Poster 14 "theme-list-avatar") .Poster.GetDisplayName}}'
     );
     expect(list.match(/<span class="author"><span>%s<\/span><\/span>/g)).toHaveLength(2);
-    expect(list).not.toContain("ctx.AvatarUtils.Avatar .Poster 16");
+    expect(list.match(/theme-list-avatar/g)).toHaveLength(1);
+    // Hidden unless --custom-list-avatars holds a display value: no box, no space, and, lazy, never fetched.
+    const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
+    const rules = page.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+    expect(rules).toContain(
+      "#issue-list .issue-meta .issue-meta-event .author > img.theme-list-avatar { " +
+        "display: var(--custom-list-avatars, none); width: 14px; height: 14px; margin: 0 4px 0 0; " +
+        "vertical-align: text-bottom !important; }"
+    );
+    // No default of its own: loaded after custom/header.tmpl, it would override the admin's :root.
+    expect(rules).not.toMatch(/--custom-list-avatars\s*:/);
+    // The space is the avatar's margin, not a gap that would stay when it is hidden.
+    expect(rules).not.toMatch(/\.author\s*\{[^}]*gap/);
+    expect(rules.match(/!important/g)).toHaveLength(1);
+    // The size-limited theme files stay as they were.
+    for (const theme of fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name)))
+      expect(fs.readFileSync(path.join(DIST_DIR, theme), "utf-8"), theme).not.toContain("list-avatar");
+    // The avatar is Forgejo's own helper's, with its size setting, not hand-written markup; that helper's
+    // .tw-align-middle utility is why the alignment above needs its one !important.
+    expect(list).not.toContain("<img");
   });
 
   it("shows a pull request row's tasks as GitHub's ring before the checks, and underlines its author and tally", () => {
@@ -1815,8 +1835,8 @@ describe("Forgejo 15 native integration", () => {
     expect(list).toContain("{{$own := and (not .OriginalAuthor) (gt .Poster.ID 0) (eq .Poster.ID $.SignedUserID)}}");
     expect(list).toContain('<span class="issue-meta-event{{if $own}} theme-own{{end}}">');
     expect(list.match(/theme-own/g)).toHaveLength(1);
-    // The highlight colours the poster's name, its own element in the author link, and nothing beside it.
-    expect(list).toContain('`<a class="author" href="%s"><span>%s</span></a>` .Poster.HomeLink');
+    // The highlight colours the poster's name, its own element in the author link, and not the opt-in avatar before it.
+    expect(list).toContain('`<a class="author" href="%s">%s<span>%s</span></a>` .Poster.HomeLink');
     const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
     const rules = page.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
     const switchOn = "calc(100% * var(--custom-own-highlight, 0))";
@@ -1829,7 +1849,7 @@ describe("Forgejo 15 native integration", () => {
     );
     // No default of its own: loaded after custom/header.tmpl, it would override the admin's :root.
     expect(rules).not.toMatch(/--custom-own-highlight\s*:/);
-    expect(page).not.toContain("!important");
+    // The rule above, matched whole, has no !important; the stylesheet's only one is the avatar's alignment (#217).
     // The size-limited theme files stay as they were: none of this is built into them.
     for (const theme of fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name))) {
       const css = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");

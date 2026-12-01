@@ -32,7 +32,8 @@
 							{{$author = HTMLFormat `<span class="author"><span>%s</span></span>` .OriginalAuthor}}
 						{{else if gt .Poster.ID 0}}
 							{{$forgejoEvent = ctx.Locale.Tr .GetLastEventLabel $timeStr .Poster.HomeLink .Poster.GetDisplayName}}
-							{{$author = HTMLFormat `<a class="author" href="%s"><span>%s</span></a>` .Poster.HomeLink .Poster.GetDisplayName}}
+							{{/* Refined GitHub's avatar before the name, which issue-list.css shows only while --custom-list-avatars holds a display value. */}}
+							{{$author = HTMLFormat `<a class="author" href="%s">%s<span>%s</span></a>` .Poster.HomeLink (ctx.AvatarUtils.Avatar .Poster 14 "theme-list-avatar") .Poster.GetDisplayName}}
 						{{else}}
 							{{$forgejoEvent = ctx.Locale.Tr .GetLastEventLabelFake $timeStr .Poster.GetDisplayName}}
 							{{$author = HTMLFormat `<span class="author"><span>%s</span></span>` .Poster.GetDisplayName}}

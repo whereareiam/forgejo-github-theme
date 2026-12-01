@@ -66,6 +66,20 @@
   text-underline-offset: 2px;
 }
 
+/* Refined GitHub's avatar before the author's name: 14px, 4px from the name, on the text's bottom; the theme files
+   already round every avatar in the list. It is hidden unless an admin or a user stylesheet sets
+   --custom-list-avatars: inline-block on :root, so unset it has no box, and with loading="lazy" the browser does not
+   fetch it. The space is the avatar's own margin, gone with it. Forgejo's avatar helper always adds .tw-align-middle,
+   an !important utility, so the alignment needs one of its own. The own-user highlight below colours only the
+   name's span after it, never the avatar. */
+#issue-list .issue-meta .issue-meta-event .author > img.theme-list-avatar {
+  display: var(--custom-list-avatars, none);
+  width: 14px;
+  height: 14px;
+  margin: 0 4px 0 0;
+  vertical-align: text-bottom !important;
+}
+
 /* Refined GitHub's highlight of the reader's own issues and pull requests: the author's name in the highlight colours
    GitHub gives a mention of the reader. It is off unless an admin or a user stylesheet sets --custom-own-highlight: 1
    on :root; at 0 or unset the name keeps the colour it inherits and no background. The name is the .author link's span

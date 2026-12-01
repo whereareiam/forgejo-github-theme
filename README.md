@@ -181,6 +181,27 @@ Forgejo:
 A user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates; with the
 theme stylesheets alone no list knows who is signed in, and the rows stay as they are.
 
+#### Author Avatars in Lists
+
+With the templates, issue and pull request lists can show the author's avatar before the name, like the
+[Refined GitHub](https://github.com/refined-github/refined-github) extension's `small-user-avatars`: a round 14px
+avatar, 4px from the name. Imported issues and pull requests, which keep their original author's name, have none. It is
+off by default and its avatars are not downloaded; to turn it on for everyone, add this line to
+`<forgejo-data>/templates/custom/header.tmpl` and restart Forgejo:
+
+```html
+<style>
+  :root {
+    --custom-list-avatars: inline-block;
+  }
+</style>
+```
+
+The variable takes the avatar's display value: `inline-block` shows it, and `none`, or leaving it unset, hides it. A
+user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates, and the
+author's name shows its avatar only with the [GitHub wording](#githubs-wording-optional) add-on; without it, the rows
+keep Forgejo's own sentence, "opened 3 days ago by user".
+
 ### GitHub's Wording (Optional)
 
 The wording add-on shows GitHub's text where Forgejo has none of its own, such as "1 failing check" in a pull request's
@@ -342,6 +363,7 @@ Add the following code at the beginning or end of the theme's CSS file
 | --custom-file-age-color           | File list ages colored by recency; `1` turns it on       | 0       | 0      |           | 0     | 1     |
 | --custom-repo-size                | Repository size in the About sidebar; `flex` shows it    | none    | none   |           |       |       |
 | --custom-own-highlight            | Own issues/pull requests highlighted; `1` turns it on    | 0       | 0      |           | 0     | 1     |
+| --custom-list-avatars             | List rows' author avatars; `inline-block` shows them     | none    | none   |           |       |       |
 | --custom-explore-repolist-columns | Number of repository list columns on explore page        | 2       | 2      | 2         |       |       |
 | --custom-explore-userlist-columns | Number of user/organization list columns on explore page | 3       | 1      | 2/3       |       |       |
 | --custom-user-repolist-columns    | Number of repository list columns on user page           | 2       | 2      | 1/2       |       |       |
