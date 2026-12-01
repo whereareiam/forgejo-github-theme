@@ -1249,8 +1249,49 @@ describe("Forgejo 15 native integration", () => {
     // Forgejo's .text.grey forces --color-text-light, the default text colour here, so the row redefines it.
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
     expect(css).toContain(
-      ">.flex-item-trailing{--color-text-light:var(--color-text-light-1);margin-right:32px;font-size:12px}"
+      " #issue-list>.flex-item .flex-item-trailing{--color-text-light:var(--color-text-light-1);font-size:12px}"
     );
+    // Forgejo's own row keeps them in the title line.
+    expect(css).toContain(" #issue-list .flex-item-header>.flex-item-trailing{margin-right:32px}");
+  });
+
+  it("centres a row's trailing column beside the row like GitHub's, below the labels on a phone", () => {
+    const list = fs.readFileSync(path.join(DIST_DIR, "forgejo", "templates", "shared", "issuelist.tmpl"), "utf-8");
+    // Its own column after the row's main part, no longer in the title line.
+    const header = list.slice(
+      list.indexOf('<div class="flex-item-header">'),
+      list.indexOf('<div class="flex-item-body')
+    );
+    expect(header).not.toContain("flex-item-trailing");
+    expect(list.indexOf('<div class="flex-item-trailing">')).toBeGreaterThan(list.indexOf('<div class="labels-list">'));
+    const page = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "issue-list.css"),
+      "utf-8"
+    );
+    expect(page).toContain("#issue-list > .flex-item > .flex-item-trailing {\n  align-self: center;\n  gap: 8px;\n}");
+    expect(page).toContain("grid-template-columns: auto minmax(0, 1fr);");
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).not.toContain(">.flex-item-header>.flex-item-trailing{margin-right:0}");
+    expect(css).not.toContain(".flex-item-trailing{flex:0 0 auto");
+  });
+
+  it("colours and underlines a row's title on hover like GitHub's (#218)", () => {
+    const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
+    // Forgejo's tw-no-underline forces the underline off with !important; the templates leave it out, so Forgejo's
+    // own a:hover underlines the title.
+    expect(list).toContain('<a class="issue-title" href=');
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain(" #issue-list .flex-item-title>a.issue-title:hover{color:var(--github-fgColor-accent)}");
+  });
+
+  it("shows no avatar in a row's meta line, as GitHub's (#217)", () => {
+    const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
+    // One author element with the name in a single span, which an opt-in avatar can later go before.
+    expect(list).toContain(
+      '{{$author = HTMLFormat `<a class="author" href="%s"><span>%s</span></a>` .Poster.HomeLink .Poster.GetDisplayName}}'
+    );
+    expect(list.match(/<span class="author"><span>%s<\/span><\/span>/g)).toHaveLength(2);
+    expect(list).not.toContain("ctx.AvatarUtils.Avatar .Poster 16");
   });
 
   it("shows a pull request row's tasks as GitHub's ring before the checks, and underlines its author and tally", () => {

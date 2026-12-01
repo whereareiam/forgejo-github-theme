@@ -198,11 +198,20 @@ const issueRows = css`
     }
 
     /* Forgejo colours the tracked time and comment count with .text.grey, forced to --color-text-light, which is the
-       default text colour here; GitHub shows them in 12px muted text. */
-    & #issue-list > .flex-item > .flex-item-main > .flex-item-header > .flex-item-trailing {
-      margin-right: 32px;
+       default text colour here; GitHub shows them in 12px muted text. Forgejo puts them in the title line, the
+       templates in a column of their own (styles/pages/issue-list.css). */
+    & #issue-list > .flex-item .flex-item-trailing {
       ${extractVarName(themeVars.color.text.light.self)}: ${themeVars.color.text.light.num1};
       font-size: 12px;
+    }
+
+    & #issue-list .flex-item-header > .flex-item-trailing {
+      margin-right: 32px;
+    }
+
+    /* GitHub colours a row's title with the accent on hover, where Forgejo keeps the text colour. */
+    & #issue-list .flex-item-title > a.issue-title:hover {
+      color: ${themeVars.github.fgColor.accent};
     }
 
     & #issue-list > .flex-item > .flex-item-main > .flex-item-body {
@@ -236,9 +245,6 @@ const repositoryRows = css`
     & #issue-list > .flex-item > .flex-item-main > .flex-item-header {
       padding: 0;
       min-height: 24px;
-    }
-    & #issue-list > .flex-item > .flex-item-main > .flex-item-header > .flex-item-trailing {
-      margin-right: 0;
     }
     & #issue-list > .flex-item > .flex-item-main > .flex-item-body {
       padding: 0;

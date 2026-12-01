@@ -102,9 +102,6 @@ export default css`
       & .issue-checkbox {
         margin: 0 !important;
       }
-      & .issue-title:hover {
-        color: ${themeVars.github.fgColor.accent};
-      }
     }
     @media (max-width: 1011.98px) {
       & .issue-list-toolbar {
@@ -162,18 +159,6 @@ export default css`
         max-width: none;
         max-height: calc(100dvh - 32px);
         overflow-y: auto;
-      }
-      & #issue-list .flex-item-header {
-        flex-direction: row;
-        align-items: flex-start;
-      }
-      & #issue-list .flex-item-title {
-        min-width: 0;
-        flex: 1;
-      }
-      & #issue-list .flex-item-trailing {
-        flex: 0 0 auto;
-        margin: 2px 0 0 8px;
       }
       & #issue-list .issue-meta {
         margin-top: 4px;
