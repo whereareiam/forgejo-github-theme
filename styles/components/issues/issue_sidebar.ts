@@ -20,6 +20,9 @@
 import { css, cssCombine, cssStyle, themeVars } from "@lutinglt/gitea-github-theme/core";
 import { deleteHoverActiveStyle } from "@lutinglt/gitea-github-theme/styles/common";
 
+/** Leaves out the pickers' triggers and menus (issue_picker's) without adding to a rule's specificity. */
+const values = ":not(:where(.ui.dropdown > *, .ui.dropdown > .menu *))";
+
 const sidebarPadding = cssStyle({
   padding: "4px 8px",
 });
@@ -45,7 +48,7 @@ const issueSidebar = css`
           font-size: 12px;
         }
         /* The sidebar's values; the pickers' triggers and menus are issue_picker's. */
-        :is(.ui.form, span.text, .no-select, p):not(.ui.dropdown > *, .ui.dropdown > .menu *) {
+        .ui.form${values}, span.text${values}, .no-select${values}, p${values} {
           color: ${themeVars.color.text.light.num1};
           font-size: 12px;
         }
@@ -53,10 +56,14 @@ const issueSidebar = css`
         > a,
         /* Forgejo's own branch selector, a button; the theme's Development picker is issue_picker's. */
         .ui.dropdown.select-branch:has(> .button),
-        :is(.ui.form, span.text, .ui.watching > div, .ui.depending > div, .flex-text-block, .ui.list, .toggle-wip, p):not(
-            .ui.dropdown > *,
-            .ui.dropdown > .menu *
-          ) {
+        .ui.form${values},
+        span.text${values},
+        .ui.watching > div,
+        .ui.depending > div,
+        .flex-text-block${values},
+        .ui.list,
+        .toggle-wip,
+        p${values} {
           ${sidebarPadding};
         }
         /* 允许维护者编辑 */
