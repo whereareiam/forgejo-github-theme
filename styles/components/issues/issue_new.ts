@@ -80,9 +80,6 @@ export default css`
     & .theme-issue-form-description > .field {
       margin: 0 0 8px;
     }
-    & .combo-markdown-editor textarea {
-      min-height: 200px !important;
-    }
     & .theme-issue-form-actions {
       display: flex;
       flex-wrap: wrap;

@@ -1440,6 +1440,45 @@ describe("Forgejo 15 native integration", () => {
     expect(pullRequest).not.toContain(".page-content.github-compare > .ui.container:first-of-type");
   });
 
+  it("draws the comment editor's Write and Preview tabs as GitHub's rounded tabs on the box border", () => {
+    const editor = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "common", "editor", "editor.css"),
+      "utf-8"
+    );
+    const block = (selector: string) => {
+      const start = editor.indexOf(`${selector} {`);
+      expect(start, selector).toBeGreaterThan(-1);
+      return editor.slice(start, editor.indexOf("}", start));
+    };
+    // The tabs lie on the box's top and left border and on the header's bottom border, as GitHub's view switch does.
+    expect(block("    & .switch")).toContain("margin: -1px auto -1px -1px;");
+    // Every tab is GitHub's 39px tab with rounded top corners and no bottom edge, whichever one is selected.
+    const tab = block("    & .switch .item");
+    for (const declaration of [
+      "height: 39px;",
+      "padding: 9px 16px;",
+      "border: 1px solid transparent;",
+      "border-bottom: 0;",
+      "border-radius: var(--border-radius) var(--border-radius) 0 0;",
+      "line-height: 20px;",
+    ])
+      expect(tab).toContain(declaration);
+    expect(block("    & .switch .item.active")).toContain("border-color: var(--color-light-border);");
+    expect(block("    & .switch .item:focus-visible")).toContain("outline-offset: -6px;");
+    expect(editor).not.toContain(".switch .item.active:first-child");
+    // The textarea shows GitHub's focus ring in place of its border.
+    expect(block("    &:focus")).toContain("outline: 2px solid var(--github-borderColor-accent-emphasis);");
+    // The editor has one owner: forms that want a taller editor set its height there instead of overriding it.
+    expect(editor).toContain("min-height: var(--theme-editor-min-height, 123px);");
+    expect(editor).toContain("--theme-editor-min-height: 200px;");
+    expect(editor.slice(0, editor.indexOf(".ui.dropzone"))).not.toContain("!important");
+    for (const page of [
+      path.join(ROOT_DIR, "styles", "components", "issues", "issue_new.ts"),
+      path.join(ROOT_DIR, "styles", "pages", "releases.css"),
+    ])
+      expect(fs.readFileSync(page, "utf-8"), page).not.toContain(".combo-markdown-editor textarea");
+  });
+
   it("joins the file editor's tabs and find button to the editor as GitHub's box header", () => {
     const style = fs.readFileSync(path.join(ROOT_DIR, "styles", "components", "repo", "repo_file_view.ts"), "utf-8");
     expect(style).toContain("#editor-bar ~ .ui.bottom.tab.segment {");
