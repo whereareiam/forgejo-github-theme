@@ -1708,6 +1708,39 @@ describe("Forgejo 15 native integration", () => {
     expect(script).toContain('event.key !== "Escape"');
   });
 
+  it("counts approvals in the overview's Approvals segment with Forgejo's own numbers", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    // Missing approvals leave the bar neutral; with nothing required it is hatched.
+    const css = read("styles", "pages", "pull-review.css");
+    expect(css).toMatch(/& \.github-pull-overview-approvals \{\s*--segment-rest: var\(--color-secondary\);/);
+    expect(css).toMatch(
+      /\.github-pull-overview-segment-optional \.github-pull-overview-bar \{[^}]*repeating-linear-gradient/
+    );
+    const pull = read("templates", "repo", "issue", "view_content", "pull.tmpl");
+    const segments = pull.slice(pull.indexOf('<div class="github-pull-overview-segments">'));
+    // Forgejo counts the approvals that count (official, not stale) and decides whether they block the merge.
+    for (const part of [
+      '{{template "repo/issue/view_content/pull_overview_approvals" (dict',
+      '"Required" $requiredApprovals',
+      '"Granted" $grantedApprovals',
+      '"Blocked" (eq $blocker "approvals")',
+      '"Reviewers" .PullReviewers',
+    ])
+      expect(segments).toContain(part);
+    expect(pull.match(/\.GrantedApprovals/g)).toHaveLength(4);
+    const approvals = read("templates", "repo", "issue", "view_content", "pull_overview_approvals.tmpl");
+    expect(approvals).toContain('name="pull-overview-segment"');
+    // Without a rule that requires approvals, GitHub says so over a hatched bar.
+    expect(approvals).toContain("{{if not .Required}} github-pull-overview-segment-optional{{end}}");
+    expect(approvals).toContain('"Key" "pulls.overview.approvals_not_required"');
+    expect(approvals).toContain('"Key" "pulls.overview.approvals_count" "Granted" .Granted "Required" .Required');
+    // Reviewers show the sidebar's review state icons.
+    expect(approvals).toContain(
+      '{{svg (printf "octicon-%s" .Review.Type.Icon) 16 (printf "text %s" .Review.HTMLTypeColorName)}}'
+    );
+    expect(approvals).toContain('{{ctx.Locale.Tr "repo.issues.new.no_reviewers"}}');
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");
