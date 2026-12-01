@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Alla kontroller har godkänts",
   "pulls.checks.title_pending": "Vissa kontroller är inte klara än",
   "pulls.checks.title_failure": "Vissa kontroller lyckades inte",
-  "pulls.checks.title_conflict": "Kontroller väntar på att konflikterna löses",
   "pulls.checks.count_failing": "{count} misslyckade",
   "pulls.checks.count_pending": "{count} väntande",
   "pulls.checks.count_skipped": "{count} överhoppade",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Ändringar begärda",
   "pulls.overview.ready_for_review": "Redo för granskning",
+  "pulls.overview.checks": "Kontroller",
   "projects.card.move_top": "Flytta överst",
   "projects.card.move_bottom": "Flytta nederst",
   "projects.card.move_to_column": "Flytta till kolumn",

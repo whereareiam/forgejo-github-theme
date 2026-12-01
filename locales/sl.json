@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Vsa preverjanja so uspela",
   "pulls.checks.title_pending": "Nekatera preverjanja še niso končana",
   "pulls.checks.title_failure": "Nekatera preverjanja niso uspela",
-  "pulls.checks.title_conflict": "Preverjanja čakajo na razrešitev sporov",
   "pulls.checks.count_failing": "neuspešna: {count}",
   "pulls.checks.count_pending": "v čakanju: {count}",
   "pulls.checks.count_skipped": "preskočena: {count}",
@@ -59,6 +57,7 @@
   },
   "pulls.overview.changes_requested_title": "Zahtevane spremembe",
   "pulls.overview.ready_for_review": "Pripravljeno za pregled",
+  "pulls.overview.checks": "Preverjanja",
   "projects.card.move_top": "Premakni na vrh",
   "projects.card.move_bottom": "Premakni na dno",
   "projects.card.move_to_column": "Premakni v stolpec",

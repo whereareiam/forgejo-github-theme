@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "すべてのチェックに合格しました",
   "pulls.checks.title_pending": "一部のチェックがまだ完了していません",
   "pulls.checks.title_failure": "一部のチェックが成功しませんでした",
-  "pulls.checks.title_conflict": "チェックはコンフリクトの解決を待っています",
   "pulls.checks.count_failing": "{count} 件失敗",
   "pulls.checks.count_pending": "{count} 件待機中",
   "pulls.checks.count_skipped": "{count} 件スキップ",
@@ -41,6 +39,7 @@
   },
   "pulls.overview.changes_requested_title": "変更がリクエストされました",
   "pulls.overview.ready_for_review": "レビューの準備ができました",
+  "pulls.overview.checks": "チェック",
   "projects.card.move_top": "一番上に移動",
   "projects.card.move_bottom": "一番下に移動",
   "projects.card.move_to_column": "列に移動",

@@ -493,6 +493,188 @@
       margin-left: 8px !important;
     }
   }
+  /* The segments: Checks, Comments and Approvals side by side, each a label, a summary and a bar. */
+  & .github-pull-overview-segments {
+    position: relative;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    border-top: 1px solid var(--merge-section-divider);
+  }
+  & .github-pull-overview-segment {
+    --segment-success: 100%;
+    --segment-pending: 100%;
+    --segment-rest: var(--github-bgColor-danger-emphasis);
+    min-width: 0;
+    color: var(--color-text);
+    & + .github-pull-overview-segment {
+      border-left: 1px solid var(--merge-section-divider);
+    }
+  }
+  & .github-pull-overview-segment > summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 12px 16px;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:hover {
+      background: var(--color-hover);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--github-borderColor-accent-emphasis);
+      outline-offset: -2px;
+    }
+  }
+  & .github-pull-overview-segment[open] > summary {
+    background: var(--color-box-header);
+  }
+  & .github-pull-overview-segment:first-child > summary {
+    border-bottom-left-radius: var(--border-radius);
+  }
+  & .github-pull-overview-segment-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 18px;
+    & > strong {
+      flex: none;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+    }
+  }
+  & .github-pull-overview-segment-text {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text-light-1);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* GitHub's sentence of counts where the theme has it in the reader's language, else the icons with numbers. */
+  & .github-pull-overview-segment-text:empty,
+  & .github-pull-overview-segment-text:not(:empty) + .github-pull-overview-segment-icons {
+    display: none;
+  }
+  & .github-pull-overview-segment-icons {
+    display: flex;
+    gap: 8px;
+    & > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+  }
+  & .github-pull-overview-segment-chevron {
+    flex: none;
+    margin-left: auto;
+    color: var(--color-text-light-1);
+    transition: transform 0.15s ease;
+  }
+  & .github-pull-overview-segment[open] .github-pull-overview-segment-chevron {
+    transform: rotate(180deg);
+  }
+  /* The bar: successful, then pending, then the rest (failing checks); approvals still missing are neutral. */
+  & .github-pull-overview-bar {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(
+      to right,
+      var(--github-bgColor-success-emphasis) 0 var(--segment-success),
+      var(--github-bgColor-attention-emphasis) var(--segment-success) var(--segment-pending),
+      var(--segment-rest) var(--segment-pending)
+    );
+  }
+  /* An open segment's list lies over the conversation below, across the whole box, like a menu. */
+  & .github-pull-overview-panel {
+    position: absolute;
+    z-index: 10;
+    inset: 100% -1px auto;
+    max-height: 360px;
+    overflow: hidden auto;
+    padding: 8px 0;
+    border: 1px solid var(--color-light-border);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    background: var(--color-box-body);
+    box-shadow: var(--github-shadow-floating-small);
+  }
+  /* A group of checks in one state, folded by its heading, as GitHub's "1 failing check". */
+  & .pull-merge-check-group > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    margin-left: 8px;
+    padding: 0 8px;
+    border-radius: var(--border-radius);
+    color: var(--color-text-light-1);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:hover {
+      background: var(--github-control-transparent-bgColor-hover);
+    }
+    & > svg {
+      transition: transform 0.15s ease;
+    }
+  }
+  & .pull-merge-check-group:not([open]) > summary > svg {
+    transform: rotate(-90deg);
+  }
+  & .commit-status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    min-height: 37px;
+    margin: 0 8px;
+    padding: 2px 6px;
+    border: 0;
+    border-radius: var(--border-radius);
+    /* GitHub rules off the checks within one group. */
+    & + .commit-status-item {
+      border-top: 1px solid var(--color-light-border);
+      border-radius: 0;
+    }
+    &:hover {
+      background: var(--github-control-transparent-bgColor-hover);
+    }
+    & > .commit-status.icon {
+      flex: none;
+      width: 16px;
+      min-width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+    & .status-context {
+      flex: 1;
+      min-width: 0;
+    }
+    & .status-context > span {
+      margin-left: 4px;
+      font-size: 12px;
+    }
+    /* GitHub sets a status's description off with a dash. */
+    & .status-context > span:not(:empty)::before {
+      content: "— ";
+    }
+    & .status-details a {
+      color: var(--color-text-light-1);
+      font-size: 12px;
+    }
+  }
   /* Forgejo's panel for workflows that wait for approval. */
   & .github-pull-overview > .pull-request-trust-panel {
     border-top: 1px solid var(--merge-section-divider);
@@ -708,6 +890,13 @@
   @media (max-width: 767.98px) {
     & .github-pull-overview {
       margin-left: 0;
+    }
+    & .github-pull-overview-segments {
+      grid-auto-flow: row;
+    }
+    & .github-pull-overview-segment + .github-pull-overview-segment {
+      border-top: 1px solid var(--merge-section-divider);
+      border-left: 0;
     }
 
     & .comment.first .comment-container::before,

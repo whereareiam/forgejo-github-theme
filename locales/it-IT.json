@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Tutti i controlli sono stati superati",
   "pulls.checks.title_pending": "Alcuni controlli non sono ancora terminati",
   "pulls.checks.title_failure": "Alcuni controlli non sono andati a buon fine",
-  "pulls.checks.title_conflict": "Controlli in attesa della risoluzione dei conflitti",
   "pulls.checks.count_failing": "{count} falliti",
   "pulls.checks.count_pending": "{count} in sospeso",
   "pulls.checks.count_skipped": "{count} saltati",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Modifiche richieste",
   "pulls.overview.ready_for_review": "Pronto per la revisione",
+  "pulls.overview.checks": "Controlli",
   "projects.card.move_top": "Sposta in cima",
   "projects.card.move_bottom": "Sposta in fondo",
   "projects.card.move_to_column": "Sposta nella colonna",

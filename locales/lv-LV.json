@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Visas pārbaudes ir izpildītas",
   "pulls.checks.title_pending": "Dažas pārbaudes vēl nav pabeigtas",
   "pulls.checks.title_failure": "Dažas pārbaudes neizdevās",
-  "pulls.checks.title_conflict": "Pārbaudes gaida konfliktu atrisināšanu",
   "pulls.checks.count_failing": "neizdevās: {count}",
   "pulls.checks.count_pending": "gaida: {count}",
   "pulls.checks.count_skipped": "izlaistas: {count}",
@@ -53,6 +51,7 @@
   },
   "pulls.overview.changes_requested_title": "Pieprasītas izmaiņas",
   "pulls.overview.ready_for_review": "Gatavs izskatīšanai",
+  "pulls.overview.checks": "Pārbaudes",
   "projects.card.move_top": "Pārvietot uz augšu",
   "projects.card.move_bottom": "Pārvietot uz leju",
   "projects.card.move_to_column": "Pārvietot uz kolonnu",

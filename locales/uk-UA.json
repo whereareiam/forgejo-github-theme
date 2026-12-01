@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Усі перевірки пройдено",
   "pulls.checks.title_pending": "Деякі перевірки ще не завершено",
   "pulls.checks.title_failure": "Деякі перевірки не пройшли",
-  "pulls.checks.title_conflict": "Перевірки очікують розв’язання конфліктів",
   "pulls.checks.count_failing": "не пройдено: {count}",
   "pulls.checks.count_pending": "очікує: {count}",
   "pulls.checks.count_skipped": "пропущено: {count}",
@@ -53,6 +51,7 @@
   },
   "pulls.overview.changes_requested_title": "Запитано зміни",
   "pulls.overview.ready_for_review": "Готово до рецензії",
+  "pulls.overview.checks": "Перевірки",
   "projects.card.move_top": "Перемістити на початок",
   "projects.card.move_bottom": "Перемістити в кінець",
   "projects.card.move_to_column": "Перемістити до стовпця",

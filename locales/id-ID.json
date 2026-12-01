@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Semua pemeriksaan telah lulus",
   "pulls.checks.title_pending": "Beberapa pemeriksaan belum selesai",
   "pulls.checks.title_failure": "Beberapa pemeriksaan tidak berhasil",
-  "pulls.checks.title_conflict": "Pemeriksaan menunggu penyelesaian konflik",
   "pulls.checks.count_failing": "{count} gagal",
   "pulls.checks.count_pending": "{count} tertunda",
   "pulls.checks.count_skipped": "{count} dilewati",
@@ -41,6 +39,7 @@
   },
   "pulls.overview.changes_requested_title": "Perubahan diminta",
   "pulls.overview.ready_for_review": "Siap ditinjau",
+  "pulls.overview.checks": "Pemeriksaan",
   "projects.card.move_top": "Pindahkan ke atas",
   "projects.card.move_bottom": "Pindahkan ke bawah",
   "projects.card.move_to_column": "Pindahkan ke kolom",

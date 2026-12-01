@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "همه بررسی‌ها موفق بودند",
   "pulls.checks.title_pending": "برخی بررسی‌ها هنوز تمام نشده‌اند",
   "pulls.checks.title_failure": "برخی بررسی‌ها موفق نبودند",
-  "pulls.checks.title_conflict": "بررسی‌ها در انتظار حل تداخل‌ها هستند",
   "pulls.checks.count_failing": "{count} ناموفق",
   "pulls.checks.count_pending": "{count} در انتظار",
   "pulls.checks.count_skipped": "{count} نادیده گرفته‌شده",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "تغییرات درخواست شده",
   "pulls.overview.ready_for_review": "آماده برای بازبینی",
+  "pulls.overview.checks": "بررسی‌ها",
   "projects.card.move_top": "انتقال به بالا",
   "projects.card.move_bottom": "انتقال به پایین",
   "projects.card.move_to_column": "انتقال به ستون",

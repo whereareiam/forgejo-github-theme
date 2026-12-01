@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Alle controles zijn geslaagd",
   "pulls.checks.title_pending": "Sommige controles zijn nog niet voltooid",
   "pulls.checks.title_failure": "Sommige controles zijn niet geslaagd",
-  "pulls.checks.title_conflict": "Controles wachten op het oplossen van conflicten",
   "pulls.checks.count_failing": "{count} mislukt",
   "pulls.checks.count_pending": "{count} in behandeling",
   "pulls.checks.count_skipped": "{count} overgeslagen",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Wijzigingen gevraagd",
   "pulls.overview.ready_for_review": "Klaar voor review",
+  "pulls.overview.checks": "Controles",
   "projects.card.move_top": "Naar boven verplaatsen",
   "projects.card.move_bottom": "Naar onderen verplaatsen",
   "projects.card.move_to_column": "Naar kolom verplaatsen",

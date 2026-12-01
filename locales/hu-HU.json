@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Minden ellenőrzés sikeres",
   "pulls.checks.title_pending": "Néhány ellenőrzés még nem fejeződött be",
   "pulls.checks.title_failure": "Néhány ellenőrzés nem volt sikeres",
-  "pulls.checks.title_conflict": "Az ellenőrzések az ütközések feloldására várnak",
   "pulls.checks.count_failing": "{count} sikertelen",
   "pulls.checks.count_pending": "{count} függőben",
   "pulls.checks.count_skipped": "{count} kihagyva",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Változtatásokat kértek",
   "pulls.overview.ready_for_review": "Kész az áttekintésre",
+  "pulls.overview.checks": "Ellenőrzések",
   "projects.card.move_top": "Áthelyezés a tetejére",
   "projects.card.move_bottom": "Áthelyezés az aljára",
   "projects.card.move_to_column": "Áthelyezés oszlopba",

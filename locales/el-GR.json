@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Όλοι οι έλεγχοι πέρασαν",
   "pulls.checks.title_pending": "Κάποιοι έλεγχοι δεν έχουν ολοκληρωθεί ακόμη",
   "pulls.checks.title_failure": "Κάποιοι έλεγχοι δεν ήταν επιτυχείς",
-  "pulls.checks.title_conflict": "Οι έλεγχοι περιμένουν την επίλυση των συγκρούσεων",
   "pulls.checks.count_failing": "{count} απέτυχαν",
   "pulls.checks.count_pending": "{count} σε εκκρεμότητα",
   "pulls.checks.count_skipped": "{count} παραλείφθηκαν",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Ζητήθηκαν αλλαγές",
   "pulls.overview.ready_for_review": "Έτοιμο για αξιολόγηση",
+  "pulls.overview.checks": "Έλεγχοι",
   "projects.card.move_top": "Μετακίνηση στην κορυφή",
   "projects.card.move_bottom": "Μετακίνηση στο τέλος",
   "projects.card.move_to_column": "Μετακίνηση σε στήλη",

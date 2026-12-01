@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Pumasa ang lahat ng pagsusuri",
   "pulls.checks.title_pending": "Hindi pa tapos ang ilang pagsusuri",
   "pulls.checks.title_failure": "Hindi nagtagumpay ang ilang pagsusuri",
-  "pulls.checks.title_conflict": "Naghihintay ang mga pagsusuri na malutas ang mga salungatan",
   "pulls.checks.count_failing": "{count} nabigo",
   "pulls.checks.count_pending": "{count} nakabinbin",
   "pulls.checks.count_skipped": "{count} nilaktawan",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "May hinihiling na pagbabago",
   "pulls.overview.ready_for_review": "Handa na para sa pagsusuri",
+  "pulls.overview.checks": "Mga pagsusuri",
   "projects.card.move_top": "Ilipat sa itaas",
   "projects.card.move_bottom": "Ilipat sa ibaba",
   "projects.card.move_to_column": "Ilipat sa column",

@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Всички проверки са успешни",
   "pulls.checks.title_pending": "Някои проверки още не са завършили",
   "pulls.checks.title_failure": "Някои проверки не бяха успешни",
-  "pulls.checks.title_conflict": "Проверките чакат разрешаване на конфликтите",
   "pulls.checks.count_failing": "{count} неуспешни",
   "pulls.checks.count_pending": "{count} в очакване",
   "pulls.checks.count_skipped": "{count} пропуснати",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Поискани са промени",
   "pulls.overview.ready_for_review": "Готово за преглед",
+  "pulls.overview.checks": "Проверки",
   "projects.card.move_top": "Преместване най-горе",
   "projects.card.move_bottom": "Преместване най-долу",
   "projects.card.move_to_column": "Преместване в колона",

@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Alle kontroller er bestået",
   "pulls.checks.title_pending": "Nogle kontroller er ikke færdige endnu",
   "pulls.checks.title_failure": "Nogle kontroller lykkedes ikke",
-  "pulls.checks.title_conflict": "Kontroller afventer løsning af konflikter",
   "pulls.checks.count_failing": "{count} mislykket",
   "pulls.checks.count_pending": "{count} afventer",
   "pulls.checks.count_skipped": "{count} sprunget over",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Ændringer anmodet",
   "pulls.overview.ready_for_review": "Klar til gennemgang",
+  "pulls.overview.checks": "Kontroller",
   "projects.card.move_top": "Flyt til toppen",
   "projects.card.move_bottom": "Flyt til bunden",
   "projects.card.move_to_column": "Flyt til kolonne",

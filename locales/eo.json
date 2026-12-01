@@ -1,8 +1,6 @@
 {
-  "pulls.checks.title_success": "Ĉiuj kontroloj sukcesis",
   "pulls.checks.title_pending": "Kelkaj kontroloj ankoraŭ ne finiĝis",
   "pulls.checks.title_failure": "Kelkaj kontroloj ne sukcesis",
-  "pulls.checks.title_conflict": "Kontroloj atendas solvon de la konfliktoj",
   "pulls.checks.count_failing": "{count} malsukcesaj",
   "pulls.checks.count_pending": "{count} atendantaj",
   "pulls.checks.count_skipped": "{count} preterlasitaj",
@@ -47,6 +45,7 @@
   },
   "pulls.overview.changes_requested_title": "Ŝanĝoj petitaj",
   "pulls.overview.ready_for_review": "Preta por recenzo",
+  "pulls.overview.checks": "Kontroloj",
   "projects.card.move_top": "Movi al la supro",
   "projects.card.move_bottom": "Movi al la malsupro",
   "projects.card.move_to_column": "Movi al kolumno",
