@@ -118,6 +118,8 @@
         if (open) render(node.children, group, level + 1);
         else pending.set(group, [node.children, group, level + 1]);
       } else {
+        // The name for the optional file icons (components/repository/file-icon), which swap the octicon.
+        row.dataset.themeFileName = node.name;
         row.append(icon("file"), label);
         parent.append(row);
       }

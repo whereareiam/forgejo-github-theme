@@ -28,6 +28,7 @@ const project = () => {
       '@import "./theme-github-dark.css?v=1111111111" (prefers-color-scheme: dark);\n@import "./theme-github-light.css?v=2222222222" (prefers-color-scheme: light);',
     "dist/forgejo/public/assets/css/theme-github-dark.css": ":root{}",
     "dist/forgejo/public/assets/js/diff-view.js": "export {};",
+    "dist/forgejo/public/assets/img/file-icons/go.svg": "<svg/>",
   };
   for (const [file, content] of Object.entries(files)) {
     mkdirSync(dirname(join(root, file)), { recursive: true });
@@ -57,6 +58,7 @@ describe("local preview reload", () => {
     expect(existsSync(join(root, "dist/forgejo/public/assets/css/preview-revision.json"))).toBe(false);
     expect(staged("css/theme-github-dark.css")).toBe(":root{}");
     expect(staged("js/diff-view.js")).toBe("export {};");
+    expect(staged("img/file-icons/go.svg")).toBe("<svg/>");
     expect(staged("css/theme-github-auto.css")).toContain(`theme-github-dark.css?v=1111111111&preview=${revision()}"`);
     expect(readFileSync(config.autoLoginTemplateFile, "utf8")).toContain('cache: "no-store"');
   });
@@ -106,6 +108,7 @@ describe("local preview reload", () => {
     expect(mounts).toEqual({
       "/var/lib/gitea/custom/public/assets/css": join(config.generatedAssetsDirectory, "css"),
       "/var/lib/gitea/custom/public/assets/js": join(config.generatedAssetsDirectory, "js"),
+      "/var/lib/gitea/custom/public/assets/img": join(config.generatedAssetsDirectory, "img"),
       "/var/lib/gitea/custom/templates": config.generatedTemplatesDirectory,
     });
     expect(compose).not.toContain("dist/");

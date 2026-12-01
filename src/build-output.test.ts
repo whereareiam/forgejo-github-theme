@@ -1934,6 +1934,41 @@ describe("Forgejo 15 native integration", () => {
       );
   });
 
+  it("ships the file icons the generated mapping names, versioned, in their own folder of the template pack", async () => {
+    const { buildFileIcons, fileIconModule, fileIconPackageDirectory } = await import("../scripts/fileIcons.ts");
+    const assets = path.join(DIST_DIR, "forgejo", "public", "assets");
+    const { mapping } = buildFileIcons(fileIconPackageDirectory(ROOT_DIR));
+    const pkg = JSON.parse(fs.readFileSync(path.join(fileIconPackageDirectory(ROOT_DIR), "package.json"), "utf-8"));
+    // The module in the pack is the generated one, never a copy kept in the repository.
+    expect(
+      fs.readFileSync(path.join(assets, "js", "components", "repository", "file-icon", "mapping.js"), "utf-8")
+    ).toBe(fileIconModule(mapping, pkg.version));
+    expect(fs.existsSync(path.join(ROOT_DIR, "components", "repository", "file-icon", "mapping.js"))).toBe(false);
+    const named = new Set(
+      [mapping.fileNames, mapping.fileExtensions, mapping.light.fileNames, mapping.light.fileExtensions].flatMap(
+        table => Object.values(table).map(icon => `${icon}.svg`)
+      )
+    );
+    const shipped = fs.readdirSync(path.join(assets, "img", "file-icons"));
+    expect(new Set(shipped)).toEqual(new Set([...named, "LICENSE"]));
+    // Nothing in Forgejo's own img/svg, which it reads at startup.
+    expect(fs.readdirSync(path.join(assets, "img"))).toEqual(["file-icons"]);
+    // The pinned version: Dependabot moves it, and each move regenerates the mapping and the icons.
+    expect(JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "package.json"), "utf-8")).devDependencies).toMatchObject({
+      "material-icon-theme": pkg.version,
+    });
+    const packaging = fs.readFileSync(
+      path.join(ROOT_DIR, ".github", "actions", "build-release-assets", "package.sh"),
+      "utf-8"
+    );
+    expect(packaging).toContain('cp -R dist/forgejo/public/assets/img/. "$template_stage/public/assets/img/"');
+    // The size-limited theme files stay as they were: none of this is built into them.
+    for (const theme of fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name)))
+      expect(fs.readFileSync(path.join(DIST_DIR, theme), "utf-8"), theme).not.toMatch(
+        /theme-file-icon|--custom-file-icons|file-icons\//
+      );
+  });
+
   it("gives Find a file the Go to file picker's look around Forgejo's find-file script", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const find = read("templates", "repo", "find", "files.tmpl");

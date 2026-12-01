@@ -296,6 +296,15 @@ describe("repository file tree", () => {
     expect(f.row("packages/app")!.classes.has("selected")).toBe(true);
   });
 
+  it("names each file, and no folder, for the file icons, beside the octicon they swap", () => {
+    const f = fixture();
+    const file = f.row("packages/app/index.ts")!;
+    expect(file.dataset.themeFileName).toBe("index.ts");
+    expect(file.children.map(child => child.tag)).toEqual(["svg", "span"]);
+    expect(f.row("README.md")!.dataset.themeFileName).toBe("README.md");
+    for (const folder of ["packages", "packages/app"]) expect(f.row(folder)!.dataset.themeFileName).toBeUndefined();
+  });
+
   it("fetches the commit's full list once from the deepest folder on the path and keeps it for this viewer", async () => {
     const f = fixture();
     await settle();
