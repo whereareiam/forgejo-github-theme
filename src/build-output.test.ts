@@ -1255,19 +1255,18 @@ describe("Forgejo 15 native integration", () => {
       expect(start, selector).toBeGreaterThan(-1);
       return editor.slice(start, editor.indexOf("}", start));
     };
-    // The header lies on the box's top and side borders and draws them, and its bottom line, inside itself.
-    const header = block("  & markdown-toolbar");
-    for (const declaration of [
-      "margin: -1px -1px 0;",
-      "min-height: 39px;",
-      "box-shadow: inset 0 0 0 1px var(--color-light-border);",
-    ])
+    // The header is GitHub's 38px box header: its bottom border, the tabs 1px out over the box's
+    // border, and no scrolling of its own, so nothing clips the tabs.
+    const toolbarRule = block("  & markdown-toolbar");
+    const header = toolbarRule.slice(0, toolbarRule.indexOf("    & "));
+    for (const declaration of ["min-height: 38px;", "border-bottom: 1px solid var(--color-light-border);"])
       expect(header).toContain(declaration);
-    expect(header).not.toContain("border-bottom");
+    expect(header).not.toContain("overflow");
+    expect(block("    & .switch")).toContain("margin: -1px 0 -1px -1px;");
     // Every tab is GitHub's 39px tab with rounded top corners and no bottom edge, whichever one is selected.
     const tab = block("    & .switch .item");
     for (const declaration of [
-      "height: 39px;",
+      "min-height: 39px;",
       "padding: 9px 16px;",
       "border: 1px solid transparent;",
       "border-bottom: 0;",
@@ -1278,19 +1277,30 @@ describe("Forgejo 15 native integration", () => {
     expect(block("    & .switch .item.active")).toContain("border-color: var(--color-light-border);");
     expect(block("    & .switch .item:focus-visible")).toContain("outline-offset: -6px;");
     expect(editor).not.toContain(".switch .item.active:first-child");
-    // On a phone the header stays one row: the buttons scroll sideways under the tabs, which stay put
-    // over the header's lines, and every resting position ends on a whole button.
-    for (const declaration of ["flex-wrap: nowrap;", "overflow-x: auto;", "scroll-snap-type: x mandatory;"])
-      expect(header).toContain(declaration);
-    expect(header).toContain("scroll-padding-inline: 60% 9px;");
-    const tabs = block("    & .switch");
-    for (const declaration of ["position: sticky;", "left: 0;", "scroll-snap-align: start;", "align-self: stretch;"])
-      expect(tabs).toContain(declaration);
-    expect(tabs).toContain("inset 1px 1px 0 var(--color-light-border),");
-    expect(tabs).toContain("inset 0 -1px 0 var(--color-light-border);");
-    const button = block("  & .markdown-toolbar-button");
-    expect(button).toContain("scroll-snap-align: end;");
-    // The buttons' focus ring sits inside them, so the scrolling header never clips it.
+    // The button groups share one wrapper beside the tabs, which Forgejo's toolbar does not have ...
+    const template = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "templates", "shared", "combomarkdowneditor.tmpl"),
+      "utf-8"
+    );
+    const actions = template.indexOf('<div class="theme-markdown-toolbar-actions">');
+    expect(actions).toBeGreaterThan(template.indexOf('<div class="switch">'));
+    expect(actions).toBeLessThan(template.indexOf('<div class="markdown-toolbar-group">'));
+    const toolbar = template.slice(actions, template.indexOf("</markdown-toolbar>"));
+    expect(toolbar.match(/<div class="markdown-toolbar-group">/g)).toHaveLength(5);
+    expect(toolbar.trimEnd()).toMatch(/<\/div>\s*<\/div>$/);
+    // ... and that wrapper alone scrolls, in one row, with a scrollbar mouse users can see.
+    const scroller = block("    & .theme-markdown-toolbar-actions");
+    for (const declaration of ["flex: 1 1 0;", "min-width: 0;", "overflow-x: auto;", "scrollbar-width: thin;"])
+      expect(scroller).toContain(declaration);
+    for (const workaround of [
+      "position: sticky",
+      "scroll-snap",
+      "scroll-padding",
+      "scrollbar-width: none",
+      "inset 1px",
+    ])
+      expect(editor).not.toContain(workaround);
+    // The buttons' focus ring sits inside them, so the scrolling row never clips it.
     const buttonRules = editor.slice(editor.indexOf("  & .markdown-toolbar-button {"));
     expect(buttonRules.slice(buttonRules.indexOf("&:focus-visible"))).toMatch(
       /^&:focus-visible \{\s*outline: 2px solid var\(--github-fgColor-accent\);\s*outline-offset: -2px;/
