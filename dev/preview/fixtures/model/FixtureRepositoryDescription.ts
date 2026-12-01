@@ -10,6 +10,7 @@ export interface FixtureRepositoryDescription {
   readonly milestones: readonly FixtureMilestone[];
   readonly issues: readonly FixtureIssue[];
   readonly pulls: readonly FixturePull[];
+  readonly branchProtections: readonly FixtureBranchProtection[];
   readonly releases: readonly FixtureRelease[];
   readonly packages: readonly FixturePackage[];
 }
@@ -72,17 +73,35 @@ export interface FixturePull {
   readonly reactions: readonly FixtureReaction[];
   readonly comments: readonly FixtureComment[];
   readonly reviews: readonly FixtureReview[];
+  /** The user who scheduled the merge for when the required checks succeed, after branch protection is in place. */
+  readonly mergeScheduledBy: string | null;
 }
 
 /**
- * A review of a pull request: `approved` and `changes_requested` are submitted reviews with a body, `requested` asks
- * the reviewer for one that has not come yet.
+ * A review of a pull request: `approved`, `changes_requested` and `commented` are submitted reviews with a body, each
+ * of whose comments starts a conversation on a line of the new file; `requested` asks the reviewer for one that has not
+ * come yet.
  */
 export interface FixtureReview {
   readonly author: string;
-  readonly state: "approved" | "changes_requested" | "requested";
+  readonly state: "approved" | "changes_requested" | "commented" | "requested";
   readonly daysAgo: number;
   readonly body: string;
+  readonly comments: readonly FixtureReviewComment[];
+}
+
+export interface FixtureReviewComment {
+  readonly path: string;
+  readonly line: number;
+  readonly body: string;
+}
+
+/** A branch protection rule, added after the pull requests are merged or closed so it never blocks them. */
+export interface FixtureBranchProtection {
+  readonly branch: string;
+  readonly requiredApprovals: number;
+  /** Required check contexts, such as `CI / test (pull_request)` for a workflow run's job. */
+  readonly statusChecks: readonly string[];
 }
 
 export interface FixtureRelease {

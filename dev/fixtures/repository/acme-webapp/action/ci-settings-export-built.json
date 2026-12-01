@@ -1,0 +1,24 @@
+{
+  "name": "CI",
+  "workflow": "ci.yml",
+  "title": "feat(settings): export settings as JSON",
+  "event": "pull_request",
+  "ref": "refs/heads/feature/settings-export",
+  "commit": "16-settings-export",
+  "actor": "sam",
+  "daysAgo": 1,
+  "time": "14:41",
+  "jobs": [
+    {
+      "id": "build",
+      "status": "success",
+      "steps": [
+        { "name": "Set up job", "status": "success", "seconds": 2 },
+        { "name": "actions/checkout@v4", "status": "success", "seconds": 3 },
+        { "name": "bun install --frozen-lockfile", "status": "success", "seconds": 6 },
+        { "name": "bun run build", "status": "success", "seconds": 9 },
+        { "name": "Complete job", "status": "success", "seconds": 1 }
+      ]
+    }
+  ]
+}

@@ -84,10 +84,18 @@ Commit hashes differ between seeds because the dates do. Refer to commits by `id
   retargets it to the default branch, which adds a target branch change to its timeline. `deleteBranch` on a merged pull
   request deletes its branch with the merge, which adds a branch deletion.
 - A pull request's `head` is a branch from `history.json`. Its `state` is `open`, `closed` or `merged`; a title starting
-  with `WIP:` makes it a draft.
-- A pull request's `reviews` come from users other than its author. A `state` of `approved` or `changes_requested`
-  submits a review with its `body`; `requested` asks the user for a review that has not come yet, so it only fits an
-  open pull request and takes an empty `body`. Reviews are submitted before a pull request is merged or closed.
+  with `WIP:` makes it a draft. A branch that starts before a later commit on the default branch is behind it, and one
+  that changes the same lines as that commit conflicts with it.
+- A pull request's `reviews` come from users other than its author. A `state` of `approved`, `changes_requested` or
+  `commented` submits a review with its `body`, and each of its `comments` opens an unresolved conversation on a `line`
+  of the new file at `path`. `requested` asks the user for a review that has not come yet, so it only fits an open pull
+  request and takes an empty `body` and no `comments`. Reviews are submitted before a pull request is merged or closed.
+- `branchProtections` protect a branch with `requiredApprovals` and the `statusChecks` its pull requests must pass. A
+  workflow run's job reports the check `<run name> / <job id> (<event>)`, such as `CI / test (pull_request)`; a required
+  check that no run reports stays pending. The rules are added after the pull requests are merged or closed.
+- `mergeScheduledBy` names the user who scheduled the merge for when the checks succeed. The checks reach the database
+  after seeding, so Forgejo schedules the merge instead of merging; the pull request's required checks must not all
+  pass.
 - Issues, pull requests and comments list their `reactions`, each a `content` from Forgejo's default reactions (`+1`,
   `-1`, `laugh`, `hooray`, `confused`, `heart`, `rocket`, `eyes`) and the `users` who reacted with it. Reactions by
   `alex` show as the signed-in user's own.
