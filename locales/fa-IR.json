@@ -38,6 +38,15 @@
   "pulls.merged.description": "همه چیز آماده است — شاخه {branch} را می‌توان با خیال راحت حذف کرد.",
   "pulls.closed.title": "بسته‌شده با کامیت‌های ادغام‌نشده",
   "pulls.closed.description": "این تقاضای واکشی بسته شده است، اما شاخه {branch} کامیت‌های ادغام‌نشده دارد.",
+  "pulls.overview.conflict_title": "تداخل‌های ادغام",
+  "pulls.overview.conflict_description": "پیش از ادغام، تداخل‌های ادغام را حل کنید.",
+  "pulls.overview.review_required_title": "بازبینی لازم است",
+  "pulls.overview.review_required_description": {
+    "one": "دست‌کم {count} بازبینی تأییدکننده از بازبینان دارای دسترسی نوشتن لازم است.",
+    "other": "دست‌کم {count} بازبینی تأییدکننده از بازبینان دارای دسترسی نوشتن لازم است."
+  },
+  "pulls.overview.changes_requested_title": "تغییرات درخواست شده",
+  "pulls.overview.ready_for_review": "آماده برای بازبینی",
   "projects.card.move_top": "انتقال به بالا",
   "projects.card.move_bottom": "انتقال به پایین",
   "projects.card.move_to_column": "انتقال به ستون",

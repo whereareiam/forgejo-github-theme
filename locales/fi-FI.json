@@ -38,6 +38,15 @@
   "pulls.merged.description": "Kaikki valmista – haaran {branch} voi poistaa turvallisesti.",
   "pulls.closed.title": "Suljettu yhdistämättömin kommitein",
   "pulls.closed.description": "Tämä vetopyyntö on suljettu, mutta haarassa {branch} on yhdistämättömiä kommitteja.",
+  "pulls.overview.conflict_title": "Yhdistämisristiriidat",
+  "pulls.overview.conflict_description": "Ratkaise yhdistämisristiriidat ennen kuin tämän voi yhdistää.",
+  "pulls.overview.review_required_title": "Katselmointi vaaditaan",
+  "pulls.overview.review_required_description": {
+    "one": "Vähintään {count} hyväksyvä katselmointi vaaditaan katselmoijilta, joilla on kirjoitusoikeus.",
+    "other": "Vähintään {count} hyväksyvää katselmointia vaaditaan katselmoijilta, joilla on kirjoitusoikeus."
+  },
+  "pulls.overview.changes_requested_title": "Muutoksia pyydetty",
+  "pulls.overview.ready_for_review": "Valmis katselmointiin",
   "projects.card.move_top": "Siirrä ylimmäksi",
   "projects.card.move_bottom": "Siirrä alimmaksi",
   "projects.card.move_to_column": "Siirrä sarakkeeseen",

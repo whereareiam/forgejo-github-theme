@@ -38,6 +38,15 @@
   "pulls.merged.description": "You're all set — the {branch} branch can be safely deleted.",
   "pulls.closed.title": "Closed with unmerged commits",
   "pulls.closed.description": "This pull request is closed, but the {branch} branch has unmerged commits.",
+  "pulls.overview.conflict_title": "Merge conflicts",
+  "pulls.overview.conflict_description": "Resolve the merge conflicts before this can merge.",
+  "pulls.overview.review_required_title": "Review required",
+  "pulls.overview.review_required_description": {
+    "one": "At least {count} approving review is required by reviewers with write access.",
+    "other": "At least {count} approving reviews are required by reviewers with write access."
+  },
+  "pulls.overview.changes_requested_title": "Changes requested",
+  "pulls.overview.ready_for_review": "Ready for review",
   "projects.card.move_top": "Move to top",
   "projects.card.move_bottom": "Move to bottom",
   "projects.card.move_to_column": "Move to column",

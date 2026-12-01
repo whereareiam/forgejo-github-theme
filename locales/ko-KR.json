@@ -33,6 +33,14 @@
   "pulls.merged.description": "모두 완료되었습니다 — {branch} 브랜치를 안전하게 삭제할 수 있습니다.",
   "pulls.closed.title": "병합되지 않은 커밋과 함께 종료됨",
   "pulls.closed.description": "이 pull 요청은 종료되었지만 {branch} 브랜치에 병합되지 않은 커밋이 있습니다.",
+  "pulls.overview.conflict_title": "병합 충돌",
+  "pulls.overview.conflict_description": "병합하기 전에 병합 충돌을 해결하세요.",
+  "pulls.overview.review_required_title": "리뷰 필요",
+  "pulls.overview.review_required_description": {
+    "other": "쓰기 권한이 있는 리뷰어의 승인 리뷰가 최소 {count}개 필요합니다."
+  },
+  "pulls.overview.changes_requested_title": "변경 요청됨",
+  "pulls.overview.ready_for_review": "리뷰 준비 완료",
   "projects.card.move_top": "맨 위로 이동",
   "projects.card.move_bottom": "맨 아래로 이동",
   "projects.card.move_to_column": "열로 이동",

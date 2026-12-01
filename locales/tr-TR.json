@@ -38,6 +38,15 @@
   "pulls.merged.description": "Her şey hazır — {branch} dalı güvenle silinebilir.",
   "pulls.closed.title": "Birleştirilmemiş işlemelerle kapatıldı",
   "pulls.closed.description": "Bu değişiklik isteği kapatıldı, ancak {branch} dalında birleştirilmemiş işlemeler var.",
+  "pulls.overview.conflict_title": "Birleştirme çakışmaları",
+  "pulls.overview.conflict_description": "Bu birleştirilmeden önce birleştirme çakışmalarını çözün.",
+  "pulls.overview.review_required_title": "İnceleme gerekli",
+  "pulls.overview.review_required_description": {
+    "one": "Yazma erişimi olan inceleyicilerden en az {count} onaylayan inceleme gerekli.",
+    "other": "Yazma erişimi olan inceleyicilerden en az {count} onaylayan inceleme gerekli."
+  },
+  "pulls.overview.changes_requested_title": "Değişiklik istendi",
+  "pulls.overview.ready_for_review": "İncelemeye hazır",
   "projects.card.move_top": "En üste taşı",
   "projects.card.move_bottom": "En alta taşı",
   "projects.card.move_to_column": "Sütuna taşı",

@@ -38,6 +38,15 @@
   "pulls.merged.description": "Tout est prêt — la branche {branch} peut être supprimée sans risque.",
   "pulls.closed.title": "Fermée avec des commits non fusionnés",
   "pulls.closed.description": "Cette demande d’ajout est fermée, mais la branche {branch} contient des commits non fusionnés.",
+  "pulls.overview.conflict_title": "Conflits de fusion",
+  "pulls.overview.conflict_description": "Résolvez les conflits de fusion avant de pouvoir fusionner.",
+  "pulls.overview.review_required_title": "Revue requise",
+  "pulls.overview.review_required_description": {
+    "one": "Au moins {count} revue d’approbation est requise de la part de relecteurs ayant un accès en écriture.",
+    "other": "Au moins {count} revues d’approbation sont requises de la part de relecteurs ayant un accès en écriture."
+  },
+  "pulls.overview.changes_requested_title": "Modifications demandées",
+  "pulls.overview.ready_for_review": "Prêt pour la revue",
   "projects.card.move_top": "Déplacer en haut",
   "projects.card.move_bottom": "Déplacer en bas",
   "projects.card.move_to_column": "Déplacer vers la colonne",

@@ -38,6 +38,15 @@
   "pulls.merged.description": "Alt er klar – grenen {branch} kan trygt slettes.",
   "pulls.closed.title": "Lukket med ikke-flettede commits",
   "pulls.closed.description": "Denne pull-anmodning er lukket, men grenen {branch} har commits, der ikke er flettet.",
+  "pulls.overview.conflict_title": "Flettekonflikter",
+  "pulls.overview.conflict_description": "Løs flettekonflikterne, før dette kan flettes.",
+  "pulls.overview.review_required_title": "Gennemgang påkrævet",
+  "pulls.overview.review_required_description": {
+    "one": "Mindst {count} godkendende gennemgang kræves fra gennemgangere med skriveadgang.",
+    "other": "Mindst {count} godkendende gennemgange kræves fra gennemgangere med skriveadgang."
+  },
+  "pulls.overview.changes_requested_title": "Ændringer anmodet",
+  "pulls.overview.ready_for_review": "Klar til gennemgang",
   "projects.card.move_top": "Flyt til toppen",
   "projects.card.move_bottom": "Flyt til bunden",
   "projects.card.move_to_column": "Flyt til kolonne",

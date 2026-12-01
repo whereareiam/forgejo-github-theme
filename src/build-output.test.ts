@@ -1602,10 +1602,80 @@ describe("Forgejo 15 native integration", () => {
     expect(pull.match(/\{\{\$blocker := /g)).toHaveLength(1);
     for (const state of ["merged", "closed", "conflict", "broken", "draft", "checking", "ancestor", "mergeable"])
       expect(pull.split(`{{$state = "${state}"}}`).length - 1, state).toBe(1);
-    // The avatar takes its colour from the state, not from a chain of its own.
-    expect(pull).toContain('<div class="timeline-avatar text {{$colour}}">');
+    // The header's icon takes its colour from the state, not from a chain of its own.
+    expect(pull).toContain('<span class="github-pull-overview-icon {{$colour}}">');
     expect(pull).not.toContain(".IsFilesConflicted");
-    expect(pull.indexOf("{{$state := ")).toBeLessThan(pull.indexOf('class="timeline-item comment merge box"'));
+    expect(pull.indexOf("{{$state := ")).toBeLessThan(pull.indexOf('<section id="pull-overview"'));
+  });
+
+  it("opens a pull request's conversation with GitHub's overview, reusing Forgejo's merge controls", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    const css = read("styles", "pages", "pull-review.css");
+    // The merge box at the end of the timeline is gone, and so are its rules.
+    expect(css).not.toMatch(/\.merge\.box|pull-merge-actions|commit-status-hide-checks|pull-merge-checks/);
+    expect(read("styles", "pages", "pull-request.css")).not.toContain("pull-merge-actions");
+    expect(read("components", "common", "menu", "menu.css")).not.toMatch(/\.merge\.box|merge-section/);
+    // Forgejo's merge form places its own parts in the header grid: its notice of a scheduled merge takes the
+    // reason's line, its buttons the merge column and its opened form a row of its own.
+    expect(css).toMatch(
+      /\.github-pull-overview-merge,\s*\.github-pull-overview-merge > div\s*\)\s*\{\s*display: contents;/
+    );
+    expect(css).toContain("& .github-pull-overview-reason,\n  & .github-pull-overview-merge .ui.info.message {");
+    expect(css).toContain('"form form form form";');
+    expect(css).toContain("@container pull-overview (width < 720px)");
+    // The merge menu hangs from its caret wherever Forgejo's merge form is, in the overview or its own merge box.
+    const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(theme).toContain(".repository.view.issue .merge-button>.ui.dropdown.icon.button{@media (width>=768px)");
+    const content = read("templates", "repo", "issue", "view_content.tmpl");
+    // The overview comes first and replaces the merge box at the end of the timeline.
+    expect(content.match(/\{\{template "repo\/issue\/view_content\/pull" \.\}\}/g)).toHaveLength(1);
+    expect(content.indexOf('{{template "repo/issue/view_content/pull" .}}')).toBeLessThan(
+      content.indexOf('<div class="ui timeline">')
+    );
+    const pull = read("templates", "repo", "issue", "view_content", "pull.tmpl");
+    expect(pull).not.toContain("timeline-item comment merge box");
+    const header = pull.slice(pull.indexOf('<div class="github-pull-overview-header">'), pull.indexOf("</section>"));
+    const actions = header.slice(header.indexOf('<div class="github-pull-overview-actions">'));
+    // Forgejo's Vue merge form mounts by id, its WIP toggle binds .toggle-wip buttons, its update script the first
+    // .update-button and its delete modal .delete-button: each is on the page once, in the header.
+    for (const control of [
+      'id="pull-request-merge-form"',
+      'class="toggle-wip"',
+      'class="delete-button ui button"',
+      "window.config.pageData.pullRequestMergeForm = mergeForm;",
+    ]) {
+      expect(pull.split(control).length - 1, control).toBe(1);
+      expect(actions, control).toContain(control);
+    }
+    // The details show the update row only when the header does not offer the update.
+    expect(pull).toContain(
+      '{{if ne $next "update"}}{{template "repo/issue/view_content/update_branch_by_merge" $}}{{end}}'
+    );
+    expect(actions).toContain('{{template "repo/issue/view_content/update_branch_buttons" $}}');
+    expect(read("templates", "repo", "issue", "view_content", "update_branch_by_merge.tmpl")).toContain(
+      '{{template "repo/issue/view_content/update_branch_buttons" $}}'
+    );
+    expect(read("templates", "repo", "issue", "view_content", "update_branch_buttons.tmpl")).toContain(
+      '<div class="ui buttons update-button">'
+    );
+    // Forgejo has no conflict editor: the conflict's next step opens the command line instructions and says so.
+    expect(actions).toContain(
+      '<a class="ui button" href="#pull-merge-instructions" data-pull-overview-reveal>{{ctx.Locale.Tr "repo.pulls.cmd_instruction_hint"}}</a>'
+    );
+    expect(read("templates", "repo", "issue", "view_content", "pull_merge_instruction.tmpl")).toContain(
+      '<details class="collapsible" id="pull-merge-instructions">'
+    );
+    for (const next of ["delete_branch", "instructions", "ready", "update"])
+      expect(pull.includes(`{{$next = "${next}"}}`), next).toBe(true);
+    // Forgejo's merge box rows stay, folded away under the header.
+    expect(pull).toContain('<details class="github-pull-overview-details">');
+    // A scheduled merge is told once: by Forgejo's merge form where it is shown, else by the reason line.
+    expect(pull).toContain(
+      "{{- if .HasPendingPullRequestMerge}}{{if not $showGeneralMergeForm}}{{$hasPendingPullRequestMergeTip}}{{end}}"
+    );
+    const script = read("public", "assets", "js", "pull-review.js");
+    expect(script).toContain('document.querySelector(".github-pull-overview-actions")');
+    expect(script).toContain("[data-pull-overview-reveal]");
   });
 
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {

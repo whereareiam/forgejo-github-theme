@@ -164,7 +164,7 @@ theme stylesheets alone the file list stays as it is.
 ### GitHub's Wording (Optional)
 
 The wording add-on shows GitHub's text where Forgejo has none of its own, such as "1 failing check" in a pull request's
-merge box. It covers every language Forgejo enables by default; readers in any other language see Forgejo's text.
+overview. It covers every language Forgejo enables by default; readers in any other language see Forgejo's text.
 
 1. Install the [templates](#templates-optional) first. The add-on only works on top of them.
 2. Extract `theme-github-wording.tar.gz` into `<forgejo-data>`. It replaces `templates/theme/phrase.tmpl` from the

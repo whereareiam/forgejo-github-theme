@@ -8,6 +8,10 @@
 
 	{{$createdStr:= DateUtils.TimeSince .Issue.CreatedUnix}}
 	<div class="issue-content-left comment-list prevent-before-timeline">
+		{{/* GitHub's pull request overview opens the conversation, where the merge box used to close it. */}}
+		{{if and .Issue.IsPull (not $.Repository.IsArchived)}}
+			{{template "repo/issue/view_content/pull" .}}
+		{{end}}
 		<div class="ui timeline">
 			<div id="{{.Issue.HashTag}}" class="timeline-item comment first">
 				{{if .Issue.OriginalAuthor}}
@@ -80,10 +84,6 @@
 
 			{{template "repo/issue/view_content/comments" .}}
 			<div id="insert-timeline"></div>
-
-			{{if and .Issue.IsPull (not $.Repository.IsArchived)}}
-				{{template "repo/issue/view_content/pull".}}
-			{{end}}
 
 			{{if .Repository.IsArchived}}
 				<div class="ui warning message tw-text-center">

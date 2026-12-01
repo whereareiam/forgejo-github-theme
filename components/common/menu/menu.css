@@ -7,14 +7,19 @@
  */
 
 /* Action menus */
-.page-content.repository.view.issue.github-pull-review .merge.box .pull-merge-actions .ui.dropdown .menu,
+.page-content.repository.view.issue.github-pull-review .github-pull-overview-actions .merge-button .ui.dropdown .menu,
 /* Single-choice menus */
-.github-pull-review .merge-section .update-button .ui.ui.ui.dropdown > .menu {
+.github-pull-review .github-pull-overview .update-button .ui.ui.ui.dropdown > .menu {
   padding: 8px;
 }
 
-.page-content.repository.view.issue.github-pull-review .merge.box .pull-merge-actions .ui.dropdown .menu > .item,
-.github-pull-review .merge-section .update-button .ui.ui.ui.dropdown > .menu > .item {
+.page-content.repository.view.issue.github-pull-review
+  .github-pull-overview-actions
+  .merge-button
+  .ui.dropdown
+  .menu
+  > .item,
+.github-pull-review .github-pull-overview .update-button .ui.ui.ui.dropdown > .menu > .item {
   min-height: 32px;
   margin: 0 !important;
   border: 0 !important;
@@ -24,25 +29,34 @@
 }
 
 /* Action menu rows: the merge method menu */
-.page-content.repository.view.issue.github-pull-review .merge.box .pull-merge-actions .ui.dropdown .menu {
+.page-content.repository.view.issue.github-pull-review .github-pull-overview-actions .merge-button .ui.dropdown .menu {
   min-width: 280px;
 }
 
-.page-content.repository.view.issue.github-pull-review .merge.box .pull-merge-actions .ui.dropdown .menu > .item {
+.page-content.repository.view.issue.github-pull-review
+  .github-pull-overview-actions
+  .merge-button
+  .ui.dropdown
+  .menu
+  > .item {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 6px 8px !important;
 }
 
-.page-content.repository.view.issue.github-pull-review .merge.box .pull-merge-actions .ui.dropdown .menu .action-text {
+.page-content.repository.view.issue.github-pull-review
+  .github-pull-overview-actions
+  .merge-button
+  .ui.dropdown
+  .menu
+  .action-text {
   flex: 1;
   padding: 0;
 }
 
 .page-content.repository.view.issue.github-pull-review
-  .merge.box
-  .pull-merge-actions
+  .github-pull-overview-actions
   .ui.dropdown
   .menu
   .auto-merge-small {
@@ -50,23 +64,23 @@
 }
 
 /* Single-choice rows: the "Update branch" menu. It opens 4px below its button, at the group's width. */
-.github-pull-review .merge-section .update-button .ui.ui.ui.dropdown > .menu {
+.github-pull-review .github-pull-overview .update-button .ui.ui.ui.dropdown > .menu {
   top: calc(100% + 4px) !important;
   width: max-content;
   margin-top: 0 !important;
 }
 
-.github-pull-review .merge-section .update-button .ui.ui.ui.dropdown > .menu > .item {
+.github-pull-review .github-pull-overview .update-button .ui.ui.ui.dropdown > .menu > .item {
   position: relative;
   padding: 6px 8px 6px 32px !important;
   background: transparent !important;
 }
 
-.github-pull-review .merge-section .update-button .ui.ui.ui.dropdown > .menu > .item:hover {
+.github-pull-review .github-pull-overview .update-button .ui.ui.ui.dropdown > .menu > .item:hover {
   background: var(--github-control-transparent-bgColor-hover) !important;
 }
 
-.github-pull-review .merge-section .update-button .ui.ui.ui.dropdown > .menu > .item.active::before {
+.github-pull-review .github-pull-overview .update-button .ui.ui.ui.dropdown > .menu > .item.active::before {
   content: "";
   position: absolute;
   top: 8px;

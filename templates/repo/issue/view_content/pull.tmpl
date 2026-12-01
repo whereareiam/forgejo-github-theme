@@ -1,3 +1,8 @@
+{{/*
+The pull request overview at the top of the conversation, as GitHub's new overview page draws it: one header row with
+the state's icon, title and reason, the next step and the merge button; the checks, comments and approvals below it;
+and Forgejo's merge box rows folded away under it. It replaces the merge box at the end of the timeline.
+*/}}
 {{$prUnit := .Repository.MustGetUnit $.Context $.UnitTypePullRequests}}
 {{$prConfig := $prUnit.PullRequestsConfig}}
 {{$fastForwardStyleAllowed := and $prConfig.AllowFastForwardOnly (eq .Issue.PullRequest.CommitsBehind 0)}}
@@ -7,7 +12,7 @@
 {{$hasMergeForm := and .AllowMerge (or $prConfig.AllowMerge $prConfig.AllowRebase $prConfig.AllowRebaseMerge $prConfig.AllowSquash $prConfig.AllowFastForwardOnly $prConfig.AllowManualMerge)}}
 {{$checksPassed := or (not .LatestCommitStatus) (eq .LatestCommitStatus.State "success") (eq .LatestCommitStatus.State "skipped")}}
 {{/*
-The merge state, decided once: the avatar's colour and the details below read it, never the flags behind it.
+The merge state, decided once: the header, its icon and the details below read it, never the flags behind it.
 $state is the pull request's own condition, the first that holds: merged, closed, conflict, broken (its head or base
 is gone), draft, checking (Forgejo is still testing the merge), ancestor (nothing left to merge), mergeable (or
 empty) and unmergeable.
@@ -36,7 +41,13 @@ protected_files, checks_failed, checks_pending or signing.
 {{end}}
 {{/* An admin may merge past every blocker but signing, unless branch protection applies to admins. */}}
 {{$notAllOverridableChecksOk := and (ne $blocker "") (ne $blocker "signing")}}
-{{/* GitHub draws the merge box green only when every check passed, required or not. */}}
+{{/* admin can merge without checks, writer can merge when checks succeed; both can schedule a merge */}}
+{{$canMergeNow := and (or (and $.IsRepoAdmin (not .ProtectedBranch.ApplyToAdmins)) (not $notAllOverridableChecksOk)) (or (not .AllowMerge) (not $signingBlocksAllMergeStyles))}}
+{{$showGeneralMergeForm := and (eq $state "mergeable") $hasMergeForm}}
+{{$showMergeInstructions := and .Issue.PullRequest.HeadRepo (ne $state "merged") (ne $state "closed")}}
+{{/* GitHub keeps the merge button in place, disabled, until the draft or the conflict is resolved. */}}
+{{$showDisabledMerge := and $showMergeInstructions .AllowMerge (or (eq $state "draft") (eq $state "conflict"))}}
+{{/* GitHub draws the state green only when every check passed, required or not. */}}
 {{$colour := "red"}}
 {{if eq $state "merged"}}{{$colour = "purple"}}
 {{else if or (eq $state "closed") (eq $state "draft")}}{{$colour = "grey"}}
@@ -48,64 +59,193 @@ protected_files, checks_failed, checks_pending or signing.
 {{else if .Issue.PullRequest.IsEmpty}}{{$colour = "grey"}}
 {{else if eq $state "mergeable"}}{{$colour = "green"}}
 {{end}}
-{{if or (ne $state "merged") .IsPullBranchDeletable .SomePullRequestRunsNeedApproval}}
-<div class="timeline-item comment merge box">
-	<div class="timeline-avatar text {{$colour}}">{{svg "octicon-git-merge" 40}}</div>
-	<div class="content">
-		{{if .LatestCommitStatus}}
-		<div class="ui attached segment fitted">
-		{{template "repo/issue/view_content/pull_merge_checks" (dict
-			"CommitStatus" .LatestCommitStatus
-			"CommitStatuses" .LatestCommitStatuses
-			"MissingRequiredChecks" .MissingRequiredChecks
-			"is_context_required" .is_context_required
-			"Conflicted" (eq $state "conflict")
-		)}}
+{{$icon := "octicon-x"}}
+{{if eq $state "merged"}}{{$icon = "octicon-git-merge"}}
+{{else if eq $state "closed"}}{{$icon = "octicon-git-pull-request-closed"}}
+{{else if eq $state "draft"}}{{$icon = "octicon-git-pull-request-draft"}}
+{{else if eq $colour "green"}}{{$icon = "octicon-check"}}
+{{else if eq $colour "yellow"}}{{$icon = "octicon-dot-fill"}}
+{{else if eq $colour "grey"}}{{$icon = "octicon-git-merge"}}
+{{end}}
+{{/*
+The next step GitHub offers beside the merge button, one at most: delete the branch of a merged or closed pull
+request, see how to resolve conflicts on the command line (Forgejo has no conflict editor), mark a draft ready, or
+update a branch that fell behind, unless a merge is already scheduled. Each is Forgejo's own control, moved here from
+the merge box.
+*/}}
+{{$next := ""}}
+{{if and (eq $state "merged") .IsPullBranchDeletable}}{{$next = "delete_branch"}}
+{{else if and (eq $state "closed") .IsPullBranchDeletable (not .IsPullRequestBroken)}}{{$next = "delete_branch"}}
+{{else if and (eq $state "conflict") $showMergeInstructions}}{{$next = "instructions"}}
+{{else if and (eq $state "draft") (or .HasIssuesOrPullsWritePermission .IsIssuePoster)}}{{$next = "ready"}}
+{{else if and (gt .Issue.PullRequest.CommitsBehind 0) .UpdateAllowed (not .HasPendingPullRequestMerge) (or (eq $state "mergeable") (eq $state "unmergeable") (eq $state "ancestor"))}}{{$next = "update"}}
+{{end}}
+{{$hasPendingPullRequestMergeTip := ""}}
+{{if .HasPendingPullRequestMerge}}
+	{{$hasPendingPullRequestMergeTip = ctx.Locale.Tr "repo.pulls.auto_merge_has_pending_schedule" .PendingPullRequestMerge.Doer.Name (DateUtils.TimeSince .PendingPullRequestMerge.CreatedUnix)}}
+{{end}}
+<section id="pull-overview" class="github-pull-overview" data-merge-state="{{$state}}" aria-labelledby="pull-overview-title">
+	<div class="github-pull-overview-header">
+		<span class="github-pull-overview-icon {{$colour}}">{{svg $icon 16}}</span>
+		<div class="github-pull-overview-summary">
+			<h2 id="pull-overview-title">
+				{{- if eq $state "merged"}}{{ctx.Locale.Tr "repo.pulls.merged_success"}}
+				{{- else if eq $state "closed"}}{{if eq $next "delete_branch"}}{{template "theme/phrase" dict "Key" "pulls.closed.title" "Fallback" (ctx.Locale.Tr "repo.pulls.closed")}}{{else}}{{ctx.Locale.Tr "repo.pulls.closed"}}{{end}}
+				{{- else if eq $state "conflict"}}{{template "theme/phrase" dict "Key" "pulls.overview.conflict_title" "Fallback" (ctx.Locale.Tr "repo.pulls.files_conflicted")}}
+				{{- else if eq $state "broken"}}{{ctx.Locale.Tr "repo.pulls.data_broken"}}
+				{{- else if eq $state "draft"}}{{template "theme/phrase" dict "Key" "pulls.merge.draft_title" "Fallback" (ctx.Locale.Tr "repo.pulls.cannot_merge_work_in_progress")}}
+				{{- else if eq $state "checking"}}{{ctx.Locale.Tr "repo.pulls.is_checking"}}
+				{{- else if eq $state "ancestor"}}{{ctx.Locale.Tr "repo.pulls.is_ancestor"}}
+				{{- else if eq $blocker "approvals"}}{{template "theme/phrase" dict "Key" "pulls.overview.review_required_title" "Fallback" (ctx.Locale.Tr "repo.pulls.blocked_by_approvals" .GrantedApprovals .ProtectedBranch.RequiredApprovals)}}
+				{{- else if eq $blocker "rejection"}}{{template "theme/phrase" dict "Key" "pulls.overview.changes_requested_title" "Fallback" (ctx.Locale.Tr "repo.pulls.blocked_by_rejection")}}
+				{{- else if eq $blocker "review_requests"}}{{ctx.Locale.Tr "repo.pulls.blocked_by_official_review_requests"}}
+				{{- else if eq $blocker "outdated_branch"}}{{ctx.Locale.Tr "repo.pulls.outdated_with_base_branch"}}
+				{{- else if eq $blocker "protected_files"}}{{ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n"}}
+				{{- else if eq $blocker "checks_failed"}}{{ctx.Locale.Tr "repo.pulls.required_status_check_failed"}}
+				{{- else if eq $blocker "checks_pending"}}{{ctx.Locale.Tr "repo.pulls.required_status_check_missing"}}
+				{{- else if eq $blocker "signing"}}{{ctx.Locale.Tr "repo.pulls.require_signed_wont_sign"}}
+				{{- else if eq $state "unmergeable"}}{{ctx.Locale.Tr "repo.pulls.cannot_auto_merge_desc"}}
+				{{- else}}{{template "theme/phrase" dict "Key" "pulls.merge.clean_title" "Fallback" (ctx.Locale.Tr "repo.pulls.can_auto_merge_desc")}}
+				{{- end -}}
+			</h2>
+			<p class="github-pull-overview-reason">
+				{{- if eq $state "merged"}}{{if .IsPullBranchDeletable}}{{template "theme/phrase" dict "Key" "pulls.merged.description" "Branch" (HTMLFormat "<code>%s</code>" .HeadTarget) "Fallback" (ctx.Locale.Tr "repo.pulls.merged_info_text" (HTMLFormat "<code>%s</code>" .HeadTarget))}}{{end}}
+				{{- else if eq $state "closed"}}{{if .IsPullRequestBroken}}{{ctx.Locale.Tr "repo.pulls.cant_reopen_deleted_branch"}}{{else if eq $next "delete_branch"}}{{template "theme/phrase" dict "Key" "pulls.closed.description" "Branch" (HTMLFormat "<code>%s</code>" .HeadTarget) "Fallback" (ctx.Locale.Tr "repo.pulls.reopen_to_merge")}}{{else}}{{ctx.Locale.Tr "repo.pulls.reopen_to_merge"}}{{end}}
+				{{- else if eq $state "conflict"}}{{template "theme/phrase" dict "Key" "pulls.overview.conflict_description" "Fallback" (ctx.Locale.Tr "repo.pulls.cannot_auto_merge_helper")}}
+				{{- else if eq $state "draft"}}{{template "theme/phrase" dict "Key" "pulls.merge.draft_description" "Fallback" (ctx.Locale.Tr "repo.pulls.no_merge_wip")}}
+				{{- else if or (eq $state "mergeable") (eq $state "unmergeable")}}
+					{{- /* With the merge form, Forgejo's own message about the scheduled merge takes this line's place. */}}
+					{{- if .HasPendingPullRequestMerge}}{{if not $showGeneralMergeForm}}{{$hasPendingPullRequestMergeTip}}{{end}}
+					{{- else if and $notAllOverridableChecksOk $canMergeNow $hasMergeForm}}{{ctx.Locale.Tr "repo.pulls.required_status_check_administrator"}}
+					{{- else if eq $blocker "approvals"}}{{template "theme/phrase" dict "Key" "pulls.overview.review_required_description" "Count" .ProtectedBranch.RequiredApprovals "Fallback" ""}}
+					{{- else if eq $blocker "signing"}}{{ctx.Locale.Tr (printf "repo.signing.wont_sign.%s" .WontSignReason)}}
+					{{- else if eq $state "unmergeable"}}{{if not $blocker}}{{ctx.Locale.Tr "repo.pulls.cannot_auto_merge_helper"}}{{end}}
+					{{- else if .Issue.PullRequest.IsEmpty}}{{ctx.Locale.Tr "repo.pulls.is_empty"}}
+					{{- else if eq $next "update"}}{{ctx.Locale.Tr "repo.pulls.outdated_with_base_branch"}}
+					{{- else if not $blocker}}{{template "theme/phrase" dict "Key" "pulls.merge.clean_description" "Fallback" ""}}
+					{{- end}}
+				{{- end -}}
+			</p>
 		</div>
-		{{end}}
-		{{$showGeneralMergeForm := false}}
-		<div class="ui attached segment merge-section {{if not $.LatestCommitStatus}}no-header{{end}} flex-items-block">
-			{{if eq $state "merged"}}
-				{{if .IsPullBranchDeletable}}
-					<div class="item item-section text tw-flex-1">
-						<div>
-							<h3 class="tw-mb-2">
-								{{ctx.Locale.Tr "repo.pulls.merged_success"}}
-							</h3>
-							<div class="merge-section-info">
-								{{template "theme/phrase" dict "Key" "pulls.merged.description" "Branch" (HTMLFormat "<code>%s</code>" .HeadTarget) "Fallback" (ctx.Locale.Tr "repo.pulls.merged_info_text" (HTMLFormat "<code>%s</code>" .HeadTarget))}}
-							</div>
-						</div>
-						<div>
-							<button class="delete-button ui button" data-url="{{.DeleteBranchLink}}" data-modal-id="delete-branch">{{ctx.Locale.Tr "repo.branch.delete_html"}}</button>
-						</div>
-					</div>
-				{{end}}
-				{{template "repo/pulls/trust" .}}
-			{{else if eq $state "closed"}}
-				<div class="item item-section text tw-flex-1">
-					<div>
-						{{/* GitHub names a closed pull request's branch while it can still be deleted. */}}
-						{{$branchLeft := and .IsPullBranchDeletable (not .IsPullRequestBroken)}}
-						<h3 class="tw-mb-2">{{if $branchLeft}}{{template "theme/phrase" dict "Key" "pulls.closed.title" "Fallback" (ctx.Locale.Tr "repo.pulls.closed")}}{{else}}{{ctx.Locale.Tr "repo.pulls.closed"}}{{end}}</h3>
-						<div class="merge-section-info">
-							{{if .IsPullRequestBroken}}
-								{{ctx.Locale.Tr "repo.pulls.cant_reopen_deleted_branch"}}
-							{{else if $branchLeft}}
-								{{template "theme/phrase" dict "Key" "pulls.closed.description" "Branch" (HTMLFormat "<code>%s</code>" .HeadTarget) "Fallback" (ctx.Locale.Tr "repo.pulls.reopen_to_merge")}}
-							{{else}}
-								{{ctx.Locale.Tr "repo.pulls.reopen_to_merge"}}
-							{{end}}
-						</div>
-					</div>
-					{{if and .IsPullBranchDeletable (not .IsPullRequestBroken)}}
-						<div>
-							<button class="delete-button ui button" data-url="{{.DeleteBranchLink}}" data-modal-id="delete-branch">{{ctx.Locale.Tr "repo.branch.delete_html"}}</button>
-						</div>
-					{{end}}
+		<div class="github-pull-overview-actions">
+			{{if eq $next "delete_branch"}}
+				<button class="delete-button ui button" data-url="{{.DeleteBranchLink}}" data-modal-id="delete-branch">{{ctx.Locale.Tr "repo.branch.delete_html"}}</button>
+			{{else if eq $next "instructions"}}
+				<a class="ui button" href="#pull-merge-instructions" data-pull-overview-reveal>{{ctx.Locale.Tr "repo.pulls.cmd_instruction_hint"}}</a>
+			{{else if eq $next "ready"}}
+				<div class="toggle-wip" data-title="{{.Issue.Title}}" data-wip-prefixes="{{JsonUtils.EncodeToString .PullRequestWorkInProgressPrefixes}}" data-update-url="{{.Issue.Link}}/title">
+					<button class="ui button">{{template "theme/phrase" dict "Key" "pulls.overview.ready_for_review" "Fallback" (ctx.Locale.Tr "repo.pulls.remove_prefix" .WorkInProgressPrefix)}}</button>
 				</div>
-				{{template "repo/pulls/trust" .}}
-			{{else if eq $state "conflict"}}
+			{{else if eq $next "update"}}
+				{{template "repo/issue/view_content/update_branch_buttons" $}}
+			{{end}}
+			{{if $showGeneralMergeForm}}
+				<script type="module">
+					const defaultMergeTitle = {{.DefaultMergeMessage}};
+					const defaultSquashMergeTitle = {{.DefaultSquashMergeMessage}};
+					const defaultMergeMessage = {{.DefaultMergeBody}};
+					const defaultSquashMergeMessage = {{.DefaultSquashMergeBody}};
+					const mergeForm = {
+						'baseLink': {{.Link}},
+						'textCancel': {{ctx.Locale.Tr "cancel"}},
+						'textDeleteBranch': {{ctx.Locale.TrString "repo.branch.delete" .HeadTarget}},
+						'textAutoMergeButtonWhenSucceed': {{ctx.Locale.Tr "repo.pulls.auto_merge_button_when_succeed"}},
+						'textAutoMergeWhenSucceed': {{ctx.Locale.Tr "repo.pulls.auto_merge_when_succeed"}},
+						'textAutoMergeCancelSchedule': {{ctx.Locale.Tr "repo.pulls.auto_merge_cancel_schedule"}},
+						'textClearMergeMessage': {{ctx.Locale.Tr "repo.pulls.clear_merge_message"}},
+						'textClearMergeMessageHint': {{ctx.Locale.Tr "repo.pulls.clear_merge_message_hint"}},
+						'textMergeCommitId': {{ctx.Locale.Tr "repo.pulls.merge_commit_id"}},
+
+						'canMergeNow': {{$canMergeNow}},
+						'allOverridableChecksOk': {{not $notAllOverridableChecksOk}},
+						'emptyCommit': {{.Issue.PullRequest.IsEmpty}},
+						'pullHeadCommitID': {{.PullHeadCommitID}},
+						'isPullBranchDeletable': {{.IsPullBranchDeletable}},
+						'defaultMergeStyle': {{.MergeStyle}},
+						'defaultDeleteBranchAfterMerge': {{$prConfig.DefaultDeleteBranchAfterMerge}},
+						'mergeMessageFieldPlaceHolder': {{ctx.Locale.Tr "repo.editor.commit_message_desc"}},
+						'defaultMergeMessage': defaultMergeMessage,
+
+						'hasPendingPullRequestMerge': {{.HasPendingPullRequestMerge}},
+						'hasPendingPullRequestMergeTip': {{$hasPendingPullRequestMergeTip}},
+					};
+
+					const generalHideAutoMerge = mergeForm.canMergeNow && mergeForm.allOverridableChecksOk; // if this pr can be merged now, then hide the auto merge
+					mergeForm['mergeStyles'] = [
+						{
+							'name': 'merge',
+							'allowed': {{and $prConfig.AllowMerge (or (not .RequireSigned) .WillSign)}},
+							'textDoMerge': {{ctx.Locale.Tr "repo.pulls.merge_pull_request"}},
+							'mergeTitleFieldText': defaultMergeTitle,
+							'mergeMessageFieldText': defaultMergeMessage,
+							'hideAutoMerge': generalHideAutoMerge,
+						},
+						{
+							'name': 'rebase',
+							'allowed': {{and $prConfig.AllowRebase (or (not .RequireSigned) .WillSign)}},
+							'textDoMerge': {{ctx.Locale.Tr "repo.pulls.rebase_merge_pull_request"}},
+							'hideMergeMessageTexts': true,
+							'hideAutoMerge': generalHideAutoMerge,
+						},
+						{
+							'name': 'rebase-merge',
+							'allowed': {{and $prConfig.AllowRebaseMerge (or (not .RequireSigned) .WillSign)}},
+							'textDoMerge': {{ctx.Locale.Tr "repo.pulls.rebase_merge_commit_pull_request"}},
+							'mergeTitleFieldText': defaultMergeTitle,
+							'mergeMessageFieldText': defaultMergeMessage,
+							'hideAutoMerge': generalHideAutoMerge,
+						},
+						{
+							'name': 'squash',
+							'allowed': {{and $prConfig.AllowSquash (or (not .RequireSigned) .WillSign)}},
+							'textDoMerge': {{ctx.Locale.Tr "repo.pulls.squash_merge_pull_request"}},
+							'mergeTitleFieldText': defaultSquashMergeTitle,
+							'mergeMessageFieldText': {{.GetCommitMessages}} + defaultSquashMergeMessage,
+							'hideAutoMerge': generalHideAutoMerge,
+						},
+						{
+							'name': 'fast-forward-only',
+							'allowed': {{$fastForwardStyleAllowed}},
+							'textDoMerge': {{ctx.Locale.Tr "repo.pulls.fast_forward_only_merge_pull_request"}},
+							'hideMergeMessageTexts': true,
+							'hideAutoMerge': generalHideAutoMerge,
+						},
+						{
+							'name': 'manually-merged',
+							'allowed': {{$manualMergeStyleAllowed}},
+							'textDoMerge': {{ctx.Locale.Tr "repo.pulls.merge_manually"}},
+							'hideMergeMessageTexts': true,
+							'hideAutoMerge': true,
+						}
+					];
+					window.config.pageData.pullRequestMergeForm = mergeForm;
+				</script>
+				<div id="pull-request-merge-form" class="github-pull-overview-merge"></div>
+			{{else if $showDisabledMerge}}
+				<div class="ui buttons merge-button">
+					<button class="ui button" disabled>{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}</button>
+					<button class="ui icon button" disabled aria-label="{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}">{{svg "octicon-triangle-down" 14}}</button>
+				</div>
+			{{end}}
+		</div>
+	</div>
+	{{if or (eq $state "merged") (eq $state "closed") (eq $state "conflict") (eq $state "draft") (eq $state "mergeable")}}
+		{{template "repo/pulls/trust" .}}
+	{{end}}
+	{{if and (ne $state "merged") (ne $state "closed")}}
+	<details class="github-pull-overview-details">
+		<summary>{{ctx.Locale.Tr "repo.pulls.status_checks_details"}}{{svg "octicon-chevron-down" 16}}</summary>
+		{{if .LatestCommitStatus}}
+			{{template "repo/issue/view_content/pull_merge_checks" (dict
+				"CommitStatus" .LatestCommitStatus
+				"CommitStatuses" .LatestCommitStatuses
+				"MissingRequiredChecks" .MissingRequiredChecks
+				"is_context_required" .is_context_required
+				"Conflicted" (eq $state "conflict")
+			)}}
+		{{end}}
+		<div class="merge-section">
+			{{if eq $state "conflict"}}
 				<div class="item pull-merge-row">
 					{{svg "octicon-alert-fill"}}
 					<div>
@@ -118,7 +258,6 @@ protected_files, checks_failed, checks_pending or signing.
 						</ul>
 					</div>
 				</div>
-				{{template "repo/pulls/trust" .}}
 			{{else if eq $state "broken"}}
 				<div class="item">
 					{{svg "octicon-x"}}
@@ -128,17 +267,13 @@ protected_files, checks_failed, checks_pending or signing.
 				{{if .Issue.PullRequest.CanAutoMerge}}
 					{{template "repo/issue/view_content/pull_merge_clean" .}}
 				{{end}}
-				<div class="item pull-merge-row toggle-wip" data-title="{{.Issue.Title}}" data-wip-prefixes="{{JsonUtils.EncodeToString .PullRequestWorkInProgressPrefixes}}" data-update-url="{{.Issue.Link}}/title">
+				<div class="item pull-merge-row">
 					{{svg "octicon-git-pull-request-draft"}}
 					<div>
 						<h3>{{template "theme/phrase" dict "Key" "pulls.merge.draft_title" "Fallback" (ctx.Locale.Tr "repo.pulls.cannot_merge_work_in_progress")}}</h3>
 						<p>{{template "theme/phrase" dict "Key" "pulls.merge.draft_description" "Fallback" (ctx.Locale.Tr "repo.pulls.no_merge_wip")}}</p>
 					</div>
-					{{if or .HasIssuesOrPullsWritePermission .IsIssuePoster}}
-						<button class="ui compact button">{{ctx.Locale.Tr "repo.pulls.remove_prefix" .WorkInProgressPrefix}}</button>
-					{{end}}
 				</div>
-				{{template "repo/pulls/trust" .}}
 				{{template "repo/issue/view_content/update_branch_by_merge" $}}
 			{{else if eq $state "checking"}}
 				<div class="item">
@@ -159,12 +294,12 @@ protected_files, checks_failed, checks_pending or signing.
 				{{else if eq $blocker "rejection"}}
 					<div class="item">
 						{{svg "octicon-x"}}
-					{{ctx.Locale.Tr "repo.pulls.blocked_by_rejection"}}
+						{{ctx.Locale.Tr "repo.pulls.blocked_by_rejection"}}
 					</div>
 				{{else if eq $blocker "review_requests"}}
 					<div class="item">
 						{{svg "octicon-x"}}
-					{{ctx.Locale.Tr "repo.pulls.blocked_by_official_review_requests"}}
+						{{ctx.Locale.Tr "repo.pulls.blocked_by_official_review_requests"}}
 					</div>
 				{{else if eq $blocker "outdated_branch"}}
 					<div class="item">
@@ -201,11 +336,6 @@ protected_files, checks_failed, checks_pending or signing.
 						{{ctx.Locale.Tr (printf "repo.signing.wont_sign.%s" .WontSignReason)}}
 					</div>
 				{{end}}
-
-				{{/* admin can merge without checks, writer can merge when checks succeed */}}
-				{{$canMergeNow := and (or (and $.IsRepoAdmin (not .ProtectedBranch.ApplyToAdmins)) (not $notAllOverridableChecksOk)) (or (not .AllowMerge) (not $signingBlocksAllMergeStyles))}}
-				{{/* admin and writer both can make an auto merge schedule */}}
-
 				{{if $canMergeNow}}
 					{{if $notAllOverridableChecksOk}}
 						<div class="item">
@@ -234,133 +364,35 @@ protected_files, checks_failed, checks_pending or signing.
 						{{end}}
 					{{end}}
 				{{end}}
-				{{template "repo/pulls/trust" .}}
-				{{template "repo/issue/view_content/update_branch_by_merge" $}}
+				{{if ne $next "update"}}{{template "repo/issue/view_content/update_branch_by_merge" $}}{{end}}
 				{{if .Issue.PullRequest.IsEmpty}}
-					<div class="divider"></div>
-
 					<div class="item">
 						{{svg "octicon-alert"}}
 						{{ctx.Locale.Tr "repo.pulls.is_empty"}}
 					</div>
 				{{end}}
-
-				{{if .AllowMerge}} {{/* user is allowed to merge */}}
-					{{if or $prConfig.AllowMerge $prConfig.AllowRebase $prConfig.AllowRebaseMerge $prConfig.AllowSquash $prConfig.AllowFastForwardOnly $prConfig.AllowManualMerge}}
-						{{$hasPendingPullRequestMergeTip := ""}}
-						{{if .HasPendingPullRequestMerge}}
-							{{$createdPRMergeStr := DateUtils.TimeSince .PendingPullRequestMerge.CreatedUnix}}
-							{{$hasPendingPullRequestMergeTip = ctx.Locale.Tr "repo.pulls.auto_merge_has_pending_schedule" .PendingPullRequestMerge.Doer.Name $createdPRMergeStr}}
-						{{end}}
-						<div class="divider"></div>
-						<script type="module">
-							const defaultMergeTitle = {{.DefaultMergeMessage}};
-							const defaultSquashMergeTitle = {{.DefaultSquashMergeMessage}};
-							const defaultMergeMessage = {{.DefaultMergeBody}};
-							const defaultSquashMergeMessage = {{.DefaultSquashMergeBody}};
-							const mergeForm = {
-								'baseLink': {{.Link}},
-								'textCancel': {{ctx.Locale.Tr "cancel"}},
-								'textDeleteBranch': {{ctx.Locale.TrString "repo.branch.delete" .HeadTarget}},
-								'textAutoMergeButtonWhenSucceed': {{ctx.Locale.Tr "repo.pulls.auto_merge_button_when_succeed"}},
-								'textAutoMergeWhenSucceed': {{ctx.Locale.Tr "repo.pulls.auto_merge_when_succeed"}},
-								'textAutoMergeCancelSchedule': {{ctx.Locale.Tr "repo.pulls.auto_merge_cancel_schedule"}},
-								'textClearMergeMessage': {{ctx.Locale.Tr "repo.pulls.clear_merge_message"}},
-								'textClearMergeMessageHint': {{ctx.Locale.Tr "repo.pulls.clear_merge_message_hint"}},
-								'textMergeCommitId': {{ctx.Locale.Tr "repo.pulls.merge_commit_id"}},
-
-								'canMergeNow': {{$canMergeNow}},
-								'allOverridableChecksOk': {{not $notAllOverridableChecksOk}},
-								'emptyCommit': {{.Issue.PullRequest.IsEmpty}},
-								'pullHeadCommitID': {{.PullHeadCommitID}},
-								'isPullBranchDeletable': {{.IsPullBranchDeletable}},
-								'defaultMergeStyle': {{.MergeStyle}},
-								'defaultDeleteBranchAfterMerge': {{$prConfig.DefaultDeleteBranchAfterMerge}},
-								'mergeMessageFieldPlaceHolder': {{ctx.Locale.Tr "repo.editor.commit_message_desc"}},
-								'defaultMergeMessage': defaultMergeMessage,
-
-								'hasPendingPullRequestMerge': {{.HasPendingPullRequestMerge}},
-								'hasPendingPullRequestMergeTip': {{$hasPendingPullRequestMergeTip}},
-							};
-
-							const generalHideAutoMerge = mergeForm.canMergeNow && mergeForm.allOverridableChecksOk; // if this pr can be merged now, then hide the auto merge
-							mergeForm['mergeStyles'] = [
-								{
-									'name': 'merge',
-									'allowed': {{and $prConfig.AllowMerge (or (not .RequireSigned) .WillSign)}},
-									'textDoMerge': {{ctx.Locale.Tr "repo.pulls.merge_pull_request"}},
-									'mergeTitleFieldText': defaultMergeTitle,
-									'mergeMessageFieldText': defaultMergeMessage,
-									'hideAutoMerge': generalHideAutoMerge,
-								},
-								{
-									'name': 'rebase',
-									'allowed': {{and $prConfig.AllowRebase (or (not .RequireSigned) .WillSign)}},
-									'textDoMerge': {{ctx.Locale.Tr "repo.pulls.rebase_merge_pull_request"}},
-									'hideMergeMessageTexts': true,
-									'hideAutoMerge': generalHideAutoMerge,
-								},
-								{
-									'name': 'rebase-merge',
-									'allowed': {{and $prConfig.AllowRebaseMerge (or (not .RequireSigned) .WillSign)}},
-									'textDoMerge': {{ctx.Locale.Tr "repo.pulls.rebase_merge_commit_pull_request"}},
-									'mergeTitleFieldText': defaultMergeTitle,
-									'mergeMessageFieldText': defaultMergeMessage,
-									'hideAutoMerge': generalHideAutoMerge,
-								},
-								{
-									'name': 'squash',
-									'allowed': {{and $prConfig.AllowSquash (or (not .RequireSigned) .WillSign)}},
-									'textDoMerge': {{ctx.Locale.Tr "repo.pulls.squash_merge_pull_request"}},
-									'mergeTitleFieldText': defaultSquashMergeTitle,
-									'mergeMessageFieldText': {{.GetCommitMessages}} + defaultSquashMergeMessage,
-									'hideAutoMerge': generalHideAutoMerge,
-								},
-								{
-									'name': 'fast-forward-only',
-									'allowed': {{$fastForwardStyleAllowed}},
-									'textDoMerge': {{ctx.Locale.Tr "repo.pulls.fast_forward_only_merge_pull_request"}},
-									'hideMergeMessageTexts': true,
-									'hideAutoMerge': generalHideAutoMerge,
-								},
-								{
-									'name': 'manually-merged',
-									'allowed': {{$manualMergeStyleAllowed}},
-									'textDoMerge': {{ctx.Locale.Tr "repo.pulls.merge_manually"}},
-									'hideMergeMessageTexts': true,
-									'hideAutoMerge': true,
-								}
-							];
-							window.config.pageData.pullRequestMergeForm = mergeForm;
-						</script>
-
-						{{$showGeneralMergeForm = true}}
-					{{else}}
-						{{/* no merge style was set in repo setting: not or ($prConfig.AllowMerge ...) */}}
-						<div class="divider"></div>
-						<div class="item text red">
-							{{svg "octicon-x"}}
-							{{ctx.Locale.Tr "repo.pulls.no_merge_desc"}}
-						</div>
-						<div class="item">
-							{{svg "octicon-info"}}
-							{{ctx.Locale.Tr "repo.pulls.no_merge_helper"}}
-						</div>
-					{{end}} {{/* end if the repo was set to use any merge style */}}
-				{{else}}
-					{{/* user is not allowed to merge */}}
-					<div class="divider"></div>
+				{{if not .AllowMerge}}
 					<div class="item">
 						{{svg "octicon-info"}}
 						{{ctx.Locale.Tr "repo.pulls.no_merge_access"}}
 					</div>
-				{{end}} {{/* end if user is allowed to merge or not */}}
+				{{else if not $hasMergeForm}}
+					{{/* no merge style was set in repo setting: not or ($prConfig.AllowMerge ...) */}}
+					<div class="item text red">
+						{{svg "octicon-x"}}
+						{{ctx.Locale.Tr "repo.pulls.no_merge_desc"}}
+					</div>
+					<div class="item">
+						{{svg "octicon-info"}}
+						{{ctx.Locale.Tr "repo.pulls.no_merge_helper"}}
+					</div>
+				{{end}}
 			{{else}}
 				{{/* Merge conflict without specific file. Suggest manual merge, only if all reviews and status checks OK. */}}
 				{{if eq $blocker "approvals"}}
 					<div class="item text red">
 						{{svg "octicon-x"}}
-					{{ctx.Locale.Tr "repo.pulls.blocked_by_approvals" .GrantedApprovals .ProtectedBranch.RequiredApprovals}}
+						{{ctx.Locale.Tr "repo.pulls.blocked_by_approvals" .GrantedApprovals .ProtectedBranch.RequiredApprovals}}
 					</div>
 				{{else if eq $blocker "rejection"}}
 					<div class="item text red">
@@ -419,7 +451,6 @@ protected_files, checks_failed, checks_pending or signing.
 			* Then the Manually Merged form will be shown in the merge form
 			*/}}
 			{{if and $.StillCanManualMerge (not $showGeneralMergeForm)}}
-				<div class="divider"></div>
 				<div class="ui form">
 					<form action="{{.Link}}/merge" method="post" class="form-fetch-action">
 						<div class="field">
@@ -432,29 +463,10 @@ protected_files, checks_failed, checks_pending or signing.
 				</div>
 			{{end}}
 
-			{{$showMergeInstructions := and .Issue.PullRequest.HeadRepo (ne $state "merged") (ne $state "closed")}}
-			{{if $showGeneralMergeForm}}
-				{{/* The merge button and the command line instructions close the box together. */}}
-				{{if $showMergeInstructions}}<div class="divider"></div>{{end}}
-				<div class="pull-merge-actions">
-					<div id="pull-request-merge-form"></div>
-					{{if $showMergeInstructions}}
-						{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" (eq $state "conflict") "NoDivider" true}}
-					{{end}}
-				</div>
-			{{else if and $showMergeInstructions .AllowMerge (or (eq $state "draft") (eq $state "conflict"))}}
-				{{/* GitHub keeps the merge button in place, disabled, until the draft or the conflict is resolved. */}}
-				<div class="pull-merge-actions">
-					<div class="ui buttons merge-button">
-						<button class="ui button" disabled>{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}</button>
-						<button class="ui icon button" disabled aria-label="{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}">{{svg "octicon-triangle-down" 14}}</button>
-					</div>
-					{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" (eq $state "conflict") "NoDivider" true}}
-				</div>
-			{{else if $showMergeInstructions}}
-				{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" (eq $state "conflict")}}
+			{{if $showMergeInstructions}}
+				{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" (eq $state "conflict") "NoDivider" true}}
 			{{end}}
 		</div>
-	</div>
-</div>
-{{end}}
+	</details>
+	{{end}}
+</section>

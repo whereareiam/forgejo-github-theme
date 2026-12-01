@@ -38,6 +38,15 @@
   "pulls.merged.description": "Tutto pronto: il ramo {branch} può essere eliminato in sicurezza.",
   "pulls.closed.title": "Chiusa con commit non fusi",
   "pulls.closed.description": "Questa richiesta di modifica è chiusa, ma il ramo {branch} ha commit non fusi.",
+  "pulls.overview.conflict_title": "Conflitti di unione",
+  "pulls.overview.conflict_description": "Risolvi i conflitti di unione prima di poter unire.",
+  "pulls.overview.review_required_title": "Revisione richiesta",
+  "pulls.overview.review_required_description": {
+    "one": "È richiesta almeno {count} revisione di approvazione da revisori con accesso in scrittura.",
+    "other": "Sono richieste almeno {count} revisioni di approvazione da revisori con accesso in scrittura."
+  },
+  "pulls.overview.changes_requested_title": "Modifiche richieste",
+  "pulls.overview.ready_for_review": "Pronto per la revisione",
   "projects.card.move_top": "Sposta in cima",
   "projects.card.move_bottom": "Sposta in fondo",
   "projects.card.move_to_column": "Sposta nella colonna",

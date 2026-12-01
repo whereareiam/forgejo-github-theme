@@ -38,6 +38,15 @@
   "pulls.merged.description": "Todo listo: la rama {branch} se puede eliminar sin problema.",
   "pulls.closed.title": "Cerrado con commits sin fusionar",
   "pulls.closed.description": "Este pull request está cerrado, pero la rama {branch} tiene commits sin fusionar.",
+  "pulls.overview.conflict_title": "Conflictos de fusión",
+  "pulls.overview.conflict_description": "Resuelve los conflictos de fusión antes de poder fusionar.",
+  "pulls.overview.review_required_title": "Revisión requerida",
+  "pulls.overview.review_required_description": {
+    "one": "Se requiere al menos {count} revisión de aprobación de revisores con acceso de escritura.",
+    "other": "Se requieren al menos {count} revisiones de aprobación de revisores con acceso de escritura."
+  },
+  "pulls.overview.changes_requested_title": "Cambios solicitados",
+  "pulls.overview.ready_for_review": "Listo para revisión",
   "projects.card.move_top": "Mover arriba",
   "projects.card.move_bottom": "Mover abajo",
   "projects.card.move_to_column": "Mover a la columna",

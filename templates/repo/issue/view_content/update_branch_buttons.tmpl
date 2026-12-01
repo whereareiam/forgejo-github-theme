@@ -1,0 +1,38 @@
+{{/*
+Forgejo's update branch control, from repo/issue/view_content/update_branch_by_merge: the button with the merge or
+rebase menu, or the plain merge form. The overview shows it as the next step; Forgejo's script binds the first
+.update-button on the page, so a page shows it once. Takes the page context.
+*/}}
+{{if and $.UpdateAllowed $.UpdateByRebaseAllowed}}
+	<div class="tw-inline-block">
+		<div class="ui buttons update-button">
+			<button class="ui button" data-do="{{$.Link}}/update?style={{$.UpdateStyle}}" data-redirect="{{$.Link}}">
+				<span class="button-text">
+					{{if eq $.UpdateStyle "rebase"}}
+						{{ctx.Locale.Tr "repo.pulls.update_branch_rebase"}}
+					{{else}}
+						{{ctx.Locale.Tr "repo.pulls.update_branch"}}
+					{{end}}
+				</span>
+			</button>
+			<div class="ui dropdown icon button">
+				{{svg "octicon-triangle-down"}}
+				<div class="menu">
+					<a class="item {{if ne $.UpdateStyle "rebase"}}active selected{{end}}" data-do="{{$.Link}}/update?style=merge">
+						{{ctx.Locale.Tr "repo.pulls.update_branch"}}
+					</a>
+					<a class="item {{if eq $.UpdateStyle "rebase"}}active selected{{end}}" data-do="{{$.Link}}/update?style=rebase">
+						{{ctx.Locale.Tr "repo.pulls.update_branch_rebase"}}
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+{{end}}
+{{if and $.UpdateAllowed (not $.UpdateByRebaseAllowed)}}
+	<form action="{{$.Link}}/update?style=merge" method="post" class="ui update-branch-form">
+		<button class="ui compact button">
+			<span class="ui text">{{ctx.Locale.Tr "repo.pulls.update_branch"}}</span>
+		</button>
+	</form>
+{{end}}

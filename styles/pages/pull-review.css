@@ -204,7 +204,7 @@
     & > .timeline-item.commits-list::after {
       height: 27px;
     }
-    /* Comment and merge boxes cover the rail; they only draw stubs in the gaps above and below. */
+    /* Comment boxes cover the rail; they only draw stubs in the gaps above and below. */
     & > .timeline-item.comment:not(.form) {
       --rail-up: var(--rail-line) 14px 0 / 2px 12px no-repeat;
       --rail-down: var(--rail-line) 14px 100% / 0 0 no-repeat;
@@ -268,553 +268,446 @@
   &.own-conversation .comment.first .comment-container::after {
     border-right-color: color-mix(in srgb, var(--color-body), var(--github-bgColor-accent-emphasis) 10%);
   }
-  & .merge.box {
-    /* One section row's measurements, also used by rows styled outside this file. */
+  /*
+   * The pull request overview (repo/issue/view_content/pull.tmpl): GitHub's box at the top of the conversation. A
+   * header row with the state, the next step and the merge button; the Checks, Comments and Approvals segments; and
+   * Forgejo's merge box rows folded away under them.
+   */
+  & .github-pull-overview {
+    /* One row's measurements, shared by the header and the folded rows. */
     --merge-section-height: 64px;
     --merge-section-padding: 16px;
     --merge-section-icon: 32px;
     --merge-section-divider: color-mix(in srgb, var(--color-light-border) 70%, transparent);
-    z-index: 2;
-    margin-left: 0;
-    & > .content {
-      margin-left: 0;
-      border: 1px solid var(--color-light-border);
-      border-radius: var(--border-radius);
+    container: pull-overview / inline-size;
+    position: relative;
+    z-index: 3;
+    margin: 0 0 16px 56px;
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--border-radius);
+    background: var(--color-box-body);
+  }
+  /*
+   * The header: the round state icon, the title over its reason, then the next step and the merge button. Its
+   * wrappers are display: contents, so Forgejo's merge form places its own parts: the notice of a scheduled merge
+   * takes the reason's line, the merge button and "Cancel auto merge" the merge column, and the opened form a row
+   * of its own below.
+   */
+  & .github-pull-overview-header {
+    display: grid;
+    grid-template-columns: var(--merge-section-icon) minmax(240px, 1fr) auto auto;
+    grid-template-areas:
+      "icon title next merge"
+      "icon reason next merge"
+      "form form form form";
+    align-items: center;
+    padding: var(--merge-section-padding);
+  }
+  &
+    :is(
+      .github-pull-overview-summary,
+      .github-pull-overview-actions,
+      .github-pull-overview-merge,
+      .github-pull-overview-merge > div
+    ) {
+    display: contents;
+  }
+  & .github-pull-overview-icon {
+    --state-colour: var(--github-bgColor-danger-emphasis);
+    grid-area: icon;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: var(--merge-section-icon);
+    height: var(--merge-section-icon);
+    border-radius: 50%;
+    background: var(--state-colour);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--state-colour) 25%, transparent);
+    color: var(--github-fgColor-onEmphasis);
+    &.green {
+      --state-colour: var(--github-bgColor-success-emphasis);
     }
-    /* The status badge beside the box: neutral unless the pull request can be merged and every check passed. */
-    & > .timeline-avatar {
-      display: grid !important;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      border-radius: var(--border-radius);
-      background: var(--github-bgColor-neutral-emphasis);
-      color: var(--github-fgColor-onEmphasis) !important;
-      & svg {
-        width: 24px;
-        height: 24px;
-      }
+    &.yellow {
+      --state-colour: var(--github-bgColor-attention-emphasis);
     }
-    & > .timeline-avatar.green {
-      background: var(--github-bgColor-success-emphasis);
+    &.purple {
+      --state-colour: var(--github-bgColor-done-emphasis);
     }
-    &:has(> .timeline-avatar.green) > .content {
-      border-color: var(--github-bgColor-success-emphasis);
+    &.grey {
+      --state-colour: var(--github-bgColor-neutral-emphasis);
     }
-    /* Until then GitHub's merge button is a default button, not the green one. */
-    &:not(:has(> .timeline-avatar.green)) .pull-merge-actions:not(.merge-scheduled) .ui.primary.buttons .ui.button {
-      background-color: var(--color-button);
-      color: var(--color-text-light);
-      border: 1px solid var(--color-light-border);
-      box-shadow: none;
-      &:hover {
-        background-color: var(--color-hover);
-        color: var(--color-text);
-        border-color: var(--color-light-border);
-      }
-      &:active {
-        background-color: var(--github-button-default-bgColor-active);
-        color: var(--color-text);
-        border-color: var(--color-light-border);
-      }
-      & svg {
-        color: inherit;
-      }
-      /* The style's full border would double the seam with the arrow; its border is the line. */
-      &:not(:last-child) {
-        border-inline-end-width: 0;
-      }
-    }
-    /* GitHub keeps the badge and border neutral for blocked, conflicting, draft and closed pull requests. */
-    & > .timeline-avatar:is(.red, .grey, .yellow) {
-      background: var(--github-bgColor-neutral-emphasis) !important;
-    }
-    &:has(> .timeline-avatar.purple) > .content {
-      border-color: var(--github-bgColor-done-emphasis);
-    }
-    /* While the merge form is open GitHub shows the form alone, in a neutral box. */
-    & > .content:has(.pull-merge-actions form .field) {
-      border-color: var(--color-light-border);
-      & > :not(.merge-section),
-      & > .merge-section > :not(.pull-merge-actions) {
-        display: none !important;
-      }
-      & .pull-merge-actions {
-        border-top: 0 !important;
-        border-radius: var(--border-radius);
-      }
-    }
-    /* Every state uses one layout: each row is a bordered section, as in GitHub's merge box. */
-    & .merge-section {
-      padding: 0;
+  }
+  & .github-pull-overview-header > .github-pull-overview-summary > h2 {
+    grid-area: title;
+    margin: 0 0 0 16px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+  /* The reason under the title: the theme's sentence, or Forgejo's notice of a scheduled merge in its place. */
+  & .github-pull-overview-reason,
+  & .github-pull-overview-merge .ui.info.message {
+    grid-area: reason;
+    align-self: start;
+    margin: 0 0 0 16px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--color-text-light-1);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    & code {
+      padding: 2px 6px;
       border: 0;
-      & > .divider {
-        display: none;
-      }
-      & > :is(.item, details, .pull-merge-actions):not(:first-child) {
-        border-top: 1px solid var(--merge-section-divider);
-      }
-      & > .item {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-height: var(--merge-section-height);
-        margin: 0;
-        padding: var(--merge-section-padding);
-        border-right: 0;
-        border-bottom: 0;
-        border-left: 0;
-      }
-      /* A row's title: Forgejo writes it either beside the icon or inside .flex-text-inline. */
-      & > .item:has(> svg:first-child),
-      & > .item > .flex-text-inline {
-        gap: 8px;
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 24px;
-      }
-      & > .item > svg:first-child,
-      & > .item > .flex-text-inline > svg {
-        flex: 0 0 var(--merge-section-icon);
-        width: var(--merge-section-icon);
-        height: var(--merge-section-icon);
-        padding: 8px;
-        border-radius: 50%;
-        color: var(--github-fgColor-onEmphasis);
-
-        background: var(--github-bgColor-neutral-emphasis);
-      }
-      & > .item > svg.octicon-x:first-child {
-        background: var(--github-bgColor-danger-emphasis);
-      }
-      /* A row's control sits at its right edge, or below the title when the row is too narrow.
-           Rows of an icon and loose text keep one line, so their text wraps beside the icon. */
-      & > .item:has(> :is(div, .ui.button, .ui.buttons):last-child:not(:first-child)) {
-        flex-wrap: wrap;
-      }
-      & > .item > .flex-text-inline,
-      & > .item.item-section > div:first-child {
-        flex: 1 1 200px;
-        min-width: 0;
-      }
-      & > .item:not(.pull-merge-row) > :is(div, .ui.button, .ui.buttons):last-child:not(:first-child) {
-        flex: none;
-        margin-left: auto;
-      }
-      & > .item .ui.button {
-        min-height: 32px;
-        padding-top: 5px;
-        padding-bottom: 5px;
-        font-size: 14px;
-        line-height: 20px;
-
-        height: 32px;
-        margin: 0;
-        padding-right: 12px;
-        padding-left: 12px;
-        font-weight: 500;
-      }
-      & > .item .ui.dropdown.icon.button {
-        width: 32px;
-        padding: 0;
-        justify-content: center;
-      }
-      & > details {
-        padding: 16px;
-        background: var(--color-box-header);
-        border-radius: 0 0 var(--border-radius) var(--border-radius);
-      }
-      & > details > summary {
-        padding: 0 !important;
-        list-style: none;
-        color: var(--github-fgColor-accent);
-        font-size: 12px;
-        line-height: 18px;
-        text-decoration: underline;
-        cursor: pointer;
-        &::before,
-        &::-webkit-details-marker {
-          display: none;
-        }
-      }
-      /* GitHub's row: a title with a muted sentence beneath it, and a control at the right edge. */
-      /* :has() matches the title rule above, which would otherwise win on specificity. */
-      & > .item.pull-merge-row:has(> svg:first-child) {
-        align-items: flex-start;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 21px;
-        & > div {
-          flex: 1 1 200px;
-          min-width: 0;
-        }
-        /* GitHub centres a row's button on a one-line title and tops it with a two-line one. */
-        & > .ui.button {
-          flex: none;
-          align-self: center;
-        }
-        &:has(> div > p) > .ui.button {
-          align-self: flex-start;
-        }
-        & h3 {
-          margin: 0;
-          font-size: 16px;
-          line-height: 24px;
-          font-weight: 600;
-        }
-        & p {
-          margin: 0;
-          color: var(--color-text-light-1);
-          font-size: 14px;
-          font-weight: 400;
-          line-height: 21px;
-        }
-      }
-      /* Merged and closed: the same title and muted sentence, with "Delete branch" beside them, level with the title. */
-      & > .item.item-section:has(.merge-section-info) {
-        align-items: flex-start;
-      }
-      & > .item.item-section > div > h3 {
-        margin: 0 !important;
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 24px;
-      }
-      & > .item p:empty {
-        display: none;
-      }
-      & > .item.item-section .merge-section-info {
-        color: var(--color-text-light-1);
-        font-size: 14px;
-        line-height: 21px;
-        /* The branch name: GitHub's blue branch chip. */
-        & code {
-          padding: 2px 6px;
-          border: 0;
-          border-radius: 6px;
-          background: var(--github-bgColor-accent-muted);
-          color: var(--github-fgColor-accent);
-          font-size: 12px;
-          line-height: 18px;
-        }
-      }
-      & > .item.pull-merge-status > svg {
-        background: var(--github-bgColor-success-emphasis);
-      }
-      & .pull-merge-files {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        margin: 8px 0 0;
-        padding: 0;
-        list-style: none;
-        & li {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          color: var(--color-text-light-1);
-        }
-        & code {
-          color: var(--color-text);
-          font-size: 12px;
-        }
-      }
+      border-radius: 6px;
+      background: var(--github-bgColor-accent-muted);
+      color: var(--github-fgColor-accent);
+      font-size: 12px;
+      line-height: 18px;
     }
-    /* The checks section: a status ring, the overall result and its counts, and a chevron that folds the list. */
-    & .pull-merge-checks {
-      & > .commit-status-header {
-        position: relative;
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-        margin: 0;
-        padding: var(--merge-section-padding);
-        border: 0;
-        background: transparent;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 21px;
-        & h3 {
-          margin: 0;
-          font-size: 16px;
-          font-weight: 600;
-          line-height: 24px;
-        }
-        & p {
-          margin: 0;
-          color: var(--color-text-light-1);
-        }
-      }
-      & .pull-merge-checks-text {
-        flex: 1;
-        min-width: 0;
-      }
-      /* The counts per state: an icon and a number each, labelled with Forgejo's name for the state. */
-      /* GitHub's sentence of counts where the theme has it in the reader's language, else the icons with numbers. */
-      & .pull-merge-checks-counts:empty,
-      & .pull-merge-checks-counts:not(:empty) + .pull-merge-checks-icons {
-        display: none;
-      }
-      & .pull-merge-checks-counts {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        & > span {
-          display: inline-flex;
-          align-items: center;
-          gap: 4px;
-        }
-      }
-      & .pull-merge-checks-icon {
-        flex: 0 0 var(--merge-section-icon);
-        width: var(--merge-section-icon);
-        height: var(--merge-section-icon);
-        padding: 8px;
-        border-radius: 50%;
-        color: var(--github-fgColor-onEmphasis);
-
-        background: var(--github-bgColor-success-emphasis);
-      }
-      & .pull-merge-checks-ring {
-        flex: none;
-        width: 32px;
-        height: 32px;
-        margin: 0;
-        border-radius: 50%;
-        background: conic-gradient(
-          var(--github-fgColor-success) 0 var(--checks-passing),
-          var(--color-yellow) 0 var(--checks-pending),
-          var(--color-red) 0
-        );
-        mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
-      }
-      /* The whole header folds the list; Forgejo's button keeps its text for screen readers. */
-      & .commit-status-hide-checks {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: transparent;
-        font-size: 0;
-        cursor: pointer;
-        border-radius: var(--border-radius) var(--border-radius) 0 0;
-      }
-      & .pull-merge-checks-chevron {
-        flex: none;
-        margin: 4px 8px 0 0;
-        color: var(--color-text-light-1);
-        transition: transform 0.15s ease;
-      }
-      &:has(> .commit-status-list[style*="max-height: 0"]) .pull-merge-checks-chevron {
-        transform: rotate(-90deg);
-      }
-      & > .commit-status-list {
-        /* GitHub scrolls the checks past 300px. */
-        max-height: 300px;
-        overflow: hidden auto;
-        padding: 8px 0;
-        border-top: 1px solid var(--merge-section-divider);
-        background: var(--color-console-bg);
-        &[style*="max-height: 0"] {
-          padding: 0;
-          border-top: 0;
-        }
-      }
-      /* GitHub's rows have no rules between them and 16px icons. */
-      /* A group of checks in one state, folded by its heading, as GitHub's "1 failing check". */
-      & .pull-merge-check-group > summary {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        height: 28px;
-        padding: 0 8px;
-        border-radius: var(--border-radius);
-        color: var(--color-text-light-1);
-        font-size: 12px;
-        font-weight: 500;
-        line-height: 18px;
-        list-style: none;
-        cursor: pointer;
-        &::-webkit-details-marker {
-          display: none;
-        }
-        &:hover {
-          background: var(--github-control-transparent-bgColor-hover);
-        }
-        & > svg {
-          transition: transform 0.15s ease;
-        }
-      }
-      & .pull-merge-check-group:not([open]) > summary > svg {
-        transform: rotate(-90deg);
-      }
-      & .commit-status-item {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        height: auto;
-        min-height: 37px;
-        margin: 0 8px;
-        padding: 2px 6px;
-        border: 0;
-        /* GitHub rules off the checks within one group. */
-        & + .commit-status-item {
-          border-top: 1px solid var(--color-light-border);
-          border-radius: 0;
-        }
-        & > .commit-status.icon {
-          flex: none;
-          width: 16px;
-          min-width: 16px;
-          height: 16px;
-          margin: 0;
-        }
-        border-radius: var(--border-radius);
-        &:hover {
-          background: var(--github-control-transparent-bgColor-hover);
-        }
-        & .status-context {
-          flex: 1;
-          min-width: 0;
-        }
-        & .status-context > span {
-          margin-left: 4px;
-          font-size: 12px;
-        }
-        /* GitHub sets a status's description off with a dash. */
-        & .status-context > span:not(:empty)::before {
-          content: "— ";
-        }
-        & .status-details a {
-          color: var(--color-text-light-1);
-          font-size: 12px;
-        }
-      }
+  }
+  & .github-pull-overview-reason:empty {
+    display: none;
+  }
+  /* The next step: Forgejo's own control for it, a button or the update button group. */
+  & .github-pull-overview-actions > :not(script, .github-pull-overview-merge, .merge-button) {
+    grid-area: next;
+    justify-self: end;
+    margin: 0 0 0 16px;
+  }
+  & .github-pull-overview-actions > .merge-button,
+  & .github-pull-overview-merge .tw-flex {
+    grid-area: merge;
+    justify-self: end;
+    margin-left: 8px;
+  }
+  & .github-pull-overview-merge .tw-flex {
+    align-items: center;
+    gap: 8px;
+    & > form {
+      margin: 0 !important;
     }
-    & .pull-merge-actions {
+  }
+  & .github-pull-overview-header .ui.button {
+    white-space: nowrap;
+    min-height: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 5px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+  & .github-pull-overview-header .ui.buttons .ui.dropdown.icon.button {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+  /* GitHub's merge button is only its label, a default button until the state is green. */
+  & .github-pull-overview-header .merge-button > .ui.button:not(.dropdown, .icon) > svg {
+    display: none;
+  }
+  &
+    .github-pull-overview-header:not(:has(> .github-pull-overview-icon.green))
+    .github-pull-overview-actions:not(.merge-scheduled)
+    .ui.primary.buttons
+    .ui.button {
+    background-color: var(--color-button);
+    color: var(--color-text-light);
+    border: 1px solid var(--color-light-border);
+    box-shadow: none;
+    &:hover {
+      background-color: var(--color-hover);
+      color: var(--color-text);
+      border-color: var(--color-light-border);
+    }
+    &:active {
+      background-color: var(--github-button-default-bgColor-active);
+      color: var(--color-text);
+      border-color: var(--color-light-border);
+    }
+    & svg {
+      color: inherit;
+    }
+    /* The style's full border would double the seam with the arrow; its border is the line. */
+    &:not(:last-child) {
+      border-inline-end-width: 0;
+    }
+  }
+  /* Merging past unmet requirements: GitHub's danger button, not a filled red bar. */
+  & .github-pull-overview-header .ui.red.buttons .ui.button {
+    color: var(--github-button-danger-fgColor-rest);
+    background-color: var(--github-button-danger-bgColor-rest);
+    border-color: var(--color-light-border);
+    &:hover {
+      color: var(--github-button-danger-fgColor-hover);
+      background-color: var(--github-button-danger-bgColor-hover);
+      border-color: var(--github-button-danger-borderColor-hover);
+    }
+  }
+  /* Scheduling a merge for when checks pass is not an override: Forgejo marks the group
+     red, but its own confirm button is primary, so the group is shown primary too. */
+  & .github-pull-overview-actions.merge-scheduled .ui.red.buttons .ui.button {
+    color: var(--github-button-primary-fgColor-rest);
+    background-color: var(--github-button-primary-bgColor-rest);
+    border-color: var(--github-button-primary-borderColor-rest);
+    box-shadow: var(--github-shadow-resting-small);
+    &:hover {
+      color: var(--github-button-primary-fgColor-rest);
+      background-color: var(--github-button-primary-bgColor-hover);
+      border-color: var(--github-button-primary-borderColor-hover);
+    }
+    & svg {
+      color: inherit;
+    }
+  }
+  /* The opened merge form: title, message, then its buttons, in a row of its own below the header. */
+  & .github-pull-overview-merge form {
+    grid-area: form;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 8px;
+    margin-top: var(--merge-section-padding);
+    & > .field {
+      flex: 0 0 100%;
+      margin: 0;
+    }
+    & > .field > :is(input, textarea) {
+      font-family: var(--fonts-monospace);
+      line-height: 20px;
+    }
+    & > .field > input {
+      height: 32px;
+      padding: 5px 12px;
+    }
+    & > .field > textarea {
+      display: block;
+      min-height: 100px;
+      padding: 12px;
+      resize: vertical;
+    }
+    & > .ui.checkbox {
+      margin-left: 8px !important;
+    }
+  }
+  /* Forgejo's panel for workflows that wait for approval. */
+  & .github-pull-overview > .pull-request-trust-panel {
+    border-top: 1px solid var(--merge-section-divider);
+    & > .divider {
+      display: none;
+    }
+    & > .item {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding: 16px;
-      border-radius: 0 0 var(--border-radius) var(--border-radius);
-      background: var(--color-box-header);
-      & details {
-        flex: 1;
-        min-width: 180px;
+      margin: 0;
+      padding: var(--merge-section-padding);
+    }
+  }
+  /* Forgejo's merge box rows, folded away under the segments. */
+  & .github-pull-overview-details {
+    border-top: 1px solid var(--merge-section-divider);
+    & > summary {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 16px;
+      color: var(--color-text-light-1);
+      font-size: 12px;
+      line-height: 18px;
+      list-style: none;
+      cursor: pointer;
+      &::-webkit-details-marker {
+        display: none;
       }
-      & details[open] {
-        flex-basis: 100%;
-      }
-      & summary {
-        padding: 0 !important;
-        list-style: none;
+      &:hover {
         color: var(--github-fgColor-accent);
-        font-size: 12px;
-        line-height: 18px;
-        text-decoration: underline;
-        cursor: pointer;
-        &::before,
-        &::-webkit-details-marker {
-          display: none;
-        }
       }
-      /* GitHub's "You can also merge this with the command line." before the link, muted and not underlined. */
-      & summary > .pull-merge-cli-hint {
-        display: inline-block;
-        margin-right: 4px;
-        color: var(--color-text-light-1);
-        text-decoration: none;
-        &:empty {
-          display: none;
-        }
+      & > svg {
+        transition: transform 0.15s ease;
       }
-      & .ui.button {
-        min-height: 32px;
-        padding-top: 5px;
-        padding-bottom: 5px;
-        font-size: 14px;
-        line-height: 20px;
-
+    }
+    &[open] > summary > svg {
+      transform: rotate(180deg);
+    }
+  }
+  & .github-pull-overview .merge-section {
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--merge-section-divider);
+    & > .divider {
+      display: none;
+    }
+    & > :is(.item, details, .ui.form):not(:first-child) {
+      border-top: 1px solid var(--merge-section-divider);
+    }
+    & > .item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: var(--merge-section-height);
+      margin: 0;
+      padding: var(--merge-section-padding);
+      border-right: 0;
+      border-bottom: 0;
+      border-left: 0;
+    }
+    & > .ui.form {
+      padding: var(--merge-section-padding);
+    }
+    /* A row's title: Forgejo writes it either beside the icon or inside .flex-text-inline. */
+    & > .item:has(> svg:first-child),
+    & > .item > .flex-text-inline {
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+    }
+    & > .item > svg:first-child,
+    & > .item > .flex-text-inline > svg {
+      flex: 0 0 var(--merge-section-icon);
+      width: var(--merge-section-icon);
+      height: var(--merge-section-icon);
+      padding: 8px;
+      border-radius: 50%;
+      color: var(--github-fgColor-onEmphasis);
+      background: var(--github-bgColor-neutral-emphasis);
+    }
+    & > .item > svg.octicon-x:first-child {
+      background: var(--github-bgColor-danger-emphasis);
+    }
+    /* A row's control sits at its right edge, or below the title when the row is too narrow.
+       Rows of an icon and loose text keep one line, so their text wraps beside the icon. */
+    & > .item:has(> :is(div, .ui.button, .ui.buttons):last-child:not(:first-child)) {
+      flex-wrap: wrap;
+    }
+    & > .item > .flex-text-inline,
+    & > .item.item-section > div:first-child {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+    & > .item:not(.pull-merge-row) > :is(div, .ui.button, .ui.buttons):last-child:not(:first-child) {
+      flex: none;
+      margin-left: auto;
+    }
+    & > .item .ui.button {
+      min-height: 32px;
+      height: 32px;
+      margin: 0;
+      padding: 5px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+    & > .item .ui.dropdown.icon.button {
+      width: 32px;
+      padding: 0;
+      justify-content: center;
+    }
+    & > details {
+      padding: 16px;
+      background: var(--color-box-header);
+      border-radius: 0 0 var(--border-radius) var(--border-radius);
+    }
+    & > details > summary {
+      padding: 0 !important;
+      list-style: none;
+      color: var(--github-fgColor-accent);
+      font-size: 12px;
+      line-height: 18px;
+      text-decoration: underline;
+      cursor: pointer;
+      &::before,
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+    /* GitHub's "You can also merge this with the command line." before the link, muted and not underlined. */
+    & > details > summary > .pull-merge-cli-hint {
+      display: inline-block;
+      margin-right: 4px;
+      color: var(--color-text-light-1);
+      text-decoration: none;
+      &:empty {
+        display: none;
+      }
+    }
+    /* GitHub's row: a title with a muted sentence beneath it. */
+    /* :has() matches the title rule above, which would otherwise win on specificity. */
+    & > .item.pull-merge-row:has(> svg:first-child) {
+      align-items: flex-start;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+      & > div {
+        flex: 1 1 200px;
+        min-width: 0;
+      }
+      & h3 {
         margin: 0;
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
       }
-      /* Merging past unmet requirements: GitHub's danger button, not a filled red bar. */
-      & .ui.red.buttons .ui.button {
-        color: var(--github-button-danger-fgColor-rest);
-        background-color: var(--github-button-danger-bgColor-rest);
-        border-color: var(--color-light-border);
-        &:hover {
-          color: var(--github-button-danger-fgColor-hover);
-          background-color: var(--github-button-danger-bgColor-hover);
-          border-color: var(--github-button-danger-borderColor-hover);
-        }
+      & p {
+        margin: 0;
+        color: var(--color-text-light-1);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 21px;
       }
-      /* Scheduling a merge for when checks pass is not an override: Forgejo marks the group
-           red, but its own confirm button is primary, so the group is shown primary too. */
-      &.merge-scheduled .ui.red.buttons .ui.button {
-        color: var(--github-button-primary-fgColor-rest);
-        background-color: var(--github-button-primary-bgColor-rest);
-        border-color: var(--github-button-primary-borderColor-rest);
-        box-shadow: var(--github-shadow-resting-small);
-        &:hover {
-          color: var(--github-button-primary-fgColor-rest);
-          background-color: var(--github-button-primary-bgColor-hover);
-          border-color: var(--github-button-primary-borderColor-hover);
-        }
-        & svg {
-          color: inherit;
-        }
-      }
-      & .ui.buttons .ui.dropdown.icon.button {
-        width: 32px;
-        padding: 0;
-        justify-content: center;
-      }
-      /* GitHub's merge button is only its label. */
-      & .merge-button > .ui.button:not(.dropdown, .icon) {
-        padding-inline: 12px;
-        & > svg {
-          display: none;
-        }
-      }
-      /* The expanded form takes the whole row: title, message, then the buttons. */
-      & > #pull-request-merge-form:has(form .field) {
-        flex: 0 0 100%;
-      }
-      & form {
+    }
+    & > .item p:empty {
+      display: none;
+    }
+    & > .item.pull-merge-status > svg {
+      background: var(--github-bgColor-success-emphasis);
+    }
+    & .pull-merge-files {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      & li {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        gap: 16px 8px;
-        & > .field {
-          flex: 0 0 100%;
-          margin: 0;
-        }
-        & > .field > :is(input, textarea) {
-          font-family: var(--fonts-monospace);
-          line-height: 20px;
-        }
-        & > .field > input {
-          height: 32px;
-          padding: 5px 12px;
-        }
-        & > .field > textarea {
-          display: block;
-          min-height: 100px;
-          padding: 12px;
-          resize: vertical;
-        }
-        & > .ui.checkbox {
-          margin-left: 8px !important;
-        }
+        gap: 8px;
+        color: var(--color-text-light-1);
+      }
+      & code {
+        color: var(--color-text);
+        font-size: 12px;
       }
     }
   }
+  /* Where the box is too narrow for the controls beside the title, they follow it on rows of their own. */
+  @container pull-overview (width < 720px) {
+    & .github-pull-overview-header {
+      grid-template-columns: var(--merge-section-icon) minmax(0, 1fr);
+      grid-template-areas:
+        "icon title"
+        "icon reason"
+        "next next"
+        "merge merge"
+        "form form";
+    }
+    & .github-pull-overview-actions > :not(script, .github-pull-overview-merge, .merge-button),
+    & .github-pull-overview-actions > .merge-button,
+    & .github-pull-overview-merge .tw-flex {
+      justify-self: start;
+      margin: 12px 0 0;
+    }
+  }
   @media (max-width: 767.98px) {
-    & .merge.box > .timeline-avatar {
-      display: none !important;
+    & .github-pull-overview {
+      margin-left: 0;
     }
 
     & .comment.first .comment-container::before,

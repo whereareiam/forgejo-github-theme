@@ -38,6 +38,15 @@
   "pulls.merged.description": "Allt klart – grenen {branch} kan tas bort utan risk.",
   "pulls.closed.title": "Stängd med commits som inte slagits samman",
   "pulls.closed.description": "Denna ändringsförfrågan är stängd, men grenen {branch} har commits som inte slagits samman.",
+  "pulls.overview.conflict_title": "Sammanslagningskonflikter",
+  "pulls.overview.conflict_description": "Lös sammanslagningskonflikterna innan detta kan slås samman.",
+  "pulls.overview.review_required_title": "Granskning krävs",
+  "pulls.overview.review_required_description": {
+    "one": "Minst {count} godkännande granskning krävs av granskare med skrivbehörighet.",
+    "other": "Minst {count} godkännande granskningar krävs av granskare med skrivbehörighet."
+  },
+  "pulls.overview.changes_requested_title": "Ändringar begärda",
+  "pulls.overview.ready_for_review": "Redo för granskning",
   "projects.card.move_top": "Flytta överst",
   "projects.card.move_bottom": "Flytta nederst",
   "projects.card.move_to_column": "Flytta till kolumn",

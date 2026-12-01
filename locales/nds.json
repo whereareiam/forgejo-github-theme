@@ -38,6 +38,15 @@
   "pulls.merged.description": "All klaar – de Twieg {branch} kann nu ohn Sorg lösket worden.",
   "pulls.closed.title": "Dichtmaakt mit nich tosamenföhrten Commits",
   "pulls.closed.description": "Deeser Haalvörslag is dicht, man de Twieg {branch} hett nich tosamenföhrte Commits.",
+  "pulls.overview.conflict_title": "Tosamenföhren-Konflikten",
+  "pulls.overview.conflict_description": "Lööst de Tosamenföhren-Konflikten, ehr dat tosamenföhrt worden kann.",
+  "pulls.overview.review_required_title": "Nakieken nödig",
+  "pulls.overview.review_required_description": {
+    "one": "Tominnst {count} tostimmend Nakieken vun Nakiekers mit Schriev-Togang is nödig.",
+    "other": "Tominnst {count} tostimmend Nakiekens vun Nakiekers mit Schriev-Togang sünd nödig."
+  },
+  "pulls.overview.changes_requested_title": "Ännerns anfraagt",
+  "pulls.overview.ready_for_review": "Klaar tum Nakieken",
   "projects.card.move_top": "Na baven verschuuven",
   "projects.card.move_bottom": "Na unnen verschuuven",
   "projects.card.move_to_column": "In Spalt verschuuven",

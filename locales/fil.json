@@ -38,6 +38,15 @@
   "pulls.merged.description": "Handa na ang lahat — ligtas nang mabubura ang branch na {branch}.",
   "pulls.closed.title": "Isinara nang may mga commit na hindi naisali",
   "pulls.closed.description": "Sarado na ang hiling sa paghila na ito, pero may mga commit na hindi naisali ang branch na {branch}.",
+  "pulls.overview.conflict_title": "Mga salungatan sa pagsasanib",
+  "pulls.overview.conflict_description": "Lutasin ang mga salungatan sa pagsasanib bago ito maisanib.",
+  "pulls.overview.review_required_title": "Kailangan ng pagsusuri",
+  "pulls.overview.review_required_description": {
+    "one": "Kailangan ng hindi bababa sa {count} pagsusuring nag-aapruba mula sa mga tagasuri na may access sa pagsulat.",
+    "other": "Kailangan ng hindi bababa sa {count} pagsusuring nag-aapruba mula sa mga tagasuri na may access sa pagsulat."
+  },
+  "pulls.overview.changes_requested_title": "May hinihiling na pagbabago",
+  "pulls.overview.ready_for_review": "Handa na para sa pagsusuri",
   "projects.card.move_top": "Ilipat sa itaas",
   "projects.card.move_bottom": "Ilipat sa ibaba",
   "projects.card.move_to_column": "Ilipat sa column",

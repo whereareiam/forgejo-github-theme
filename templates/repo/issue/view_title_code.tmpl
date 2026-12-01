@@ -1,6 +1,6 @@
 {{/* The Code menu on a pull request's title row, like GitHub's: the repository's clone URL, then the commands that
-	fetch and check out the pull request's branch. They are Forgejo's own, from the command line instructions at the
-	bottom of the conversation (repo/issue/view_content/pull_merge_instruction). */}}
+	fetch and check out the pull request's branch. They are Forgejo's own, from the command line instructions in the
+	pull request overview's details (repo/issue/view_content/pull_merge_instruction). */}}
 {{$pull := .Issue.PullRequest}}
 {{$localBranch := $pull.HeadBranch}}
 {{if ne $pull.HeadRepoID $pull.BaseRepoID}}

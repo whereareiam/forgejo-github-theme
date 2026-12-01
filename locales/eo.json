@@ -38,6 +38,15 @@
   "pulls.merged.description": "Ĉio pretas — la branĉo {branch} povas esti sekure forigita.",
   "pulls.closed.title": "Fermita kun nekunfanditaj enmetoj",
   "pulls.closed.description": "Ĉi tiu tirpeto estas fermita, sed la branĉo {branch} havas nekunfanditajn enmetojn.",
+  "pulls.overview.conflict_title": "Kunfandaj konfliktoj",
+  "pulls.overview.conflict_description": "Solvu la kunfandajn konfliktojn antaŭ ol tio povas esti kunfandita.",
+  "pulls.overview.review_required_title": "Recenzo bezonata",
+  "pulls.overview.review_required_description": {
+    "one": "Almenaŭ {count} aproba recenzo de recenzantoj kun skribrajto estas bezonata.",
+    "other": "Almenaŭ {count} aprobaj recenzoj de recenzantoj kun skribrajto estas bezonataj."
+  },
+  "pulls.overview.changes_requested_title": "Ŝanĝoj petitaj",
+  "pulls.overview.ready_for_review": "Preta por recenzo",
   "projects.card.move_top": "Movi al la supro",
   "projects.card.move_bottom": "Movi al la malsupro",
   "projects.card.move_to_column": "Movi al kolumno",

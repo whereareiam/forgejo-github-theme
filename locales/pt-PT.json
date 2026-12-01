@@ -38,6 +38,15 @@
   "pulls.merged.description": "Está tudo pronto — o ramo {branch} pode ser eliminado em segurança.",
   "pulls.closed.title": "Fechado com cometimentos não integrados",
   "pulls.closed.description": "Este pedido de integração está fechado, mas o ramo {branch} tem cometimentos não integrados.",
+  "pulls.overview.conflict_title": "Conflitos de integração",
+  "pulls.overview.conflict_description": "Resolva os conflitos de integração antes de poder integrar.",
+  "pulls.overview.review_required_title": "Revisão necessária",
+  "pulls.overview.review_required_description": {
+    "one": "É necessária pelo menos {count} revisão de aprovação de revisores com acesso de escrita.",
+    "other": "São necessárias pelo menos {count} revisões de aprovação de revisores com acesso de escrita."
+  },
+  "pulls.overview.changes_requested_title": "Alterações pedidas",
+  "pulls.overview.ready_for_review": "Pronto para revisão",
   "projects.card.move_top": "Mover para o topo",
   "projects.card.move_bottom": "Mover para o fundo",
   "projects.card.move_to_column": "Mover para a coluna",
