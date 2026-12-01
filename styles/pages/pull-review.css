@@ -511,7 +511,8 @@
       border-left: 1px solid var(--merge-section-divider);
     }
   }
-  & .github-pull-overview-segment > summary {
+  & .github-pull-overview-segment > summary,
+  & a.github-pull-overview-segment {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -533,7 +534,8 @@
   & .github-pull-overview-segment[open] > summary {
     background: var(--color-box-header);
   }
-  & .github-pull-overview-segment:first-child > summary {
+  & .github-pull-overview-segment:first-child > summary,
+  & .github-pull-overview-segment:first-child:is(a) {
     border-bottom-left-radius: var(--border-radius);
   }
   & .github-pull-overview-segment-label {

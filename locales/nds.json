@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Tostimmens",
   "pulls.overview.approvals_count": "{granted} vun {required}",
   "pulls.overview.approvals_not_required": "Nich nödig",
+  "pulls.overview.comments": "Kommentaren",
+  "pulls.overview.unresolved": {
+    "one": "{count} nich lööst Snack",
+    "other": "{count} nich lööst Snacks"
+  },
   "projects.card.move_top": "Na baven verschuuven",
   "projects.card.move_bottom": "Na unnen verschuuven",
   "projects.card.move_to_column": "In Spalt verschuuven",

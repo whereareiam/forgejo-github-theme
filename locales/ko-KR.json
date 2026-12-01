@@ -43,6 +43,10 @@
   "pulls.overview.approvals": "승인",
   "pulls.overview.approvals_count": "{granted}/{required}",
   "pulls.overview.approvals_not_required": "필수 아님",
+  "pulls.overview.comments": "댓글",
+  "pulls.overview.unresolved": {
+    "other": "해결되지 않은 대화 {count}개"
+  },
   "projects.card.move_top": "맨 위로 이동",
   "projects.card.move_bottom": "맨 아래로 이동",
   "projects.card.move_to_column": "열로 이동",

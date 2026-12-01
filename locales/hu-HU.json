@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Jóváhagyások",
   "pulls.overview.approvals_count": "{granted}/{required}",
   "pulls.overview.approvals_not_required": "Nem szükséges",
+  "pulls.overview.comments": "Hozzászólások",
+  "pulls.overview.unresolved": {
+    "one": "{count} megoldatlan beszélgetés",
+    "other": "{count} megoldatlan beszélgetés"
+  },
   "projects.card.move_top": "Áthelyezés a tetejére",
   "projects.card.move_bottom": "Áthelyezés az aljára",
   "projects.card.move_to_column": "Áthelyezés oszlopba",

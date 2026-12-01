@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Godkännanden",
   "pulls.overview.approvals_count": "{granted} av {required}",
   "pulls.overview.approvals_not_required": "Krävs inte",
+  "pulls.overview.comments": "Kommentarer",
+  "pulls.overview.unresolved": {
+    "one": "{count} olöst konversation",
+    "other": "{count} olösta konversationer"
+  },
   "projects.card.move_top": "Flytta överst",
   "projects.card.move_bottom": "Flytta nederst",
   "projects.card.move_to_column": "Flytta till kolumn",

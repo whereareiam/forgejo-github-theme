@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Hyväksynnät",
   "pulls.overview.approvals_count": "{granted}/{required}",
   "pulls.overview.approvals_not_required": "Ei vaadita",
+  "pulls.overview.comments": "Kommentit",
+  "pulls.overview.unresolved": {
+    "one": "{count} ratkaisematon keskustelu",
+    "other": "{count} ratkaisematonta keskustelua"
+  },
   "projects.card.move_top": "Siirrä ylimmäksi",
   "projects.card.move_bottom": "Siirrä alimmaksi",
   "projects.card.move_to_column": "Siirrä sarakkeeseen",

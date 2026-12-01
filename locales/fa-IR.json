@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "تأییدها",
   "pulls.overview.approvals_count": "{granted} از {required}",
   "pulls.overview.approvals_not_required": "لازم نیست",
+  "pulls.overview.comments": "نظرها",
+  "pulls.overview.unresolved": {
+    "one": "{count} گفتگوی حل‌نشده",
+    "other": "{count} گفتگوی حل‌نشده"
+  },
   "projects.card.move_top": "انتقال به بالا",
   "projects.card.move_bottom": "انتقال به پایین",
   "projects.card.move_to_column": "انتقال به ستون",

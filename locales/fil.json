@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Mga pag-apruba",
   "pulls.overview.approvals_count": "{granted} sa {required}",
   "pulls.overview.approvals_not_required": "Hindi kailangan",
+  "pulls.overview.comments": "Mga komento",
+  "pulls.overview.unresolved": {
+    "one": "{count} hindi nalutas na usapan",
+    "other": "{count} hindi nalutas na usapan"
+  },
   "projects.card.move_top": "Ilipat sa itaas",
   "projects.card.move_bottom": "Ilipat sa ibaba",
   "projects.card.move_to_column": "Ilipat sa column",

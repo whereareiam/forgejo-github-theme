@@ -55,6 +55,12 @@
   "pulls.overview.approvals": "Apstiprinājumi",
   "pulls.overview.approvals_count": "{granted} no {required}",
   "pulls.overview.approvals_not_required": "Nav nepieciešami",
+  "pulls.overview.comments": "Komentāri",
+  "pulls.overview.unresolved": {
+    "zero": "{count} neatrisinātu sarunu",
+    "one": "{count} neatrisināta saruna",
+    "other": "{count} neatrisinātas sarunas"
+  },
   "projects.card.move_top": "Pārvietot uz augšu",
   "projects.card.move_bottom": "Pārvietot uz leju",
   "projects.card.move_to_column": "Pārvietot uz kolonnu",

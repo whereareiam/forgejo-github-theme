@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Aproboj",
   "pulls.overview.approvals_count": "{granted} el {required}",
   "pulls.overview.approvals_not_required": "Ne bezonata",
+  "pulls.overview.comments": "Komentoj",
+  "pulls.overview.unresolved": {
+    "one": "{count} nesolvita konversacio",
+    "other": "{count} nesolvitaj konversacioj"
+  },
   "projects.card.move_top": "Movi al la supro",
   "projects.card.move_bottom": "Movi al la malsupro",
   "projects.card.move_to_column": "Movi al kolumno",

@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Goedkeuringen",
   "pulls.overview.approvals_count": "{granted} van {required}",
   "pulls.overview.approvals_not_required": "Niet vereist",
+  "pulls.overview.comments": "Opmerkingen",
+  "pulls.overview.unresolved": {
+    "one": "{count} onopgelost gesprek",
+    "other": "{count} onopgeloste gesprekken"
+  },
   "projects.card.move_top": "Naar boven verplaatsen",
   "projects.card.move_bottom": "Naar onderen verplaatsen",
   "projects.card.move_to_column": "Naar kolom verplaatsen",

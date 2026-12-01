@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Godkendelser",
   "pulls.overview.approvals_count": "{granted} af {required}",
   "pulls.overview.approvals_not_required": "Ikke påkrævet",
+  "pulls.overview.comments": "Kommentarer",
+  "pulls.overview.unresolved": {
+    "one": "{count} uløst samtale",
+    "other": "{count} uløste samtaler"
+  },
   "projects.card.move_top": "Flyt til toppen",
   "projects.card.move_bottom": "Flyt til bunden",
   "projects.card.move_to_column": "Flyt til kolonne",

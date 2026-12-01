@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Zustimmungen",
   "pulls.overview.approvals_count": "{granted} von {required}",
   "pulls.overview.approvals_not_required": "Nicht erforderlich",
+  "pulls.overview.comments": "Kommentare",
+  "pulls.overview.unresolved": {
+    "one": "{count} ungelöste Unterhaltung",
+    "other": "{count} ungelöste Unterhaltungen"
+  },
   "projects.card.move_top": "Nach oben verschieben",
   "projects.card.move_bottom": "Nach unten verschieben",
   "projects.card.move_to_column": "In Spalte verschieben",
