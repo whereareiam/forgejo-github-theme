@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Minden állapot",
   "projects.create_issue_in": "Hibajegy létrehozása a tárolóban",
   "projects.open_in_new_tab": "Megnyitás új lapon",
-  "issues.list.opened": "{author} megnyitotta {date}",
-  "issues.list.closed": "{author} által, lezárva {date}",
-  "issues.list.merged": "{author} által, egyesítve {date}",
+  "issues.list.opened": "{author} megnyitotta {when}",
+  "issues.list.closed": "{author} által, lezárva {when}",
+  "issues.list.merged": "{author} által, egyesítve {when}",
   "issues.list.tasks": {
     "one": "{done}/{count} feladat",
     "other": "{done}/{count} feladat"
@@ -151,7 +151,7 @@
     "one": "{count} feladat kész",
     "other": "{count} feladat kész"
   },
-  "issues.list.updated": "Frissítve {date}",
+  "issues.list.updated": "Frissítve {when}",
   "pulls.review.approved": "Jóváhagyva",
   "pulls.review.changes_requested": "Módosítás kérve",
   "commits.committed": "commitolta {time}",

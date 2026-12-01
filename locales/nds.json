@@ -140,9 +140,9 @@
   "issues.filter.all_states": "All Standen",
   "projects.create_issue_in": "Gefall in Repositorium maken",
   "projects.open_in_new_tab": "In nejem Tab opmaken",
-  "issues.list.opened": "{author} hett {date} opmaakt",
-  "issues.list.closed": "vun {author} wurr {date} tomaakt",
-  "issues.list.merged": "vun {author} wurr {date} tosamenföhrt",
+  "issues.list.opened": "{author} hett {when} opmaakt",
+  "issues.list.closed": "vun {author} wurr {when} tomaakt",
+  "issues.list.merged": "vun {author} wurr {when} tosamenföhrt",
   "issues.list.tasks": {
     "one": "{done} vun {count} Upgaav",
     "other": "{done} vun {count} Upgaven"
@@ -151,7 +151,7 @@
     "one": "{count} Upgaav daan",
     "other": "{count} Upgaven daan"
   },
-  "issues.list.updated": "Aktualiseert {date}",
+  "issues.list.updated": "Aktualiseert {when}",
   "pulls.review.approved": "Tostimmt",
   "pulls.review.changes_requested": "Ännern anfraagt",
   "commits.committed": "hett {time} committet",

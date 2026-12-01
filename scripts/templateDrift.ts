@@ -140,7 +140,7 @@ function git(args: readonly string[]): void {
 }
 
 /** Checks out only `templates/` of a release, once; a failed clone leaves no cache behind. */
-function fetchUpstream(version: ForgejoVersion): string {
+export function fetchUpstream(version: ForgejoVersion): string {
   const directory = join(CACHE_DIRECTORY, version.tag);
   if (existsSync(join(directory, "templates"))) return directory;
   const partial = `${directory}.partial-${process.pid}`;

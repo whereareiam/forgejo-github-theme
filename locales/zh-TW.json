@@ -130,16 +130,16 @@
   "issues.filter.all_states": "所有狀態",
   "projects.create_issue_in": "在儲存庫建立問題",
   "projects.open_in_new_tab": "在新分頁開啟",
-  "issues.list.opened": "{author} 於 {date} 建立",
-  "issues.list.closed": "由 {author} 建立，於 {date} 關閉",
-  "issues.list.merged": "由 {author} 建立，於 {date} 合併",
+  "issues.list.opened": "{author} 於 {when} 建立",
+  "issues.list.closed": "由 {author} 建立，於 {when} 關閉",
+  "issues.list.merged": "由 {author} 建立，於 {when} 合併",
   "issues.list.tasks": {
     "other": "已完成 {done}/{count} 個任務"
   },
   "issues.list.tasks_done": {
     "other": "{count} 個任務已完成"
   },
-  "issues.list.updated": "更新於 {date}",
+  "issues.list.updated": "更新於 {when}",
   "pulls.review.approved": "已核准",
   "pulls.review.changes_requested": "已要求變更",
   "commits.committed": "於 {time} 提交",

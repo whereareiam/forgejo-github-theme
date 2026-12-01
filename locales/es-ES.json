@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Todos los estados",
   "projects.create_issue_in": "Crear incidencia en el repositorio",
   "projects.open_in_new_tab": "Abrir en una pestaña nueva",
-  "issues.list.opened": "{author} abrió {date|el}",
-  "issues.list.closed": "de {author} se cerró {date|el}",
-  "issues.list.merged": "de {author} se fusionó {date|el}",
+  "issues.list.opened": "{author} abrió {when|el}",
+  "issues.list.closed": "de {author} se cerró {when|el}",
+  "issues.list.merged": "de {author} se fusionó {when|el}",
   "issues.list.tasks": {
     "one": "{done} de {count} tarea",
     "other": "{done} de {count} tareas"
@@ -151,7 +151,7 @@
     "one": "{count} tarea completada",
     "other": "{count} tareas completadas"
   },
-  "issues.list.updated": "Actualizado {date|el}",
+  "issues.list.updated": "Actualizado {when|el}",
   "pulls.review.approved": "Aprobado",
   "pulls.review.changes_requested": "Cambios solicitados",
   "commits.committed": "hizo commit {time}",

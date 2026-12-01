@@ -64,6 +64,17 @@ jobs:
         if: matrix.check == 'build'
         run: bun bundle
 
+      # Forgejo renders the templates with Go's html/template, which refuses a page whose templates cannot be escaped.
+      - uses: actions/setup-go@v7
+        if: steps.build.outcome == 'success'
+        with:
+          go-version-file: scripts/template-escape/go.mod
+          cache: false
+
+      - name: Template escaping
+        if: steps.build.outcome == 'success'
+        run: bun check:templates
+
       - name: Upload css assets
         if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v7

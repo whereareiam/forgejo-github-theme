@@ -130,16 +130,16 @@
   "issues.filter.all_states": "すべての状態",
   "projects.create_issue_in": "リポジトリにイシューを作成",
   "projects.open_in_new_tab": "新しいタブで開く",
-  "issues.list.opened": "{author} が {date} にオープン",
-  "issues.list.closed": "{author} が作成、{date} にクローズ",
-  "issues.list.merged": "{author} が作成、{date} にマージ",
+  "issues.list.opened": "{author} が {when} にオープン",
+  "issues.list.closed": "{author} が作成、{when} にクローズ",
+  "issues.list.merged": "{author} が作成、{when} にマージ",
   "issues.list.tasks": {
     "other": "{count} 件中 {done} 件のタスク"
   },
   "issues.list.tasks_done": {
     "other": "{count} 件のタスクが完了"
   },
-  "issues.list.updated": "{date} に更新",
+  "issues.list.updated": "{when} に更新",
   "pulls.review.approved": "承認済み",
   "pulls.review.changes_requested": "変更をリクエスト",
   "commits.committed": "{time} にコミット",

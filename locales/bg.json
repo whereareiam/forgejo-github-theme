@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Всички състояния",
   "projects.create_issue_in": "Създаване на задача в хранилище",
   "projects.open_in_new_tab": "Отваряне в нов раздел",
-  "issues.list.opened": "{author} отвори {date}",
-  "issues.list.closed": "от {author}, затворено {date}",
-  "issues.list.merged": "от {author}, слято {date}",
+  "issues.list.opened": "{author} отвори {when}",
+  "issues.list.closed": "от {author}, затворено {when}",
+  "issues.list.merged": "от {author}, слято {when}",
   "issues.list.tasks": {
     "one": "{done} от {count} задача",
     "other": "{done} от {count} задачи"
@@ -151,7 +151,7 @@
     "one": "{count} задача изпълнена",
     "other": "{count} задачи изпълнени"
   },
-  "issues.list.updated": "Обновено {date}",
+  "issues.list.updated": "Обновено {when}",
   "pulls.review.approved": "Одобрено",
   "pulls.review.changes_requested": "Поискани са промени",
   "commits.committed": "подаде {time}",

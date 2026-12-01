@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Lahat ng estado",
   "projects.create_issue_in": "Gumawa ng isyu sa repository",
   "projects.open_in_new_tab": "Buksan sa bagong tab",
-  "issues.list.opened": "Binuksan ni {author} {date}",
-  "issues.list.closed": "ni {author} ay isinara {date}",
-  "issues.list.merged": "ni {author} ay isinali {date}",
+  "issues.list.opened": "Binuksan ni {author} {when}",
+  "issues.list.closed": "ni {author} ay isinara {when}",
+  "issues.list.merged": "ni {author} ay isinali {when}",
   "issues.list.tasks": {
     "one": "{done} sa {count} na gawain",
     "other": "{done} sa {count} na gawain"
@@ -151,7 +151,7 @@
     "one": "{count} gawain ang tapos",
     "other": "{count} gawain ang tapos"
   },
-  "issues.list.updated": "Na-update {date}",
+  "issues.list.updated": "Na-update {when}",
   "pulls.review.approved": "Inaprubahan",
   "pulls.review.changes_requested": "Humiling ng mga pagbabago",
   "commits.committed": "nag-commit {time}",

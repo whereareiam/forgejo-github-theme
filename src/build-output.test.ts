@@ -1301,7 +1301,7 @@ describe("Forgejo 15 native integration", () => {
     const at = (part: string) => list.indexOf(part);
     // "opened 2 weeks ago · Updated yesterday", in the event's place instead of a history icon at the end.
     expect(list).toContain(
-      '"Key" "issues.list.updated" "Date" .UpdatedUnix "Now" $.PageStartTime "Fallback" (ctx.Locale.Tr "issues.updated" (DateUtils.TimeSince .UpdatedUnix))'
+      '"Key" "issues.list.updated" "When" .UpdatedUnix "Now" $.PageStartTime "Fallback" (ctx.Locale.Tr "issues.updated" (DateUtils.TimeSince .UpdatedUnix))'
     );
     expect(at('<span class="issue-meta-updated">')).toBeGreaterThan(at('<span class="issue-meta-event">'));
     expect(at('<span class="issue-meta-updated">')).toBeLessThan(at('<span class="issue-meta-tasks">'));
@@ -1339,14 +1339,18 @@ describe("Forgejo 15 native integration", () => {
     for (const kept of ['class="project', 'class="due-date', 'class="conflicting']) expect(list).toContain(kept);
     // The phrases render the event's and the update's dates, so GitHub's wording can say "opened on Oct 28".
     expect(list).toContain(
-      '"Author" $author "Date" .GetLastEventTimestamp "Now" $.PageStartTime "Fallback" $forgejoEvent'
+      '"Author" $author "When" .GetLastEventTimestamp "Now" $.PageStartTime "Fallback" $forgejoEvent'
     );
     const wording = fs.readFileSync(
       path.join(DIST_DIR, "github-wording", "templates", "theme", "phrase.tmpl"),
       "utf-8"
     );
-    expect(wording).toContain('{{" opened "}}{{if .Date.AsTime.Before (.Now.AddDate 0 0 -30)}}{{"on "}}<absolute-date');
-    expect(wording).toContain('{{"Updated "}}{{if .Date.AsTime.Before (.Now.AddDate 0 0 -30)}}{{"on "}}<absolute-date');
+    expect(wording).toContain(
+      '{{" opened "}}{{if .When.AsTime.Before (.Now.AddDate 0 0 -30)}}{{"on "}}{{if ne .When.AsTime.Year .Now.Year}}{{HTMLFormat `<absolute-date year="numeric"'
+    );
+    expect(wording).toContain(
+      '{{"Updated "}}{{if .When.AsTime.Before (.Now.AddDate 0 0 -30)}}{{"on "}}{{if ne .When.AsTime.Year .Now.Year}}{{HTMLFormat `<absolute-date year="numeric"'
+    );
     // Every part of the meta line after the first starts with a "·", 4px from what is on either side.
     const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
     expect(page).toContain("#issue-list .issue-meta {\n  gap: 0 4px;\n}");

@@ -127,7 +127,7 @@ export const selectPluralForm = (language: string, n: number): PluralForm =>
 
 /**
  * What the template puts in place of a placeholder: {name} reads the dict's Name, so {count} is .Count and {branch} is
- * .Branch. Values passed as HTML, such as a branch link, stay HTML. {date} is the exception, see renderDate.
+ * .Branch. Values passed as HTML, such as a branch link, stay HTML. {when} is the exception, see renderWhen.
  */
 const placeholders: Record<string, string> = {};
 const fieldOf = (name: string): string => `{{.${name[0].toUpperCase()}${name.slice(1)}}}`;
@@ -166,26 +166,32 @@ export const readPhrases = (directory: string): Record<string, Phrases> =>
       ])
   );
 
-/** A placeholder: {name}, or {date|prefix} for a date with the word a date before it takes, such as "on". */
+/** A placeholder: {name}, or {when|prefix} for a moment with the word a date before it takes, such as "on". */
 const placeholderSource = String.raw`\{(\w+)(?:\|([^{}]*))?\}`;
 
 export const placeholdersOf = (text: string): string[] =>
   [...text.matchAll(new RegExp(placeholderSource, "g"))].map(match => match[1]).sort();
 
 /**
- * {date} renders the dict's Date, a Forgejo timestamp in the past, as GitHub's lists show one: within 30 days of the
+ * {when} renders the dict's When, a Forgejo timestamp in the past, as GitHub's lists show one: within 30 days of the
  * dict's Now (the page's PageStartTime) as Forgejo's relative time, such as "3 days ago", and before that as a date
  * after the placeholder's prefix, such as "on Oct 28", with the year only when it is not the current one. Forgejo's
- * relative-time element always counts back, months and years included, so the template makes the choice. {date|on}
- * thus reads "opened 3 days ago" and, a month on, "opened on Oct 28"; {date} leaves the prefix out.
+ * relative-time element always counts back, months and years included, so the template makes the choice. {when|on}
+ * thus reads "opened 3 days ago" and, a month on, "opened on Oct 28"; {when} leaves the prefix out. It is not {date},
+ * which other phrases use for a date their caller has already rendered.
+ *
+ * The element is the value of an action, never text of the template: html/template escapes theme/phrase once for each
+ * context it is called from, an attribute value included, and markup written into the template would be parsed as
+ * attribute syntax there. As an action's value it is markup in content and escaped text in an attribute.
  */
-const renderDate = (prefix: string): string => {
-  const date = ".Date.AsTime";
-  const absolute =
-    `<absolute-date{{if ne ${date}.Year .Now.Year}} year="numeric"{{end}} month="short" day="numeric"` +
-    ` date="{{${date}.Format "2006-01-02T15:04:05Z07:00"}}">{{${date}.Format "2006-01-02"}}</absolute-date>`;
+const renderWhen = (prefix: string): string => {
+  const date = ".When.AsTime";
+  const element = (year: string) =>
+    `{{HTMLFormat \`<absolute-date${year} month="short" day="numeric" date="%s">%s</absolute-date>\`` +
+    ` (${date}.Format "2006-01-02T15:04:05Z07:00") (${date}.Format "2006-01-02")}}`;
+  const absolute = `{{if ne ${date}.Year .Now.Year}}${element(' year="numeric"')}{{else}}${element("")}{{end}}`;
   const before = prefix === "" ? "" : `{{${JSON.stringify(`${prefix} `)}}}`;
-  return `{{if ${date}.Before (.Now.AddDate 0 0 -30)}}${before}${absolute}{{else}}{{DateUtils.TimeSince .Date}}{{end}}`;
+  return `{{if ${date}.Before (.Now.AddDate 0 0 -30)}}${before}${absolute}{{else}}{{DateUtils.TimeSince .When}}{{end}}`;
 };
 
 // Text goes in as quoted strings, which the template escapes and its whitespace trimming leaves alone; a placeholder
@@ -197,8 +203,8 @@ const renderText = (text: string, values: Record<string, string> = placeholders)
   for (const match of text.matchAll(placeholder)) {
     if (match.index > last) parts.push(`{{${JSON.stringify(text.slice(last, match.index))}}}`);
     const [whole, name, prefix] = match;
-    if (name === "date") parts.push(renderDate(prefix ?? ""));
-    else if (prefix !== undefined) throw new Error(`Only {date} takes a prefix: ${whole}`);
+    if (name === "when") parts.push(renderWhen(prefix ?? ""));
+    else if (prefix !== undefined) throw new Error(`Only {when} takes a prefix: ${whole}`);
     else parts.push(values[name] ?? fieldOf(name));
     last = match.index + whole.length;
   }

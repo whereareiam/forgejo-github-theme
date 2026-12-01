@@ -130,16 +130,16 @@
   "issues.filter.all_states": "모든 상태",
   "projects.create_issue_in": "저장소에 이슈 만들기",
   "projects.open_in_new_tab": "새 탭에서 열기",
-  "issues.list.opened": "{author} 님이 {date} 열었습니다",
-  "issues.list.closed": "{author} 님이 작성, {date} 닫힘",
-  "issues.list.merged": "{author} 님이 작성, {date} 병합됨",
+  "issues.list.opened": "{author} 님이 {when} 열었습니다",
+  "issues.list.closed": "{author} 님이 작성, {when} 닫힘",
+  "issues.list.merged": "{author} 님이 작성, {when} 병합됨",
   "issues.list.tasks": {
     "other": "작업 {count}개 중 {done}개"
   },
   "issues.list.tasks_done": {
     "other": "작업 {count}개 완료"
   },
-  "issues.list.updated": "{date} 업데이트됨",
+  "issues.list.updated": "{when} 업데이트됨",
   "pulls.review.approved": "승인됨",
   "pulls.review.changes_requested": "변경 요청됨",
   "commits.committed": "{time} 커밋했습니다",

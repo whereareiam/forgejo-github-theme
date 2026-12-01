@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Tutti gli stati",
   "projects.create_issue_in": "Crea segnalazione nel repository",
   "projects.open_in_new_tab": "Apri in una nuova scheda",
-  "issues.list.opened": "{author} ha aperto {date|il}",
-  "issues.list.closed": "di {author} è stata chiusa {date|il}",
-  "issues.list.merged": "di {author} è stata fusa {date|il}",
+  "issues.list.opened": "{author} ha aperto {when|il}",
+  "issues.list.closed": "di {author} è stata chiusa {when|il}",
+  "issues.list.merged": "di {author} è stata fusa {when|il}",
   "issues.list.tasks": {
     "one": "{done} di {count} attività",
     "other": "{done} di {count} attività"
@@ -151,7 +151,7 @@
     "one": "{count} attività completata",
     "other": "{count} attività completate"
   },
-  "issues.list.updated": "Aggiornato {date|il}",
+  "issues.list.updated": "Aggiornato {when|il}",
   "pulls.review.approved": "Approvata",
   "pulls.review.changes_requested": "Modifiche richieste",
   "commits.committed": "ha fatto commit {time}",
