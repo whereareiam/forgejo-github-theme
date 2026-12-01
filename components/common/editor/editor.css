@@ -19,53 +19,49 @@
   border-radius: var(--border-radius);
   background: var(--color-body);
 
-  /*
-   * The header stays one row: buttons that do not fit scroll sideways under the tabs, which stay
-   * put. It lies on the box's top and side borders and draws them, and its bottom line, inside
-   * itself, so scrolling clips neither the tabs nor the selected tab's join to the body. 39px from
-   * the box's top edge, as GitHub's 38px header under the box border.
-   */
+  /* The header is 38px high with its bottom border. */
   & markdown-toolbar {
-    flex-wrap: nowrap;
-    min-height: 39px;
-    margin: -1px -1px 0;
-    /* 8px inside the right line, which the header draws in its own box. */
-    padding: 0 9px 0 0;
+    min-height: 38px;
+    padding: 0 8px 0 0;
     gap: 8px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    /*
-     * Scrolling rests with a whole button at the right edge, so the next one Tab reaches is out of
-     * view and scrolled to; browsers leave a partly visible focused element where it is. A button
-     * reached with Shift+Tab scrolls clear of the tabs instead of under them.
-     */
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 60% 9px;
+    border-bottom: 1px solid var(--color-light-border);
     border-radius: var(--border-radius) var(--border-radius) 0 0;
     background: var(--color-box-header);
-    box-shadow: inset 0 0 0 1px var(--color-light-border);
 
+    /*
+     * The button groups, which templates/shared/combomarkdowneditor.tmpl wraps, stay one row beside
+     * the tabs and scroll sideways when they do not fit, as on a phone, spaced as the header is.
+     */
+    & .theme-markdown-toolbar-actions {
+      display: flex;
+      flex: 1 1 0;
+      align-items: center;
+      gap: inherit;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      & > :first-child {
+        margin-inline-start: auto;
+      }
+    }
     & .markdown-toolbar-group {
       flex: 0 0 auto;
     }
-    /* The tabs hold the header's top, left and bottom lines over the buttons scrolled beneath them. */
+    /*
+     * GitHub's tabs lie on the box's top and left border and on the header's bottom border, and
+     * span the header, which grows while a scrollbar under the buttons takes room.
+     */
     & .switch {
-      position: sticky;
-      left: 0;
-      scroll-snap-align: start;
-      z-index: 1;
       align-self: stretch;
-      margin: 0 auto 0 0;
+      align-items: stretch;
+      height: auto;
+      margin: -1px 0 -1px -1px;
       border: 0;
-      border-radius: var(--border-radius) 0 0 0;
-      background: var(--color-box-header);
-      box-shadow:
-        inset 1px 1px 0 var(--color-light-border),
-        inset 0 -1px 0 var(--color-light-border);
+      border-radius: 0;
+      background: transparent;
     }
     & .switch .item {
-      height: 39px;
+      height: auto;
       min-height: 39px;
       margin: 0;
       padding: 9px 16px;
@@ -103,12 +99,11 @@
     border-radius: var(--border-radius);
     background: transparent;
     color: var(--color-text-light-1);
-    scroll-snap-align: end;
     &:hover {
       background: var(--github-control-transparent-bgColor-hover);
       color: var(--color-text-light-1);
     }
-    /* Inside the button, so the scrolling header never clips it. */
+    /* Inside the button, so the scrolling button row never clips it. */
     &:focus-visible {
       outline: 2px solid var(--github-fgColor-accent);
       outline-offset: -2px;
