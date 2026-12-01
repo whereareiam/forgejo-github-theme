@@ -5,7 +5,7 @@ import { PreviewConfig } from "../config/PreviewConfig.ts";
 import { ForgejoCompose } from "../forgejo/ForgejoCompose.ts";
 
 /** The folders Forgejo mounts from the preview's copy of the built assets. */
-const MOUNTED_ASSETS = ["css", "js"] as const;
+const MOUNTED_ASSETS = ["css", "js", "img"] as const;
 
 export class ThemeSynchronizer {
   private readonly config: PreviewConfig;

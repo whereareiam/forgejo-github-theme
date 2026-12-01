@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { fileIconPackageDirectory, writeFileIcons } from "./fileIcons.ts";
 import { buildPhraseTemplate, forgejoWordingTemplate, readPhrases } from "./phrases.ts";
 
 const root = process.cwd();
@@ -10,6 +11,7 @@ const output = join(root, "dist", "forgejo");
 const templates = join(output, "templates");
 const css = join(output, "public", "assets", "css");
 const js = join(output, "public", "assets", "js");
+const img = join(output, "public", "assets", "img");
 
 rmSync(output, { recursive: true, force: true });
 mkdirSync(templates, { recursive: true });
@@ -64,6 +66,14 @@ for (const file of readdirSync(join(root, "public"))) {
 for (const file of readdirSync(join(root, "public", "assets", "js"))) {
   cpSync(join(root, "public", "assets", "js", file), join(js, file));
 }
+
+// The optional file icons: the mapping module beside the component's scripts, so the asset links below version it,
+// and the icons in a folder of their own; see scripts/fileIcons.ts.
+writeFileIcons(
+  fileIconPackageDirectory(root),
+  join(js, "components", "repository", "file-icon", "mapping.js"),
+  join(img, "file-icons")
+);
 const contentVersion = (...files: string[]): string => {
   const hash = createHash("sha256");
   for (const file of files) hash.update(readFileSync(file));

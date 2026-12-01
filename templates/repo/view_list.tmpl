@@ -19,7 +19,9 @@
 		<div class="repo-file-item">
 			{{$entry := $item.Entry}}
 			{{$commit := $item.Commit}}
-			<div class="repo-file-cell name muted-links">
+			{{/* A plain file's name for the optional file icons (components/repository/file-icon), which swap its
+				octicon; folders, submodules, symlinks and citation files keep Forgejo's. */}}
+			<div class="repo-file-cell name muted-links"{{if eq (EntryIcon $entry) "file"}} data-theme-file-name="{{$entry.Name}}"{{end}}>
 				{{if $entry.IsSubmodule}}
 					{{$submodule := $item.Submodule}}
 					{{$refURL := $submodule.ResolveUpstreamURL $.Repository.HTMLURL}}

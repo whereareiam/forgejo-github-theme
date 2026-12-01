@@ -98,7 +98,8 @@ translations.
 > another project.
 
 1. Extract `theme-github-templates.tar.gz` into `<forgejo-data>`. It contains `templates` and the JavaScript and
-   page-specific CSS they need under `public/assets`.
+   page-specific CSS they need under `public/assets`, with the optional [file icons](#file-icons) in
+   `public/assets/img/file-icons`.
 2. Restart Forgejo.
 
 #### File Age Colors
@@ -139,6 +140,26 @@ contains it, so updates keep it) and restart Forgejo:
 
 A user can turn it on for themselves with the same `:root` rule in a user stylesheet. With the theme stylesheets alone,
 Forgejo's bar and the size in it stay as they are.
+
+#### File Icons
+
+With the templates, a repository's file list and the file tree beside a file can show an icon for each file's type, as
+Gitea does: the [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) icons in their
+own colours, matched by the file's exact name and then by its longest extension, with the set's light variants on a
+light theme. Folders and files the set does not know keep their usual icon. It is off by default, and until it is on a
+page loads less than 1 KB for it; to turn it on for everyone, add this to `<forgejo-data>/templates/custom/header.tmpl`
+and restart Forgejo:
+
+```html
+<style>
+  :root {
+    --custom-file-icons: 1;
+  }
+</style>
+```
+
+A user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates; with the
+theme stylesheets alone the file list stays as it is.
 
 ### GitHub's Wording (Optional)
 

@@ -26,9 +26,11 @@ bun release
 # Keep page-specific styles out of theme packs; they are required by the templates.
 template_stage=$(mktemp -d)
 trap 'rm -rf "$template_stage"' EXIT
-mkdir -p "$template_stage/public/assets/css" "$template_stage/public/assets/js"
+mkdir -p "$template_stage/public/assets/css" "$template_stage/public/assets/js" "$template_stage/public/assets/img"
 cp -R dist/forgejo/templates "$template_stage/templates"
 cp -R dist/forgejo/public/assets/js/. "$template_stage/public/assets/js/"
+# The optional file icons, in a folder of their own beside Forgejo's img/svg.
+cp -R dist/forgejo/public/assets/img/. "$template_stage/public/assets/img/"
 while IFS= read -r stylesheet; do
   relative=${stylesheet#dist/forgejo/public/assets/css/}
   target="$template_stage/public/assets/css/$(dirname "$relative")"

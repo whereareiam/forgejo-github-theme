@@ -1,0 +1,7 @@
+/* The material icon that file-icon.js puts in place of a file's octicon in the file list and the source tree: the
+   octicon's 16px box, kept whole in their flex rows when a long name leaves little room. */
+.theme-file-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
