@@ -92,7 +92,10 @@ Commit hashes differ between seeds because the dates do. Refer to commits by `id
   request and takes an empty `body` and no `comments`. Reviews are submitted before a pull request is merged or closed.
 - `branchProtections` protect a branch with `requiredApprovals` and the `statusChecks` its pull requests must pass. A
   workflow run's job reports the check `<run name> / <job id> (<event>)`, such as `CI / test (pull_request)`; a required
-  check that no run reports stays pending. The rules are added after the pull requests are merged or closed.
+  check that no run reports stays pending. `protectedFiles` lists glob patterns, such as `.forgejo/workflows/*.yml`, of
+  files that only an administrator may merge changes to. The rules are added after the last pull request that is merged
+  or closed, so they never block it, and before the open ones, which Forgejo tests against them when they are opened;
+  list open pull requests after the merged and closed ones.
 - `mergeScheduledBy` names the user who scheduled the merge for when the checks succeed. The checks reach the database
   after seeding, so Forgejo schedules the merge instead of merging; the pull request's required checks must not all
   pass.
