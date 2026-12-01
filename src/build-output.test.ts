@@ -1710,6 +1710,25 @@ describe("Forgejo 15 native integration", () => {
     expect(pull).toContain('<div class="item pull-merge-status">\n\t\t\t\t\t\t\t\t{{svg "octicon-lock"}}');
     expect(pull).not.toContain('{{svg "octicon-lock" 16 "text green"}}');
     // The round badge is the svg itself; its rounded clip would cut the drawing to a 16px circle.
+    // GitHub's ActionList of files, measured on github.com: 33px items 8px in from a list that starts 16px left of
+    // the title's text, 6px 8px of padding, the muted 16px file icon at the title's text and the path 8px after it.
+    const files = read("styles", "pages", "pull-review.css");
+    const list = files.slice(
+      files.indexOf("    & .pull-merge-files {"),
+      files.indexOf("\n    }\n", files.indexOf("    & .pull-merge-files {"))
+    );
+    for (const declaration of [
+      "margin: 0 0 0 calc(-2 * 8px);",
+      "min-height: 33px;",
+      "margin: 0 8px;",
+      "padding: 6px 8px;",
+      "gap: 8px;",
+      "color: var(--color-text-light-1);",
+      "font-family: var(--fonts-monospace);",
+      "font-size: 12px;",
+      "line-height: 20px;",
+    ])
+      expect(list, declaration).toContain(declaration);
     const css = read("styles", "pages", "pull-review.css");
     const badge = css.slice(
       css.indexOf("    & > .item > svg:first-child,\n"),
@@ -1721,7 +1740,7 @@ describe("Forgejo 15 native integration", () => {
     // longer get the separator that Gitea's merge box drew between neighbouring rows.
     const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
     expect(theme).toContain(
-      "&>ul{font-family:var(--fonts-monospace);overflow-wrap:anywhere;flex-direction:column;gap:4px;margin:4px 0 0;padding-inline-start:calc(16px + .25rem);font-size:12px;line-height:18px;list-style:none;display:flex}"
+      "&>ul{margin:0;padding-inline-start:calc(16px + .25rem);list-style:none;&>li{font-family:var(--fonts-monospace);overflow-wrap:anywhere;padding:6.5px 0;font-size:12px;line-height:20px}}"
     );
     expect(theme).not.toMatch(/&:has\(\+ ?\.item\)\{border-bottom/);
   });

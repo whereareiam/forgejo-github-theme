@@ -927,22 +927,35 @@
     & > .item.pull-merge-status > svg {
       background: var(--github-bgColor-success-emphasis);
     }
+    /* GitHub's list of files under a row's title: a Primer ActionList right under the text above it. Each item is
+       33px tall, 8px in from the list with 6px 8px of padding, so its muted file icon lines up with the title's text
+       and the path follows 8px after it, in 12px/20px monospace. */
     & .pull-merge-files {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin: 8px 0 0;
+      margin: 0 0 0 calc(-2 * 8px);
       padding: 0;
       list-style: none;
       & li {
         display: flex;
         align-items: center;
         gap: 8px;
+        min-height: 33px;
+        margin: 0 8px;
+        padding: 6px 8px;
+        border-radius: var(--border-radius);
         color: var(--color-text-light-1);
       }
+      & li > svg {
+        flex: none;
+      }
       & code {
+        padding: 0;
+        border: 0;
+        background: none;
         color: var(--color-text);
+        font-family: var(--fonts-monospace);
         font-size: 12px;
+        font-weight: 400;
+        line-height: 20px;
         overflow-wrap: anywhere;
       }
     }

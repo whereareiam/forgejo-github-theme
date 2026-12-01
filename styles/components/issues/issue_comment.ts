@@ -186,19 +186,20 @@ const prMerge = css`
           }
         }
         /* Forgejo lists the changed protected files under their row as a bulleted list. GitHub's list of files in
-           the merge box: paths in monospace, without bullets, starting where the row's text starts after its 16px
-           icon and Forgejo's 0.25rem gap. */
+           the merge box, as far as Forgejo's markup allows (it has no file icon): 33px rows right under the title,
+           each path in 12px/20px monospace, starting where the row's text starts after its 16px icon and
+           Forgejo's 0.25rem gap. */
         > ul {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-          margin: 4px 0 0;
+          margin: 0;
           padding-inline-start: calc(16px + 0.25rem);
           list-style: none;
-          font-family: var(--fonts-monospace);
-          font-size: 12px;
-          line-height: 18px;
-          overflow-wrap: anywhere;
+          > li {
+            padding: calc((33px - 20px) / 2) 0;
+            font-family: var(--fonts-monospace);
+            font-size: 12px;
+            line-height: 20px;
+            overflow-wrap: anywhere;
+          }
         }
       }
     }
