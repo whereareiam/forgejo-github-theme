@@ -200,7 +200,7 @@ off by default and its avatars are not downloaded; to turn it on for everyone, a
 The variable takes the avatar's display value: `inline-block` shows it, and `none`, or leaving it unset, hides it. A
 user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates, and the
 author's name shows its avatar only with the [GitHub wording](#githubs-wording-optional) add-on; without it, the rows
-keep Forgejo's own sentence, "opened 3 days ago by user".
+keep Forgejo's own sentence, "opened 3 days ago by user". [Compact lists](#compact-lists) show no avatar, as GitHub's.
 
 #### Compact Lists
 

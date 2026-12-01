@@ -71,8 +71,9 @@
    --custom-list-avatars: inline-block on :root, so unset it has no box, and with loading="lazy" the browser does not
    fetch it. The space is the avatar's own margin, gone with it. Forgejo's avatar helper always adds .tw-align-middle,
    an !important utility, so the alignment needs one of its own. The own-user highlight below colours only the
-   name's span after it, never the avatar. */
-#issue-list .issue-meta .issue-meta-event .author > img.theme-list-avatar {
+   name's span after it, never the avatar. The rule covers every author link in a row; the compact density, whose
+   rows show no avatar on GitHub, hides it again below. */
+#issue-list .author > img.theme-list-avatar {
   display: var(--custom-list-avatars, none);
   width: 14px;
   height: 14px;
@@ -297,6 +298,11 @@
       color: inherit;
       text-decoration: underline dotted;
       text-underline-offset: 2px;
+    }
+
+    /* GitHub's compact rows have no avatar, so Refined GitHub's, behind --custom-list-avatars, stays out of them. */
+    & .issue-meta-compact .author > img.theme-list-avatar {
+      display: none;
     }
 
     /* The cells: 12px muted text after a 16px icon, from the start of the cell; the assignees centred. */

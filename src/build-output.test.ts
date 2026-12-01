@@ -1397,7 +1397,7 @@ describe("Forgejo 15 native integration", () => {
     const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
     const rules = page.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
     expect(rules).toContain(
-      "#issue-list .issue-meta .issue-meta-event .author > img.theme-list-avatar { " +
+      "#issue-list .author > img.theme-list-avatar { " +
         "display: var(--custom-list-avatars, none); width: 14px; height: 14px; margin: 0 4px 0 0; " +
         "vertical-align: text-bottom !important; }"
     );
@@ -1988,6 +1988,10 @@ describe("Forgejo 15 native integration", () => {
     expect(block).toContain("grid-template-columns: auto minmax(0, 1fr) repeat(4, 72px);");
     expect(block).toContain("min-height: 37px;");
     expect(block).toContain('content: "—";');
+    // GitHub's compact rows show no avatar: the opt-in one of #217 stays hidden in them whatever the switch holds.
+    expect(block.replace(/\s+/g, " ")).toContain(
+      "& .issue-meta-compact .author > img.theme-list-avatar { display: none; }"
+    );
     expect(block).not.toContain("!important");
     // Every cell's element is rendered, empty without a value, so a compact row always has its four cells.
     const list = dist("templates", "shared", "issuelist.tmpl");
