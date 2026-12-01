@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Ĉiuj statoj",
   "projects.create_issue_in": "Krei eraron en deponejo",
   "projects.open_in_new_tab": "Malfermi en nova langeto",
-  "issues.list.opened": "{author} malfermis {time}",
-  "issues.list.closed": "de {author} estis fermita {time}",
-  "issues.list.merged": "de {author} estis kunfandita {time}",
+  "issues.list.opened": "{author} malfermis {date}",
+  "issues.list.closed": "de {author} estis fermita {date}",
+  "issues.list.merged": "de {author} estis kunfandita {date}",
   "issues.list.tasks": {
     "one": "{done} el {count} tasko",
     "other": "{done} el {count} taskoj"
@@ -151,7 +151,9 @@
     "one": "{count} tasko farita",
     "other": "{count} taskoj faritaj"
   },
-  "issues.list.updated": "Ĝisdatigita {time}",
+  "issues.list.updated": "Ĝisdatigita {date}",
+  "pulls.review.approved": "Aprobita",
+  "pulls.review.changes_requested": "Ŝanĝoj petitaj",
   "commits.committed": "enmetis {time}",
   "commits.authored": "aŭtoris {time}",
   "commits.on_date": "Enmetoj je {date}",

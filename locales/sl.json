@@ -160,9 +160,9 @@
   "issues.filter.all_states": "Vsa stanja",
   "projects.create_issue_in": "Ustvari zadevo v repozitoriju",
   "projects.open_in_new_tab": "Odpri v novem zavihku",
-  "issues.list.opened": "{author} je odprl(a) {time}",
-  "issues.list.closed": "od {author}, zaprto {time}",
-  "issues.list.merged": "od {author}, združeno {time}",
+  "issues.list.opened": "{author} je odprl(a) {date}",
+  "issues.list.closed": "od {author}, zaprto {date}",
+  "issues.list.merged": "od {author}, združeno {date}",
   "issues.list.tasks": {
     "one": "{done} od {count} naloge",
     "two": "{done} od {count} nalog",
@@ -175,7 +175,9 @@
     "few": "{count} naloge opravljene",
     "other": "{count} nalog opravljenih"
   },
-  "issues.list.updated": "Posodobljeno {time}",
+  "issues.list.updated": "Posodobljeno {date}",
+  "pulls.review.approved": "Odobreno",
+  "pulls.review.changes_requested": "Zahtevane spremembe",
   "commits.committed": "je uveljavil(a) {time}",
   "commits.authored": "je ustvaril(a) {time}",
   "commits.on_date": "Uveljavitve dne {date}",

@@ -140,9 +140,9 @@
   "issues.filter.all_states": "همه وضعیت‌ها",
   "projects.create_issue_in": "ایجاد مسئله در مخزن",
   "projects.open_in_new_tab": "باز کردن در زبانه جدید",
-  "issues.list.opened": "{author} {time} باز کرد",
-  "issues.list.closed": "توسط {author} {time} بسته شد",
-  "issues.list.merged": "توسط {author} {time} ادغام شد",
+  "issues.list.opened": "{author} {date} باز کرد",
+  "issues.list.closed": "توسط {author} {date} بسته شد",
+  "issues.list.merged": "توسط {author} {date} ادغام شد",
   "issues.list.tasks": {
     "one": "{done} از {count} کار",
     "other": "{done} از {count} کار"
@@ -151,7 +151,9 @@
     "one": "{count} کار انجام شد",
     "other": "{count} کار انجام شد"
   },
-  "issues.list.updated": "به‌روزرسانی {time}",
+  "issues.list.updated": "به‌روزرسانی {date}",
+  "pulls.review.approved": "تأیید شده",
+  "pulls.review.changes_requested": "درخواست تغییرات",
   "commits.committed": "{time} کامیت کرد",
   "commits.authored": "{time} نوشت",
   "commits.on_date": "کامیت‌های {date}",

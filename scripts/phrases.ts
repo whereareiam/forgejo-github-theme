@@ -127,7 +127,7 @@ export const selectPluralForm = (language: string, n: number): PluralForm =>
 
 /**
  * What the template puts in place of a placeholder: {name} reads the dict's Name, so {count} is .Count and {branch} is
- * .Branch. Values passed as HTML, such as a branch link, stay HTML.
+ * .Branch. Values passed as HTML, such as a branch link, stay HTML. {date} is the exception, see renderDate.
  */
 const placeholders: Record<string, string> = {};
 const fieldOf = (name: string): string => `{{.${name[0].toUpperCase()}${name.slice(1)}}}`;
@@ -166,21 +166,45 @@ export const readPhrases = (directory: string): Record<string, Phrases> =>
       ])
   );
 
+/** A placeholder: {name}, or {date|prefix} for a date with the word a date before it takes, such as "on". */
+const placeholderSource = String.raw`\{(\w+)(?:\|([^{}]*))?\}`;
+
 export const placeholdersOf = (text: string): string[] =>
-  [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
+  [...text.matchAll(new RegExp(placeholderSource, "g"))].map(match => match[1]).sort();
+
+/**
+ * {date} renders the dict's Date, a Forgejo timestamp in the past, as GitHub's lists show one: within 30 days of the
+ * dict's Now (the page's PageStartTime) as Forgejo's relative time, such as "3 days ago", and before that as a date
+ * after the placeholder's prefix, such as "on Oct 28", with the year only when it is not the current one. Forgejo's
+ * relative-time element always counts back, months and years included, so the template makes the choice. {date|on}
+ * thus reads "opened 3 days ago" and, a month on, "opened on Oct 28"; {date} leaves the prefix out.
+ */
+const renderDate = (prefix: string): string => {
+  const date = ".Date.AsTime";
+  const absolute =
+    `<absolute-date{{if ne ${date}.Year .Now.Year}} year="numeric"{{end}} month="short" day="numeric"` +
+    ` date="{{${date}.Format "2006-01-02T15:04:05Z07:00"}}">{{${date}.Format "2006-01-02"}}</absolute-date>`;
+  const before = prefix === "" ? "" : `{{${JSON.stringify(`${prefix} `)}}}`;
+  return `{{if ${date}.Before (.Now.AddDate 0 0 -30)}}${before}${absolute}{{else}}{{DateUtils.TimeSince .Date}}{{end}}`;
+};
 
 // Text goes in as quoted strings, which the template escapes and its whitespace trimming leaves alone; a placeholder
 // becomes its own action, so a branch passed as HTML stays HTML.
-const renderText = (text: string, values: Record<string, string> = placeholders): string =>
-  text
-    .split(/(\{\w+\})/)
-    .filter(part => part !== "")
-    .map(part => {
-      const name = /^\{(\w+)\}$/.exec(part)?.[1];
-      if (name === undefined) return `{{${JSON.stringify(part)}}}`;
-      return values[name] ?? fieldOf(name);
-    })
-    .join("");
+const renderText = (text: string, values: Record<string, string> = placeholders): string => {
+  const placeholder = new RegExp(placeholderSource, "g");
+  const parts: string[] = [];
+  let last = 0;
+  for (const match of text.matchAll(placeholder)) {
+    if (match.index > last) parts.push(`{{${JSON.stringify(text.slice(last, match.index))}}}`);
+    const [whole, name, prefix] = match;
+    if (name === "date") parts.push(renderDate(prefix ?? ""));
+    else if (prefix !== undefined) throw new Error(`Only {date} takes a prefix: ${whole}`);
+    else parts.push(values[name] ?? fieldOf(name));
+    last = match.index + whole.length;
+  }
+  if (last < text.length) parts.push(`{{${JSON.stringify(text.slice(last))}}}`);
+  return parts.join("");
+};
 
 const renderPhrase = (language: string, entries: Phrases, phrase: Phrase): string => {
   const values = { ...placeholders, list: renderList(language, entries) };

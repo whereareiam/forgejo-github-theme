@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Alle tilstande",
   "projects.create_issue_in": "Opret problem i depot",
   "projects.open_in_new_tab": "Åbn i ny fane",
-  "issues.list.opened": "{author} oprettede {time}",
-  "issues.list.closed": "af {author} blev lukket {time}",
-  "issues.list.merged": "af {author} blev flettet {time}",
+  "issues.list.opened": "{author} oprettede {date|den}",
+  "issues.list.closed": "af {author} blev lukket {date|den}",
+  "issues.list.merged": "af {author} blev flettet {date|den}",
   "issues.list.tasks": {
     "one": "{done} af {count} opgave",
     "other": "{done} af {count} opgaver"
@@ -151,7 +151,9 @@
     "one": "{count} opgave udført",
     "other": "{count} opgaver udført"
   },
-  "issues.list.updated": "Opdateret {time}",
+  "issues.list.updated": "Opdateret {date|den}",
+  "pulls.review.approved": "Godkendt",
+  "pulls.review.changes_requested": "Ændringer anmodet",
   "commits.committed": "committede {time}",
   "commits.authored": "forfattede {time}",
   "commits.on_date": "Commits den {date}",

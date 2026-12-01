@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Tous les états",
   "projects.create_issue_in": "Créer un ticket dans le dépôt",
   "projects.open_in_new_tab": "Ouvrir dans un nouvel onglet",
-  "issues.list.opened": "{author} a ouvert {time}",
-  "issues.list.closed": "par {author} a été fermée {time}",
-  "issues.list.merged": "par {author} a été fusionnée {time}",
+  "issues.list.opened": "{author} a ouvert {date|le}",
+  "issues.list.closed": "par {author} a été fermée {date|le}",
+  "issues.list.merged": "par {author} a été fusionnée {date|le}",
   "issues.list.tasks": {
     "one": "{done} sur {count} tâche",
     "other": "{done} sur {count} tâches"
@@ -151,7 +151,9 @@
     "one": "{count} tâche terminée",
     "other": "{count} tâches terminées"
   },
-  "issues.list.updated": "Mis à jour {time}",
+  "issues.list.updated": "Mis à jour {date|le}",
+  "pulls.review.approved": "Approuvée",
+  "pulls.review.changes_requested": "Modifications demandées",
   "commits.committed": "a validé {time}",
   "commits.authored": "a rédigé {time}",
   "commits.on_date": "Révisions du {date}",

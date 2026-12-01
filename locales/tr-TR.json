@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Tüm durumlar",
   "projects.create_issue_in": "Depoda konu oluştur",
   "projects.open_in_new_tab": "Yeni sekmede aç",
-  "issues.list.opened": "{author} {time} açtı",
-  "issues.list.closed": "{author} tarafından, {time} kapatıldı",
-  "issues.list.merged": "{author} tarafından, {time} birleştirildi",
+  "issues.list.opened": "{author} {date} açtı",
+  "issues.list.closed": "{author} tarafından, {date} kapatıldı",
+  "issues.list.merged": "{author} tarafından, {date} birleştirildi",
   "issues.list.tasks": {
     "one": "{done}/{count} görev",
     "other": "{done}/{count} görev"
@@ -151,7 +151,9 @@
     "one": "{count} görev tamamlandı",
     "other": "{count} görev tamamlandı"
   },
-  "issues.list.updated": "{time} güncellendi",
+  "issues.list.updated": "{date} güncellendi",
+  "pulls.review.approved": "Onaylandı",
+  "pulls.review.changes_requested": "Değişiklik istendi",
   "commits.committed": "{time} işledi",
   "commits.authored": "{time} yazdı",
   "commits.on_date": "{date} tarihli işlemeler",

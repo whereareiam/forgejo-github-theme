@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Kaikki tilat",
   "projects.create_issue_in": "Luo tiketti repoon",
   "projects.open_in_new_tab": "Avaa uudessa välilehdessä",
-  "issues.list.opened": "{author} avasi {time}",
-  "issues.list.closed": "käyttäjältä {author} suljettiin {time}",
-  "issues.list.merged": "käyttäjältä {author} yhdistettiin {time}",
+  "issues.list.opened": "{author} avasi {date}",
+  "issues.list.closed": "käyttäjältä {author} suljettiin {date}",
+  "issues.list.merged": "käyttäjältä {author} yhdistettiin {date}",
   "issues.list.tasks": {
     "one": "{done}/{count} tehtävä",
     "other": "{done}/{count} tehtävää"
@@ -151,7 +151,9 @@
     "one": "{count} tehtävä valmis",
     "other": "{count} tehtävää valmiina"
   },
-  "issues.list.updated": "Päivitetty {time}",
+  "issues.list.updated": "Päivitetty {date}",
+  "pulls.review.approved": "Hyväksytty",
+  "pulls.review.changes_requested": "Muutoksia pyydetty",
   "commits.committed": "kommitoi {time}",
   "commits.authored": "kirjoitti {time}",
   "commits.on_date": "Kommitit {date}",

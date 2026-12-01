@@ -150,9 +150,9 @@
   "issues.filter.all_states": "Všechny stavy",
   "projects.create_issue_in": "Vytvořit úkol v repozitáři",
   "projects.open_in_new_tab": "Otevřít na nové kartě",
-  "issues.list.opened": "{author} otevřel(a) {time}",
-  "issues.list.closed": "od {author}, uzavřeno {time}",
-  "issues.list.merged": "od {author}, sloučeno {time}",
+  "issues.list.opened": "{author} otevřel(a) {date}",
+  "issues.list.closed": "od {author}, uzavřeno {date}",
+  "issues.list.merged": "od {author}, sloučeno {date}",
   "issues.list.tasks": {
     "one": "{done} z {count} úkolu",
     "few": "{done} z {count} úkolů",
@@ -163,7 +163,9 @@
     "few": "{count} úkoly hotovy",
     "other": "{count} úkolů hotovo"
   },
-  "issues.list.updated": "Aktualizováno {time}",
+  "issues.list.updated": "Aktualizováno {date}",
+  "pulls.review.approved": "Schváleno",
+  "pulls.review.changes_requested": "Požadovány změny",
   "commits.committed": "odeslal(a) {time}",
   "commits.authored": "vytvořil(a) {time}",
   "commits.on_date": "Revize z {date}",
