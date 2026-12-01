@@ -15,12 +15,13 @@
 		{{end}}
 	</div>
 	<div class="issue-list-toolbar-right">
-		<div class="ui secondary filter menu">
+		<div class="ui secondary filter menu" data-theme-overflow>
 			{{if .PageIsMilestones}}
 				{{template "repo/issue/milestone/filter_list" .}}
 			{{else}}
 				{{template "repo/issue/filter_list" .}}
 			{{end}}
+			{{template "components/common/overflow/overflow" .}}
 		</div>
 	</div>
 </div>

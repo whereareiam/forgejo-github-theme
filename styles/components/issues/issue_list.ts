@@ -33,7 +33,8 @@ const issueList = css`
       border-bottom: 0;
       border-top-left-radius: ${otherThemeVars.border.radius};
       border-top-right-radius: ${otherThemeVars.border.radius};
-      height: 48px;
+      /* Forgejo wraps the bar when its contents do not fit, at any width; it grows with them. */
+      min-height: 48px;
       padding: 8px;
       margin-top: 16px;
       .issue-list-toolbar-left {
@@ -104,18 +105,6 @@ const issueList = css`
       border-bottom-right-radius: ${otherThemeVars.border.radius};
       img.ui.avatar {
         border-radius: 9999px;
-      }
-    }
-  }
-`;
-
-// 避免手机/平板下菜单错位
-const issueListMobile = css`
-  @media (max-width: 1023.98px) {
-    .page-content.repository.milestone-issue-list,
-    .page-content.repository.issue-list {
-      .issue-list-toolbar {
-        height: auto;
       }
     }
   }
@@ -277,4 +266,4 @@ const metaLine = css`
   }
 `;
 
-export default cssCombine(issueList, issueListMobile, issuePins, issueRows, repositoryRows, metaLine);
+export default cssCombine(issueList, issuePins, issueRows, repositoryRows, metaLine);
