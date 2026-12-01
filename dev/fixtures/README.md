@@ -88,6 +88,9 @@ Commit hashes differ between seeds because the dates do. Refer to commits by `id
 - A pull request's `reviews` come from users other than its author. A `state` of `approved` or `changes_requested`
   submits a review with its `body`; `requested` asks the user for a review that has not come yet, so it only fits an
   open pull request and takes an empty `body`. Reviews are submitted before a pull request is merged or closed.
+- Issues, pull requests and comments list their `reactions`, each a `content` from Forgejo's default reactions (`+1`,
+  `-1`, `laugh`, `hooray`, `confused`, `heart`, `rocket`, `eyes`) and the `users` who reacted with it. Reactions by
+  `alex` show as the signed-in user's own.
 - A release's `tag` may be one from `history.json` or a new one, which a draft usually wants. Each entry in `assets` is
   uploaded as a file with the given text content.
 - Packages are generic packages owned by the repository's owner.

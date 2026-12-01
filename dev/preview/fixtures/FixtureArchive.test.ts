@@ -8,6 +8,8 @@ import { FixtureArchive } from "./FixtureArchive.ts";
 const archive = new FixtureArchive(fileURLToPath(new URL("../../fixtures", import.meta.url)));
 const owners = archive.owners();
 const users = new Set(owners.users.map(user => user.login));
+/** Forgejo's default `[ui] REACTIONS`, which the preview keeps. */
+const REACTIONS = ["+1", "-1", "laugh", "hooray", "confused", "heart", "rocket", "eyes"];
 const ownerNames = new Set([...users, ...owners.organizations.map(organization => organization.name)]);
 
 it("declares team members as users", () => {
@@ -60,6 +62,21 @@ describe.each(archive.repositories().map(fixture => [fixture.name, fixture] as c
           expect(pull.retargetedFrom, pull.title).not.toBe(history.defaultBranch);
         }
         if (pull.deleteBranch) expect(pull.state, pull.title).toBe("merged");
+      }
+    });
+
+    it("gives each user at most one of each of Forgejo's default reactions", () => {
+      const entries = [...description.issues, ...description.pulls];
+      for (const target of [...entries, ...entries.flatMap(entry => entry.comments)]) {
+        expect(Array.isArray(target.reactions), target.body).toBe(true);
+        for (const reaction of target.reactions) {
+          expect(REACTIONS, target.body).toContain(reaction.content);
+          expect(new Set(reaction.users).size, `${reaction.content} on ${target.body}`).toBe(reaction.users.length);
+          for (const user of reaction.users) expect(users, target.body).toContain(user);
+        }
+        expect(new Set(target.reactions.map(reaction => reaction.content)).size, target.body).toBe(
+          target.reactions.length
+        );
       }
     });
 

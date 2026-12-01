@@ -6,6 +6,7 @@ import type {
   FixtureComment,
   FixtureIssue,
   FixturePull,
+  FixtureReaction,
   FixtureRepositoryDescription,
   FixtureReview,
 } from "../model/FixtureRepositoryDescription.ts";
@@ -155,6 +156,7 @@ export class FixtureRepositorySeeder {
     );
     if (issue.renamedFrom !== undefined)
       await this.api.patch(`${path}/issues/${created.number}`, { title: issue.title });
+    await this.seedReactions(`${path}/issues/${created.number}/reactions`, issue.reactions);
     await this.seedComments(path, created.number, issue.comments, seeded);
     if (issue.state === "closed") await this.api.patch(`${path}/issues/${created.number}`, { state: "closed" });
     seeded.issues.push({ ...this.summary(created.number, issue), kind: "issue" });
@@ -183,6 +185,7 @@ export class FixtureRepositorySeeder {
     );
     if (pull.retargetedFrom !== undefined)
       await this.api.patch(`${path}/pulls/${created.number}`, { base: seeded.history.defaultBranch });
+    await this.seedReactions(`${path}/issues/${created.number}/reactions`, pull.reactions);
     await this.seedComments(path, created.number, pull.comments, seeded);
     // Reviews come before a merge or close: Forgejo takes no review on a pull request that has ended.
     await this.seedReviews(path, created.number, pull, seeded);
@@ -216,8 +219,14 @@ export class FixtureRepositorySeeder {
         { body: comment.body },
         comment.author
       );
+      await this.seedReactions(`${path}/issues/comments/${created.id}/reactions`, comment.reactions);
       seeded.comments.push({ id: created.id, daysAgo: comment.daysAgo });
     }
+  }
+
+  private async seedReactions(path: string, reactions: readonly FixtureReaction[]): Promise<void> {
+    for (const reaction of reactions)
+      for (const user of reaction.users) await this.api.submit(path, { content: reaction.content }, user);
   }
 
   private async seedReviews(path: string, index: number, pull: FixturePull, seeded: SeededRepository): Promise<void> {
