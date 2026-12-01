@@ -1290,10 +1290,31 @@ describe("Forgejo 15 native integration", () => {
   it("shows reactions as GitHub's pills after the add-reaction button, without a divider, wherever Forgejo renders them", () => {
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
     const codeComment = ".repository.view.issue .comment-list .comment-code-cloud .segment.reactions";
-    // Forgejo's divider and the button's place, for descriptions, comments and code comments alike.
+    // Forgejo's divider and the button's place, for descriptions, comments and code comments alike. Only Forgejo's own
+    // partial, which renders the button last, is reordered: the template pack's renders it first.
     expect(css).toContain(
-      `.repository .segment.reactions,${codeComment}{flex-wrap:wrap;align-items:center;gap:4px;border-top:0!important;&>.select-reaction{order:-1;&>.menu{inset-inline:0 auto!important}`
+      `.repository .segment.reactions,${codeComment}{flex-wrap:wrap;align-items:center;gap:4px;border-top:0!important;&>.select-reaction>.menu{inset-inline:0 auto!important}&>.select-reaction:not(:first-child){order:-1}}`
     );
+    expect(css).not.toMatch(/reactions[^{}]*\{[^{}]*&>\.select-reaction\{order/);
+    const partial = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "templates", "repo", "issue", "view_content", "reactions.tmpl"),
+      "utf-8"
+    );
+    const segment = partial.indexOf('<div class="ui attached segment reactions"');
+    const button = partial.indexOf('{{template "repo/issue/view_content/add_reaction"');
+    const pills = partial.indexOf("{{range $key, $value := .Reactions}}");
+    expect(segment).toBeGreaterThanOrEqual(0);
+    expect(button).toBeGreaterThan(segment);
+    expect(pills).toBeGreaterThan(button);
+    expect(partial.match(/repo\/issue\/view_content\/add_reaction/g)).toHaveLength(1);
+    // Forgejo's script takes the first a[data-reaction-content] in the row as the user's reaction, so the picker that
+    // now precedes the pills offers its emoji as divs.
+    const picker = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "templates", "repo", "issue", "view_content", "add_reaction.tmpl"),
+      "utf-8"
+    );
+    expect(picker).toContain('<div class="item reaction" data-tooltip-content="{{$value}}"');
+    expect(picker).not.toMatch(/<a[^>]*data-reaction-content/);
     expect(css).toContain(".repository .segment.reactions .select-reaction:not(.active) a{display:flex}");
     // 28px pills with 8px sides and 12px medium text instead of Forgejo's 40px tabs.
     expect(css).toContain(

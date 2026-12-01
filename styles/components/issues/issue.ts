@@ -161,11 +161,12 @@ const reactions = css`
     align-items: center;
     gap: 4px;
     border-top: 0 !important;
-    > .select-reaction {
+    > .select-reaction > .menu {
+      inset-inline: 0 auto !important;
+    }
+    /* Forgejo's own partial renders the button last; the template pack's renders it first, so Tab order agrees. */
+    > .select-reaction:not(:first-child) {
       order: -1;
-      > .menu {
-        inset-inline: 0 auto !important;
-      }
     }
   }
   .repository .segment.reactions .select-reaction:not(.active) a {
