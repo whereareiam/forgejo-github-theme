@@ -102,19 +102,6 @@ const comment = css`
         }
       }
     }
-    /* 表情菜单按钮头部+底部 */
-    .ui.dropdown.action.select-reaction > a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: ${themeVars.color.button};
-      border-radius: 9999px;
-      border: 1px solid ${themeVars.color.light.border};
-      color: ${themeVars.color.text.light.num1};
-      padding: 0px 8px !important;
-      height: 28px;
-      width: 28px;
-    }
   }
 `;
 

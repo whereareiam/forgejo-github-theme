@@ -448,7 +448,7 @@
     margin-top: 24px;
   }
   & .comment-container {
-    & .ui.dropdown.select-reaction > .menu {
+    & .conversation-body-actions .ui.dropdown.select-reaction > .menu {
       left: 0 !important;
       right: auto !important;
     }
@@ -476,28 +476,8 @@
         line-height: 1;
       }
     }
-    & .select-reaction > .add-reaction {
-      display: flex;
-      width: 28px;
-      height: 28px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--color-light-border);
-      border-radius: 50%;
-      color: var(--color-text-light-1);
-      background: transparent;
-    }
-    & .select-reaction > .add-reaction:hover {
-      background: var(--color-hover);
-    }
     &:has(> .reactions .comment-reaction-button) .conversation-body-actions {
       display: none;
-    }
-    & > .reactions {
-      padding: 8px 16px 16px;
-      border: 0;
-      background: transparent;
-      gap: 8px;
     }
   }
   & .comment-header-right {

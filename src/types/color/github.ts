@@ -117,6 +117,7 @@ export const github = {
        * @dropdown `selectionDropdown` 选择输入框的内部边框颜色
        * @notification `notification` 通知列表悬停时的左边框颜色
        * @pages `releases.css` 发行版目录当前项左侧的指示条颜色
+       * @issue `reactions` 自己的表情回应的边框颜色
        */
       emphasis: null,
     },
@@ -151,6 +152,7 @@ export const github = {
       bgColor: {
         /** 静止色
          * @button `baseButton` 默认按钮激活颜色
+         * @issue `reactions` 添加表情回应按钮的按下颜色
          */
         active: null,
       },
