@@ -48,6 +48,7 @@
   },
   "issues.header.opened": "{author} 于 {time} 创建",
   "issues.comment.heading": "添加评论",
+  "issues.event.change_title": "修改了标题 {old} {new} {time}",
   "actions.sidebar.workflows": "工作流",
   "actions.runs.count": {
     "other": "{count} 次工作流运行"

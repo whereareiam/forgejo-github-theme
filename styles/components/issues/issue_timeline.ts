@@ -32,8 +32,22 @@ const timeline = css`
       .timeline-item,
       .timeline-item-group {
         padding: 12px 0;
+        /* Forgejo's .text.grey forces --color-text-light, the default text colour here, so the sentence redefines it
+           to GitHub's muted colour. */
         > .text.grey.muted-links {
-          color: ${themeVars.color.text.light.num1};
+          --color-text-light: ${themeVars.color.text.light.num1};
+          /* What Forgejo's translations set in <b>, such as a milestone or a title, keeps the default text colour. */
+          b,
+          b a {
+            color: ${themeVars.color.text.self};
+          }
+          /* GitHub underlines the time and never breaks it across lines. */
+          a:has(relative-time) {
+            text-decoration: underline;
+          }
+          relative-time {
+            white-space: nowrap;
+          }
         }
         /* 事件 */
         &.event {
@@ -52,6 +66,12 @@ const timeline = css`
           /* bot 标签 */
           > .text.grey.muted-links .ui.basic.label {
             ${botLabelStyle}
+          }
+          /* A title change: GitHub strikes the old title through and sets both titles in the sentence's weight, where
+             Forgejo's translation (and the theme's GitHub wording, which reuses its markup) puts them in <b>. Forgejo's
+             markup tells this event apart only by its pencil badge. */
+          &:has(> .badge > .octicon-pencil) > .text b {
+            font-weight: inherit;
           }
           .badge {
             border: 2px solid ${themeVars.color.body};

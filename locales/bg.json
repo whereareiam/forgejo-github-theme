@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} отвори {time}",
   "issues.comment.heading": "Добавяне на коментар",
+  "issues.event.change_title": "промени заглавието {old} {new} {time}",
   "actions.sidebar.workflows": "Работни потоци",
   "actions.runs.count": {
     "one": "{count} изпълнение на работен поток",

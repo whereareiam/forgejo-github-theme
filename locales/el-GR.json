@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} άνοιξε {time}",
   "issues.comment.heading": "Προσθήκη σχολίου",
+  "issues.event.change_title": "άλλαξε τον τίτλο {old} {new} {time}",
   "actions.sidebar.workflows": "Ροές εργασιών",
   "actions.runs.count": {
     "one": "{count} εκτέλεση ροής εργασιών",

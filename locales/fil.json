@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "Binuksan ni {author} {time}",
   "issues.comment.heading": "Magdagdag ng komento",
+  "issues.event.change_title": "binago ang pamagat {old} {new} {time}",
   "actions.sidebar.workflows": "Mga workflow",
   "actions.runs.count": {
     "one": "{count} pagtakbo ng workflow",

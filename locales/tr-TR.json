@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} {time} açtı",
   "issues.comment.heading": "Yorum ekle",
+  "issues.event.change_title": "başlığı değiştirdi {old} {new} {time}",
   "actions.sidebar.workflows": "İş akışları",
   "actions.runs.count": {
     "one": "{count} iş akışı çalıştırması",

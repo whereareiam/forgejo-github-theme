@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} {time} باز کرد",
   "issues.comment.heading": "افزودن نظر",
+  "issues.event.change_title": "عنوان را تغییر داد {old} {new} {time}",
   "actions.sidebar.workflows": "گردش‌کارها",
   "actions.runs.count": {
     "one": "{count} اجرای گردش‌کار",

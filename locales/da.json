@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} oprettede {time}",
   "issues.comment.heading": "Tilføj en kommentar",
+  "issues.event.change_title": "ændrede titlen {old} {new} {time}",
   "actions.sidebar.workflows": "Arbejdsgange",
   "actions.runs.count": {
     "one": "{count} arbejdsgangskørsel",

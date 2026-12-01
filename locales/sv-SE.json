@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} öppnade {time}",
   "issues.comment.heading": "Lägg till en kommentar",
+  "issues.event.change_title": "ändrade titeln {old} {new} {time}",
   "actions.sidebar.workflows": "Arbetsflöden",
   "actions.runs.count": {
     "one": "{count} körning av arbetsflöde",

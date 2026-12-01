@@ -62,6 +62,7 @@
   },
   "issues.header.opened": "{author} відкрив(ла) {time}",
   "issues.comment.heading": "Додати коментар",
+  "issues.event.change_title": "змінив(ла) заголовок {old} {new} {time}",
   "actions.sidebar.workflows": "Робочі процеси",
   "actions.runs.count": {
     "one": "{count} запуск робочого процесу",

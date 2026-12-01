@@ -48,6 +48,7 @@
   },
   "issues.header.opened": "{author} membuka {time}",
   "issues.comment.heading": "Tambahkan komentar",
+  "issues.event.change_title": "mengubah judul {old} {new} {time}",
   "actions.sidebar.workflows": "Alur kerja",
   "actions.runs.count": {
     "other": "{count} eksekusi alur kerja"

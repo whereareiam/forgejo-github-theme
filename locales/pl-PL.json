@@ -62,6 +62,7 @@
   },
   "issues.header.opened": "{author} otworzył(a) {time}",
   "issues.comment.heading": "Dodaj komentarz",
+  "issues.event.change_title": "zmienił(a) tytuł {old} {new} {time}",
   "actions.sidebar.workflows": "Przepływy pracy",
   "actions.runs.count": {
     "one": "{count} uruchomienie przepływu pracy",

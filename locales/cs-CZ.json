@@ -62,6 +62,7 @@
   },
   "issues.header.opened": "{author} otevřel(a) {time}",
   "issues.comment.heading": "Přidat komentář",
+  "issues.event.change_title": "změnil(a) název {old} {new} {time}",
   "actions.sidebar.workflows": "Pracovní postupy",
   "actions.runs.count": {
     "one": "{count} běh pracovního postupu",

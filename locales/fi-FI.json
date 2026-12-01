@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} avasi {time}",
   "issues.comment.heading": "Lisää kommentti",
+  "issues.event.change_title": "muutti otsikkoa {old} {new} {time}",
   "actions.sidebar.workflows": "Työnkulut",
   "actions.runs.count": {
     "one": "{count} työnkulun ajo",
