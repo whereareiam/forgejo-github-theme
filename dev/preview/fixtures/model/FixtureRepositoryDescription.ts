@@ -78,9 +78,9 @@ export interface FixturePull {
 }
 
 /**
- * A review of a pull request: `approved`, `changes_requested` and `commented` are submitted reviews with a body, each
- * of whose comments starts a conversation on a line of the new file; `requested` asks the reviewer for one that has not
- * come yet.
+ * A review of a pull request: `approved`, `changes_requested` and `commented` are submitted reviews with a body, which
+ * only an approval may leave empty, each of whose comments starts a conversation on a line of the new file; `requested`
+ * asks the reviewer for one that has not come yet.
  */
 export interface FixtureReview {
   readonly author: string;

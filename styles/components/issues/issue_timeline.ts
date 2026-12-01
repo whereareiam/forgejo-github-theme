@@ -24,10 +24,53 @@ import { botLabelStyle } from "@lutinglt/gitea-github-theme/styles/common";
 const timeline = css`
   .repository.view.issue {
     .comment-list {
-      /* 时间线本线 */
-      .timeline::before {
-        /* 不遮挡归档信息框, 归档信息框背景色有透明度时会漏出线 */
-        height: calc(100% - 62px);
+      /* The timeline line, as GitHub draws it: every entry draws the line down its own full height, 2px wide at the
+         entry's start, and the entries touch, so the pieces join into one line from the first entry to the last.
+         Badges, avatars and boxes paint over it. The entries are what comes before #insert-timeline, where Forgejo
+         adds new comments; the merge box, the comment form and notices after it are not part of the timeline, so the
+         line ends at the last entry, closed by GitHub's 2px rule. Forgejo's own line, a ::before on the timeline,
+         would run on behind them. A layout places the line by two lengths from the timeline's content edge: the
+         line's (--timeline-line-start) and each entry's own (--timeline-entry-start), which is also the entry's
+         margin, so the two cannot drift apart. */
+      .timeline {
+        --timeline-line-start: 16px;
+        &::before {
+          display: none;
+        }
+        > .timeline-item {
+          --timeline-entry-start: 16px;
+          margin-inline-start: var(--timeline-entry-start);
+        }
+        /* A review: its entries start on the line, as an event does, and its comment box at the timeline's edge. */
+        > .timeline-item-group {
+          --timeline-entry-start: 0px;
+          > .timeline-item {
+            margin-inline-start: var(--timeline-line-start);
+          }
+        }
+        > :is(.timeline-item, .timeline-item-group):not([id="insert-timeline"] ~ *)::before {
+          content: "";
+          position: absolute;
+          inset-inline-start: calc(var(--timeline-line-start) - var(--timeline-entry-start));
+          top: 0;
+          bottom: 0;
+          width: 2px;
+          background-color: ${themeVars.color.timeline};
+          z-index: -1;
+        }
+        > [id="insert-timeline"] {
+          border-top: 2px solid ${themeVars.color.light.border};
+        }
+        /* Forgejo puts its timeline and entries on the page's edge on phones. */
+        @media (max-width: 767.98px) {
+          --timeline-line-start: 0px;
+          > .timeline-item {
+            --timeline-entry-start: 0px;
+          }
+        }
+      }
+      .timeline-item-group {
+        position: relative;
       }
       .timeline-item,
       .timeline-item-group {
@@ -53,14 +96,14 @@ const timeline = css`
         &.event {
           /* GitHub's event row: a 32px badge 8px from the top, the sentence 13px from the top in 21px lines, 8px below
              the last line, and at least the badge's 48px. The badge is taken out of the flow, so the avatar and the
-             sentence wrap as one text and a second line starts under the avatar. It stays centred on Forgejo's
-             timeline line, where its float with a -33px margin put Forgejo's 34px badge, and keeps its place 5px above
-             the sentence, also where Forgejo takes the padding off the first event of a review. */
+             sentence wrap as one text and a second line starts under the avatar. An event starts on the timeline line,
+             so the badge is centred on it 15px before the event, as on GitHub, and keeps its place 5px above the
+             sentence, also where Forgejo takes the padding off the first event of a review. */
           min-height: 48px;
           padding: 13px 0 8px 23px;
           > .badge {
             position: absolute;
-            inset-inline-start: -17px;
+            inset-inline-start: -15px;
             width: 32px;
             height: 32px;
             margin: -5px 0 0;
@@ -129,6 +172,11 @@ const timeline = css`
           }
           .badge svg {
             color: ${themeVars.color.text.light.num1};
+          }
+          /* Forgejo's 34px commit badge, centred on the timeline line 15px into the list instead of on Forgejo's own
+             line 2px further out; the commit text keeps its place. */
+          .badge.badge-commit {
+            margin-inline: -31px 6px;
           }
           /* 仅覆盖左侧 commit 不覆盖右侧 SHA */
           a.muted {

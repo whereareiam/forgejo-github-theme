@@ -1530,14 +1530,16 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
-  it("lays out a timeline event as GitHub's in both installs, the templates keeping only their own line", () => {
+  it("lays out a timeline event as GitHub's in both installs, the templates only placing it on their line", () => {
     // GitHub's row: a 32px badge 8px down, 21px lines from 13px down, 8px below, at least 48px; a second line starts
-    // under the 16px avatar because the badge is out of the flow.
+    // under the 16px avatar because the badge is out of the flow. An event starts on the timeline line, so its badge
+    // is centred on it 15px before the event.
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
     expect(css).toContain(
-      "&.event{min-height:48px;padding:13px 0 8px 23px;&>.badge{width:32px;height:32px;margin:-5px 0 0;position:absolute;inset-inline-start:-17px}&>a.avatar>img.ui.avatar{width:16px;height:16px;margin-inline-end:4px}&>.text{vertical-align:baseline;line-height:21px}"
+      "&.event{min-height:48px;padding:13px 0 8px 23px;&>.badge{width:32px;height:32px;margin:-5px 0 0;position:absolute;inset-inline-start:-15px}&>a.avatar>img.ui.avatar{width:16px;height:16px;margin-inline-end:4px}&>.text{vertical-align:baseline;line-height:21px}"
     );
-    // The conversation page only moves the row onto its own line; sizes, colours and the time are the theme's.
+    // The issue page only moves the row onto its own line, 20px in; sizes, colours, the time and the badge are the
+    // theme's.
     const page = fs.readFileSync(
       path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "issue-conversation.css"),
       "utf-8"
@@ -1546,18 +1548,44 @@ describe("Forgejo 15 native integration", () => {
       page.indexOf("& .comment-list .timeline-item.event {"),
       page.indexOf("& .comment.first {")
     );
-    expect(event).toContain("margin: 0 0 0 20px;\n      padding-left: 24px;");
-    expect(event).toContain("& > .badge {\n        inset-inline-start: -16px;\n      }");
-    for (const moved of ["min-height", "line-height", "relative-time", "width: 32px", "& > a.avatar", "display: flex"])
+    expect(event).toContain("--timeline-entry-start: 20px;\n      margin-block: 0;\n      padding-left: 24px;");
+    for (const moved of [
+      "min-height",
+      "line-height",
+      "relative-time",
+      "width: 32px",
+      "& > a.avatar",
+      "display: flex",
+      "& > .badge",
+    ])
       expect(event).not.toContain(moved);
     expect(page).not.toContain(".timeline-item > .text.grey.muted-links");
-    // A pull request's connectors meet the badge's top (8px) and bottom (40px).
-    const review = fs.readFileSync(
-      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "pull-review.css"),
-      "utf-8"
+  });
+
+  it("draws the timeline line once, behind every entry down to GitHub's closing rule, in both installs", () => {
+    // GitHub's line: each entry draws it down its full height, 2px wide, and the entries touch. Badges, avatars and
+    // boxes paint over it, and it ends at the last entry, before #insert-timeline, with a 2px rule. Forgejo's own line
+    // on the timeline would run on behind the merge box and the comment form.
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain(
+      '& .timeline{--timeline-line-start:16px;&:before{display:none}&>.timeline-item{--timeline-entry-start:16px;margin-inline-start:var(--timeline-entry-start)}&>.timeline-item-group{--timeline-entry-start:0px;&>.timeline-item{margin-inline-start:var(--timeline-line-start)}}&>:is(.timeline-item,.timeline-item-group):not([id=insert-timeline]~*):before{content:"";inset-inline-start:calc(var(--timeline-line-start) - var(--timeline-entry-start));background-color:var(--color-timeline);z-index:-1;width:2px;position:absolute;top:0;bottom:0}&>[id=insert-timeline]{border-top:2px solid var(--color-light-border)}'
     );
-    expect(review).toContain("top: 0;\n      height: 8px;");
-    expect(review).toContain("& > .timeline-item.event::after {\n      top: 40px;\n    }");
+    expect(css).toContain("& .timeline-item-group{position:relative}");
+    expect(css).not.toContain("calc(100% - 62px)");
+    // Forgejo's commit badge is centred on that line too.
+    expect(css).toContain(".badge.badge-commit{margin-inline:-31px 6px}");
+    // The templates draw no line of their own: they only place it, 16px inside the comment boxes, 20px on an issue.
+    const page = (name: string) =>
+      fs.readFileSync(path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", name), "utf-8");
+    const conversation = page("issue-conversation.css");
+    const review = page("pull-review.css");
+    for (const css of [conversation, review]) {
+      expect(css).not.toMatch(/timeline-item[^{]*::?(before|after)/);
+      expect(css).not.toContain("--rail");
+    }
+    expect(conversation).toContain("& .ui.timeline {\n    --timeline-line-start: 16px;\n  }");
+    expect(conversation).toContain("& .ui.timeline {\n      --timeline-line-start: 20px;\n    }");
+    expect(conversation).toContain("& .ui.timeline > .timeline-item.comment {\n    --timeline-entry-start: 0px;");
   });
 
   it("links a milestone or project in an event in the sentence's weight and underlined, as GitHub does", () => {
