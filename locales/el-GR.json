@@ -151,6 +151,7 @@
     "one": "{count} εργασία ολοκληρώθηκε",
     "other": "{count} εργασίες ολοκληρώθηκαν"
   },
+  "issues.list.updated": "Ενημερώθηκε {time}",
   "commits.committed": "υπέβαλε {time}",
   "commits.authored": "συνέταξε {time}",
   "commits.on_date": "Υποβολές στις {date}",

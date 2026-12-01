@@ -163,6 +163,7 @@
     "one": "{count} uzdevums izpildīts",
     "other": "{count} uzdevumi izpildīti"
   },
+  "issues.list.updated": "Atjaunināts {time}",
   "commits.committed": "iesūtīja {time}",
   "commits.authored": "izveidoja {time}",
   "commits.on_date": "Iesūtījumi {date}",

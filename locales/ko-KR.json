@@ -139,6 +139,7 @@
   "issues.list.tasks_done": {
     "other": "작업 {count}개 완료"
   },
+  "issues.list.updated": "{time} 업데이트됨",
   "commits.committed": "{time} 커밋했습니다",
   "commits.authored": "{time} 작성했습니다",
   "commits.on_date": "{date}의 커밋",

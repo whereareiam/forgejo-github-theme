@@ -151,6 +151,7 @@
     "one": "{count} tarea completada",
     "other": "{count} tareas completadas"
   },
+  "issues.list.updated": "Actualizado {time}",
   "commits.committed": "hizo commit {time}",
   "commits.authored": "creó {time}",
   "commits.on_date": "Commits del {date}",

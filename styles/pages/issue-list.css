@@ -1,6 +1,7 @@
-/* The meta line of the templates' issue and pull request rows, kept out of the theme files, which are at their size
-   limit: "#8 · [avatar] user opened yesterday · ◔ 1 of 3 tasks · ✓ 2/2", a pull request's tasks and checks after the
-   event. The index's separator stays in the theme files, as Forgejo's own meta line has the index too. */
+/* The templates' issue and pull request rows, kept out of the theme files, which are at their size limit. The meta line
+   follows GitHub's: "#8 · [avatar] user opened yesterday · Updated today · ◔ 1 of 3 tasks · ✓ 2/2 · ⚑ 2.0", the
+   update only when the list is sorted by it, a pull request's tasks and checks after the event and the milestone last
+   among them. The index's separator stays in the theme files, as Forgejo's own meta line has the index too. */
 #issue-list .issue-meta .issue-meta-event .author {
   display: inline-flex;
   align-items: center;
@@ -19,10 +20,17 @@
   border-radius: 9999px;
 }
 
+#issue-list .issue-meta .issue-meta-updated::before {
+  content: "· ";
+}
+
 #issue-list .issue-meta .issue-meta-tasks {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  color: var(--color-text-light-1);
+  white-space: nowrap;
+  vertical-align: middle;
 }
 
 #issue-list .issue-meta .issue-meta-tasks::before {
@@ -34,7 +42,38 @@
   margin-right: 4px;
 }
 
+/* GitHub's checks badge: a 16px icon in the emphasis colors. Forgejo colors it with .text.<color>, which forces its
+   color variable, so the badge redefines those. */
+#issue-list .issue-meta .issue-meta-checks {
+  --color-thin-green: var(--github-bgColor-success-emphasis);
+  --color-thin-red: var(--github-bgColor-danger-emphasis);
+  --color-yellow: var(--github-bgColor-attention-emphasis);
+}
+
+#issue-list .issue-meta .issue-meta-checks .commit-status {
+  width: 16px;
+  height: 16px;
+}
+
 #issue-list .issue-meta .issue-meta-checks .commit-status-count {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+#issue-list .issue-meta .milestone {
+  gap: 4px;
+}
+
+#issue-list .issue-meta .milestone::before {
+  content: "·";
+}
+
+#issue-list .issue-meta .milestone > span {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+/* GitHub's trailing column: the comment count, then the assignees, 8px apart. */
+#issue-list .flex-item-trailing {
+  gap: 8px;
 }

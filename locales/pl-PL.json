@@ -163,6 +163,7 @@
     "few": "{count} zadania ukończone",
     "many": "{count} zadań ukończonych"
   },
+  "issues.list.updated": "Zaktualizowano {time}",
   "commits.committed": "zatwierdził(a) {time}",
   "commits.authored": "utworzył(a) {time}",
   "commits.on_date": "Commity z {date}",

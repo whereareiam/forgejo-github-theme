@@ -139,6 +139,7 @@
   "issues.list.tasks_done": {
     "other": "{count} 個任務已完成"
   },
+  "issues.list.updated": "更新於 {time}",
   "commits.committed": "於 {time} 提交",
   "commits.authored": "於 {time} 撰寫",
   "commits.on_date": "{date} 的提交",

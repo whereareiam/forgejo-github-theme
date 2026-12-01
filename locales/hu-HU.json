@@ -151,6 +151,7 @@
     "one": "{count} feladat kész",
     "other": "{count} feladat kész"
   },
+  "issues.list.updated": "Frissítve {time}",
   "commits.committed": "commitolta {time}",
   "commits.authored": "írta {time}",
   "commits.on_date": "Commitok: {date}",

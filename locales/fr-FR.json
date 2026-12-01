@@ -151,6 +151,7 @@
     "one": "{count} tâche terminée",
     "other": "{count} tâches terminées"
   },
+  "issues.list.updated": "Mis à jour {time}",
   "commits.committed": "a validé {time}",
   "commits.authored": "a rédigé {time}",
   "commits.on_date": "Révisions du {date}",

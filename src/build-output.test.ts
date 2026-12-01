@@ -1217,6 +1217,32 @@ describe("Forgejo 15 native integration", () => {
     expect(wording).toContain('eq .Key "issues.list.tasks_done"');
   });
 
+  it("lays out the rest of a list row like GitHub's: update, checks, milestone and the trailing column", () => {
+    const dist = (...parts: string[]) => fs.readFileSync(path.join(DIST_DIR, "forgejo", ...parts), "utf-8");
+    const list = dist("templates", "shared", "issuelist.tmpl");
+    const at = (part: string) => list.indexOf(part);
+    // "opened 2 weeks ago · Updated yesterday", in the event's place instead of a history icon at the end.
+    expect(list).toContain(
+      '"Key" "issues.list.updated" "Time" $updated "Fallback" (ctx.Locale.Tr "issues.updated" $updated)'
+    );
+    expect(at('<span class="issue-meta-updated">')).toBeGreaterThan(at('<span class="issue-meta-event">'));
+    expect(at('<span class="issue-meta-updated">')).toBeLessThan(at('<span class="issue-meta-tasks">'));
+    expect(list).not.toContain("octicon-history");
+    // The milestone follows the checks with a 16px icon, before Forgejo's branch.
+    expect(at('<a class="milestone')).toBeGreaterThan(at('<span class="issue-meta-checks">'));
+    expect(at('<a class="milestone')).toBeLessThan(at("gitea-double-chevron-right"));
+    expect(list).toContain('{{svg "octicon-milestone" 16}}');
+    // The comment count comes before the assignees.
+    expect(at('{{svg "octicon-comment" 16}}')).toBeLessThan(at("{{range .Assignees}}"));
+    // The ring's pie is a faint wash, as GitHub's.
+    const progress = dist("public", "assets", "css", "components", "common", "progress", "progress.css");
+    expect(progress).toContain(".theme-progress-ring-pie {\n  opacity: 0.25;");
+    const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
+    expect(page).toContain("--color-thin-red: var(--github-bgColor-danger-emphasis);");
+    expect(page).toContain(".issue-meta-checks .commit-status {\n  width: 16px;\n  height: 16px;\n}");
+    expect(page).toContain(".milestone > span {\n  text-decoration: underline dotted;");
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");
