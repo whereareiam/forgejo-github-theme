@@ -1118,6 +1118,16 @@ describe("Forgejo 15 native integration", () => {
     expect(titleLabels).not.toContain("@media");
   });
 
+  it("shows a row's tracked time and comment count in GitHub's muted 12px text", () => {
+    const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
+    expect(list).toContain('{{svg "octicon-comment" 16}}{{.NumComments}}');
+    // Forgejo's .text.grey forces --color-text-light, the default text colour here, so the row redefines it.
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain(
+      ">.flex-item-trailing{--color-text-light:var(--color-text-light-1);margin-right:32px;font-size:12px}"
+    );
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");
