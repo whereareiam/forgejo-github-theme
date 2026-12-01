@@ -2515,6 +2515,15 @@ describe("Forgejo 15 native integration", () => {
     expect(badge).toContain("color: var(--github-fgColor-success);");
   });
 
+  it("wraps long diff lines inside their column between words, as GitHub does (#243)", () => {
+    // The diff table has fixed columns: a line that does not wrap runs over the other half of a split diff.
+    for (const install of [DIST_DIR, path.join(DIST_DIR, "forgejo", "public", "assets", "css")]) {
+      const css = fs.readFileSync(path.join(install, `${PREFIX}light.css`), "utf-8");
+      expect(css).toContain(" #diff-file-boxes .code-diff .code-inner{word-break:normal}");
+      expect(css).not.toMatch(/\.code-diff \.code-inner\{[^}]*white-space/);
+    }
+  });
+
   it("ports the Forgejo commit page to GitHub's header, metadata card, and diff layout", () => {
     const commitPageStyle = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "commit.css"), "utf-8");
     const commitPageTemplate = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "commit_page.tmpl"), "utf-8");

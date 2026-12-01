@@ -383,9 +383,9 @@ export default css`
     font-size: 12px;
     line-height: var(--diff-line-height, 20px);
   }
+  /* Forgejo wraps long lines inside their fixed-width column (pre-wrap, overflow-wrap: anywhere), as GitHub does;
+     GitHub breaks them between words where Forgejo's break-all splits words anywhere. */
   .repository #diff-file-boxes .code-diff .code-inner {
-    white-space: pre;
-    overflow-wrap: normal;
     word-break: normal;
   }
   .repository #diff-file-boxes .code-diff .lines-num {
