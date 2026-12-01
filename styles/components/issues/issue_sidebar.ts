@@ -175,4 +175,31 @@ const issueSidebar = css`
   }
 `;
 
-export default cssCombine(issueSidebar);
+/* Participants, in Forgejo's sidebar and the conversation template's alike (both render Forgejo's participants
+   template): GitHub's 20px avatars on an issue and 26px on a pull request, 4px apart and 12px under the heading.
+   Forgejo spaces them with !important rem utilities (tw-my-0.5 tw-mr-1: 0.125rem above and below, 0.25rem to the
+   right), so the list adds only what those leave short of GitHub's spacing. The full selector outranks both sidebars'
+   list and avatar rules. */
+const participants = css`
+  .page-content.repository.view.issue .issue-content .issue-content-right > .ui.list.tw-flex.tw-flex-wrap {
+    gap: calc(4px - 0.25rem);
+    padding-top: calc(12px - 0.125rem);
+    > a > img.ui.avatar {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+  }
+  /* Only a pull request's sidebar has the reviewer picker. */
+  .page-content.repository.view.issue
+    .issue-content
+    .issue-content-right:has(.select-reviewers-modify)
+    > .ui.list.tw-flex.tw-flex-wrap
+    > a
+    > img.ui.avatar {
+    width: 26px;
+    height: 26px;
+  }
+`;
+
+export default cssCombine(issueSidebar, participants);

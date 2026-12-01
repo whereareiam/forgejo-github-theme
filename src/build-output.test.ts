@@ -1224,6 +1224,23 @@ describe("Forgejo 15 native integration", () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
+  it("shows participants at GitHub's size, 20px on an issue and 26px on a pull request, 4px apart", () => {
+    // Both installs render Forgejo's own participants template, so the theme files style its markup.
+    expect(
+      fs.existsSync(path.join(ROOT_DIR, "templates", "repo", "issue", "view_content", "sidebar", "participants.tmpl"))
+    ).toBe(false);
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    const list =
+      ".page-content.repository.view.issue .issue-content .issue-content-right>.ui.list.tw-flex.tw-flex-wrap";
+    // Forgejo's !important tw-my-0.5 tw-mr-1 give 0.125rem above and below and 0.25rem to the right of each avatar.
+    expect(css).toContain(
+      `${list}{gap:calc(4px - .25rem);padding-top:calc(12px - .125rem);&>a>img.ui.avatar{width:20px;height:20px;display:block}}`
+    );
+    expect(css).toContain(
+      ".page-content.repository.view.issue .issue-content .issue-content-right:has(.select-reviewers-modify)>.ui.list.tw-flex.tw-flex-wrap>a>img.ui.avatar{width:26px;height:26px}"
+    );
+  });
+
   it("lists labels on their own line below the meta line for issues and pull requests alike", () => {
     const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
     expect(list.match(/class="labels-list/g)).toHaveLength(1);
