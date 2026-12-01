@@ -129,5 +129,21 @@ describe.each(archive.repositories().map(fixture => [fixture.name, fixture] as c
         }
       }
     });
+
+    it("gives every artifact a unique name and a file that still exists or has expired by now", () => {
+      for (const { name, run } of fixture.actionRuns()) {
+        expect(Array.isArray(run.artifacts), name).toBe(true);
+        const names = run.artifacts.map(artifact => artifact.name);
+        expect(new Set(names).size, name).toBe(names.length);
+        for (const artifact of run.artifacts) {
+          expect(artifact.name, name).toMatch(/^[\w.-]+$/);
+          expect(artifact.path, `${name} ${artifact.name}`).toMatch(/^[\w.-]+(\/[\w.-]+)*$/);
+          expect(artifact.content, `${name} ${artifact.name}`).not.toBe("");
+          // An expired artifact expired a day after its run; a kept one lasts Forgejo's default 90 days.
+          if (artifact.expired) expect(run.daysAgo, `${name} ${artifact.name}`).toBeGreaterThanOrEqual(1);
+          else expect(run.daysAgo, `${name} ${artifact.name}`).toBeLessThan(90);
+        }
+      }
+    });
   }
 );

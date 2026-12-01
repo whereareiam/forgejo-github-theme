@@ -16,6 +16,10 @@ const IMPLICIT_STEPS = ["Set up job", "Complete job"];
 const WORKFLOW_DIRECTORY = ".forgejo/workflows";
 /** Forgejo's built-in user that reports workflow results as commit statuses. */
 const ACTIONS_USER_ID = -2;
+const DAY_SECONDS = 86_400;
+/** Forgejo's default `[actions] ARTIFACT_RETENTION_DAYS`, which the preview keeps. */
+const ARTIFACT_RETENTION_DAYS = 90;
+const ARTIFACT_STATUS = { confirmed: 2, expired: 4 } as const;
 
 interface CommitChecks {
   count: number;
@@ -23,11 +27,12 @@ interface CommitChecks {
   last: string;
 }
 
-/** Replaces a repository's workflow runs with the declared ones and writes their log files. */
+/** Replaces a repository's workflow runs with the declared ones and writes their log and artifact files. */
 export class FixtureActionWriter {
   private readonly database: FixtureDatabase;
   private readonly clock: FixtureClock;
   private readonly logDirectory: string;
+  private readonly artifactDirectory: string;
   private readonly userIds: ReadonlyMap<string, number>;
   private checks = new Map<string, CommitChecks>();
 
@@ -35,11 +40,13 @@ export class FixtureActionWriter {
     database: FixtureDatabase,
     clock: FixtureClock,
     logDirectory: string,
+    artifactDirectory: string,
     userIds: ReadonlyMap<string, number>
   ) {
     this.database = database;
     this.clock = clock;
     this.logDirectory = logDirectory;
+    this.artifactDirectory = artifactDirectory;
     this.userIds = userIds;
   }
 
@@ -117,6 +124,7 @@ export class FixtureActionWriter {
       cursor += 2;
     }
     const stopped = cursor - 2;
+    this.writeArtifacts(repository, file, runId, commit.sha, created, stopped);
 
     this.database.insert("action_run", {
       id: runId,
@@ -254,6 +262,47 @@ export class FixtureActionWriter {
       updated: cursor,
     });
     return cursor;
+  }
+
+  /**
+   * Each artifact is stored as a single file row, the layout of Forgejo's v1-v3 artifact backend, which Forgejo zips
+   * when it is downloaded. An expired one keeps its row with no file, as Forgejo's cleanup leaves it.
+   */
+  private writeArtifacts(
+    repository: SeededRepository,
+    file: FixtureActionRunFile,
+    runId: number,
+    sha: string,
+    created: number,
+    stopped: number
+  ): void {
+    for (const artifact of file.run.artifacts) {
+      const storagePath = `${repository.identifier}/${runId}/${artifact.name}/${artifact.path}`;
+      const size = Buffer.byteLength(artifact.content);
+      if (!artifact.expired) {
+        const target = join(this.artifactDirectory, storagePath);
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, artifact.content);
+      }
+      this.database.insert("action_artifact", {
+        id: this.database.nextIdentifier("action_artifact"),
+        run_id: runId,
+        runner_id: 0,
+        repo_id: repository.id,
+        owner_id: repository.ownerId,
+        commit_sha: sha,
+        storage_path: storagePath,
+        file_size: size,
+        file_compressed_size: size,
+        content_encoding: "",
+        artifact_path: artifact.path,
+        artifact_name: artifact.name,
+        status: artifact.expired ? ARTIFACT_STATUS.expired : ARTIFACT_STATUS.confirmed,
+        created_unix: stopped,
+        updated_unix: stopped,
+        expired_unix: created + (artifact.expired ? 1 : ARTIFACT_RETENTION_DAYS) * DAY_SECONDS,
+      });
+    }
   }
 
   /** The commit status a finished job reports, shown as the check mark beside its commit. */

@@ -18,8 +18,24 @@
         { "name": "bun install --frozen-lockfile", "status": "success", "seconds": 6 },
         { "name": "bun run build", "status": "success", "seconds": 9 },
         { "name": "tar -czf webapp.tar.gz dist", "status": "success", "seconds": 1 },
+        { "name": "actions/upload-artifact@v4", "status": "success", "seconds": 2 },
         { "name": "Complete job", "status": "success", "seconds": 1 }
       ]
+    }
+  ],
+  "artifacts": [
+    { "name": "webapp", "path": "webapp.tar.gz", "content": "webapp v1.2.0 production build\n", "expired": false },
+    {
+      "name": "storybook",
+      "path": "storybook/index.html",
+      "content": "<!doctype html><title>Acme webapp Storybook</title>\n",
+      "expired": false
+    },
+    {
+      "name": "bundle-report",
+      "path": "bundle-report.html",
+      "content": "<!doctype html><title>Bundle report</title>\n",
+      "expired": true
     }
   ]
 }

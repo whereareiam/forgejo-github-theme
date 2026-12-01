@@ -14,6 +14,20 @@ export interface FixtureActionRun {
   readonly daysAgo: number;
   readonly time: string;
   readonly jobs: readonly FixtureActionJob[];
+  /** What the run uploaded with `actions/upload-artifact`; Forgejo lists them by name. */
+  readonly artifacts: readonly FixtureActionArtifact[];
+}
+
+/**
+ * One uploaded artifact holding a single text file. Forgejo keeps it for its default 90 days after the run; an expired
+ * one expired a day after the run and its file is gone, as Forgejo's cleanup leaves it.
+ */
+export interface FixtureActionArtifact {
+  readonly name: string;
+  /** The file's path inside the artifact's archive. */
+  readonly path: string;
+  readonly content: string;
+  readonly expired: boolean;
 }
 
 export interface FixtureActionJob {
