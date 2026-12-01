@@ -27,9 +27,7 @@ const label = css`
   /* 所有标签, 但不包括 a 标签 */
   /* a 标签比如仓库点星等按钮旁边的数字标签按钮,提交图中的 tag 标签 */
   div.label,
-  span.label,
-  /* 包含多个标签的元素, 比如 Issue/PR 详情页中的时间线上的标签 */
-  span.labels-list a.label {
+  span.label {
     &.ui.ui.ui {
       border-radius: 9999px;
       ${labelStyle}
@@ -106,4 +104,25 @@ const label = css`
   }
 `;
 
-export default cssCombine(label);
+/*
+ * Issue labels in Forgejo's own markup, as GitHub's IssueLabelToken: 20px tall, 12px semibold, 8px either side, 4px
+ * apart. Forgejo's RenderLabel is the only writer of aria-description on a label, and lists the parts of a scoped label
+ * inside its .scope-parent; the issue popup lists its labels as plain .ui.label in a .labels-list. The colours stay
+ * Forgejo's, as RenderLabel writes them inline with !important. The template pack draws the same pill in
+ * components/repository/label/label.css; keep the two in step.
+ */
+const issueLabel = css`
+  .labels-list {
+    gap: 4px;
+  }
+  :is(.ui.label[aria-description], .labels-list .ui.label, .ui.label.scope-parent > .ui.label):not(.scope-parent) {
+    padding: 0 8px;
+    font-weight: 600;
+  }
+  /* A scoped label's parts carry the borders, so the pill stays 20px tall. */
+  .ui.label.scope-parent {
+    border: 0;
+  }
+`;
+
+export default cssCombine(label, issueLabel);

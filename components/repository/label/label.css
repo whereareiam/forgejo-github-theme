@@ -1,5 +1,8 @@
 /*
- * Repository label: GitHub's issue label pill, drawn by components/repository/label/label.
+ * Repository label: GitHub's issue label pill (its IssueLabelToken: 20px tall, 12px semibold, 8px either side), drawn by
+ * components/repository/label/label. Every page shows a label through this rule; lists space them 4px apart with
+ * .labels-list in the theme stylesheets, where styles/public/label/label.ts gives Forgejo's own label markup the same
+ * size.
  *
  * The template passes the label's colour as --repository-label-color and Forgejo's contrast text colour as
  * --repository-label-foreground. Light mode fills the pill with the colour. Dark mode tints it and lightens the text of
@@ -17,7 +20,7 @@
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  padding: 0 7px;
+  padding: 0 8px;
   border: 1px solid
     light-dark(
       hsl(from var(--repository-label-luma) h s calc(l - 25) / clamp(0, (alpha - 0.96) * 100, 1)),
@@ -30,7 +33,7 @@
   );
   color: light-dark(var(--repository-label-foreground), var(--repository-label-dark-text));
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 18px;
   white-space: nowrap;
   vertical-align: middle;

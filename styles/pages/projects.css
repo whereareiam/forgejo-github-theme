@@ -319,8 +319,6 @@
 }
 .github-project-card .labels-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
   margin-top: 8px;
 }
 .github-project-card-details {

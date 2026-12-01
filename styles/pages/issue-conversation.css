@@ -91,13 +91,6 @@
       width: 20px;
       height: 20px;
     }
-    & .ui.labels .label {
-      padding: 0 6px;
-      font-size: 12px;
-      line-height: 18px;
-      border-radius: 20px;
-    }
-
     & :is(.ui.form, .no-select, p, .text) {
       font-size: 12px;
       line-height: 18px;
