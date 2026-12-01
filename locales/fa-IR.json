@@ -151,6 +151,7 @@
     "one": "{count} کار انجام شد",
     "other": "{count} کار انجام شد"
   },
+  "issues.list.updated": "به‌روزرسانی {time}",
   "commits.committed": "{time} کامیت کرد",
   "commits.authored": "{time} نوشت",
   "commits.on_date": "کامیت‌های {date}",

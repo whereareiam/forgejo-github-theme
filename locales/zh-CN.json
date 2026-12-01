@@ -139,6 +139,7 @@
   "issues.list.tasks_done": {
     "other": "{count} 个任务已完成"
   },
+  "issues.list.updated": "更新于 {time}",
   "commits.committed": "于 {time} 提交",
   "commits.authored": "于 {time} 编写",
   "commits.on_date": "{date} 的提交",

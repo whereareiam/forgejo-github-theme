@@ -139,6 +139,7 @@
   "issues.list.tasks_done": {
     "other": "{count} 件のタスクが完了"
   },
+  "issues.list.updated": "{time} に更新",
   "commits.committed": "{time} にコミット",
   "commits.authored": "{time} に作成",
   "commits.on_date": "{date} のコミット",

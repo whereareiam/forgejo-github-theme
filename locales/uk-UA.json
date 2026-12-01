@@ -163,6 +163,7 @@
     "few": "{count} завдання виконано",
     "many": "{count} завдань виконано"
   },
+  "issues.list.updated": "Оновлено {time}",
   "commits.committed": "закомітив(ла) {time}",
   "commits.authored": "створив(ла) {time}",
   "commits.on_date": "Коміти за {date}",

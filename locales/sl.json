@@ -175,6 +175,7 @@
     "few": "{count} naloge opravljene",
     "other": "{count} nalog opravljenih"
   },
+  "issues.list.updated": "Posodobljeno {time}",
   "commits.committed": "je uveljavil(a) {time}",
   "commits.authored": "je ustvaril(a) {time}",
   "commits.on_date": "Uveljavitve dne {date}",

@@ -23,9 +23,10 @@ progress.theme-progress::-moz-progress-bar {
   background: var(--github-bgColor-success-emphasis);
 }
 
-/* GitHub's progress ring (ring.tmpl): a pie inside a ring in the done color on the default border, or a check in a
-   circle once all is done. */
+/* GitHub's progress ring (ring.tmpl): a faint pie inside a ring in the done color on the default border, or a check in
+   a circle once all is done. */
 .theme-progress-ring {
+  display: inline-flex;
   flex-shrink: 0;
   fill: none;
   stroke: var(--github-bgColor-done-emphasis);
@@ -36,6 +37,7 @@ progress.theme-progress::-moz-progress-bar {
 }
 
 .theme-progress-ring-pie {
+  opacity: 0.25;
   stroke-width: 40;
   transform: rotate(-90deg);
 }

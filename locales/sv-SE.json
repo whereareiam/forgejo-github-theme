@@ -151,6 +151,7 @@
     "one": "{count} uppgift klar",
     "other": "{count} uppgifter klara"
   },
+  "issues.list.updated": "Uppdaterad {time}",
   "commits.committed": "committade {time}",
   "commits.authored": "skrev {time}",
   "commits.on_date": "Commits den {date}",

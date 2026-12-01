@@ -151,6 +151,7 @@
     "one": "{count} задача изпълнена",
     "other": "{count} задачи изпълнени"
   },
+  "issues.list.updated": "Обновено {time}",
   "commits.committed": "подаде {time}",
   "commits.authored": "създаде {time}",
   "commits.on_date": "Подавания от {date}",

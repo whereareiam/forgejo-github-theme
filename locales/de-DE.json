@@ -151,6 +151,7 @@
     "one": "{count} Aufgabe erledigt",
     "other": "{count} Aufgaben erledigt"
   },
+  "issues.list.updated": "Aktualisiert {time}",
   "commits.committed": "hat {time} committet",
   "commits.authored": "hat {time} verfasst",
   "commits.on_date": "Commits am {date}",

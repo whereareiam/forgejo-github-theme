@@ -163,6 +163,7 @@
     "few": "{count} úkoly hotovy",
     "other": "{count} úkolů hotovo"
   },
+  "issues.list.updated": "Aktualizováno {time}",
   "commits.committed": "odeslal(a) {time}",
   "commits.authored": "vytvořil(a) {time}",
   "commits.on_date": "Revize z {date}",

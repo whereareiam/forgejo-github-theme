@@ -151,6 +151,7 @@
     "one": "{count} tehtävä valmis",
     "other": "{count} tehtävää valmiina"
   },
+  "issues.list.updated": "Päivitetty {time}",
   "commits.committed": "kommitoi {time}",
   "commits.authored": "kirjoitti {time}",
   "commits.on_date": "Kommitit {date}",

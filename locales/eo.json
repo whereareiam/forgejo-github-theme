@@ -151,6 +151,7 @@
     "one": "{count} tasko farita",
     "other": "{count} taskoj faritaj"
   },
+  "issues.list.updated": "Ĝisdatigita {time}",
   "commits.committed": "enmetis {time}",
   "commits.authored": "aŭtoris {time}",
   "commits.on_date": "Enmetoj je {date}",

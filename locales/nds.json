@@ -151,6 +151,7 @@
     "one": "{count} Upgaav daan",
     "other": "{count} Upgaven daan"
   },
+  "issues.list.updated": "Aktualiseert {time}",
   "commits.committed": "hett {time} committet",
   "commits.authored": "hett {time} schreven",
   "commits.on_date": "Commits an'n {date}",
