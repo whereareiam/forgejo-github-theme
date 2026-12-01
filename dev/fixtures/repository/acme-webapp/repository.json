@@ -135,7 +135,16 @@
       "daysAgo": 25,
       "reactions": [],
       "comments": [{ "author": "alex", "daysAgo": 24, "body": "Looks good, thanks.", "reactions": [] }],
-      "reviews": [{ "author": "alex", "state": "approved", "daysAgo": 24, "body": "Only local paths get through now." }]
+      "reviews": [
+        {
+          "author": "alex",
+          "state": "approved",
+          "daysAgo": 24,
+          "body": "Only local paths get through now.",
+          "comments": []
+        }
+      ],
+      "mergeScheduledBy": null
     },
     {
       "title": "Announce removal of legacy endpoints",
@@ -150,7 +159,8 @@
       "comments": [
         { "author": "alex", "daysAgo": 7, "body": "Closing: this belongs in the changelog instead.", "reactions": [] }
       ],
-      "reviews": []
+      "reviews": [],
+      "mergeScheduledBy": null
     },
     {
       "title": "Add a dark mode toggle",
@@ -178,9 +188,11 @@
           "author": "alex",
           "state": "changes_requested",
           "daysAgo": 3,
-          "body": "Please remember the choice before this goes in."
+          "body": "Please remember the choice before this goes in.",
+          "comments": []
         }
-      ]
+      ],
+      "mergeScheduledBy": null
     },
     {
       "title": "WIP: Add contributing notes",
@@ -194,7 +206,73 @@
       "daysAgo": 2,
       "reactions": [],
       "comments": [],
-      "reviews": [{ "author": "alex", "state": "requested", "daysAgo": 1, "body": "" }]
+      "reviews": [{ "author": "alex", "state": "requested", "daysAgo": 1, "body": "", "comments": [] }],
+      "mergeScheduledBy": null
+    },
+    {
+      "title": "Link each release in the changelog",
+      "body": "Turns every version heading in `CHANGELOG.md` into a link to its release.",
+      "author": "sam",
+      "head": "docs/changelog-links",
+      "labels": ["documentation"],
+      "milestone": null,
+      "state": "open",
+      "daysAgo": 11,
+      "reactions": [],
+      "comments": [],
+      "reviews": [],
+      "mergeScheduledBy": null
+    },
+    {
+      "title": "Show the app version in the footer",
+      "body": "Reads the version from `package.json` at build time and shows it in the footer.",
+      "author": "sam",
+      "head": "feature/footer-version",
+      "labels": ["enhancement"],
+      "milestone": "2.0",
+      "state": "open",
+      "daysAgo": 1,
+      "reactions": [],
+      "comments": [],
+      "reviews": [
+        { "author": "alex", "state": "approved", "daysAgo": 0, "body": "Looks good, thanks.", "comments": [] }
+      ],
+      "mergeScheduledBy": null
+    },
+    {
+      "title": "Export settings as JSON",
+      "body": "Adds `exportSettings`, which downloads the current settings as a JSON file.",
+      "author": "sam",
+      "head": "feature/settings-export",
+      "labels": ["enhancement"],
+      "milestone": "2.0",
+      "state": "open",
+      "daysAgo": 1,
+      "reactions": [],
+      "comments": [],
+      "reviews": [
+        {
+          "author": "alex",
+          "state": "approved",
+          "daysAgo": 0,
+          "body": "Approving; one question inline.",
+          "comments": [
+            {
+              "path": "src/settings/export.ts",
+              "line": 3,
+              "body": "Should the file name include the date, so a second export does not overwrite the first?"
+            }
+          ]
+        }
+      ],
+      "mergeScheduledBy": "alex"
+    }
+  ],
+  "branchProtections": [
+    {
+      "branch": "main",
+      "requiredApprovals": 1,
+      "statusChecks": ["CI / build (pull_request)", "CI / test (pull_request)"]
     }
   ],
   "releases": [

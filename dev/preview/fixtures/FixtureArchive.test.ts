@@ -62,7 +62,12 @@ describe.each(archive.repositories().map(fixture => [fixture.name, fixture] as c
           expect(pull.retargetedFrom, pull.title).not.toBe(history.defaultBranch);
         }
         if (pull.deleteBranch) expect(pull.state, pull.title).toBe("merged");
+        if (pull.mergeScheduledBy !== null) {
+          expect(users, pull.title).toContain(pull.mergeScheduledBy);
+          expect(pull.state, pull.title).toBe("open");
+        }
       }
+      for (const protection of description.branchProtections) expect(branches).toContain(protection.branch);
     });
 
     it("gives each user at most one of each of Forgejo's default reactions", () => {
@@ -87,9 +92,13 @@ describe.each(archive.repositories().map(fixture => [fixture.name, fixture] as c
           expect(users, pull.title).toContain(review.author);
           // Forgejo rejects a review of one's own pull request.
           expect(review.author, pull.title).not.toBe(pull.author);
-          expect(["approved", "changes_requested", "requested"], pull.title).toContain(review.state);
-          if (review.state === "requested") expect(pull.state, pull.title).toBe("open");
-          else expect(review.body, pull.title).not.toBe("");
+          expect(["approved", "changes_requested", "commented", "requested"], pull.title).toContain(review.state);
+          expect(Array.isArray(review.comments), pull.title).toBe(true);
+          if (review.state === "requested") {
+            expect(pull.state, pull.title).toBe("open");
+            expect(review.comments, pull.title).toEqual([]);
+          } else expect(review.body, pull.title).not.toBe("");
+          for (const comment of review.comments) expect(comment.line, pull.title).toBeGreaterThan(0);
         }
       }
     });

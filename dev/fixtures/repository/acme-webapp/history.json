@@ -58,6 +58,14 @@
       "message": "fix(auth): only follow local login redirects"
     },
     {
+      "id": "14-changelog-links",
+      "branch": "docs/changelog-links",
+      "author": "sam",
+      "daysAgo": 13,
+      "time": "16:20",
+      "message": "docs: link each release in the changelog"
+    },
+    {
       "id": "07-release-notes",
       "branch": "main",
       "author": "alex",
@@ -104,6 +112,22 @@
       "daysAgo": 2,
       "time": "09:00",
       "message": "chore: prepare 2.0.0-rc.1"
+    },
+    {
+      "id": "15-footer-version",
+      "branch": "feature/footer-version",
+      "author": "sam",
+      "daysAgo": 1,
+      "time": "10:05",
+      "message": "feat: show the app version in the footer"
+    },
+    {
+      "id": "16-settings-export",
+      "branch": "feature/settings-export",
+      "author": "sam",
+      "daysAgo": 1,
+      "time": "14:40",
+      "message": "feat(settings): export settings as JSON"
     }
   ],
   "tags": [

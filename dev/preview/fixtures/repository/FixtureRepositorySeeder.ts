@@ -23,7 +23,11 @@ interface Numbered extends Identified {
 
 const DAY_MS = 86_400_000;
 /** The review events of Forgejo's API for a submitted fixture review. */
-const REVIEW_EVENT = { approved: "APPROVED", changes_requested: "REQUEST_CHANGES" } as const;
+const REVIEW_EVENT: Record<Exclude<FixtureReview["state"], "requested">, string> = {
+  approved: "APPROVED",
+  changes_requested: "REQUEST_CHANGES",
+  commented: "COMMENT",
+};
 const MERGE_ATTEMPTS = 20;
 const SETTLE_ATTEMPTS = 60;
 
@@ -60,7 +64,12 @@ export class FixtureRepositorySeeder {
       const labels = await this.seedLabels(path, description);
       const milestones = await this.seedMilestones(path, description);
       for (const issue of description.issues) await this.seedIssue(path, issue, labels, milestones, seeded);
-      for (const pull of description.pulls) await this.seedPull(path, pull, labels, milestones, seeded);
+      const pulls = new Map<FixturePull, number>();
+      for (const pull of description.pulls)
+        pulls.set(pull, await this.seedPull(path, pull, labels, milestones, seeded));
+      await this.seedBranchProtections(path, description);
+      for (const [pull, index] of pulls)
+        if (pull.mergeScheduledBy !== null) await this.scheduleMerge(path, index, pull.mergeScheduledBy);
       await this.seedReleases(path, seeded);
       await this.seedPackages(description);
       return seeded;
@@ -168,7 +177,7 @@ export class FixtureRepositorySeeder {
     labels: ReadonlyMap<string, number>,
     milestones: ReadonlyMap<string, number>,
     seeded: SeededRepository
-  ): Promise<void> {
+  ): Promise<number> {
     await this.waitForBranch(path, pull.head);
     if (pull.retargetedFrom !== undefined) await this.waitForBranch(path, pull.retargetedFrom);
     const created = await this.api.post<Numbered>(
@@ -189,16 +198,42 @@ export class FixtureRepositorySeeder {
     await this.seedComments(path, created.number, pull.comments, seeded);
     // Reviews come before a merge or close: Forgejo takes no review on a pull request that has ended.
     await this.seedReviews(path, created.number, pull, seeded);
-    if (pull.state === "merged") await this.merge(`${path}/pulls/${created.number}/merge`, pull.deleteBranch === true);
+    if (pull.state === "merged")
+      await this.merge(`${path}/pulls/${created.number}/merge`, {
+        Do: "merge",
+        delete_branch_after_merge: pull.deleteBranch === true,
+      });
     if (pull.state === "closed") await this.api.patch(`${path}/pulls/${created.number}`, { state: "closed" });
     seeded.issues.push({ ...this.summary(created.number, pull), kind: "pull" });
+    return created.number;
+  }
+
+  private async seedBranchProtections(path: string, description: FixtureRepositoryDescription): Promise<void> {
+    for (const protection of description.branchProtections)
+      await this.api.post(`${path}/branch_protections`, {
+        rule_name: protection.branch,
+        required_approvals: protection.requiredApprovals,
+        enable_status_check: protection.statusChecks.length > 0,
+        status_check_contexts: protection.statusChecks,
+      });
+  }
+
+  /**
+   * Schedules the merge for when the required checks succeed. The checks only reach the database after seeding, so
+   * Forgejo sees them missing and schedules instead of merging; a merge here means the fixture asks for the impossible.
+   */
+  private async scheduleMerge(path: string, index: number, user: string): Promise<void> {
+    await this.merge(`${path}/pulls/${index}/merge`, { Do: "merge", merge_when_checks_succeed: true }, user);
+    const pull = await this.api.find<{ readonly merged: boolean }>(`${path}/pulls/${index}`);
+    if (pull?.merged !== false)
+      throw new Error(`Pull request ${path}#${index} merged instead of scheduling its merge.`);
   }
 
   /** Forgejo checks mergeability in the background, so a new pull request is not mergeable at once. */
-  private async merge(path: string, deleteBranch: boolean): Promise<void> {
+  private async merge(path: string, body: unknown, sudo?: string): Promise<void> {
     for (let attempt = 1; ; attempt++) {
       try {
-        await this.api.submit(path, { Do: "merge", delete_branch_after_merge: deleteBranch });
+        await this.api.submit(path, body, sudo);
         return;
       } catch (error) {
         if (attempt === MERGE_ATTEMPTS) throw error;
@@ -249,7 +284,15 @@ export class FixtureRepositorySeeder {
     }
     return this.api.post<Identified>(
       `${path}/reviews`,
-      { body: review.body, event: REVIEW_EVENT[review.state] },
+      {
+        body: review.body,
+        event: REVIEW_EVENT[review.state],
+        comments: review.comments.map(comment => ({
+          path: comment.path,
+          body: comment.body,
+          new_position: comment.line,
+        })),
+      },
       review.author
     );
   }
