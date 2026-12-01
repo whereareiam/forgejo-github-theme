@@ -170,6 +170,10 @@
     "other": "{count} Upgaven daan"
   },
   "issues.list.updated": "Aktualiseert {when}",
+  "issues.density.issues": "Wiesdicht vun Gefallens",
+  "issues.density.pulls": "Wiesdicht vun Haalvörslagen",
+  "issues.density.comfortable": "Gemütlike Wiesdicht",
+  "issues.density.compact": "Kompakte Wiesdicht",
   "pulls.review.approved": "Tostimmt",
   "pulls.review.changes_requested": "Ännern anfraagt",
   "commits.committed": "hett {time} committet",

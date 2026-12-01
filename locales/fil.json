@@ -170,6 +170,10 @@
     "other": "{count} gawain ang tapos"
   },
   "issues.list.updated": "Na-update {when}",
+  "issues.density.issues": "Densidad ng pagpapakita ng mga isyu",
+  "issues.density.pulls": "Densidad ng pagpapakita ng mga hiling sa paghila",
+  "issues.density.comfortable": "Maluwag na densidad ng pagpapakita",
+  "issues.density.compact": "Siksik na densidad ng pagpapakita",
   "pulls.review.approved": "Inaprubahan",
   "pulls.review.changes_requested": "Humiling ng mga pagbabago",
   "commits.committed": "nag-commit {time}",

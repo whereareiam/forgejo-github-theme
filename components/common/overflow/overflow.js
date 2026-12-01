@@ -1,14 +1,29 @@
 (() => {
   // GitHub keeps a list's filters on one row and moves the ones that do not fit, from the end, behind a "⋯" menu. A
-  // row marked data-theme-overflow ends with that menu (overflow.tmpl); the row's parent sets the width it may take.
-  // The items keep their own markup and listeners when they move, so their menus work in either place.
+  // row marked data-theme-overflow ends with that menu (overflow.tmpl); the row may take its parent's width less what
+  // the parent's other children take, such as the display density toggle after a list's filters. The items keep
+  // their own markup and listeners when they move, so their menus work in either place.
   const widths = new WeakMap();
+
+  // The parent's width left for the row: its other children are laid out beside it, each with the parent's gap. Null
+  // while the parent has no width, before it is laid out.
+  const room = row => {
+    const parent = row.parentElement;
+    if (!parent?.clientWidth) return null;
+    const gap = parseFloat(getComputedStyle(parent).columnGap) || 0;
+    let taken = 0;
+    for (const sibling of parent.children) {
+      const width = sibling === row ? 0 : sibling.getBoundingClientRect().width;
+      if (width) taken += width + gap;
+    }
+    return parent.clientWidth - taken;
+  };
 
   const layout = row => {
     const more = row.querySelector(":scope > .theme-overflow");
     const holder = more?.querySelector(".theme-overflow-items");
-    const available = row.parentElement?.clientWidth ?? 0;
-    if (!holder || !available) return;
+    const available = room(row);
+    if (!holder || available === null) return;
     // The items in the row come first; those already moved out are the last ones, in the same order.
     const items = [...row.children].filter(item => item !== more).concat([...holder.children]);
     more.hidden = false;
@@ -35,7 +50,8 @@
   };
 
   for (const row of document.querySelectorAll("[data-theme-overflow]")) {
-    // The parent's width follows the window and the sidebar, never the row's own content, so this cannot loop.
+    // The parent's width follows the window and the sidebar, and its other children keep their size, never the row's
+    // own content, so this cannot loop.
     if (row.parentElement) new ResizeObserver(() => layout(row)).observe(row.parentElement);
     void document.fonts?.ready.then(() => layout(row));
   }

@@ -116,8 +116,9 @@ export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
       },
     },
     // 对调颜色映射, 倾向于个人标准(激活项颜色和菜单色一致)
-    controlTrack: { bgColor: { rest: giteaColor.other.active } },
-    controlKnob: { bgColor: { rest: giteaColor.other.menu } },
+    // The borders are Gitea's border colour, which GitHub also gives the track and the knob alike.
+    controlTrack: { bgColor: { rest: giteaColor.other.active }, borderColor: { rest: giteaColor.secondary.self } },
+    controlKnob: { bgColor: { rest: giteaColor.other.menu }, borderColor: { rest: giteaColor.secondary.self } },
     shadow: {
       floating: {
         small: `0px 0px 0px 1px ${themeVars.color.light.border}, 0px 6px 12px -3px ${themeVars.color.shadow.self}, 0px 6px 18px 0px ${themeVars.color.shadow.self};`,

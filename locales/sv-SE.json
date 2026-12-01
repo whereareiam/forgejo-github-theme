@@ -170,6 +170,10 @@
     "other": "{count} uppgifter klara"
   },
   "issues.list.updated": "Uppdaterad {when|den}",
+  "issues.density.issues": "Visningstäthet för ärenden",
+  "issues.density.pulls": "Visningstäthet för ändringsförfrågningar",
+  "issues.density.comfortable": "Bekväm visningstäthet",
+  "issues.density.compact": "Kompakt visningstäthet",
   "pulls.review.approved": "Godkänd",
   "pulls.review.changes_requested": "Ändringar begärda",
   "commits.committed": "committade {time}",

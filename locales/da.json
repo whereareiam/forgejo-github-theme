@@ -170,6 +170,10 @@
     "other": "{count} opgaver udført"
   },
   "issues.list.updated": "Opdateret {when|den}",
+  "issues.density.issues": "Visningstæthed for problemer",
+  "issues.density.pulls": "Visningstæthed for pull-anmodninger",
+  "issues.density.comfortable": "Komfortabel visningstæthed",
+  "issues.density.compact": "Kompakt visningstæthed",
   "pulls.review.approved": "Godkendt",
   "pulls.review.changes_requested": "Ændringer anmodet",
   "commits.committed": "committede {time}",

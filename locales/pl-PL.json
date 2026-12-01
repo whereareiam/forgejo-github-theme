@@ -184,6 +184,10 @@
     "many": "{count} zadań ukończonych"
   },
   "issues.list.updated": "Zaktualizowano {when}",
+  "issues.density.issues": "Gęstość wyświetlania zgłoszeń",
+  "issues.density.pulls": "Gęstość wyświetlania pull requestów",
+  "issues.density.comfortable": "Wygodna gęstość wyświetlania",
+  "issues.density.compact": "Kompaktowa gęstość wyświetlania",
   "pulls.review.approved": "Zatwierdzono",
   "pulls.review.changes_requested": "Poproszono o zmiany",
   "commits.committed": "zatwierdził(a) {time}",

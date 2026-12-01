@@ -170,6 +170,10 @@
     "other": "{count} Aufgaben erledigt"
   },
   "issues.list.updated": "Aktualisiert {when|am}",
+  "issues.density.issues": "Anzeigedichte der Issues",
+  "issues.density.pulls": "Anzeigedichte der Pull-Requests",
+  "issues.density.comfortable": "Komfortable Anzeigedichte",
+  "issues.density.compact": "Kompakte Anzeigedichte",
   "pulls.review.approved": "Genehmigt",
   "pulls.review.changes_requested": "Änderungen angefordert",
   "commits.committed": "hat {time} committet",

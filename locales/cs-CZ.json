@@ -184,6 +184,10 @@
     "other": "{count} úkolů hotovo"
   },
   "issues.list.updated": "Aktualizováno {when}",
+  "issues.density.issues": "Hustota zobrazení problémů",
+  "issues.density.pulls": "Hustota zobrazení žádostí o sloučení",
+  "issues.density.comfortable": "Pohodlná hustota zobrazení",
+  "issues.density.compact": "Kompaktní hustota zobrazení",
   "pulls.review.approved": "Schváleno",
   "pulls.review.changes_requested": "Požadovány změny",
   "commits.committed": "odeslal(a) {time}",

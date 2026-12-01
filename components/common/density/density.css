@@ -1,0 +1,87 @@
+/* GitHub's display density toggle (density.tmpl): Primer's SegmentedControl with two 32px icon buttons on a 6px track
+   with a 1px border. The pressed button is the knob, in its own colours and border, over the track's border; the other
+   one shows its hover in a 24px inner square. A 16px divider between the two hides beside the knob. */
+.theme-density {
+  display: flex;
+  flex: none;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--github-controlTrack-borderColor-rest);
+  border-radius: 6px;
+  background: var(--github-controlTrack-bgColor-rest);
+  list-style: none;
+}
+
+.theme-density > li {
+  position: relative;
+  margin: -1px 0;
+}
+
+.theme-density > li:first-child {
+  margin-inline: -1px 1px;
+}
+
+.theme-density > li:last-child {
+  margin-inline-end: -1px;
+}
+
+.theme-density > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: -1px;
+  width: 1px;
+  height: 16px;
+  background: var(--color-light-border);
+}
+
+.theme-density > li:is(:has(> [aria-pressed="true"]), :has(+ li > [aria-pressed="true"]))::after {
+  background: transparent;
+}
+
+.theme-density button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-light-1);
+  cursor: pointer;
+}
+
+.theme-density button > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.theme-density button[aria-pressed="false"]:hover > span {
+  background: var(--github-control-transparent-bgColor-hover);
+}
+
+.theme-density button[aria-pressed="true"] {
+  padding: 0;
+  border: 1px solid var(--github-controlKnob-borderColor-rest);
+  background: var(--github-controlKnob-bgColor-rest);
+  cursor: default;
+}
+
+.theme-density button:focus-visible {
+  outline: 2px solid var(--github-fgColor-accent);
+  outline-offset: -2px;
+}
+
+/* Phones keep the comfortable rows whatever the choice (styles/pages/issue-list.css), so the toggle would change
+   nothing there. GitHub keeps it, but its compact rows have a phone layout of their own. */
+@media (max-width: 767.98px) {
+  .theme-density {
+    display: none;
+  }
+}

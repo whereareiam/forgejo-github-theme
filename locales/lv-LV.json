@@ -184,6 +184,10 @@
     "other": "{count} uzdevumi izpildīti"
   },
   "issues.list.updated": "Atjaunināts {when}",
+  "issues.density.issues": "Pieteikumu attēlojuma blīvums",
+  "issues.density.pulls": "Izmaiņu pieprasījumu attēlojuma blīvums",
+  "issues.density.comfortable": "Ērts attēlojuma blīvums",
+  "issues.density.compact": "Kompakts attēlojuma blīvums",
   "pulls.review.approved": "Apstiprināts",
   "pulls.review.changes_requested": "Pieprasītas izmaiņas",
   "commits.committed": "iesūtīja {time}",

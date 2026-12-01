@@ -198,6 +198,10 @@
     "other": "{count} nalog opravljenih"
   },
   "issues.list.updated": "Posodobljeno {when}",
+  "issues.density.issues": "Gostota prikaza težav",
+  "issues.density.pulls": "Gostota prikaza zahtev za spajanje",
+  "issues.density.comfortable": "Udobna gostota prikaza",
+  "issues.density.compact": "Strnjena gostota prikaza",
   "pulls.review.approved": "Odobreno",
   "pulls.review.changes_requested": "Zahtevane spremembe",
   "commits.committed": "je uveljavil(a) {time}",

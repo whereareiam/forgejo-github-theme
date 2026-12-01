@@ -184,6 +184,10 @@
     "many": "{count} завдань виконано"
   },
   "issues.list.updated": "Оновлено {when}",
+  "issues.density.issues": "Щільність відображення задач",
+  "issues.density.pulls": "Щільність відображення запитів на злиття",
+  "issues.density.comfortable": "Вільна щільність відображення",
+  "issues.density.compact": "Компактна щільність відображення",
   "pulls.review.approved": "Схвалено",
   "pulls.review.changes_requested": "Запитано зміни",
   "commits.committed": "закомітив(ла) {time}",

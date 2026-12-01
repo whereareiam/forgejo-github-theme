@@ -45,11 +45,13 @@ class Node {
   }
 }
 
-function fixture(available: number) {
+/** A filter row in a parent of the given width, optionally followed by siblings such as the density toggle. */
+function fixture(available: number, siblings: Node[] = []) {
   const parent = new Node("parent");
   parent.clientWidth = available;
   const row = new Node("row");
   parent.append(row);
+  for (const sibling of siblings) parent.append(sibling);
   // Author, Label, Milestone, Project, Assignee, Type and Sort, each 80px wide, 4px apart; the "⋯" button is 32px.
   const items = ["author", "label", "milestone", "project", "assignee", "type", "sort"].map(name => new Node(name, 80));
   for (const item of items) row.append(item);
@@ -107,6 +109,19 @@ describe("overflow menu", () => {
     expect(f.shown()).toEqual(["author", "label", "milestone", "project", "assignee", "type", "sort"]);
     expect(f.more.hidden).toBe(true);
     expect(f.more.open).toBe(false);
+  });
+
+  it("leaves the room its parent's other children take, such as the density toggle, and ignores unrendered ones", () => {
+    // The toggle is 65px and 4px from the row; its inline script has no box.
+    const f = fixture(7 * 80 + 6 * 4 + 4 + 65, [new Node("density", 65), new Node("script", 0)]);
+    f.resize();
+    expect(f.shown()).toEqual(["author", "label", "milestone", "project", "assignee", "type", "sort"]);
+    expect(f.more.hidden).toBe(true);
+    f.parent.clientWidth = 400 + 4 + 65;
+    f.resize();
+    // The same 400px as without the toggle: 4 × 80 + 3 × 4 + 4 + 32 = 368 fits; a fifth item would not.
+    expect(f.shown()).toEqual(["author", "label", "milestone", "project"]);
+    expect(f.moved()).toEqual(["assignee", "type", "sort"]);
   });
 
   it("leaves the row alone while it has no width, before it is laid out", () => {

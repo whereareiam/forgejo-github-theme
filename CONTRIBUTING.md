@@ -337,6 +337,9 @@ page stylesheet and pass the page's existing routes, permissions, and form value
   a page stylesheet, with `theme-control-wide` for the 16px padding GitHub uses on profile pages or
   `theme-control-small` for 28px controls. Use `theme-icon-button` only for icon-only controls. Keep native `primary`,
   `secondary`, and permission checks on actions, and leave page stylesheets to layout such as `flex` and `order`.
+- **List density:** call `components/common/density/density` with `List` (`issues` or `pulls`) last in a list's filter
+  bar, after the row of filters that overflows. Its inline script applies the browser's stored choice to the root
+  element as `data-theme-list-density` before the list is parsed; `styles/pages/issue-list.css` owns the compact rows.
 - **Counter:** add `theme-counter` to a count pill next to a tab, heading, or filter, including ones a script creates.
   Add `theme-counter-tab` inside a tab, where GitHub's counter is 18px tall and semibold. Keep only layout (`margin`,
   `flex`) under the page's own class.

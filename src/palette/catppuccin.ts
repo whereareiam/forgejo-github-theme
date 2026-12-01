@@ -222,8 +222,9 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
       },
     },
     // 对调颜色映射, 倾向于个人标准(激活项颜色和菜单色一致)
-    controlTrack: { bgColor: { rest: flavor.colors.surface0.hex } },
-    controlKnob: { bgColor: { rest: flavor.colors.base.hex } },
+    // The borders are the flavour's border colour (surface1), which GitHub also gives the track and the knob alike.
+    controlTrack: { bgColor: { rest: flavor.colors.surface0.hex }, borderColor: { rest: flavor.colors.surface1.hex } },
+    controlKnob: { bgColor: { rest: flavor.colors.base.hex }, borderColor: { rest: flavor.colors.surface1.hex } },
     shadow: {
       floating: {
         small: `0px 0px 0px 1px ${flavor.colors.surface1.hex}, 0px 6px 12px -3px ${flavor.colors.crust.hex}, 0px 6px 18px 0px ${flavor.colors.crust.hex};`,

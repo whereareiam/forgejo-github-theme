@@ -83,8 +83,10 @@
 /* Refined GitHub's highlight of the reader's own issues and pull requests: the author's name in the highlight colours
    GitHub gives a mention of the reader. It is off unless an admin or a user stylesheet sets --custom-own-highlight: 1
    on :root; at 0 or unset the name keeps the colour it inherits and no background. The name is the .author link's span
-   with the theme's wording, or the link in Forgejo's sentence without it. */
-#issue-list .issue-meta .issue-meta-event.theme-own :is(.author > span, a:not(.author)) {
+   with the theme's wording, or the link in Forgejo's sentence without it, and the compact meta's author. */
+#issue-list
+  :is(.issue-meta .issue-meta-event, .issue-meta-compact-author).theme-own
+  :is(.author > span, a:not(.author)) {
   color: color-mix(in srgb, var(--color-highlight-fg) calc(100% * var(--custom-own-highlight, 0)), currentColor);
   background-color: color-mix(
     in srgb,
@@ -119,6 +121,20 @@
 #issue-list .issue-meta .milestone > span {
   text-decoration: underline dotted;
   text-underline-offset: 2px;
+}
+
+/* A pull request's review shows as text in the meta line; its icon is the compact cell's. */
+#issue-list .issue-meta .issue-meta-review-icon {
+  display: none;
+}
+
+/* The row renders an element for every cell of the compact layout, empty when it has no value; the meta line and the
+   trailing column leave the empty ones out, and the column itself when all of its cells are. */
+#issue-list .issue-meta > :empty,
+#issue-list > .flex-item > .flex-item-trailing > :empty,
+#issue-list > .flex-item > .flex-item-trailing:not(:has(> :not(:empty))),
+#issue-list .issue-meta-compact {
+  display: none;
 }
 
 /* The labels' own line, 2px below the meta line. */
@@ -160,10 +176,12 @@
   flex: none;
 }
 
-/* 32px: the "⋯" button. */
+/* 32px: the "⋯" button. The display density toggle follows the filters, 4px after Sort or the "⋯" button, outside
+   the overflowing row, which overflow.js sizes to the room the toggle leaves. */
 #issue-filters > .issue-list-toolbar-right {
   display: flex;
   flex: 1 1 32px;
+  gap: 4px;
   justify-content: flex-end;
   min-width: 0;
 }
@@ -177,4 +195,145 @@
 #issue-filters > .issue-list-toolbar-right > .filter.menu > * {
   order: 0;
   margin-inline-start: 0;
+}
+
+/* GitHub's compact display density (components/common/density), from 768px; phones keep the rows above, as GitHub's
+   compact rows are no phone layout. Each row is one 37px line with a 1px border:
+
+     (icon) Title of the issue… acme/webapp • sam        —        (comment) 2        —        (avatar)
+
+   the icon, the title and the short meta (#N for a pull request, the repository for an issue on the dashboard) on one
+   line, then GitHub's four 72px cells, 8px apart, with "—" in an empty one: an issue's tracked time, comments, tasks
+   and assignees, a pull request's review, checks, comments and assignees. Labels, the meta line's event and the rest
+   are not shown. The row's boxes give way (display: contents) so the cells, wherever the template keeps them, are the
+   grid's items; equal orders keep the template's order, so an issue's tasks, which the template keeps in the meta
+   line, follow its comments. The scope is the theme files' row rules' (styles/components/issues/issue_list.ts) with
+   the density on top, so these win over them. */
+@media (min-width: 768px) {
+  :root[data-theme-list-density="compact"] .page-content.issue-list:is(.github-issues, .github-pull-list) #issue-list {
+    & > .flex-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) repeat(4, 72px);
+      align-items: center;
+      gap: 0 8px;
+      min-height: 37px;
+      padding: 0 4px 0 16px;
+    }
+
+    & > .flex-item > .flex-item-icon {
+      align-self: center;
+      padding: 0;
+    }
+
+    & > .flex-item > :is(.flex-item-main, .flex-item-trailing),
+    & > .flex-item > .flex-item-main > .issue-meta {
+      display: contents;
+    }
+
+    & > .flex-item > .flex-item-main > .labels-list,
+    & .issue-meta > :not(.issue-meta-review, .issue-meta-checks, .checklist),
+    & .issue-meta .issue-meta-review-text,
+    & .issue-meta > .checklist > progress,
+    & > .flex-item > .flex-item-trailing > .theme-comfortable-only {
+      display: none;
+    }
+
+    /* The title and the meta share the line, 4px apart: the title keeps its length while it fits and ellipsizes
+       after, the meta takes what is left. */
+    & > .flex-item > .flex-item-main > .flex-item-header {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    & .flex-item-header > .flex-item-title {
+      flex: 0 1 auto;
+      min-width: 2em;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & .flex-item-title > .issue-title {
+      display: inline;
+      font-weight: 400;
+    }
+
+    & .flex-item-header > .issue-meta-compact {
+      display: flex;
+      flex: 1 1 auto;
+      min-width: 0;
+      color: var(--color-text-light-1);
+      font-size: 12px;
+      line-height: 18px;
+      white-space: nowrap;
+    }
+
+    & .issue-meta-compact > * {
+      flex: 0 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    & .issue-meta-compact > .issue-meta-compact-ref {
+      color: inherit;
+    }
+
+    & .issue-meta-compact > .issue-meta-compact-ref:hover {
+      color: var(--github-fgColor-accent);
+    }
+
+    & .issue-meta-compact > .issue-meta-compact-ref + .issue-meta-compact-author::before {
+      content: "•";
+      margin-inline: 4px;
+    }
+
+    & .issue-meta-compact .author {
+      color: inherit;
+      text-decoration: underline dotted;
+      text-underline-offset: 2px;
+    }
+
+    /* The cells: 12px muted text after a 16px icon, from the start of the cell; the assignees centred. */
+    & .issue-meta > :is(.issue-meta-review, .issue-meta-checks, .checklist),
+    & > .flex-item > .flex-item-trailing > * {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 4px;
+      min-width: 0;
+      overflow: hidden;
+      color: var(--color-text-light-1);
+      font-size: 12px;
+      line-height: 18px;
+      white-space: nowrap;
+    }
+
+    & .issue-meta > :is(.issue-meta-review, .issue-meta-checks, .checklist)::before {
+      content: none;
+    }
+
+    & .issue-meta > :is(.issue-meta-review, .issue-meta-checks, .checklist):empty::before,
+    & > .flex-item > .flex-item-trailing > :empty::before {
+      content: "—";
+    }
+
+    & .issue-meta .issue-meta-review-icon {
+      display: flex;
+    }
+
+    & .issue-meta > .checklist {
+      order: 1;
+    }
+
+    & > .flex-item > .flex-item-trailing > .issue-trailing-assignees {
+      order: 2;
+      justify-content: center;
+    }
+  }
 }

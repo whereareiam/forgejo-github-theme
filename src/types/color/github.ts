@@ -315,11 +315,23 @@ export const github = {
        */
       rest: null,
     },
+    borderColor: {
+      /** Segmented control track border
+       * @components `common/density` border of the list density toggle
+       */
+      rest: null,
+    },
   },
   controlKnob: {
     bgColor: {
       /** 背景色
        * @compact_menu `smallCompactMenu` 激活项背景色
+       */
+      rest: null,
+    },
+    borderColor: {
+      /** Segmented control knob border
+       * @components `common/density` border of the list density toggle's selected button
        */
       rest: null,
     },

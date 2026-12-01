@@ -202,6 +202,18 @@ user can turn it on for themselves with the same `:root` rule in a user styleshe
 author's name shows its avatar only with the [GitHub wording](#githubs-wording-optional) add-on; without it, the rows
 keep Forgejo's own sentence, "opened 3 days ago by user".
 
+#### Compact Lists
+
+With the templates, issue and pull request lists have GitHub's display density toggle at the end of the filter bar,
+after Sort. Compact shows each issue or pull request on one line: the title, the number or repository and the author,
+then GitHub's columns: an issue's tracked time, comments, tasks and assignees, or a pull request's review, checks,
+comments and assignees. Labels and dates are left out, as on GitHub.
+
+Forgejo has no setting for it, so each browser remembers its own choice in local storage, one for all lists: a
+repository's issues and pull requests, a milestone, and the Issues and Pull requests dashboards. Phones keep the
+comfortable layout and do not show the toggle. It needs the templates, which run the toggle; with the theme stylesheets
+alone the lists stay comfortable.
+
 ### GitHub's Wording (Optional)
 
 The wording add-on shows GitHub's text where Forgejo has none of its own, such as "1 failing check" in a pull request's
