@@ -38,6 +38,15 @@
   "pulls.merged.description": "Alles is klaar — de branch {branch} kan veilig worden verwijderd.",
   "pulls.closed.title": "Gesloten met niet-samengevoegde commits",
   "pulls.closed.description": "Dit pull request is gesloten, maar de branch {branch} heeft commits die niet zijn samengevoegd.",
+  "pulls.overview.conflict_title": "Samenvoegconflicten",
+  "pulls.overview.conflict_description": "Los de samenvoegconflicten op voordat dit kan worden samengevoegd.",
+  "pulls.overview.review_required_title": "Review vereist",
+  "pulls.overview.review_required_description": {
+    "one": "Er is minstens {count} goedkeurende review vereist van reviewers met schrijftoegang.",
+    "other": "Er zijn minstens {count} goedkeurende reviews vereist van reviewers met schrijftoegang."
+  },
+  "pulls.overview.changes_requested_title": "Wijzigingen gevraagd",
+  "pulls.overview.ready_for_review": "Klaar voor review",
   "projects.card.move_top": "Naar boven verplaatsen",
   "projects.card.move_bottom": "Naar onderen verplaatsen",
   "projects.card.move_to_column": "Naar kolom verplaatsen",

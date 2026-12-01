@@ -43,6 +43,16 @@
   "pulls.merged.description": "Всё готово — ветку {branch} можно безопасно удалить.",
   "pulls.closed.title": "Закрыт с неслитыми коммитами",
   "pulls.closed.description": "Этот запрос на слияние закрыт, но в ветке {branch} есть неслитые коммиты.",
+  "pulls.overview.conflict_title": "Конфликты слияния",
+  "pulls.overview.conflict_description": "Разрешите конфликты слияния, прежде чем выполнять слияние.",
+  "pulls.overview.review_required_title": "Требуется рецензия",
+  "pulls.overview.review_required_description": {
+    "one": "Требуется не менее {count} одобряющей рецензии от рецензентов с правом записи.",
+    "few": "Требуется не менее {count} одобряющих рецензий от рецензентов с правом записи.",
+    "many": "Требуется не менее {count} одобряющих рецензий от рецензентов с правом записи."
+  },
+  "pulls.overview.changes_requested_title": "Запрошены изменения",
+  "pulls.overview.ready_for_review": "Готово к рецензии",
   "projects.card.move_top": "Переместить в начало",
   "projects.card.move_bottom": "Переместить в конец",
   "projects.card.move_to_column": "Переместить в столбец",

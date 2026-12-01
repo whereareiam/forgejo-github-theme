@@ -43,6 +43,16 @@
   "pulls.merged.description": "Viss gatavs — zaru {branch} var droši izdzēst.",
   "pulls.closed.title": "Aizvērts ar neapvienotiem iesūtījumiem",
   "pulls.closed.description": "Šis izmaiņu pieprasījums ir aizvērts, bet zarā {branch} ir neapvienoti iesūtījumi.",
+  "pulls.overview.conflict_title": "Sapludināšanas konflikti",
+  "pulls.overview.conflict_description": "Pirms sapludināšanas atrisiniet sapludināšanas konfliktus.",
+  "pulls.overview.review_required_title": "Nepieciešama izskatīšana",
+  "pulls.overview.review_required_description": {
+    "zero": "Nepieciešamas vismaz {count} apstiprinošas izskatīšanas no izskatītājiem ar rakstīšanas tiesībām.",
+    "one": "Nepieciešama vismaz {count} apstiprinoša izskatīšana no izskatītājiem ar rakstīšanas tiesībām.",
+    "other": "Nepieciešamas vismaz {count} apstiprinošas izskatīšanas no izskatītājiem ar rakstīšanas tiesībām."
+  },
+  "pulls.overview.changes_requested_title": "Pieprasītas izmaiņas",
+  "pulls.overview.ready_for_review": "Gatavs izskatīšanai",
   "projects.card.move_top": "Pārvietot uz augšu",
   "projects.card.move_bottom": "Pārvietot uz leju",
   "projects.card.move_to_column": "Pārvietot uz kolonnu",

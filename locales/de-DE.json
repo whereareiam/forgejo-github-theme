@@ -38,6 +38,15 @@
   "pulls.merged.description": "Alles erledigt – der Branch {branch} kann jetzt bedenkenlos gelöscht werden.",
   "pulls.closed.title": "Geschlossen mit nicht zusammengeführten Commits",
   "pulls.closed.description": "Dieser Pull-Request ist geschlossen, aber der Branch {branch} hat nicht zusammengeführte Commits.",
+  "pulls.overview.conflict_title": "Merge-Konflikte",
+  "pulls.overview.conflict_description": "Löse die Merge-Konflikte, bevor dies gemergt werden kann.",
+  "pulls.overview.review_required_title": "Review erforderlich",
+  "pulls.overview.review_required_description": {
+    "one": "Mindestens {count} zustimmendes Review von Reviewern mit Schreibzugriff ist erforderlich.",
+    "other": "Mindestens {count} zustimmende Reviews von Reviewern mit Schreibzugriff sind erforderlich."
+  },
+  "pulls.overview.changes_requested_title": "Änderungen angefordert",
+  "pulls.overview.ready_for_review": "Bereit für Review",
   "projects.card.move_top": "Nach oben verschieben",
   "projects.card.move_bottom": "Nach unten verschieben",
   "projects.card.move_to_column": "In Spalte verschieben",

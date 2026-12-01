@@ -43,6 +43,16 @@
   "pulls.merged.description": "Усе готово — гілку {branch} можна безпечно видалити.",
   "pulls.closed.title": "Закрито з незлитими комітами",
   "pulls.closed.description": "Цей запит на злиття закрито, але гілка {branch} має незлиті коміти.",
+  "pulls.overview.conflict_title": "Конфлікти злиття",
+  "pulls.overview.conflict_description": "Розв’яжіть конфлікти злиття, перш ніж виконувати злиття.",
+  "pulls.overview.review_required_title": "Потрібна рецензія",
+  "pulls.overview.review_required_description": {
+    "one": "Потрібна щонайменше {count} схвальна рецензія від рецензентів із правом запису.",
+    "few": "Потрібні щонайменше {count} схвальні рецензії від рецензентів із правом запису.",
+    "many": "Потрібно щонайменше {count} схвальних рецензій від рецензентів із правом запису."
+  },
+  "pulls.overview.changes_requested_title": "Запитано зміни",
+  "pulls.overview.ready_for_review": "Готово до рецензії",
   "projects.card.move_top": "Перемістити на початок",
   "projects.card.move_bottom": "Перемістити в кінець",
   "projects.card.move_to_column": "Перемістити до стовпця",

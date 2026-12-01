@@ -43,6 +43,16 @@
   "pulls.merged.description": "Wszystko gotowe — gałąź {branch} można bezpiecznie usunąć.",
   "pulls.closed.title": "Zamknięty z nie scalonymi commitami",
   "pulls.closed.description": "Ten pull request jest zamknięty, ale gałąź {branch} ma nie scalone commity.",
+  "pulls.overview.conflict_title": "Konflikty scalania",
+  "pulls.overview.conflict_description": "Rozwiąż konflikty scalania, zanim będzie można scalić.",
+  "pulls.overview.review_required_title": "Wymagana recenzja",
+  "pulls.overview.review_required_description": {
+    "one": "Wymagana jest co najmniej {count} zatwierdzająca recenzja od recenzentów z prawem zapisu.",
+    "few": "Wymagane są co najmniej {count} zatwierdzające recenzje od recenzentów z prawem zapisu.",
+    "many": "Wymaganych jest co najmniej {count} zatwierdzających recenzji od recenzentów z prawem zapisu."
+  },
+  "pulls.overview.changes_requested_title": "Zażądano zmian",
+  "pulls.overview.ready_for_review": "Gotowe do recenzji",
   "projects.card.move_top": "Przenieś na górę",
   "projects.card.move_bottom": "Przenieś na dół",
   "projects.card.move_to_column": "Przenieś do kolumny",

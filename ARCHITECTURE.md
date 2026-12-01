@@ -195,14 +195,14 @@ cache.
 
 ### Theme phrases
 
-Some of GitHub's wording has no Forgejo translation, such as "1 failing check" in the merge box. Forgejo reads a custom
-locale file instead of its own one, never on top of it, so adding keys to Forgejo's translations would replace them and
-any an admin customised. The theme keeps its phrases apart instead: `locales/<lang>.json` holds them for each language
-Forgejo enables by default, and the assembly compiles them, with Forgejo's plural rule for each language, into the
-template `theme/phrase` (`scripts/phrases.ts`). GitHub's wording is optional: the templates pack's `theme/phrase` prints
-only Forgejo's text, and the compiled one ships alone in `theme-github-wording.tar.gz` (`dist/github-wording`), which
-admins extract over the pack. The local preview applies it unless `FORGEJO_PREVIEW_GITHUB_WORDING=false`. A template
-asks for a phrase with Forgejo's own text as the fallback:
+Some of GitHub's wording has no Forgejo translation, such as "1 failing check" in the pull request overview. Forgejo
+reads a custom locale file instead of its own one, never on top of it, so adding keys to Forgejo's translations would
+replace them and any an admin customised. The theme keeps its phrases apart instead: `locales/<lang>.json` holds them
+for each language Forgejo enables by default, and the assembly compiles them, with Forgejo's plural rule for each
+language, into the template `theme/phrase` (`scripts/phrases.ts`). GitHub's wording is optional: the templates pack's
+`theme/phrase` prints only Forgejo's text, and the compiled one ships alone in `theme-github-wording.tar.gz`
+(`dist/github-wording`), which admins extract over the pack. The local preview applies it unless
+`FORGEJO_PREVIEW_GITHUB_WORDING=false`. A template asks for a phrase with Forgejo's own text as the fallback:
 
 ```gotemplate
 {{template "theme/phrase" dict "Key" "pulls.checks.group_failing" "Count" 2 "Fallback" (ctx.Locale.Tr "repo.pulls.status_checks_failure")}}

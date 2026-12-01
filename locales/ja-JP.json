@@ -33,6 +33,14 @@
   "pulls.merged.description": "準備完了 — {branch} ブランチは安全に削除できます。",
   "pulls.closed.title": "マージされていないコミットを残してクローズ",
   "pulls.closed.description": "このプルリクエストはクローズされていますが、{branch} ブランチにはマージされていないコミットがあります。",
+  "pulls.overview.conflict_title": "マージコンフリクト",
+  "pulls.overview.conflict_description": "マージする前にマージコンフリクトを解決してください。",
+  "pulls.overview.review_required_title": "レビューが必要です",
+  "pulls.overview.review_required_description": {
+    "other": "書き込み権限を持つレビュアーによる承認レビューが少なくとも {count} 件必要です。"
+  },
+  "pulls.overview.changes_requested_title": "変更がリクエストされました",
+  "pulls.overview.ready_for_review": "レビューの準備ができました",
   "projects.card.move_top": "一番上に移動",
   "projects.card.move_bottom": "一番下に移動",
   "projects.card.move_to_column": "列に移動",

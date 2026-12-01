@@ -33,6 +33,14 @@
   "pulls.merged.description": "一切就緒 — 可以放心刪除 {branch} 分支。",
   "pulls.closed.title": "已關閉，含未合併的提交",
   "pulls.closed.description": "此合併請求已關閉，但 {branch} 分支含有未合併的提交。",
+  "pulls.overview.conflict_title": "合併衝突",
+  "pulls.overview.conflict_description": "請先解決合併衝突，才可合併。",
+  "pulls.overview.review_required_title": "需要審查",
+  "pulls.overview.review_required_description": {
+    "other": "至少需要 {count} 個來自具寫入權限審查者的批准審查。"
+  },
+  "pulls.overview.changes_requested_title": "已要求變更",
+  "pulls.overview.ready_for_review": "準備好審查",
   "projects.card.move_top": "移至頂部",
   "projects.card.move_bottom": "移至底部",
   "projects.card.move_to_column": "移至欄",

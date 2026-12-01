@@ -33,6 +33,14 @@
   "pulls.merged.description": "Semua siap — cabang {branch} dapat dihapus dengan aman.",
   "pulls.closed.title": "Ditutup dengan komit yang belum digabung",
   "pulls.closed.description": "Permintaan tarik ini ditutup, tetapi cabang {branch} memiliki komit yang belum digabung.",
+  "pulls.overview.conflict_title": "Konflik penggabungan",
+  "pulls.overview.conflict_description": "Selesaikan konflik penggabungan sebelum ini dapat digabungkan.",
+  "pulls.overview.review_required_title": "Tinjauan diperlukan",
+  "pulls.overview.review_required_description": {
+    "other": "Setidaknya {count} tinjauan yang menyetujui diperlukan dari peninjau dengan akses tulis."
+  },
+  "pulls.overview.changes_requested_title": "Perubahan diminta",
+  "pulls.overview.ready_for_review": "Siap ditinjau",
   "projects.card.move_top": "Pindahkan ke atas",
   "projects.card.move_bottom": "Pindahkan ke bawah",
   "projects.card.move_to_column": "Pindahkan ke kolom",

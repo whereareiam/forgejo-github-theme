@@ -33,6 +33,14 @@
   "pulls.merged.description": "一切就绪 — 可以放心删除 {branch} 分支。",
   "pulls.closed.title": "已关闭，含未合并的提交",
   "pulls.closed.description": "此合并请求已关闭，但 {branch} 分支含有未合并的提交。",
+  "pulls.overview.conflict_title": "合并冲突",
+  "pulls.overview.conflict_description": "请先解决合并冲突，然后才能合并。",
+  "pulls.overview.review_required_title": "需要评审",
+  "pulls.overview.review_required_description": {
+    "other": "至少需要 {count} 个来自具有写入权限的评审者的批准评审。"
+  },
+  "pulls.overview.changes_requested_title": "已请求更改",
+  "pulls.overview.ready_for_review": "准备好评审",
   "projects.card.move_top": "移到顶部",
   "projects.card.move_bottom": "移到底部",
   "projects.card.move_to_column": "移到列",

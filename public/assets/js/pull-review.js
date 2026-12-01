@@ -1,5 +1,21 @@
 (() => {
-  const actions = document.querySelector(".github-pull-review .merge-section > .pull-merge-actions");
+  // A next step that leads to Forgejo's command line instructions opens the folded details it sits in, as following
+  // the link without the script does in browsers that open <details> for a fragment.
+  for (const link of document.querySelectorAll(".github-pull-overview [data-pull-overview-reveal]")) {
+    link.addEventListener("click", event => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      for (let details = target.closest("details"); details; details = details.parentElement?.closest("details"))
+        details.open = true;
+      target.scrollIntoView({ block: "start" });
+      target.querySelector(":scope > summary")?.focus({ preventScroll: true });
+    });
+  }
+})();
+
+(() => {
+  const actions = document.querySelector(".github-pull-overview-actions");
   const form = actions?.querySelector(":scope > #pull-request-merge-form");
   if (!form) return;
   // Forgejo colours the collapsed button red whenever checks are unmet, even when the action

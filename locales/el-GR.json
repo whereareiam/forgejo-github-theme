@@ -38,6 +38,15 @@
   "pulls.merged.description": "Όλα έτοιμα — ο κλάδος {branch} μπορεί να διαγραφεί με ασφάλεια.",
   "pulls.closed.title": "Κλειστό με μη συγχωνευμένες υποβολές",
   "pulls.closed.description": "Αυτό το pull request έχει κλείσει, αλλά ο κλάδος {branch} έχει μη συγχωνευμένες υποβολές.",
+  "pulls.overview.conflict_title": "Συγκρούσεις συγχώνευσης",
+  "pulls.overview.conflict_description": "Επιλύστε τις συγκρούσεις συγχώνευσης πριν από τη συγχώνευση.",
+  "pulls.overview.review_required_title": "Απαιτείται αξιολόγηση",
+  "pulls.overview.review_required_description": {
+    "one": "Απαιτείται τουλάχιστον {count} εγκριτική αξιολόγηση από αξιολογητές με δικαίωμα εγγραφής.",
+    "other": "Απαιτούνται τουλάχιστον {count} εγκριτικές αξιολογήσεις από αξιολογητές με δικαίωμα εγγραφής."
+  },
+  "pulls.overview.changes_requested_title": "Ζητήθηκαν αλλαγές",
+  "pulls.overview.ready_for_review": "Έτοιμο για αξιολόγηση",
   "projects.card.move_top": "Μετακίνηση στην κορυφή",
   "projects.card.move_bottom": "Μετακίνηση στο τέλος",
   "projects.card.move_to_column": "Μετακίνηση σε στήλη",

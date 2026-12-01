@@ -38,6 +38,15 @@
   "pulls.merged.description": "Minden kész – a(z) {branch} ág biztonságosan törölhető.",
   "pulls.closed.title": "Lezárva egyesítetlen commitokkal",
   "pulls.closed.description": "Ez az egyesítési kérés lezárult, de a(z) {branch} ágban egyesítetlen commitok vannak.",
+  "pulls.overview.conflict_title": "Egyesítési ütközések",
+  "pulls.overview.conflict_description": "Oldd fel az egyesítési ütközéseket, mielőtt ez egyesíthető lenne.",
+  "pulls.overview.review_required_title": "Áttekintés szükséges",
+  "pulls.overview.review_required_description": {
+    "one": "Legalább {count} jóváhagyó áttekintés szükséges írási joggal rendelkező áttekintőktől.",
+    "other": "Legalább {count} jóváhagyó áttekintés szükséges írási joggal rendelkező áttekintőktől."
+  },
+  "pulls.overview.changes_requested_title": "Változtatásokat kértek",
+  "pulls.overview.ready_for_review": "Kész az áttekintésre",
   "projects.card.move_top": "Áthelyezés a tetejére",
   "projects.card.move_bottom": "Áthelyezés az aljára",
   "projects.card.move_to_column": "Áthelyezés oszlopba",

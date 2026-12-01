@@ -14,7 +14,7 @@ function fixture(label: string) {
   };
   let sync = () => {};
   runInNewContext(script, {
-    document: { querySelector: () => actions },
+    document: { querySelector: () => actions, querySelectorAll: () => [] },
     window: {
       config: {
         pageData: {
@@ -51,5 +51,39 @@ describe("pull request merge button", () => {
 
   it("does not mistake a merge style missing from the page data for a scheduled merge", () => {
     expect(fixture("Rebase and merge").classes.has("merge-scheduled")).toBe(false);
+  });
+});
+
+describe("pull request overview's next step", () => {
+  it("opens the folded details around the command line instructions and scrolls to them", () => {
+    let click: (event: { preventDefault: () => void }) => void = () => {};
+    const link = {
+      getAttribute: () => "#pull-merge-instructions",
+      addEventListener: (_: string, listener: typeof click) => (click = listener),
+    };
+    const overview = { open: false, parentElement: null };
+    const instructions = {
+      open: false,
+      parentElement: { closest: () => overview },
+      closest: () => instructions,
+      scrolled: false,
+      scrollIntoView() {
+        this.scrolled = true;
+      },
+      querySelector: () => null,
+    };
+    runInNewContext(script, {
+      document: {
+        querySelectorAll: () => [link],
+        querySelector: (selector: string) => (selector === "#pull-merge-instructions" ? instructions : null),
+      },
+      window: {},
+    });
+    let prevented = false;
+    click({ preventDefault: () => (prevented = true) });
+    expect(prevented).toBe(true);
+    expect(instructions.open).toBe(true);
+    expect(overview.open).toBe(true);
+    expect(instructions.scrolled).toBe(true);
   });
 });

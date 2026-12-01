@@ -1,0 +1,13 @@
+{{/* The buttons live in update_branch_buttons, which the pull request overview also shows as its next step. */}}
+{{if and (gt $.Issue.PullRequest.CommitsBehind 0) (not $.Issue.IsClosed) (not $.Issue.PullRequest.IsChecking) (not $.IsPullFilesConflicted) (not $.IsPullRequestBroken)}}
+	<div class="divider"></div>
+	<div class="item item-section">
+		<div class="flex-text-inline">
+			{{svg "octicon-alert"}}
+			{{ctx.Locale.Tr "repo.pulls.outdated_with_base_branch"}}
+		</div>
+		<div>
+			{{template "repo/issue/view_content/update_branch_buttons" $}}
+		</div>
+	</div>
+{{end}}

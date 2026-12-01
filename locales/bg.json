@@ -38,6 +38,15 @@
   "pulls.merged.description": "Всичко е готово — клонът {branch} може безопасно да бъде изтрит.",
   "pulls.closed.title": "Затворена с неслети подавания",
   "pulls.closed.description": "Тази заявка за сливане е затворена, но клонът {branch} има неслети подавания.",
+  "pulls.overview.conflict_title": "Конфликти при сливане",
+  "pulls.overview.conflict_description": "Разрешете конфликтите при сливане, преди това да може да бъде слято.",
+  "pulls.overview.review_required_title": "Изисква се преглед",
+  "pulls.overview.review_required_description": {
+    "one": "Изисква се поне {count} одобряващ преглед от рецензенти с право на запис.",
+    "other": "Изискват се поне {count} одобряващи прегледа от рецензенти с право на запис."
+  },
+  "pulls.overview.changes_requested_title": "Поискани са промени",
+  "pulls.overview.ready_for_review": "Готово за преглед",
   "projects.card.move_top": "Преместване най-горе",
   "projects.card.move_bottom": "Преместване най-долу",
   "projects.card.move_to_column": "Преместване в колона",

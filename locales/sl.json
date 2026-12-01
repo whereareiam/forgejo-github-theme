@@ -48,6 +48,17 @@
   "pulls.merged.description": "Vse je pripravljeno — vejo {branch} lahko varno izbrišete.",
   "pulls.closed.title": "Zaprto z nezdruženimi uveljavitvami",
   "pulls.closed.description": "Ta zahteva za združitev je zaprta, vendar ima veja {branch} nezdružene uveljavitve.",
+  "pulls.overview.conflict_title": "Spori pri združevanju",
+  "pulls.overview.conflict_description": "Pred združitvijo razrešite spore pri združevanju.",
+  "pulls.overview.review_required_title": "Potreben je pregled",
+  "pulls.overview.review_required_description": {
+    "one": "Potreben je vsaj {count} odobritveni pregled pregledovalcev s pravico pisanja.",
+    "two": "Potrebna sta vsaj {count} odobritvena pregleda pregledovalcev s pravico pisanja.",
+    "few": "Potrebni so vsaj {count} odobritveni pregledi pregledovalcev s pravico pisanja.",
+    "other": "Potrebnih je vsaj {count} odobritvenih pregledov pregledovalcev s pravico pisanja."
+  },
+  "pulls.overview.changes_requested_title": "Zahtevane spremembe",
+  "pulls.overview.ready_for_review": "Pripravljeno za pregled",
   "projects.card.move_top": "Premakni na vrh",
   "projects.card.move_bottom": "Premakni na dno",
   "projects.card.move_to_column": "Premakni v stolpec",

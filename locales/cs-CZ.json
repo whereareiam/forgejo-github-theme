@@ -43,6 +43,16 @@
   "pulls.merged.description": "Vše je hotovo — větev {branch} lze bezpečně smazat.",
   "pulls.closed.title": "Uzavřeno s nesloučenými revizemi",
   "pulls.closed.description": "Tato žádost o sloučení je uzavřena, ale větev {branch} obsahuje nesloučené revize.",
+  "pulls.overview.conflict_title": "Konflikty při sloučení",
+  "pulls.overview.conflict_description": "Před sloučením vyřešte konflikty.",
+  "pulls.overview.review_required_title": "Vyžadována kontrola",
+  "pulls.overview.review_required_description": {
+    "one": "Je vyžadována alespoň {count} schvalující kontrola od kontrolorů s právem zápisu.",
+    "few": "Jsou vyžadovány alespoň {count} schvalující kontroly od kontrolorů s právem zápisu.",
+    "other": "Je vyžadováno alespoň {count} schvalujících kontrol od kontrolorů s právem zápisu."
+  },
+  "pulls.overview.changes_requested_title": "Požadovány změny",
+  "pulls.overview.ready_for_review": "Připraveno ke kontrole",
   "projects.card.move_top": "Přesunout nahoru",
   "projects.card.move_bottom": "Přesunout dolů",
   "projects.card.move_to_column": "Přesunout do sloupce",
