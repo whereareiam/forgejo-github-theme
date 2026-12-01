@@ -43,6 +43,10 @@
   "pulls.overview.approvals": "承認",
   "pulls.overview.approvals_count": "{granted} / {required}",
   "pulls.overview.approvals_not_required": "必須ではありません",
+  "pulls.overview.comments": "コメント",
+  "pulls.overview.unresolved": {
+    "other": "未解決の会話 {count} 件"
+  },
   "projects.card.move_top": "一番上に移動",
   "projects.card.move_bottom": "一番下に移動",
   "projects.card.move_to_column": "列に移動",

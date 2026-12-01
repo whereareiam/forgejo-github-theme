@@ -43,6 +43,10 @@
   "pulls.overview.approvals": "Persetujuan",
   "pulls.overview.approvals_count": "{granted} dari {required}",
   "pulls.overview.approvals_not_required": "Tidak diperlukan",
+  "pulls.overview.comments": "Komentar",
+  "pulls.overview.unresolved": {
+    "other": "{count} percakapan belum terselesaikan"
+  },
   "projects.card.move_top": "Pindahkan ke atas",
   "projects.card.move_bottom": "Pindahkan ke bawah",
   "projects.card.move_to_column": "Pindahkan ke kolom",

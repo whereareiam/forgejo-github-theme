@@ -55,6 +55,12 @@
   "pulls.overview.approvals": "Схвалення",
   "pulls.overview.approvals_count": "{granted} з {required}",
   "pulls.overview.approvals_not_required": "Не потрібні",
+  "pulls.overview.comments": "Коментарі",
+  "pulls.overview.unresolved": {
+    "one": "{count} нерозв’язане обговорення",
+    "few": "{count} нерозв’язані обговорення",
+    "many": "{count} нерозв’язаних обговорень"
+  },
   "projects.card.move_top": "Перемістити на початок",
   "projects.card.move_bottom": "Перемістити в кінець",
   "projects.card.move_to_column": "Перемістити до стовпця",

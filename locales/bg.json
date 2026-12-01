@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Одобрения",
   "pulls.overview.approvals_count": "{granted} от {required}",
   "pulls.overview.approvals_not_required": "Не се изисква",
+  "pulls.overview.comments": "Коментари",
+  "pulls.overview.unresolved": {
+    "one": "{count} неразрешен разговор",
+    "other": "{count} неразрешени разговора"
+  },
   "projects.card.move_top": "Преместване най-горе",
   "projects.card.move_bottom": "Преместване най-долу",
   "projects.card.move_to_column": "Преместване в колона",

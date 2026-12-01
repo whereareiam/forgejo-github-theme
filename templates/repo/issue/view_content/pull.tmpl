@@ -239,6 +239,10 @@ the merge box.
 				"is_context_required" .is_context_required
 			)}}
 		{{end}}
+		{{template "repo/issue/view_content/pull_overview_comments" (dict
+			"Comments" .Issue.Comments
+			"IssueAnchor" .Issue.HashTag
+		)}}
 		{{$requiredApprovals := 0}}{{$grantedApprovals := 0}}
 		{{if .ProtectedBranch}}{{$requiredApprovals = .ProtectedBranch.RequiredApprovals}}{{$grantedApprovals = .GrantedApprovals}}{{end}}
 		{{template "repo/issue/view_content/pull_overview_approvals" (dict

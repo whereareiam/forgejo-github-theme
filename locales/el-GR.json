@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Εγκρίσεις",
   "pulls.overview.approvals_count": "{granted} από {required}",
   "pulls.overview.approvals_not_required": "Δεν απαιτείται",
+  "pulls.overview.comments": "Σχόλια",
+  "pulls.overview.unresolved": {
+    "one": "{count} ανεπίλυτη συζήτηση",
+    "other": "{count} ανεπίλυτες συζητήσεις"
+  },
   "projects.card.move_top": "Μετακίνηση στην κορυφή",
   "projects.card.move_bottom": "Μετακίνηση στο τέλος",
   "projects.card.move_to_column": "Μετακίνηση σε στήλη",

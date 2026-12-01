@@ -1741,6 +1741,35 @@ describe("Forgejo 15 native integration", () => {
     expect(approvals).toContain('{{ctx.Locale.Tr "repo.issues.new.no_reviewers"}}');
   });
 
+  it("jumps from the overview's Comments segment to the first unresolved conversation", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    // The link looks like the other segments' summaries.
+    expect(read("styles", "pages", "pull-review.css")).toContain(
+      "  & .github-pull-overview-segment > summary,\n  & a.github-pull-overview-segment {"
+    );
+    const pull = read("templates", "repo", "issue", "view_content", "pull.tmpl");
+    const segments = pull.slice(pull.indexOf('<div class="github-pull-overview-segments">'));
+    // Checks, Comments and Approvals, in GitHub's order.
+    const order = ["pull_overview_checks", "pull_overview_comments", "pull_overview_approvals"].map(name =>
+      segments.indexOf(`{{template "repo/issue/view_content/${name}"`)
+    );
+    expect(order.every(index => index > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    const comments = read("templates", "repo", "issue", "view_content", "pull_overview_comments.tmpl");
+    // A conversation is a submitted review's code comment thread, resolved when the timeline shows it resolved.
+    expect(comments).toContain("{{range $file, $lines := .Review.CodeComments}}{{range $line, $comms := $lines}}");
+    expect(comments).toContain("{{if ne $first.Review.Type 0}}");
+    expect(comments).toContain("{{if not $first.IsResolved}}");
+    // The first unresolved conversation, else the first comment, else the description.
+    expect(comments).toContain("{{if not $target}}{{$target = $first.HashTag}}{{end}}");
+    expect(comments).toContain("{{if not $target}}{{$target = $firstComment}}{{end}}");
+    expect(comments).toContain("{{if not $target}}{{$target = .IssueAnchor}}{{end}}");
+    expect(comments).toContain(
+      '<a class="github-pull-overview-segment github-pull-overview-comments" href="#{{$target}}"'
+    );
+    expect(comments).toContain('"Key" "pulls.overview.unresolved" "Count" $unresolved');
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");

@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Onaylar",
   "pulls.overview.approvals_count": "{granted}/{required}",
   "pulls.overview.approvals_not_required": "Gerekli değil",
+  "pulls.overview.comments": "Yorumlar",
+  "pulls.overview.unresolved": {
+    "one": "{count} çözülmemiş konuşma",
+    "other": "{count} çözülmemiş konuşma"
+  },
   "projects.card.move_top": "En üste taşı",
   "projects.card.move_bottom": "En alta taşı",
   "projects.card.move_to_column": "Sütuna taşı",

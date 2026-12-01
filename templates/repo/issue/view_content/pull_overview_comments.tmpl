@@ -1,0 +1,43 @@
+{{/*
+The Comments segment of the pull request overview, as GitHub draws it: a link with an arrow that jumps to the first
+unresolved review conversation, or to the first comment when every conversation is resolved, with the number still
+open and a bar of the resolved share. The conversations are the code comments of submitted reviews, counted as the
+timeline shows them: one per file and line, resolved when Forgejo marked its first comment resolved.
+GitHub's wording comes from the theme's phrases (locales/); a language without them keeps Forgejo's: "Conversation"
+as the label and the number of unresolved conversations beside an icon.
+
+Template Attributes:
+* Comments: the pull request's timeline comments
+* IssueAnchor: the pull request description's anchor, the last place to jump to
+*/}}
+{{$conversations := 0}}{{$unresolved := 0}}{{$target := ""}}{{$firstComment := ""}}
+{{range .Comments}}
+	{{if eq .Type 0}}
+		{{if not $firstComment}}{{$firstComment = .HashTag}}{{end}}
+	{{else if and (eq .Type 22) .Review}}
+		{{range $file, $lines := .Review.CodeComments}}{{range $line, $comms := $lines}}
+			{{$first := index $comms 0}}
+			{{if ne $first.Review.Type 0}}
+				{{$conversations = Eval $conversations "+" 1}}
+				{{if not $first.IsResolved}}
+					{{$unresolved = Eval $unresolved "+" 1}}
+					{{if not $target}}{{$target = $first.HashTag}}{{end}}
+				{{end}}
+			{{end}}
+		{{end}}{{end}}
+	{{end}}
+{{end}}
+{{if not $target}}{{$target = $firstComment}}{{end}}
+{{if not $target}}{{$target = .IssueAnchor}}{{end}}
+{{$resolvedShare := 100}}
+{{if $conversations}}{{$resolvedShare = Eval "(" $conversations "-" $unresolved ")" "*" 100 "/" $conversations}}{{end}}
+<a class="github-pull-overview-segment github-pull-overview-comments" href="#{{$target}}" style="--segment-success: {{$resolvedShare}}%; --segment-pending: 100%">
+	<span class="github-pull-overview-segment-label">
+		<strong>{{template "theme/phrase" dict "Key" "pulls.overview.comments" "Fallback" (ctx.Locale.Tr "repo.pulls.tab_conversation")}}</strong>
+		{{if $unresolved}}
+			<span class="github-pull-overview-segment-text">{{template "theme/phrase" dict "Key" "pulls.overview.unresolved" "Count" $unresolved "Fallback" (HTMLFormat "%s %d" (svg "octicon-comment-discussion" 16) $unresolved)}}</span>
+		{{end}}
+		{{svg "octicon-arrow-up-right" 16 "github-pull-overview-segment-chevron"}}
+	</span>
+	<span class="github-pull-overview-bar" aria-hidden="true"></span>
+</a>

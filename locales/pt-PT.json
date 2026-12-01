@@ -49,6 +49,11 @@
   "pulls.overview.approvals": "Aprovações",
   "pulls.overview.approvals_count": "{granted} de {required}",
   "pulls.overview.approvals_not_required": "Não necessárias",
+  "pulls.overview.comments": "Comentários",
+  "pulls.overview.unresolved": {
+    "one": "{count} conversa por resolver",
+    "other": "{count} conversas por resolver"
+  },
   "projects.card.move_top": "Mover para o topo",
   "projects.card.move_bottom": "Mover para o fundo",
   "projects.card.move_to_column": "Mover para a coluna",

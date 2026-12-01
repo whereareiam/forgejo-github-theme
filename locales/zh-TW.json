@@ -43,6 +43,10 @@
   "pulls.overview.approvals": "核准",
   "pulls.overview.approvals_count": "{granted} / {required}",
   "pulls.overview.approvals_not_required": "不需要",
+  "pulls.overview.comments": "留言",
+  "pulls.overview.unresolved": {
+    "other": "{count} 個未解決的對話"
+  },
   "projects.card.move_top": "移至頂端",
   "projects.card.move_bottom": "移至底端",
   "projects.card.move_to_column": "移至欄位",

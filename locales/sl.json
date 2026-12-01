@@ -61,6 +61,13 @@
   "pulls.overview.approvals": "Odobritve",
   "pulls.overview.approvals_count": "{granted} od {required}",
   "pulls.overview.approvals_not_required": "Niso potrebne",
+  "pulls.overview.comments": "Komentarji",
+  "pulls.overview.unresolved": {
+    "one": "{count} nerazrešen pogovor",
+    "two": "{count} nerazrešena pogovora",
+    "few": "{count} nerazrešeni pogovori",
+    "other": "{count} nerazrešenih pogovorov"
+  },
   "projects.card.move_top": "Premakni na vrh",
   "projects.card.move_bottom": "Premakni na dno",
   "projects.card.move_to_column": "Premakni v stolpec",

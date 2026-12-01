@@ -55,6 +55,12 @@
   "pulls.overview.approvals": "Одобрения",
   "pulls.overview.approvals_count": "{granted} из {required}",
   "pulls.overview.approvals_not_required": "Не требуются",
+  "pulls.overview.comments": "Комментарии",
+  "pulls.overview.unresolved": {
+    "one": "{count} нерешённое обсуждение",
+    "few": "{count} нерешённых обсуждения",
+    "many": "{count} нерешённых обсуждений"
+  },
   "projects.card.move_top": "Переместить в начало",
   "projects.card.move_bottom": "Переместить в конец",
   "projects.card.move_to_column": "Переместить в столбец",
