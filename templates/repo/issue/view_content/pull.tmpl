@@ -5,28 +5,52 @@
 {{$hasUnsignedMergeStyle := or $fastForwardStyleAllowed $manualMergeStyleAllowed}}
 {{$signingBlocksAllMergeStyles := and .AllowMerge .RequireSigned (not .WillSign) (not $hasUnsignedMergeStyle)}}
 {{$hasMergeForm := and .AllowMerge (or $prConfig.AllowMerge $prConfig.AllowRebase $prConfig.AllowRebaseMerge $prConfig.AllowSquash $prConfig.AllowFastForwardOnly $prConfig.AllowManualMerge)}}
-{{/* GitHub draws the merge box green only when every check passed, required or not. */}}
 {{$checksPassed := or (not .LatestCommitStatus) (eq .LatestCommitStatus.State "success") (eq .LatestCommitStatus.State "skipped")}}
-{{if or (not .Issue.PullRequest.HasMerged) .IsPullBranchDeletable .SomePullRequestRunsNeedApproval}}
+{{/*
+The merge state, decided once: the avatar's colour and the details below read it, never the flags behind it.
+$state is the pull request's own condition, the first that holds: merged, closed, conflict, broken (its head or base
+is gone), draft, checking (Forgejo is still testing the merge), ancestor (nothing left to merge), mergeable (or
+empty) and unmergeable.
+$blocker is the first requirement that holds the merge back: approvals, rejection, review_requests, outdated_branch,
+protected_files, checks_failed, checks_pending or signing.
+*/}}
+{{$state := "unmergeable"}}
+{{if .Issue.PullRequest.HasMerged}}{{$state = "merged"}}
+{{else if .Issue.IsClosed}}{{$state = "closed"}}
+{{else if .IsPullFilesConflicted}}{{$state = "conflict"}}
+{{else if .IsPullRequestBroken}}{{$state = "broken"}}
+{{else if .IsPullWorkInProgress}}{{$state = "draft"}}
+{{else if .Issue.PullRequest.IsChecking}}{{$state = "checking"}}
+{{else if .Issue.PullRequest.IsAncestor}}{{$state = "ancestor"}}
+{{else if or .Issue.PullRequest.CanAutoMerge .Issue.PullRequest.IsEmpty}}{{$state = "mergeable"}}
+{{end}}
+{{$blocker := ""}}
+{{if .IsBlockedByApprovals}}{{$blocker = "approvals"}}
+{{else if .IsBlockedByRejection}}{{$blocker = "rejection"}}
+{{else if .IsBlockedByOfficialReviewRequests}}{{$blocker = "review_requests"}}
+{{else if .IsBlockedByOutdatedBranch}}{{$blocker = "outdated_branch"}}
+{{else if .IsBlockedByChangedProtectedFiles}}{{$blocker = "protected_files"}}
+{{else if and .EnableStatusCheck (or .RequiredStatusCheckState.IsError .RequiredStatusCheckState.IsFailure)}}{{$blocker = "checks_failed"}}
+{{else if and .EnableStatusCheck (not .RequiredStatusCheckState.IsSuccess)}}{{$blocker = "checks_pending"}}
+{{else if $signingBlocksAllMergeStyles}}{{$blocker = "signing"}}
+{{end}}
+{{/* An admin may merge past every blocker but signing, unless branch protection applies to admins. */}}
+{{$notAllOverridableChecksOk := and (ne $blocker "") (ne $blocker "signing")}}
+{{/* GitHub draws the merge box green only when every check passed, required or not. */}}
+{{$colour := "red"}}
+{{if eq $state "merged"}}{{$colour = "purple"}}
+{{else if or (eq $state "closed") (eq $state "draft")}}{{$colour = "grey"}}
+{{else if eq $state "broken"}}{{$colour = "red"}}
+{{else if eq $blocker "checks_pending"}}{{$colour = "yellow"}}
+{{else if $blocker}}{{$colour = "red"}}
+{{else if not $checksPassed}}{{$colour = "grey"}}
+{{else if eq $state "checking"}}{{$colour = "yellow"}}
+{{else if .Issue.PullRequest.IsEmpty}}{{$colour = "grey"}}
+{{else if eq $state "mergeable"}}{{$colour = "green"}}
+{{end}}
+{{if or (ne $state "merged") .IsPullBranchDeletable .SomePullRequestRunsNeedApproval}}
 <div class="timeline-item comment merge box">
-	<div class="timeline-avatar text {{if .Issue.PullRequest.HasMerged}}purple
-	{{- else if .Issue.IsClosed}}grey
-	{{- else if .IsPullWorkInProgress}}grey
-	{{- else if .IsFilesConflicted}}grey
-	{{- else if .IsPullRequestBroken}}red
-	{{- else if .IsBlockedByApprovals}}red
-	{{- else if .IsBlockedByRejection}}red
-	{{- else if .IsBlockedByOfficialReviewRequests}}red
-	{{- else if .IsBlockedByOutdatedBranch}}red
-	{{- else if .IsBlockedByChangedProtectedFiles}}red
-	{{- else if and .EnableStatusCheck (or .RequiredStatusCheckState.IsFailure .RequiredStatusCheckState.IsError)}}red
-	{{- else if and .EnableStatusCheck (or (not $.LatestCommitStatus) .RequiredStatusCheckState.IsPending .RequiredStatusCheckState.IsWarning)}}yellow
-	{{- else if $signingBlocksAllMergeStyles}}red
-	{{- else if not $checksPassed}}grey
-	{{- else if .Issue.PullRequest.IsChecking}}yellow
-	{{- else if .Issue.PullRequest.IsEmpty}}grey
-	{{- else if .Issue.PullRequest.CanAutoMerge}}green
-	{{- else}}red{{end}}">{{svg "octicon-git-merge" 40}}</div>
+	<div class="timeline-avatar text {{$colour}}">{{svg "octicon-git-merge" 40}}</div>
 	<div class="content">
 		{{if .LatestCommitStatus}}
 		<div class="ui attached segment fitted">
@@ -35,13 +59,13 @@
 			"CommitStatuses" .LatestCommitStatuses
 			"MissingRequiredChecks" .MissingRequiredChecks
 			"is_context_required" .is_context_required
-			"Conflicted" .IsPullFilesConflicted
+			"Conflicted" (eq $state "conflict")
 		)}}
 		</div>
 		{{end}}
 		{{$showGeneralMergeForm := false}}
 		<div class="ui attached segment merge-section {{if not $.LatestCommitStatus}}no-header{{end}} flex-items-block">
-			{{if .Issue.PullRequest.HasMerged}}
+			{{if eq $state "merged"}}
 				{{if .IsPullBranchDeletable}}
 					<div class="item item-section text tw-flex-1">
 						<div>
@@ -58,7 +82,7 @@
 					</div>
 				{{end}}
 				{{template "repo/pulls/trust" .}}
-			{{else if .Issue.IsClosed}}
+			{{else if eq $state "closed"}}
 				<div class="item item-section text tw-flex-1">
 					<div>
 						{{/* GitHub names a closed pull request's branch while it can still be deleted. */}}
@@ -81,7 +105,7 @@
 					{{end}}
 				</div>
 				{{template "repo/pulls/trust" .}}
-			{{else if .IsPullFilesConflicted}}
+			{{else if eq $state "conflict"}}
 				<div class="item pull-merge-row">
 					{{svg "octicon-alert-fill"}}
 					<div>
@@ -95,12 +119,12 @@
 					</div>
 				</div>
 				{{template "repo/pulls/trust" .}}
-			{{else if .IsPullRequestBroken}}
+			{{else if eq $state "broken"}}
 				<div class="item">
 					{{svg "octicon-x"}}
 					{{ctx.Locale.Tr "repo.pulls.data_broken"}}
 				</div>
-			{{else if .IsPullWorkInProgress}}
+			{{else if eq $state "draft"}}
 				{{if .Issue.PullRequest.CanAutoMerge}}
 					{{template "repo/issue/view_content/pull_merge_clean" .}}
 				{{end}}
@@ -116,38 +140,38 @@
 				</div>
 				{{template "repo/pulls/trust" .}}
 				{{template "repo/issue/view_content/update_branch_by_merge" $}}
-			{{else if .Issue.PullRequest.IsChecking}}
+			{{else if eq $state "checking"}}
 				<div class="item">
 					{{svg "octicon-sync"}}
 					{{ctx.Locale.Tr "repo.pulls.is_checking"}}
 				</div>
-			{{else if .Issue.PullRequest.IsAncestor}}
+			{{else if eq $state "ancestor"}}
 				<div class="item">
 					{{svg "octicon-alert"}}
 					{{ctx.Locale.Tr "repo.pulls.is_ancestor"}}
 				</div>
-			{{else if or .Issue.PullRequest.CanAutoMerge .Issue.PullRequest.IsEmpty}}
-				{{if .IsBlockedByApprovals}}
+			{{else if eq $state "mergeable"}}
+				{{if eq $blocker "approvals"}}
 					<div class="item">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.blocked_by_approvals" .GrantedApprovals .ProtectedBranch.RequiredApprovals}}
 					</div>
-				{{else if .IsBlockedByRejection}}
+				{{else if eq $blocker "rejection"}}
 					<div class="item">
 						{{svg "octicon-x"}}
 					{{ctx.Locale.Tr "repo.pulls.blocked_by_rejection"}}
 					</div>
-				{{else if .IsBlockedByOfficialReviewRequests}}
+				{{else if eq $blocker "review_requests"}}
 					<div class="item">
 						{{svg "octicon-x"}}
 					{{ctx.Locale.Tr "repo.pulls.blocked_by_official_review_requests"}}
 					</div>
-				{{else if .IsBlockedByOutdatedBranch}}
+				{{else if eq $blocker "outdated_branch"}}
 					<div class="item">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.blocked_by_outdated_branch"}}
 					</div>
-				{{else if .IsBlockedByChangedProtectedFiles}}
+				{{else if eq $blocker "protected_files"}}
 					<div class="item">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n"}}
@@ -157,17 +181,17 @@
 						<li>{{.}}</li>
 						{{end}}
 					</ul>
-				{{else if and .EnableStatusCheck (or .RequiredStatusCheckState.IsError .RequiredStatusCheckState.IsFailure)}}
+				{{else if eq $blocker "checks_failed"}}
 					<div class="item">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.required_status_check_failed"}}
 					</div>
-				{{else if and .EnableStatusCheck (not .RequiredStatusCheckState.IsSuccess)}}
+				{{else if eq $blocker "checks_pending"}}
 					<div class="item">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.required_status_check_missing"}}
 					</div>
-				{{else if $signingBlocksAllMergeStyles}}
+				{{else if eq $blocker "signing"}}
 					<div class="item">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.require_signed_wont_sign"}}
@@ -177,8 +201,6 @@
 						{{ctx.Locale.Tr (printf "repo.signing.wont_sign.%s" .WontSignReason)}}
 					</div>
 				{{end}}
-
-				{{$notAllOverridableChecksOk := or .IsBlockedByApprovals .IsBlockedByRejection .IsBlockedByOfficialReviewRequests .IsBlockedByOutdatedBranch .IsBlockedByChangedProtectedFiles (and .EnableStatusCheck (not .RequiredStatusCheckState.IsSuccess))}}
 
 				{{/* admin can merge without checks, writer can merge when checks succeed */}}
 				{{$canMergeNow := and (or (and $.IsRepoAdmin (not .ProtectedBranch.ApplyToAdmins)) (not $notAllOverridableChecksOk)) (or (not .AllowMerge) (not $signingBlocksAllMergeStyles))}}
@@ -335,27 +357,27 @@
 				{{end}} {{/* end if user is allowed to merge or not */}}
 			{{else}}
 				{{/* Merge conflict without specific file. Suggest manual merge, only if all reviews and status checks OK. */}}
-				{{if .IsBlockedByApprovals}}
+				{{if eq $blocker "approvals"}}
 					<div class="item text red">
 						{{svg "octicon-x"}}
 					{{ctx.Locale.Tr "repo.pulls.blocked_by_approvals" .GrantedApprovals .ProtectedBranch.RequiredApprovals}}
 					</div>
-				{{else if .IsBlockedByRejection}}
+				{{else if eq $blocker "rejection"}}
 					<div class="item text red">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.blocked_by_rejection"}}
 					</div>
-				{{else if .IsBlockedByOfficialReviewRequests}}
+				{{else if eq $blocker "review_requests"}}
 					<div class="item text red">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.blocked_by_official_review_requests"}}
 					</div>
-				{{else if .IsBlockedByOutdatedBranch}}
+				{{else if eq $blocker "outdated_branch"}}
 					<div class="item text red">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.blocked_by_outdated_branch"}}
 					</div>
-				{{else if .IsBlockedByChangedProtectedFiles}}
+				{{else if eq $blocker "protected_files"}}
 					<div class="item text red">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n"}}
@@ -365,12 +387,12 @@
 						<li>{{.}}</li>
 						{{end}}
 					</ul>
-				{{else if and .EnableStatusCheck (not .RequiredStatusCheckState.IsSuccess)}}
+				{{else if or (eq $blocker "checks_failed") (eq $blocker "checks_pending")}}
 					<div class="item text red">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.required_status_check_failed"}}
 					</div>
-				{{else if $signingBlocksAllMergeStyles}}
+				{{else if eq $blocker "signing"}}
 					<div class="item text red">
 						{{svg "octicon-x"}}
 						{{ctx.Locale.Tr "repo.pulls.require_signed_wont_sign"}}
@@ -410,27 +432,27 @@
 				</div>
 			{{end}}
 
-			{{$showMergeInstructions := and .Issue.PullRequest.HeadRepo (not .Issue.PullRequest.HasMerged) (not .Issue.IsClosed)}}
+			{{$showMergeInstructions := and .Issue.PullRequest.HeadRepo (ne $state "merged") (ne $state "closed")}}
 			{{if $showGeneralMergeForm}}
 				{{/* The merge button and the command line instructions close the box together. */}}
 				{{if $showMergeInstructions}}<div class="divider"></div>{{end}}
 				<div class="pull-merge-actions">
 					<div id="pull-request-merge-form"></div>
 					{{if $showMergeInstructions}}
-						{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" .IsPullFilesConflicted "NoDivider" true}}
+						{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" (eq $state "conflict") "NoDivider" true}}
 					{{end}}
 				</div>
-			{{else if and $showMergeInstructions .AllowMerge (not .IsPullRequestBroken) (or .IsPullWorkInProgress .IsPullFilesConflicted)}}
+			{{else if and $showMergeInstructions .AllowMerge (or (eq $state "draft") (eq $state "conflict"))}}
 				{{/* GitHub keeps the merge button in place, disabled, until the draft or the conflict is resolved. */}}
 				<div class="pull-merge-actions">
 					<div class="ui buttons merge-button">
 						<button class="ui button" disabled>{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}</button>
 						<button class="ui icon button" disabled aria-label="{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}">{{svg "octicon-triangle-down" 14}}</button>
 					</div>
-					{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" .IsPullFilesConflicted "NoDivider" true}}
+					{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" (eq $state "conflict") "NoDivider" true}}
 				</div>
 			{{else if $showMergeInstructions}}
-				{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" .IsPullFilesConflicted}}
+				{{template "repo/issue/view_content/pull_merge_instruction" dict "PullRequest" .Issue.PullRequest "ShowMergeInstructions" .ShowMergeInstructions "AutodetectManualMerge" .AutodetectManualMerge "DefaultMergeMessage" .DefaultMergeMessage "DefaultMergeBody" .DefaultMergeBody "IsPullFilesConflicted" (eq $state "conflict")}}
 			{{end}}
 		</div>
 	</div>

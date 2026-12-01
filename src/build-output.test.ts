@@ -1576,6 +1576,38 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("decides a pull request's merge state once and lets the merge box read it", () => {
+    const pull = fs.readFileSync(
+      path.join(ROOT_DIR, "templates", "repo", "issue", "view_content", "pull.tmpl"),
+      "utf-8"
+    );
+    // Each flag Forgejo decides the merge by is read once, in the chain that sets $state or $blocker.
+    for (const flag of [
+      ".Issue.PullRequest.HasMerged",
+      ".Issue.IsClosed",
+      ".IsPullFilesConflicted",
+      ".IsPullWorkInProgress",
+      ".Issue.PullRequest.IsChecking",
+      ".Issue.PullRequest.IsAncestor",
+      ".IsBlockedByApprovals",
+      ".IsBlockedByRejection",
+      ".IsBlockedByOfficialReviewRequests",
+      ".IsBlockedByOutdatedBranch",
+      ".IsBlockedByChangedProtectedFiles",
+    ])
+      expect(pull.split(flag).length - 1, flag).toBe(1);
+    expect(pull.match(/\.RequiredStatusCheckState\.IsError/g)).toHaveLength(1);
+    expect(pull.match(/\.RequiredStatusCheckState\.IsSuccess/g)).toHaveLength(1);
+    expect(pull.match(/\{\{\$state := /g)).toHaveLength(1);
+    expect(pull.match(/\{\{\$blocker := /g)).toHaveLength(1);
+    for (const state of ["merged", "closed", "conflict", "broken", "draft", "checking", "ancestor", "mergeable"])
+      expect(pull.split(`{{$state = "${state}"}}`).length - 1, state).toBe(1);
+    // The avatar takes its colour from the state, not from a chain of its own.
+    expect(pull).toContain('<div class="timeline-avatar text {{$colour}}">');
+    expect(pull).not.toContain(".IsFilesConflicted");
+    expect(pull.indexOf("{{$state := ")).toBeLessThan(pull.indexOf('class="timeline-item comment merge box"'));
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");
