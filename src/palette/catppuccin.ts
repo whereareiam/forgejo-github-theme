@@ -173,7 +173,7 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
       },
       danger: { emphasis: flavor.colors.red.hex },
       done: { emphasis: flavor.colors.mauve.hex },
-      neutral: { emphasis: flavor.colors.subtext0.hex },
+      neutral: { emphasis: flavor.colors.subtext0.hex, muted: rgba(flavor.colors.subtext0.hex, 0.2) },
     },
     borderColor: {
       emphasis: "#484f58",

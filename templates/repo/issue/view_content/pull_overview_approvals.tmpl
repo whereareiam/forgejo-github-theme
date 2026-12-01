@@ -19,7 +19,7 @@ Template Attributes:
 {{if .Required}}{{$label = ctx.Locale.Tr "repo.settings.protect_required_approvals"}}{{end}}
 {{$filled := .Granted}}
 {{if gt .Granted .Required}}{{$filled = .Required}}{{end}}
-<details class="github-pull-overview-segment github-pull-overview-approvals{{if not .Required}} github-pull-overview-segment-optional{{end}}" name="pull-overview-segment"{{if .Required}} style="--segment-success: {{Eval $filled "*" 100 "/" .Required}}%; --segment-pending: {{Eval $filled "*" 100 "/" .Required}}%"{{end}}>
+<details class="github-pull-overview-segment github-pull-overview-approvals{{if not .Required}} github-pull-overview-segment-unavailable{{end}}" name="pull-overview-segment"{{if .Required}} style="--segment-success: {{Eval $filled "*" 100 "/" .Required}}%; --segment-pending: {{Eval $filled "*" 100 "/" .Required}}%"{{end}}>
 	<summary>
 		<span class="github-pull-overview-segment-label">
 			<strong>{{template "theme/phrase" dict "Key" "pulls.overview.approvals" "Fallback" $label}}</strong>

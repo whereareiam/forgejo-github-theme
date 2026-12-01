@@ -443,6 +443,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
       },
       "neutral": {
         "emphasis": "#656c76",
+        "muted": "#656c7633",
       },
       "success": {
         "emphasis": "#238636",
@@ -1058,6 +1059,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
       },
       "neutral": {
         "emphasis": "#59636e",
+        "muted": "#818b981f",
       },
       "success": {
         "emphasis": "#1f883d",

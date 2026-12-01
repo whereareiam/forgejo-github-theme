@@ -31,7 +31,7 @@ Template Attributes:
 {{if not $target}}{{$target = .IssueAnchor}}{{end}}
 {{$resolvedShare := 100}}
 {{if $conversations}}{{$resolvedShare = Eval "(" $conversations "-" $unresolved ")" "*" 100 "/" $conversations}}{{end}}
-<a class="github-pull-overview-segment github-pull-overview-comments" href="#{{$target}}" style="--segment-success: {{$resolvedShare}}%; --segment-pending: 100%">
+<a class="github-pull-overview-segment github-pull-overview-comments{{if not $conversations}} github-pull-overview-segment-unavailable{{end}}" href="#{{$target}}" style="--segment-success: {{$resolvedShare}}%; --segment-pending: 100%">
 	<span class="github-pull-overview-segment-label">
 		<strong>{{template "theme/phrase" dict "Key" "pulls.overview.comments" "Fallback" (ctx.Locale.Tr "repo.pulls.tab_conversation")}}</strong>
 		{{if $unresolved}}

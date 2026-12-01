@@ -19,7 +19,7 @@
 
 import { opacify, saturate } from "color2k";
 import type { ThemeVars } from "../core";
-import { scaleColorLight } from "../functions";
+import { rgba, scaleColorLight } from "../functions";
 import type { Ansi, Console, Diff, GitHub, Message, Named, Other, Primary, Secondary, Series16 } from "../types";
 import { themeVars } from "../types";
 import { type DeepPartial, deepOverride } from "../utils";
@@ -59,7 +59,7 @@ export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
       },
       danger: { emphasis: giteaColor.named.red.light },
       done: { emphasis: giteaColor.isDarkTheme ? giteaColor.named.purple.dark.num1 : giteaColor.named.purple.self },
-      neutral: { emphasis: giteaColor.secondary.self },
+      neutral: { emphasis: giteaColor.secondary.self, muted: rgba(giteaColor.secondary.self, 0.2) },
     },
     borderColor: {
       accent: { emphasis: giteaColor.isDarkTheme ? giteaColor.primary.light.num1 : giteaColor.primary.dark.num1 },
