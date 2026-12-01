@@ -11,7 +11,15 @@ export const COMMANDS = {
 export const COMPOSE = {
   file: "dev/docker-compose.yml",
   service: "forgejo",
+  /** The default preview's Compose project and container; a preview on another port appends its port to both. */
+  project: "forgejo-github-theme",
   container: "forgejo-github-theme-dev",
+  /** The variables docker-compose.yml reads; the preview sets all of them. */
+  environment: {
+    container: "FORGEJO_PREVIEW_CONTAINER",
+    port: "FORGEJO_PREVIEW_PORT",
+    sshPort: "FORGEJO_PREVIEW_SSH_PORT",
+  },
   /** The pinned Forgejo release of package.json; docker-compose.yml names the same image. */
   image: `code.forgejo.org/forgejo/forgejo:${pkg.forgejo}-rootless`,
 } as const;
@@ -19,6 +27,9 @@ export const COMPOSE = {
 export const PREVIEW = {
   host: "127.0.0.1",
   port: 3000,
+  sshPort: 2222,
+  /** A preview on another port publishes SSH on its HTTP port plus this, so previews never share a port. */
+  sshPortOffset: 10_000,
   healthPath: "/api/healthz",
   defaultUser: "alex",
   defaultPassword: "preview",
@@ -64,6 +75,7 @@ export const SOURCE_PATHS = [
 ] as const;
 
 export const ENVIRONMENT = {
+  port: "FORGEJO_PREVIEW_PORT",
   user: "FORGEJO_PREVIEW_USER",
   password: "FORGEJO_PREVIEW_PASSWORD",
   email: "FORGEJO_PREVIEW_EMAIL",

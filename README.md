@@ -301,7 +301,8 @@ a draft and a prerelease, packages, and finished workflow runs with logs. `alex/
 empty states. All of it is invented, and dates are written relative to the day of seeding, so the activity feed and
 contribution heatmap always look recent. No runner is configured and no workflow executes.
 
-The data is kept in the Docker volume `forgejo-dev-data`, and a repository that already exists is not seeded again.
+The data is kept in the Docker volume `forgejo-github-theme_forgejo-dev-data`, and a repository that already exists is not
+seeded again.
 After changing a fixture, start from an empty volume:
 
 ```bash
@@ -321,6 +322,21 @@ Stop the preview with:
 
 ```bash
 bun dev:forgejo:stop
+```
+
+To run a second preview beside the first, for example from another worktree, give every command its port:
+
+```bash
+FORGEJO_PREVIEW_PORT=3010 bun dev:forgejo
+```
+
+It opens at `http://localhost:3010` with its own Compose project (`forgejo-github-theme-3010`), container, data volume
+and fixtures, serves the build of the checkout it was started from, and publishes SSH on its port plus 10000. Pass the
+same port to `dev:forgejo:sync`, `dev:forgejo:stop` and the other commands. When it is no longer needed, remove it with
+its data:
+
+```bash
+FORGEJO_PREVIEW_PORT=3010 bun dev:forgejo:reset
 ```
 
 To rebuild and sync once without watching, use `bun dev:forgejo`. After a later manual build, use `bun dev:forgejo:sync`

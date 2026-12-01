@@ -7,12 +7,20 @@ export class CommandRunner {
     this.workingDirectory = workingDirectory;
   }
 
-  public run(command: string, args: readonly string[]): void {
-    execFileSync(command, [...args], { cwd: this.workingDirectory, stdio: "inherit" });
+  public run(command: string, args: readonly string[], environment: NodeJS.ProcessEnv = {}): void {
+    execFileSync(command, [...args], {
+      cwd: this.workingDirectory,
+      env: { ...process.env, ...environment },
+      stdio: "inherit",
+    });
   }
 
-  public capture(command: string, args: readonly string[]): string {
-    return execFileSync(command, [...args], { cwd: this.workingDirectory, encoding: "utf8" });
+  public capture(command: string, args: readonly string[], environment: NodeJS.ProcessEnv = {}): string {
+    return execFileSync(command, [...args], {
+      cwd: this.workingDirectory,
+      encoding: "utf8",
+      env: { ...process.env, ...environment },
+    });
   }
 
   /** Whether the command exits successfully; its output is discarded. */
