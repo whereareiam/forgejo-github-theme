@@ -55,6 +55,18 @@ export interface FixturePull {
   readonly state: "open" | "closed" | "merged";
   readonly daysAgo: number;
   readonly comments: readonly FixtureComment[];
+  readonly reviews: readonly FixtureReview[];
+}
+
+/**
+ * A review of a pull request: `approved` and `changes_requested` are submitted reviews with a body, `requested` asks
+ * the reviewer for one that has not come yet.
+ */
+export interface FixtureReview {
+  readonly author: string;
+  readonly state: "approved" | "changes_requested" | "requested";
+  readonly daysAgo: number;
+  readonly body: string;
 }
 
 export interface FixtureRelease {

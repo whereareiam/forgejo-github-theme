@@ -104,7 +104,8 @@
       "milestone": "1.2",
       "state": "merged",
       "daysAgo": 25,
-      "comments": [{ "author": "alex", "daysAgo": 24, "body": "Looks good, thanks." }]
+      "comments": [{ "author": "alex", "daysAgo": 24, "body": "Looks good, thanks." }],
+      "reviews": [{ "author": "alex", "state": "approved", "daysAgo": 24, "body": "Only local paths get through now." }]
     },
     {
       "title": "Announce removal of legacy endpoints",
@@ -115,7 +116,8 @@
       "milestone": null,
       "state": "closed",
       "daysAgo": 8,
-      "comments": [{ "author": "alex", "daysAgo": 7, "body": "Closing: this belongs in the changelog instead." }]
+      "comments": [{ "author": "alex", "daysAgo": 7, "body": "Closing: this belongs in the changelog instead." }],
+      "reviews": []
     },
     {
       "title": "Add a dark mode toggle",
@@ -128,6 +130,14 @@
       "daysAgo": 4,
       "comments": [
         { "author": "alex", "daysAgo": 3, "body": "Could the toggle also respect the system preference on first load?" }
+      ],
+      "reviews": [
+        {
+          "author": "alex",
+          "state": "changes_requested",
+          "daysAgo": 3,
+          "body": "Please remember the choice before this goes in."
+        }
       ]
     },
     {
@@ -139,7 +149,8 @@
       "milestone": null,
       "state": "open",
       "daysAgo": 2,
-      "comments": []
+      "comments": [],
+      "reviews": [{ "author": "alex", "state": "requested", "daysAgo": 1, "body": "" }]
     }
   ],
   "releases": [
