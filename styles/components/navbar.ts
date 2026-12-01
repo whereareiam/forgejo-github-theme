@@ -35,6 +35,26 @@ const navbarRight = css`
       position: relative;
       text-decoration: none;
     }
+    /* GitHub marks unread notifications and a running stopwatch with a blue dot, not a count. The header renders its
+       icons twice, in .navbar-right for desktop and in .navbar-mobile-right for phones, so the dot belongs to the
+       navbar's items, not to either group. */
+    a.item {
+      .notification_count,
+      .header-stopwatch-dot {
+        content-visibility: hidden;
+        background-color: ${themeVars.github.fgColor.accent};
+        border-radius: 50%;
+        border-color: ${themeVars.color.nav.bg};
+        bottom: calc(100% - 1px);
+        left: calc(100% - 1px);
+        height: 12px;
+        width: 12px;
+        min-height: 12px;
+        min-width: 12px;
+        display: block;
+        padding: 0;
+      }
+    }
     /* GitHub: the menu button, 12px, the logo, 8px, the page's name. Header controls are transparent with a border. */
     #navbar-drawer-toggle {
       background: transparent;
@@ -195,24 +215,6 @@ const navbarRight = css`
           &.active {
             background: unset;
           }
-        }
-      }
-      /* 通知和计时器的圆点 */
-      a.item {
-        .notification_count,
-        .header-stopwatch-dot {
-          content-visibility: hidden;
-          background-color: ${themeVars.github.fgColor.accent};
-          border-radius: 50%;
-          border-color: ${themeVars.color.nav.bg};
-          bottom: calc(100% - 1px);
-          left: calc(100% - 1px);
-          height: 12px;
-          width: 12px;
-          min-height: 12px;
-          min-width: 12px;
-          display: block;
-          padding: 0;
         }
       }
     }
