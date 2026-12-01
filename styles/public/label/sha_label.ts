@@ -35,7 +35,7 @@ const shaLabel = css`
       box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
     }
   }
-  /* 修复提交 SHA 标签的高度 */
+  /* Height of the commit SHA label */
   .ui.label.commit-id-short {
     height: 25px;
     font-size: 12px;
