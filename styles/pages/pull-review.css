@@ -279,7 +279,6 @@
     --merge-section-padding: 16px;
     --merge-section-icon: 32px;
     --merge-section-divider: color-mix(in srgb, var(--color-light-border) 70%, transparent);
-    container: pull-overview / inline-size;
     position: relative;
     z-index: 3;
     margin: 0 0 16px 56px;
@@ -288,34 +287,44 @@
     background: var(--color-box-body);
   }
   /*
-   * The header: the round state icon, the title over its reason, then the next step and the merge button. Its
-   * wrappers are display: contents, so Forgejo's merge form places its own parts: the notice of a scheduled merge
-   * takes the reason's line, the merge button and "Cancel auto merge" the merge column, and the opened form a row
-   * of its own below.
+   * The header: the round state icon, the title over its reason, then the controls: the next step and the merge
+   * button. One wrapping row: the text takes what the controls leave and wraps, but never below 200px; with less
+   * room the controls move, together, to a row of their own under it, so text never runs under a control.
    */
   & .github-pull-overview-header {
-    display: grid;
-    grid-template-columns: var(--merge-section-icon) minmax(240px, 1fr) auto auto;
-    grid-template-areas:
-      "icon title next merge"
-      "icon reason next merge"
-      "form form form form";
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 12px 8px;
+    min-height: calc(var(--merge-section-icon) + 2 * var(--merge-section-padding));
     padding: var(--merge-section-padding);
+    padding-left: calc(2 * var(--merge-section-padding) + var(--merge-section-icon));
   }
-  &
-    :is(
-      .github-pull-overview-summary,
-      .github-pull-overview-actions,
-      .github-pull-overview-merge,
-      .github-pull-overview-merge > div
-    ) {
+  /* The controls, kept together at their own width: the next step, Forgejo's own control, and the merge button. */
+  & .github-pull-overview-actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+  }
+  /*
+   * Forgejo's merge form's wrappers are display: contents, so its parts are controls like the next step. While it
+   * shows its notice of a scheduled merge or its opened form, the group opens up too: the notice becomes the reason's
+   * line under the title and the form a row of its own. Neither splits the controls: a scheduled merge comes without
+   * a next step, and the opened form takes the merge button's place.
+   */
+  & :is(.github-pull-overview-merge, .github-pull-overview-merge > div),
+  & .github-pull-overview-actions:has(.ui.info.message, form.ui.form) {
     display: contents;
   }
   & .github-pull-overview-icon {
     --state-colour: var(--github-bgColor-danger-emphasis);
-    grid-area: icon;
-    align-self: start;
+    position: absolute;
+    top: var(--merge-section-padding);
+    left: var(--merge-section-padding);
     display: grid;
     place-items: center;
     width: var(--merge-section-icon);
@@ -337,9 +346,15 @@
       --state-colour: var(--github-bgColor-neutral-emphasis);
     }
   }
-  & .github-pull-overview-header > .github-pull-overview-summary > h2 {
-    grid-area: title;
-    margin: 0 0 0 16px;
+  /* The text's track: it grows into the room the controls leave and shrinks to 200px before they wrap. */
+  & .github-pull-overview-summary {
+    flex: 1 1 200px;
+    min-width: 0;
+    margin-right: 8px;
+    overflow-wrap: anywhere;
+  }
+  & .github-pull-overview-summary > h2 {
+    margin: 0;
     font-size: 16px;
     font-weight: 600;
     line-height: 24px;
@@ -347,9 +362,7 @@
   /* The reason under the title: the theme's sentence, or Forgejo's notice of a scheduled merge in its place. */
   & .github-pull-overview-reason,
   & .github-pull-overview-merge .ui.info.message {
-    grid-area: reason;
-    align-self: start;
-    margin: 0 0 0 16px;
+    margin: 0;
     padding: 0;
     border: 0;
     background: none;
@@ -368,32 +381,35 @@
       line-height: 18px;
     }
   }
+  & .github-pull-overview-merge .ui.info.message {
+    order: 1;
+    flex: 0 0 100%;
+    margin-top: -8px;
+  }
   & .github-pull-overview-reason:empty {
     display: none;
   }
-  /* The next step: Forgejo's own control for it, a button or the update button group. */
-  & .github-pull-overview-actions > :not(script, .github-pull-overview-merge, .merge-button) {
-    grid-area: next;
-    justify-self: end;
-    margin: 0 0 0 16px;
-  }
-  & .github-pull-overview-actions > .merge-button,
   & .github-pull-overview-merge .tw-flex {
-    grid-area: merge;
-    justify-self: end;
-    margin-left: 8px;
-  }
-  & .github-pull-overview-merge .tw-flex {
+    flex: none;
+    flex-wrap: wrap;
+    max-width: 100%;
     align-items: center;
     gap: 8px;
     & > form {
       margin: 0 !important;
     }
   }
+  /* A label stays on one line while the box has room for it, and wraps rather than leave a box narrower than it. */
+  & .github-pull-overview-actions :is(.tw-inline-block, .ui.buttons, .ui.button) {
+    max-width: 100%;
+  }
+  & .github-pull-overview-header .ui.buttons > .ui.button:not(.dropdown) {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
   & .github-pull-overview-header .ui.button {
-    white-space: nowrap;
     min-height: 32px;
-    height: 32px;
+    height: auto;
     margin: 0;
     padding: 5px 12px;
     font-size: 14px;
@@ -463,14 +479,14 @@
       color: inherit;
     }
   }
-  /* The opened merge form: title, message, then its buttons, in a row of its own below the header. */
-  & .github-pull-overview-merge form {
-    grid-area: form;
+  /* The opened merge form (not the "Cancel auto merge" one): title, message, buttons, in a row below the header. */
+  & .github-pull-overview-merge form.ui.form {
+    order: 2;
+    flex: 0 0 100%;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 16px 8px;
-    margin-top: var(--merge-section-padding);
     & > .field {
       flex: 0 0 100%;
       margin: 0;
@@ -493,23 +509,25 @@
       margin-left: 8px !important;
     }
   }
-  /* The segments: Checks, Comments and Approvals side by side, each a label, a summary and a bar. */
+  /*
+   * The segments: Checks, Comments and Approvals, each a label, a summary and a bar. Side by side while each gets
+   * 160px of the box, else stacked; the 1px gaps over the divider colour draw the lines between them either way.
+   */
   & .github-pull-overview-segments {
     position: relative;
     display: grid;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
     border-top: 1px solid var(--merge-section-divider);
+    background: var(--merge-section-divider);
   }
   & .github-pull-overview-segment {
     --segment-success: 100%;
     --segment-pending: 100%;
     --segment-rest: var(--github-bgColor-danger-emphasis);
     min-width: 0;
+    background: var(--color-box-body);
     color: var(--color-text);
-    & + .github-pull-overview-segment {
-      border-left: 1px solid var(--merge-section-divider);
-    }
   }
   & .github-pull-overview-segment > summary,
   & a.github-pull-overview-segment {
@@ -534,10 +552,6 @@
   & .github-pull-overview-segment[open] > summary {
     background: var(--color-box-header);
   }
-  & .github-pull-overview-segment:first-child > summary,
-  & .github-pull-overview-segment:first-child:is(a) {
-    border-bottom-left-radius: var(--border-radius);
-  }
   & .github-pull-overview-segment-label {
     display: flex;
     align-items: center;
@@ -545,8 +559,13 @@
     min-width: 0;
     font-size: 12px;
     line-height: 18px;
+    /* The label keeps its width and the summary beside it gives way; only a label wider than its segment is cut. */
     & > strong {
       flex: none;
+      max-width: calc(100% - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       font-size: 14px;
       font-weight: 600;
       line-height: 20px;
@@ -911,34 +930,9 @@
       }
     }
   }
-  /* Where the box is too narrow for the controls beside the title, they follow it on rows of their own. */
-  @container pull-overview (width < 720px) {
-    & .github-pull-overview-header {
-      grid-template-columns: var(--merge-section-icon) minmax(0, 1fr);
-      grid-template-areas:
-        "icon title"
-        "icon reason"
-        "next next"
-        "merge merge"
-        "form form";
-    }
-    & .github-pull-overview-actions > :not(script, .github-pull-overview-merge, .merge-button),
-    & .github-pull-overview-actions > .merge-button,
-    & .github-pull-overview-merge .tw-flex {
-      justify-self: start;
-      margin: 12px 0 0;
-    }
-  }
   @media (max-width: 767.98px) {
     & .github-pull-overview {
       margin-left: 0;
-    }
-    & .github-pull-overview-segments {
-      grid-auto-flow: row;
-    }
-    & .github-pull-overview-segment + .github-pull-overview-segment {
-      border-top: 1px solid var(--merge-section-divider);
-      border-left: 0;
     }
 
     & .comment.first .comment-container::before,
