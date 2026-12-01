@@ -114,8 +114,10 @@ the merge box.
 				{{- else if eq $state "conflict"}}{{template "theme/phrase" dict "Key" "pulls.overview.conflict_description" "Fallback" (ctx.Locale.Tr "repo.pulls.cannot_auto_merge_helper")}}
 				{{- else if eq $state "draft"}}{{template "theme/phrase" dict "Key" "pulls.merge.draft_description" "Fallback" (ctx.Locale.Tr "repo.pulls.no_merge_wip")}}
 				{{- else if or (eq $state "mergeable") (eq $state "unmergeable")}}
+					{{- /* Forgejo's title for changed protected files ends in a colon: the files follow on this line. */}}
+					{{- if eq $blocker "protected_files"}}{{range $i, $file := .ChangedProtectedFiles}}{{if $i}}, {{end}}<code>{{$file}}</code>{{end}}
 					{{- /* With the merge form, Forgejo's own message about the scheduled merge takes this line's place. */}}
-					{{- if .HasPendingPullRequestMerge}}{{if not $showGeneralMergeForm}}{{$hasPendingPullRequestMergeTip}}{{end}}
+					{{- else if .HasPendingPullRequestMerge}}{{if not $showGeneralMergeForm}}{{$hasPendingPullRequestMergeTip}}{{end}}
 					{{- else if and $notAllOverridableChecksOk $canMergeNow $hasMergeForm}}{{ctx.Locale.Tr "repo.pulls.required_status_check_administrator"}}
 					{{- else if eq $blocker "approvals"}}{{template "theme/phrase" dict "Key" "pulls.overview.review_required_description" "Count" .ProtectedBranch.RequiredApprovals "Fallback" ""}}
 					{{- else if eq $blocker "signing"}}{{ctx.Locale.Tr (printf "repo.signing.wont_sign.%s" .WontSignReason)}}
