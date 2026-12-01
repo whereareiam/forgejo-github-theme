@@ -17,7 +17,7 @@
  * limitations under the License.
  */
 
-import { css, cssCombine, themeVars } from "@lutinglt/gitea-github-theme/core";
+import { css, cssCombine, otherThemeVars, themeVars } from "@lutinglt/gitea-github-theme/core";
 import { botLabelStyle } from "@lutinglt/gitea-github-theme/styles/common";
 
 // 时间线
@@ -80,6 +80,18 @@ const timeline = css`
             a {
               text-decoration: underline;
             }
+          }
+          /* A deleted branch, a changed target branch or an issue's reference: GitHub's ref pill (.commit-ref) for every
+             name Forgejo's translations put in <b>. Forgejo's markup tells these events apart from others only by the
+             branch badge. A changed reference keeps its strike-through. */
+          &:has(> .badge > .octicon-git-branch) > .text b {
+            display: inline-block;
+            padding: 0 4px;
+            border-radius: ${otherThemeVars.border.radius};
+            background-color: ${themeVars.github.bgColor.accent.muted};
+            color: ${themeVars.color.text.light.num1};
+            font: 0.85em/1.8 var(--fonts-monospace);
+            white-space: nowrap;
           }
           .badge {
             border: 2px solid ${themeVars.color.body};

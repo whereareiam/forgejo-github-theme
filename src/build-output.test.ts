@@ -1394,6 +1394,14 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("shows the names in branch and reference events as GitHub's ref pill", () => {
+    // GitHub's .commit-ref: .85em/1.8 monospace, 0 4px, 6px radius, muted text on the accent-muted background.
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain(
+      "&:has(>.badge>.octicon-git-branch)>.text b{border-radius:var(--border-radius);background-color:var(--github-bgColor-accent-muted);color:var(--color-text-light-1);font:.85em/1.8 var(--fonts-monospace);white-space:nowrap;padding:0 4px;display:inline-block}"
+    );
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");

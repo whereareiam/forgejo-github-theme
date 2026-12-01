@@ -61,6 +61,7 @@ export const github = {
       emphasis: null,
       /** 暗淡的背景颜色
        * @issue `prBranch` 分支名称背景颜色
+       * @issue `issue_timeline.ts` timeline events' branch and reference pills
        * @repo `repoTopic` 仓库主题标签背景颜色
        * @actions `actions` 分支标签按钮背景颜色
        * @actions `actionViewHeader` 分支标签按钮背景颜色
