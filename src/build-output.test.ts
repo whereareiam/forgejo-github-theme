@@ -1336,6 +1336,35 @@ describe("Forgejo 15 native integration", () => {
     expect(read("templates", "base", "component_assets.tmpl")).toContain("/css/components/pages/blame.css");
   });
 
+  it("colours the file list's ages only in the templates and only while the admin's switch is on", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    // Linked beside view_list, which Forgejo renders again for the commits it loads into the list.
+    const content = read("templates", "repo", "view_content.tmpl");
+    const list = content.indexOf('{{template "repo/view_list" .}}');
+    for (const link of [
+      '<link rel="stylesheet" href="{{AssetUrlPrefix}}/css/repo-file-age.css">',
+      '<script src="{{AssetUrlPrefix}}/js/repo-file-age.js" defer></script>',
+    ]) {
+      expect(content.indexOf(link)).toBeGreaterThan(list);
+      expect(read("templates", "repo", "view_list.tmpl")).not.toContain(link);
+    }
+    const css = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "repo-file-age.css"),
+      "utf-8"
+    );
+    const switchOn = "var(--custom-file-age-color, 0)";
+    // Both the orange and the dimming scale with the switch, so 0 or unset leaves the muted colour at full opacity.
+    expect(css).toContain(`var(--color-orange) calc(var(--theme-file-age-heat, 0%) * ${switchOn})`);
+    expect(css).toContain(`opacity: calc(1 - var(--theme-file-age-dim, 0) * ${switchOn});`);
+    // No default of its own: loaded after custom/header.tmpl, it would override the admin's :root.
+    expect(css.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/--custom-file-age-color\s*:/);
+    expect(css).not.toContain("!important");
+    expect(fs.existsSync(path.join(DIST_DIR, "forgejo", "public", "assets", "js", "repo-file-age.js"))).toBe(true);
+    // The size-limited theme files stay as they were: none of this is built into them.
+    for (const theme of fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name)))
+      expect(fs.readFileSync(path.join(DIST_DIR, theme), "utf-8"), theme).not.toContain("file-age");
+  });
+
   it("gives Find a file the Go to file picker's look around Forgejo's find-file script", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const find = read("templates", "repo", "find", "files.tmpl");

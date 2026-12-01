@@ -206,6 +206,9 @@
 	{{template "repo/blame" .}}
 {{else}}{{/* IsViewDirectory */}}
 	{{template "repo/view_list" .}}
+	{{/* Here, not in view_list, which Forgejo renders again for the commits it loads into the list afterwards. */}}
+	<link rel="stylesheet" href="{{AssetUrlPrefix}}/css/repo-file-age.css">
+	<script src="{{AssetUrlPrefix}}/js/repo-file-age.js" defer></script>
 	{{if and .ReadmeExist (or .IsMarkup .IsPlainText)}}
 		{{template "repo/view_file" .}}
 	{{end}}
