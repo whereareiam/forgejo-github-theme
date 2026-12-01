@@ -161,6 +161,26 @@ and restart Forgejo:
 A user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates; with the
 theme stylesheets alone the file list stays as it is.
 
+#### Own Issues and Pull Requests
+
+With the templates, issue and pull request lists can highlight the signed-in user's own items, like the
+[Refined GitHub](https://github.com/refined-github/refined-github) extension's `conversation-authors`: the author's name
+is shown in the colours GitHub gives a mention of you, the theme's highlight colours. Imported issues and pull requests,
+which keep their original author's name, are never highlighted, nor is anything for a reader who is signed out. It is
+off by default; to turn it on for everyone, add this line to `<forgejo-data>/templates/custom/header.tmpl` and restart
+Forgejo:
+
+```html
+<style>
+  :root {
+    --custom-own-highlight: 1;
+  }
+</style>
+```
+
+A user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates; with the
+theme stylesheets alone no list knows who is signed in, and the rows stay as they are.
+
 ### GitHub's Wording (Optional)
 
 The wording add-on shows GitHub's text where Forgejo has none of its own, such as "1 failing check" in a pull request's
@@ -321,6 +341,7 @@ Add the following code at the beginning or end of the theme's CSS file
 | --custom-footer-credit            | Theme name and version in the footer; `none` hides it    | inline  | inline |           |       |       |
 | --custom-file-age-color           | File list ages colored by recency; `1` turns it on       | 0       | 0      |           | 0     | 1     |
 | --custom-repo-size                | Repository size in the About sidebar; `flex` shows it    | none    | none   |           |       |       |
+| --custom-own-highlight            | Own issues/pull requests highlighted; `1` turns it on    | 0       | 0      |           | 0     | 1     |
 | --custom-explore-repolist-columns | Number of repository list columns on explore page        | 2       | 2      | 2         |       |       |
 | --custom-explore-userlist-columns | Number of user/organization list columns on explore page | 3       | 1      | 2/3       |       |       |
 | --custom-user-repolist-columns    | Number of repository list columns on user page           | 2       | 2      | 1/2       |       |       |
