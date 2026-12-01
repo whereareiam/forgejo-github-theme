@@ -1450,8 +1450,15 @@ describe("Forgejo 15 native integration", () => {
       expect(start, selector).toBeGreaterThan(-1);
       return editor.slice(start, editor.indexOf("}", start));
     };
-    // The tabs lie on the box's top and left border and on the header's bottom border, as GitHub's view switch does.
-    expect(block("    & .switch")).toContain("margin: -1px auto -1px -1px;");
+    // The header lies on the box's top and side borders and draws them, and its bottom line, inside itself.
+    const header = block("  & markdown-toolbar");
+    for (const declaration of [
+      "margin: -1px -1px 0;",
+      "min-height: 39px;",
+      "box-shadow: inset 0 0 0 1px var(--color-light-border);",
+    ])
+      expect(header).toContain(declaration);
+    expect(header).not.toContain("border-bottom");
     // Every tab is GitHub's 39px tab with rounded top corners and no bottom edge, whichever one is selected.
     const tab = block("    & .switch .item");
     for (const declaration of [
@@ -1466,6 +1473,23 @@ describe("Forgejo 15 native integration", () => {
     expect(block("    & .switch .item.active")).toContain("border-color: var(--color-light-border);");
     expect(block("    & .switch .item:focus-visible")).toContain("outline-offset: -6px;");
     expect(editor).not.toContain(".switch .item.active:first-child");
+    // On a phone the header stays one row: the buttons scroll sideways under the tabs, which stay put
+    // over the header's lines, and every resting position ends on a whole button.
+    for (const declaration of ["flex-wrap: nowrap;", "overflow-x: auto;", "scroll-snap-type: x mandatory;"])
+      expect(header).toContain(declaration);
+    expect(header).toContain("scroll-padding-inline: 60% 9px;");
+    const tabs = block("    & .switch");
+    for (const declaration of ["position: sticky;", "left: 0;", "scroll-snap-align: start;", "align-self: stretch;"])
+      expect(tabs).toContain(declaration);
+    expect(tabs).toContain("inset 1px 1px 0 var(--color-light-border),");
+    expect(tabs).toContain("inset 0 -1px 0 var(--color-light-border);");
+    const button = block("  & .markdown-toolbar-button");
+    expect(button).toContain("scroll-snap-align: end;");
+    // The buttons' focus ring sits inside them, so the scrolling header never clips it.
+    const buttonRules = editor.slice(editor.indexOf("  & .markdown-toolbar-button {"));
+    expect(buttonRules.slice(buttonRules.indexOf("&:focus-visible"))).toMatch(
+      /^&:focus-visible \{\s*outline: 2px solid var\(--github-fgColor-accent\);\s*outline-offset: -2px;/
+    );
     // The textarea shows GitHub's focus ring in place of its border.
     expect(block("    &:focus")).toContain("outline: 2px solid var(--github-borderColor-accent-emphasis);");
     // The editor has one owner: forms that want a taller editor set its height there instead of overriding it.
