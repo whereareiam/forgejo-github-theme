@@ -1694,6 +1694,38 @@ describe("Forgejo 15 native integration", () => {
     expect(script).toContain("[data-pull-overview-reveal]");
   });
 
+  it("shows the merge rows' icons whole and their files as GitHub's file list, in both installs (#223)", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    const pull = read("templates", "repo", "issue", "view_content", "pull.tmpl");
+    // One file list for conflicting and changed protected files, inside the row under its title.
+    expect(read("templates", "repo", "issue", "view_content", "pull_merge_files.tmpl")).toContain(
+      '<ul class="pull-merge-files">\n\t{{range .}}\n\t<li>{{svg "octicon-file"}}<code>{{.}}</code></li>'
+    );
+    expect(pull).toContain('{{template "repo/issue/view_content/pull_merge_files" .ConflictedFiles}}');
+    expect(
+      pull.match(/\{\{template "repo\/issue\/view_content\/pull_merge_files" \.ChangedProtectedFiles\}\}/g)
+    ).toHaveLength(2);
+    expect(pull).not.toMatch(/<ul>|<ul class="pull-merge-files">/);
+    // A merge that will be signed is a met requirement: a white lock on green, not Forgejo's green lock on grey.
+    expect(pull).toContain('<div class="item pull-merge-status">\n\t\t\t\t\t\t\t\t{{svg "octicon-lock"}}');
+    expect(pull).not.toContain('{{svg "octicon-lock" 16 "text green"}}');
+    // The round badge is the svg itself; its rounded clip would cut the drawing to a 16px circle.
+    const css = read("styles", "pages", "pull-review.css");
+    const badge = css.slice(
+      css.indexOf("    & > .item > svg:first-child,\n"),
+      css.indexOf("}", css.indexOf("    & > .item > svg:first-child,\n"))
+    );
+    expect(badge).toContain("border-radius: 50%;");
+    expect(badge).toContain("overflow: visible;");
+    // Without the templates, Forgejo's own list of protected files gets the same monospace list, and its rows no
+    // longer get the separator that Gitea's merge box drew between neighbouring rows.
+    const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
+    expect(theme).toContain(
+      "&>ul{font-family:var(--fonts-monospace);overflow-wrap:anywhere;flex-direction:column;gap:4px;margin:4px 0 0;padding-inline-start:calc(16px + .25rem);font-size:12px;line-height:18px;list-style:none;display:flex}"
+    );
+    expect(theme).not.toMatch(/&:has\(\+ ?\.item\)\{border-bottom/);
+  });
+
   it("lists a pull request's checks in the overview's Checks segment, opened by click or keyboard", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     // An open segment's list lies over the conversation, across the whole box.

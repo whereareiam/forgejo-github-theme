@@ -185,48 +185,20 @@ const prMerge = css`
             font-weight: 400;
           }
         }
-        .item {
-          /* 覆盖 Gitea 的样式 */
-          + .item {
-            border-top: 0;
-          }
-          &:has(+ .item) {
-            border-bottom: 1px solid ${themeVars.color.light.border};
-          }
-          /* 检查状态列表 */
-          .commit-status-list {
-            background: ${themeVars.color.console.bg};
-            padding: 0 8px;
-            .commit-status-item {
-              padding: 0;
-              margin: 0px 16px;
-              height: 37px;
-              &:hover {
-                background-color: ${themeVars.color.hover.opaque};
-                border-radius: ${otherThemeVars.border.radius};
-                padding-left: 14px;
-                padding-right: 14px;
-                margin-left: 2px;
-                margin-right: 2px;
-              }
-              &:first-child {
-                margin-top: 8px;
-              }
-              &:last-child {
-                margin-bottom: 8px;
-              }
-              .gt-ellipsis span {
-                font-size: 12px;
-                margin-left: 4px;
-              }
-              a {
-                color: ${themeVars.color.text.light.num1};
-                &:hover {
-                  color: ${themeVars.color.primary.self};
-                }
-              }
-            }
-          }
+        /* Forgejo lists the changed protected files under their row as a bulleted list. GitHub's list of files in
+           the merge box: paths in monospace, without bullets, starting where the row's text starts after its 16px
+           icon and Forgejo's 0.25rem gap. */
+        > ul {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          margin: 4px 0 0;
+          padding-inline-start: calc(16px + 0.25rem);
+          list-style: none;
+          font-family: var(--fonts-monospace);
+          font-size: 12px;
+          line-height: 18px;
+          overflow-wrap: anywhere;
         }
       }
     }

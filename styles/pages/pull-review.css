@@ -803,14 +803,19 @@
     & > .ui.form {
       padding: var(--merge-section-padding);
     }
-    /* A row's title: Forgejo writes it either beside the icon or inside .flex-text-inline. */
+    /* A row's title: Forgejo writes it either beside the icon or inside .flex-text-inline. It may hold a path, such
+       as the signing key's, that has no place to break on a phone. */
     & > .item:has(> svg:first-child),
     & > .item > .flex-text-inline {
       gap: 8px;
       font-size: 16px;
       font-weight: 600;
       line-height: 24px;
+      overflow-wrap: anywhere;
     }
+    /* The icon is its own round badge. An svg clips its drawing to its content box, rounded by the border radius
+       less the padding: a 16px circle that cut the corners off icons such as the alert triangle. The drawing stays
+       inside its 16px box, so nothing needs clipping. */
     & > .item > svg:first-child,
     & > .item > .flex-text-inline > svg {
       flex: 0 0 var(--merge-section-icon);
@@ -818,6 +823,7 @@
       height: var(--merge-section-icon);
       padding: 8px;
       border-radius: 50%;
+      overflow: visible;
       color: var(--github-fgColor-onEmphasis);
       background: var(--github-bgColor-neutral-emphasis);
     }
@@ -927,6 +933,7 @@
       & code {
         color: var(--color-text);
         font-size: 12px;
+        overflow-wrap: anywhere;
       }
     }
   }
