@@ -146,26 +146,98 @@ const issueTitle = css`
   }
 `;
 
+/*
+ * Forgejo's reactions partial (repo/issue/view_content/reactions) wherever it renders: under a description, a comment, a
+ * review and a code comment. Forgejo draws it as a bar of square tabs below a divider, with the add-reaction button last
+ * and only on hover; GitHub as a row of 28px pills, 4px apart, that starts with the add-reaction button. Forgejo sets
+ * the divider, the tabs' padding and borders, the own reaction's colours and the picker's side with !important, so the
+ * declarations that replace them are !important too. Forgejo styles the reactions of code comments again with a longer
+ * selector, which each rule names beside the general one.
+ */
 const reactions = css`
-  .comment .comment-container > .ui.attached.segment.reactions .ui.ui.ui.label {
-    background-color: transparent !important;
-    border-color: ${themeVars.color.light.border};
+  .repository .segment.reactions,
+  .repository.view.issue .comment-list .comment-code-cloud .segment.reactions {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    border-top: 0 !important;
+    > .select-reaction {
+      order: -1;
+      > .menu {
+        inset-inline: 0 auto !important;
+      }
+    }
+  }
+  .repository .segment.reactions .select-reaction:not(.active) a {
+    display: flex;
+  }
+  /* With reactions, the button before them is the only one, as on GitHub; Forgejo's header keeps it otherwise. */
+  .repository .comment-container:has(> .segment.reactions) > .comment-header .select-reaction,
+  .repository .code-comment > .content:has(> .segment.reactions) > .header .select-reaction {
+    display: none;
+  }
+  /* GitHub's description has its reactions 24px below the text, a comment 12px, both 16px above the bottom. */
+  .repository .comment .comment-container > .ui.attached.segment.comment-body:has(+ .ui.attached.segment.reactions) {
+    padding-bottom: 0;
+  }
+  .repository .comment .comment-container > .segment.reactions {
+    padding: 12px 16px 16px;
+  }
+  .repository .comment.first .comment-container > .segment.reactions {
+    padding-top: 24px;
+  }
+
+  /* Forgejo also squares the first tab's corner with .ui.label:first-of-type; every pill is a comment-reaction-button. */
+  .repository .segment.reactions .ui.label.comment-reaction-button,
+  .repository.view.issue .comment-list .comment-code-cloud .segment.reactions .ui.label {
+    gap: 4px;
+    height: 28px;
+    padding: 0 8px !important;
+    border: 1px solid ${themeVars.color.light.border} !important;
     border-radius: 9999px;
-  }
-
-  .comment .comment-container > .ui.attached.segment.reactions .ui.ui.ui.label:hover {
-    background-color: ${themeVars.color.reaction.hoverBg} !important;
-    border-color: ${themeVars.color.light.border};
-  }
-
-  .comment .comment-container > .ui.attached.segment.reactions .reaction {
+    color: ${themeVars.color.text.self};
     font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+  /* The signed-in user's own reaction: Forgejo's active background, GitHub's blue border and default text colour. */
+  .repository .segment.reactions .ui.label.basic.primary,
+  .repository.view.issue .comment-list .comment-code-cloud .segment.reactions .ui.label.basic.primary {
+    border-color: ${themeVars.github.borderColor.accent.emphasis} !important;
+    color: ${themeVars.color.text.self} !important;
+  }
+  /* Hovered or pressed, every pill has Forgejo's hover background, GitHub's accent, and an own reaction drops its blue
+     border, as GitHub's does. */
+  .repository .segment.reactions .ui.label.basic.primary:hover,
+  .repository.view.issue .comment-list .comment-code-cloud .segment.reactions .ui.label.basic.primary:hover {
+    border-color: ${themeVars.color.light.border} !important;
+  }
+  .repository .segment.reactions .reaction {
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .repository .segment.reactions .reaction-count {
+    margin-inline-start: 0;
   }
 
-  .comment .comment-container > .ui.attached.segment.reactions .reaction-count {
-    color: ${themeVars.color.text.light.self};
-    font-weight: 500;
-    margin-left: 0;
+  /* GitHub's add-reaction button: a 28px circle with the smiley, in the comment header and before the reactions. */
+  .repository .ui.dropdown.select-reaction > a.add-reaction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid ${themeVars.color.light.border};
+    border-radius: 9999px;
+    background: ${themeVars.color.button};
+    color: ${themeVars.color.text.light.num1};
+    &:hover {
+      background: ${themeVars.color.hover.self};
+    }
+    &:active {
+      background: ${themeVars.github.button.default.bgColor.active};
+    }
   }
 `;
 

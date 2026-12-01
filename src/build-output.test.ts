@@ -1287,6 +1287,40 @@ describe("Forgejo 15 native integration", () => {
     }
   });
 
+  it("shows reactions as GitHub's pills after the add-reaction button, without a divider, wherever Forgejo renders them", () => {
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    const codeComment = ".repository.view.issue .comment-list .comment-code-cloud .segment.reactions";
+    // Forgejo's divider and the button's place, for descriptions, comments and code comments alike.
+    expect(css).toContain(
+      `.repository .segment.reactions,${codeComment}{flex-wrap:wrap;align-items:center;gap:4px;border-top:0!important;&>.select-reaction{order:-1;&>.menu{inset-inline:0 auto!important}`
+    );
+    expect(css).toContain(".repository .segment.reactions .select-reaction:not(.active) a{display:flex}");
+    // 28px pills with 8px sides and 12px medium text instead of Forgejo's 40px tabs.
+    expect(css).toContain(
+      `.repository .segment.reactions .ui.label.comment-reaction-button,${codeComment} .ui.label{height:28px;color:var(--color-text);border-radius:9999px;gap:4px;font-size:12px;font-weight:500;line-height:18px;border:1px solid var(--color-light-border)!important;padding:0 8px!important}`
+    );
+    // The signed-in user's own reaction keeps Forgejo's accent background and gets GitHub's accent border.
+    expect(css).toContain(
+      `.repository .segment.reactions .ui.label.basic.primary,${codeComment} .ui.label.basic.primary{border-color:var(--github-borderColor-accent-emphasis)!important;color:var(--color-text)!important}`
+    );
+    expect(css).not.toContain(".segment.reactions .ui.ui.ui.label");
+    // 24px below a description, 12px below a comment, 16px above the bottom.
+    expect(css).toContain(
+      ".repository .comment .comment-container>.ui.attached.segment.comment-body:has(+.ui.attached.segment.reactions){padding-bottom:0}"
+    );
+    expect(css).toContain(".repository .comment .comment-container>.segment.reactions{padding:12px 16px 16px}");
+    expect(css).toContain(".repository .comment.first .comment-container>.segment.reactions{padding-top:24px}");
+    expect(css).toContain(".repository .ui.dropdown.select-reaction>a.add-reaction{");
+    // The template pack's conversation styles no longer restyle the row or the button over the theme.
+    const conversation = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "issue-conversation.css"),
+      "utf-8"
+    );
+    expect(conversation).not.toContain("& > .reactions {");
+    expect(conversation).not.toContain("& .select-reaction > .add-reaction");
+    expect(conversation).toContain("& .conversation-body-actions .ui.dropdown.select-reaction > .menu {");
+  });
+
   it("shows a row's tracked time and comment count in GitHub's muted 12px text", () => {
     const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
     expect(list).toContain('{{svg "octicon-comment" 16}}{{.NumComments}}');
