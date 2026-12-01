@@ -30,7 +30,8 @@
 		</div>
 
 		{{if and (.Permission.CanRead $.UnitTypeCode) (not .IsEmptyRepo)}}
-			{{/* GitHub no longer lists the README or the repository size here. */}}
+			{{/* GitHub no longer lists the README or the repository size here; the size row below shows only while an
+			     admin sets --custom-repo-size, since the theme's toolbar leaves out Forgejo's summary bar that holds it. */}}
 			<div class="repo-home-sidebar-metadata flex-relaxed-list">
 				{{if .CitationFile}}
 					<a class="flex-text-block muted" href="{{.RepoLink}}/src/branch/{{.BranchName}}/{{.CitationFile}}">
@@ -53,6 +54,11 @@
 						{{svg "octicon-repo-forked"}} <span>{{ctx.Locale.TrPluralString .Repository.NumForks "fork.n_forks" (HTMLFormat "<b>%s</b>" (CountFmt .Repository.NumForks))}}</span>
 					</a>
 				{{end}}
+				{{/* Forgejo's size with its Git/LFS tooltip, as Forgejo's own repo/sub_menu.tmpl renders them. */}}
+				{{$repoSize := ctx.Locale.TrSize .Repository.Size}}
+				<span class="flex-text-block repo-home-sidebar-size" {{if not (eq .Repository.Size 0)}}data-tooltip-content="{{.Repository.SizeDetailsString ctx.Locale}}"{{end}}>
+					{{svg "octicon-database"}} <span><b>{{$repoSize.PrettyNumber}}</b> {{$repoSize.TranslatedUnit}}</span>
+				</span>
                 <div class="repo-mobile-summary only-mobile">
                     <a class="flex-text-block muted" href="{{.RepoLink}}/branches">{{svg "octicon-git-branch" 16}}{{ctx.Locale.TrPluralString .BranchesCount "counters.n_branches" (CountFmt .BranchesCount)}}</a>
                     <a class="flex-text-block muted" href="{{.RepoLink}}/tags">{{svg "octicon-tag" 16}}{{ctx.Locale.TrPluralString .NumTags "counters.n_tags" (CountFmt .NumTags)}}</a>

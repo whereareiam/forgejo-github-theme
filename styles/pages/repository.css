@@ -1049,6 +1049,12 @@ html.repo-about-modal-open {
   white-space: nowrap;
 }
 
+/* Forgejo's repository size, hidden unless an admin sets --custom-repo-size: flex (the other rows' display). No
+   default of its own: this file loads after custom/header.tmpl and would override the admin's :root. */
+.repo-home-sidebar-metadata > .repo-home-sidebar-size {
+  display: var(--custom-repo-size, none);
+}
+
 .page-content.repository.file.list .repo-home-sidebar-header {
   align-items: center;
   display: flex;
@@ -1093,7 +1099,8 @@ html.repo-about-modal-open {
     order: 4;
     gap: 16px;
   }
-  .page-content.repository.file.list .repo-home-sidebar-metadata > a:has(.octicon-pulse) {
+  .page-content.repository.file.list .repo-home-sidebar-metadata > a:has(.octicon-pulse),
+  .page-content.repository.file.list .repo-home-sidebar-metadata > .repo-home-sidebar-size {
     order: 5;
   }
   .page-content.repository.file.list .repo-mobile-visibility {
