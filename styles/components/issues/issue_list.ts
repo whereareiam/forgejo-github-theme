@@ -261,11 +261,16 @@ const repositoryRows = css`
   }
 `;
 
-// The index's separator, which Forgejo's own meta line gets too: "#8 · opened yesterday by user". The rest of the
-// templates' meta line is styled in styles/pages/issue-list.css.
+// Forgejo's own meta line: "#8 · opened yesterday by user", the author dotted as GitHub's (#216). The author is the
+// link after the index in Forgejo's sentence; the templates' meta line nests it deeper and is styled in
+// styles/pages/issue-list.css.
 const metaLine = css`
   #issue-list .issue-meta .index::after {
     content: " ·";
+  }
+  #issue-list .issue-meta > span:first-child > a:not(.index) {
+    text-decoration: underline dotted;
+    text-underline-offset: 2px;
   }
 `;
 

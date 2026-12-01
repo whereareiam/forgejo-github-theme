@@ -1279,6 +1279,13 @@ describe("Forgejo 15 native integration", () => {
     expect(page).toContain("#issue-list .issue-meta > .issue-meta-lead {\n  display: contents;\n}");
     expect(page).toContain('#issue-list .issue-meta .index::after {\n  content: "·";\n  margin-left: 4px;\n}');
     expect(list).toContain('<span class="issue-meta-lead">');
+    // Stylesheets only: Forgejo's own row has its author link right in the first span, after the index (#216).
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain(
+      "#issue-list .issue-meta>span:first-child>a:not(.index){text-underline-offset:2px;text-decoration:underline dotted}"
+    );
+    // The templates' row nests its author deeper, so the rule leaves it to the page stylesheet.
+    expect(list).toMatch(/<span class="issue-meta-lead">\s*<a class="index"[^]*?<\/a>\s*\{\{\$timeStr/);
     // The author is dotted with GitHub's wording and with Forgejo's sentence, whose link has no class (#216).
     expect(page).toContain(
       "#issue-list .issue-meta .issue-meta-event a {\n  color: inherit;\n  text-decoration: underline dotted;\n  text-underline-offset: 2px;\n}"
