@@ -11,7 +11,7 @@ dev/fixtures/
       repository.json        description, labels, milestones, issues, pull requests, releases, packages
       history.json           commits, branches and tags
       commit/<id>/           the files a commit adds or changes
-      action/<run>.json      one finished workflow run
+      action/<run>.json      one finished workflow run and its artifacts
       action/<run>.log       that run's log
 ```
 
@@ -122,6 +122,11 @@ built in 412ms
 
 `Set up job` and `Complete job` are steps Forgejo adds to every job by itself. List them to give them log lines and a
 duration; they are not stored as steps.
+
+A run's `artifacts` lists what it uploaded, which the run page lists by name; use `[]` for a run without any. Each
+artifact holds one file, its `path` inside the archive and its text `content`, and downloads from the run page as a zip.
+A kept artifact lasts Forgejo's default 90 days from its run. One with `expired: true` expired a day after its run, so
+its run must be at least a day old; Forgejo still lists it, without a download link, and its file is gone.
 
 ## After a Forgejo upgrade
 

@@ -96,6 +96,7 @@ export const FIXTURES = {
   directory: "dev/fixtures",
   databaseFile: "/var/lib/gitea/data/gitea.db",
   actionLogDirectory: "/var/lib/gitea/actions_log",
+  actionArtifactDirectory: "/var/lib/gitea/actions_artifacts",
   localDatabaseFile: "dev/.generated/fixture-gitea.db",
   /** For fixture users other than the preview user; Forgejo's API requires at least eight characters. */
   userPassword: "preview-fixture",

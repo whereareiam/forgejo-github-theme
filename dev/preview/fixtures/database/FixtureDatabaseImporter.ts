@@ -12,7 +12,8 @@ import { FixtureDatabase } from "./FixtureDatabase.ts";
 import { FixtureTimelineWriter } from "./FixtureTimelineWriter.ts";
 
 /**
- * Writes what Forgejo's API cannot create: past timestamps, the activity feed and finished workflow runs.
+ * Writes what Forgejo's API cannot create: past timestamps, the activity feed and finished workflow runs with their
+ * artifacts.
  * Forgejo is stopped while its SQLite database is edited on a local copy.
  */
 export class FixtureDatabaseImporter {
@@ -33,17 +34,20 @@ export class FixtureDatabaseImporter {
   ): void {
     const databaseCopy = this.config.fixtureDatabaseFile;
     const logs = join(dirname(databaseCopy), "fixture-logs");
+    const artifacts = join(dirname(databaseCopy), "fixture-artifacts");
     this.compose.stopService();
     try {
       mkdirSync(dirname(databaseCopy), { recursive: true });
       rmSync(databaseCopy, { force: true });
-      rmSync(logs, { recursive: true, force: true });
-      mkdirSync(logs, { recursive: true });
+      for (const directory of [logs, artifacts]) {
+        rmSync(directory, { recursive: true, force: true });
+        mkdirSync(directory, { recursive: true });
+      }
       this.copyDatabase(databaseCopy);
 
       const database = new FixtureDatabase(databaseCopy);
       const timeline = new FixtureTimelineWriter(database, this.clock, userIds);
-      const actions = new FixtureActionWriter(database, this.clock, logs, userIds);
+      const actions = new FixtureActionWriter(database, this.clock, logs, artifacts, userIds);
       timeline.writeOwners(owners);
       for (const repository of repositories) {
         timeline.writeRepository(repository);
@@ -56,6 +60,8 @@ export class FixtureDatabaseImporter {
       this.compose.repairOwnership(FIXTURES.databaseFile);
       this.compose.copyToContainer(`${logs}/.`, FIXTURES.actionLogDirectory);
       this.compose.repairOwnership(FIXTURES.actionLogDirectory);
+      this.compose.copyToContainer(`${artifacts}/.`, FIXTURES.actionArtifactDirectory);
+      this.compose.repairOwnership(FIXTURES.actionArtifactDirectory);
     } finally {
       this.compose.startService();
     }

@@ -14,6 +14,10 @@ dist/index.html   0.42 kB
 dist/assets/index.js   1.18 kB
 built in 405ms
 ::step tar -czf webapp.tar.gz dist
+::step actions/upload-artifact@v4
+Uploaded webapp (webapp.tar.gz)
+Uploaded storybook (storybook/index.html)
+Uploaded bundle-report (bundle-report.html)
 ::step Complete job
 Cleaning up container for job publish
 Job succeeded

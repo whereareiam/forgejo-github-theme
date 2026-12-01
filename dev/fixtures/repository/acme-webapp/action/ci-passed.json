@@ -31,5 +31,6 @@
         { "name": "Complete job", "status": "success", "seconds": 1 }
       ]
     }
-  ]
+  ],
+  "artifacts": []
 }
