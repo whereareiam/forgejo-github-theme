@@ -118,3 +118,36 @@
     justify-content: start;
   }
 }
+
+/* The filter bar, as GitHub's: Open and Closed on the left and the filters on the right, on one row. The filters take
+   the room left over and the ones that do not fit go behind the "⋯" menu at the end of the row
+   (components/common/overflow). Only when not even that menu fits beside Open and Closed, on a phone, do the filters
+   move to a row of their own, still at the right. The row keeps the template's order: Forgejo reorders the sort menu
+   on phones. */
+#issue-filters {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+#issue-filters > .issue-list-toolbar-left {
+  flex: none;
+}
+
+/* 32px: the "⋯" button. */
+#issue-filters > .issue-list-toolbar-right {
+  display: flex;
+  flex: 1 1 32px;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+#issue-filters > .issue-list-toolbar-right > .filter.menu {
+  flex-wrap: nowrap;
+  margin: 0;
+  overflow: visible;
+}
+
+#issue-filters > .issue-list-toolbar-right > .filter.menu > * {
+  order: 0;
+  margin-inline-start: 0;
+}

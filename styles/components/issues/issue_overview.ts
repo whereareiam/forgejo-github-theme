@@ -26,7 +26,7 @@ export default css`
     & .issue-list-toolbar {
       & {
         margin-top: 0;
-        height: 48px;
+        min-height: 48px;
         padding: 8px 16px;
       }
       & .switch {
@@ -65,9 +65,6 @@ export default css`
       & .switch > [data-test-name="all-issue-count"] {
         display: none;
       }
-      & .list-header-author {
-        order: -1;
-      }
       &-right > .ui.menu {
         gap: 4px;
       }
@@ -103,62 +100,11 @@ export default css`
         margin: 0 !important;
       }
     }
-    @media (max-width: 1011.98px) {
-      & .issue-list-toolbar {
-        flex-wrap: wrap;
-        height: auto;
-        gap: 8px;
-      }
-      & .issue-list-toolbar-right {
-        min-width: 0;
-        max-width: 100%;
-      }
-    }
     @media (max-width: 767.98px) {
       & .issue-list-toolbar {
         flex-wrap: nowrap;
         justify-content: space-between;
         position: relative;
-      }
-      /* As on GitHub, Open and Closed keep the first row and the filters follow in a row that scrolls sideways,
-         from one edge of the box to the other, without a scrollbar. */
-      & #issue-filters {
-        flex-wrap: wrap;
-        row-gap: 8px;
-      }
-      & #issue-filters > .issue-list-toolbar-left {
-        flex: 1 1 100%;
-        min-width: 0;
-      }
-      & #issue-filters > .issue-list-toolbar-right {
-        flex: 1 1 100%;
-        min-width: 0;
-        max-width: none;
-        margin: 0 -8px;
-        padding: 0 8px;
-        overflow-x: auto;
-        scrollbar-width: none;
-      }
-      & #issue-filters > .issue-list-toolbar-right::-webkit-scrollbar {
-        display: none;
-      }
-      & #issue-filters > .issue-list-toolbar-right > .ui.menu {
-        flex-wrap: nowrap;
-        width: max-content;
-        margin: 0;
-      }
-      & #issue-filters > .issue-list-toolbar-right > .ui.menu > .item {
-        flex: none;
-      }
-      /* The scrolling row would clip a menu below its button, so a menu opens as a sheet at the bottom of the screen. */
-      & #issue-filters > .issue-list-toolbar-right .ui.dropdown > .menu {
-        position: fixed;
-        inset: auto 16px 16px;
-        z-index: 30;
-        min-width: 0;
-        max-width: none;
-        max-height: calc(100dvh - 32px);
-        overflow-y: auto;
       }
       & #issue-list .issue-meta {
         margin-top: 4px;

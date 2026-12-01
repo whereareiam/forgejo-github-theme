@@ -58,7 +58,7 @@
 				</div>
 			</div>
 			<div class="issue-list-toolbar-right">
-				<div class="ui secondary filter menu">
+				<div class="ui secondary filter menu" data-theme-overflow>
 					{{if .PageIsOrgIssues}}
 						{{template "shared/label_filter" .}}
 					{{end}}
@@ -86,6 +86,7 @@
 							{{end}}
 						</div>
 					</div>
+					{{template "components/common/overflow/overflow" .}}
 				</div>
 			</div>
 		</div>

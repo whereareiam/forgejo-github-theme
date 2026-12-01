@@ -2583,27 +2583,31 @@ describe("Forgejo 15 native integration", () => {
     expect(commitPageStyle).toContain("flex-direction: column;");
   });
 
-  it("keeps the issue list filters in a sideways scrolling row on phones, as GitHub does", () => {
-    const overviewStyle = fs.readFileSync(
+  it("keeps the issue list filters on one row with GitHub's overflow menu, and grows the bar when it wraps", () => {
+    // Forgejo wraps the bar when its contents do not fit, at any width: no install may fix its height.
+    for (const file of ["issue_list.ts", "issue_overview.ts"]) {
+      const style = fs.readFileSync(path.join(ROOT_DIR, "styles", "components", "issues", file), "utf-8");
+      expect(style).toContain("min-height: 48px;");
+      expect(style).not.toMatch(/[^-]height: 48px;/);
+      expect(style).not.toMatch(/\.issue-list-toolbar \{[^}]*height: auto;/);
+    }
+    const page = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "issue-list.css"), "utf-8");
+    expect(page).toMatch(/#issue-filters > \.issue-list-toolbar-right \{[^}]*flex: 1 1 32px;[^}]*min-width: 0;/);
+    expect(page).toMatch(/#issue-filters > \.issue-list-toolbar-right > \.filter\.menu \{[^}]*flex-wrap: nowrap;/);
+    for (const template of ["repo/issue/filters.tmpl", "user/dashboard/issues.tmpl"]) {
+      const markup = fs.readFileSync(path.join(ROOT_DIR, "templates", template), "utf-8");
+      const row = markup.slice(markup.indexOf('<div class="ui secondary filter menu" data-theme-overflow>'));
+      expect(row.length, template).toBeLessThan(markup.length);
+      expect(row).toContain('{{template "components/common/overflow/overflow" .}}');
+    }
+    // The overflow menu takes the filters from the end of the row, so the template holds them in GitHub's order.
+    const filters = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "issue", "filter_list.tmpl"), "utf-8");
+    expect(filters.indexOf("<!-- Author -->")).toBeLessThan(filters.indexOf("<!-- Label -->"));
+    const overview = fs.readFileSync(
       path.join(ROOT_DIR, "styles", "components", "issues", "issue_overview.ts"),
       "utf-8"
     );
-    const phone = overviewStyle.slice(overviewStyle.indexOf("@media (max-width: 767.98px)"));
-    const filters = ["repo/issue/filters.tmpl", "user/dashboard/issues.tmpl"].map(template =>
-      fs.readFileSync(path.join(ROOT_DIR, "templates", template), "utf-8")
-    );
-
-    expect(phone).not.toMatch(/#issue-filters > \.issue-list-toolbar-right \{\s*display: none;/);
-    expect(phone).toMatch(
-      /#issue-filters > \.issue-list-toolbar-right \{[^}]*max-width: none;[^}]*overflow-x: auto;[^}]*scrollbar-width: none;/
-    );
-    expect(phone).toMatch(/#issue-filters > \.issue-list-toolbar-right > \.ui\.menu \{[^}]*flex-wrap: nowrap;/);
-    // A menu inside the scrolling row escapes its clipping as a sheet fixed to the screen.
-    expect(phone).toMatch(/\.issue-list-toolbar-right \.ui\.dropdown > \.menu \{[^}]*position: fixed;/);
-    for (const template of filters) {
-      expect(template).toContain('<div class="issue-list-toolbar-right">');
-      expect(template).not.toContain("issue-mobile-filter-toggle");
-    }
+    expect(overview).not.toContain("order: -1;");
   });
 
   it("keeps adapted templates in the standard template tree", () => {
