@@ -4,16 +4,10 @@ version: 1.7.0
 
 # Forgejo GitHub Theme 1.7.0 - GitHub's pull request overview and list options
 
-Pull requests open with GitHub's overview: the merge state, the next step and the merge button, with Checks, Comments
-and Approvals segments under them. Issue and pull request lists, timelines, reactions, labels, the sidebar pickers, the
-filter bar, diffs and the editor's tabs were measured against GitHub again and now match it more closely, in both the
-stylesheets-only install and the templates.
-
-Five new options can be turned on with a `:root` rule in `<forgejo-data>/templates/custom/header.tmpl`: colors for a
-file's age in the file list, file type icons in the file list and tree, the repository size in the About sidebar, a
-highlight of your own issues and pull requests in lists, and author avatars in those lists. They need the templates and
-are all off by default; see
-[Templates (Optional)](https://github.com/whereareiam/forgejo-github-theme#templates-optional) in the README.
+Pull requests open with GitHub's overview of the merge state, checks, comments and approvals, and lists, timelines,
+reactions, labels and the editor now match GitHub more closely in both installs. Five opt-in switches add file age
+colors, file icons, the repository size, a highlight of your own issues and pull requests, and author avatars in lists;
+see [Templates (Optional)](https://github.com/whereareiam/forgejo-github-theme#templates-optional).
 
 # Thanks
 
