@@ -121,6 +121,25 @@ contains it, so updates keep it) and restart Forgejo:
 A user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates; with the
 theme stylesheets alone the column stays as it is.
 
+#### Repository Size
+
+With the templates, a repository's home page has GitHub's toolbar in place of Forgejo's commits, branches and tags bar,
+which also showed the repository's size. The size can be listed in the About sidebar instead, under the activity, stars,
+watchers and forks, with the split between Git and LFS on hover. It is off by default; to turn it on for everyone, add
+this to `<forgejo-data>/templates/custom/header.tmpl` (create the file if it does not exist; the templates archive never
+contains it, so updates keep it) and restart Forgejo:
+
+```html
+<style>
+  :root {
+    --custom-repo-size: flex;
+  }
+</style>
+```
+
+A user can turn it on for themselves with the same `:root` rule in a user stylesheet. With the theme stylesheets alone,
+Forgejo's bar and the size in it stay as they are.
+
 ### GitHub's Wording (Optional)
 
 The wording add-on shows GitHub's text where Forgejo has none of its own, such as "1 failing check" in a pull request's
@@ -280,6 +299,7 @@ Add the following code at the beginning or end of the theme's CSS file
 | --custom-owner-switcher           | Owner switcher in the navbar; `none` hides it            | flex    | flex   |           |       |       |
 | --custom-footer-credit            | Theme name and version in the footer; `none` hides it    | inline  | inline |           |       |       |
 | --custom-file-age-color           | File list ages colored by recency; `1` turns it on       | 0       | 0      |           | 0     | 1     |
+| --custom-repo-size                | Repository size in the About sidebar; `flex` shows it    | none    | none   |           |       |       |
 | --custom-explore-repolist-columns | Number of repository list columns on explore page        | 2       | 2      | 2         |       |       |
 | --custom-explore-userlist-columns | Number of user/organization list columns on explore page | 3       | 1      | 2/3       |       |       |
 | --custom-user-repolist-columns    | Number of repository list columns on user page           | 2       | 2      | 1/2       |       |       |

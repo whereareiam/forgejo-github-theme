@@ -1556,6 +1556,47 @@ describe("Forgejo 15 native integration", () => {
       expect(fs.readFileSync(path.join(DIST_DIR, theme), "utf-8"), theme).not.toContain("file-age");
   });
 
+  it("lists Forgejo's repository size in the About sidebar only in the templates", () => {
+    const sidebar = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "home_sidebar_top.tmpl"), "utf-8");
+    const row = sidebar.indexOf('class="flex-text-block repo-home-sidebar-size"');
+    // Under the forks row, inside the block Forgejo's summary bar shows the size in: readable code, not an empty repository.
+    expect(row).toBeGreaterThan(sidebar.indexOf('"fork.n_forks"'));
+    expect(row).toBeLessThan(sidebar.indexOf('class="repo-mobile-summary'));
+    expect(
+      sidebar.lastIndexOf("{{if and (.Permission.CanRead $.UnitTypeCode) (not .IsEmptyRepo)}}", row)
+    ).toBeGreaterThan(-1);
+    // Forgejo's own size and Git/LFS tooltip, which Forgejo leaves out while the size is 0.
+    expect(sidebar).toContain("{{$repoSize := ctx.Locale.TrSize .Repository.Size}}");
+    expect(sidebar).toContain(
+      '{{if not (eq .Repository.Size 0)}}data-tooltip-content="{{.Repository.SizeDetailsString ctx.Locale}}"{{end}}'
+    );
+    expect(sidebar).toContain(
+      '{{svg "octicon-database"}} <span><b>{{$repoSize.PrettyNumber}}</b> {{$repoSize.TranslatedUnit}}</span>'
+    );
+    // Hidden unless the admin's switch gives the row the other rows' flex display; after Activity on phones.
+    const pageCss = fs
+      .readFileSync(
+        path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "repository.css"),
+        "utf-8"
+      )
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s+/g, "");
+    expect(pageCss).toContain(
+      ".repo-home-sidebar-metadata>.repo-home-sidebar-size{display:var(--custom-repo-size,none);}"
+    );
+    expect(pageCss).toContain(
+      ".page-content.repository.file.list.repo-home-sidebar-metadata>a:has(.octicon-pulse),.page-content.repository.file.list.repo-home-sidebar-metadata>.repo-home-sidebar-size{order:5;}"
+    );
+    // No default of its own: loaded after custom/header.tmpl, it would override the admin's :root.
+    expect(pageCss).not.toMatch(/--custom-repo-size:/);
+    expect(pageCss).not.toMatch(/repo-home-sidebar-size[^{]*\{[^}]*!important/);
+    // The size-limited theme files stay as they were: stylesheets-only installs keep Forgejo's summary bar and its size.
+    for (const theme of fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name)))
+      expect(fs.readFileSync(path.join(DIST_DIR, theme), "utf-8"), theme).not.toMatch(
+        /repo-home-sidebar-size|--custom-repo-size/
+      );
+  });
+
   it("gives Find a file the Go to file picker's look around Forgejo's find-file script", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const find = read("templates", "repo", "find", "files.tmpl");
