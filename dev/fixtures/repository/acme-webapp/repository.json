@@ -70,6 +70,7 @@
     },
     {
       "title": "Remove the legacy `/v0` endpoints",
+      "renamedFrom": "Deprecate the old v0 API endpoints and point every client at v1 before the 2.0 release",
       "body": "They have been deprecated since 1.0 and should go away with 2.0.\n\n- [x] Announce the removal\n- [ ] Delete the handlers\n- [ ] Update the documentation",
       "author": "alex",
       "labels": ["enhancement"],
