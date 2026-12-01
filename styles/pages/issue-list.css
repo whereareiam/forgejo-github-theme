@@ -1,14 +1,74 @@
-/* The templates' issue and pull request rows, kept out of the theme files, which are at their size limit. The meta line
-   follows GitHub's: "#8 · [avatar] user opened yesterday · Updated today · ◔ 1 of 3 tasks · ✓ 2/2 · ⚑ 2.0", the
-   update only when the list is sorted by it, a pull request's tasks and checks after the event and the milestone last
-   among them. The index's separator stays in the theme files, as Forgejo's own meta line has the index too. */
+/* The templates' issue and pull request rows, kept out of the theme files, which are at their size limit. They follow
+   GitHub's list for a signed-in reader:
+
+     #8 · [avatar] user opened on Oct 28 · Updated yesterday · ◔ 1 of 3 tasks · Approved · ✓ 2/2 · ⚑ 2.0
+     [label] [label]
+
+   the update only when the list is sorted by it, a pull request's tasks, review and checks after the event, the
+   milestone after them and the labels on a line of their own. */
+
+/* Every part of the meta line is one flex item, and every part after the first starts with a "·" with 4px on each
+   side. The index's separator, which Forgejo's own meta line gets from the theme files as " ·", is spaced the same. */
+#issue-list .issue-meta {
+  gap: 0 4px;
+}
+
+#issue-list .issue-meta > .issue-meta-lead {
+  display: contents;
+}
+
+#issue-list .issue-meta .index::after {
+  content: "·";
+  margin-left: 4px;
+}
+
+#issue-list
+  .issue-meta
+  > :is(
+    .issue-meta-tasks,
+    .issue-meta-review,
+    .issue-meta-checks,
+    .milestone,
+    .project,
+    .ref,
+    .checklist,
+    .due-date,
+    .conflicting
+  ),
+#issue-list .issue-meta > .issue-meta-lead > .issue-meta-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#issue-list
+  .issue-meta
+  > :is(
+    .issue-meta-tasks,
+    .issue-meta-review,
+    .issue-meta-checks,
+    .milestone,
+    .project,
+    .ref,
+    .checklist,
+    .due-date,
+    .conflicting
+  )::before,
+#issue-list .issue-meta > .issue-meta-lead > .issue-meta-updated::before {
+  content: "·";
+}
+
 #issue-list .issue-meta .issue-meta-event .author {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: inherit;
   vertical-align: top;
-  /* GitHub underlines the author with dots and the checks' tally with a line, as links in text. */
+}
+
+/* GitHub underlines the author with dots and the checks' tally with a line, as links in text. The author is the
+   phrase's .author or, with Forgejo's wording, the link in Forgejo's sentence. */
+#issue-list .issue-meta .issue-meta-event a {
+  color: inherit;
   text-decoration: underline dotted;
   text-underline-offset: 2px;
 }
@@ -20,26 +80,9 @@
   border-radius: 9999px;
 }
 
-#issue-list .issue-meta .issue-meta-updated::before {
-  content: "· ";
-}
-
 #issue-list .issue-meta .issue-meta-tasks {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
   color: var(--color-text-light-1);
   white-space: nowrap;
-  vertical-align: middle;
-}
-
-#issue-list .issue-meta .issue-meta-tasks::before {
-  content: "·";
-}
-
-#issue-list .issue-meta .issue-meta-checks::before {
-  content: "·";
-  margin-right: 4px;
 }
 
 /* GitHub's checks badge: a 16px icon in the emphasis colors. Forgejo colors it with .text.<color>, which forces its
@@ -60,17 +103,17 @@
   text-underline-offset: 2px;
 }
 
-#issue-list .issue-meta .milestone {
-  gap: 4px;
-}
-
-#issue-list .issue-meta .milestone::before {
-  content: "·";
-}
-
 #issue-list .issue-meta .milestone > span {
   text-decoration: underline dotted;
   text-underline-offset: 2px;
+}
+
+/* The labels' own line, 2px below the meta line. */
+#issue-list .flex-item-main > .labels-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
 }
 
 /* GitHub's trailing column: the comment count, then the assignees, 8px apart. */

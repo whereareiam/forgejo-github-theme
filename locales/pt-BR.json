@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Todos os estados",
   "projects.create_issue_in": "Criar issue no repositório",
   "projects.open_in_new_tab": "Abrir em uma nova aba",
-  "issues.list.opened": "{author} abriu {time}",
-  "issues.list.closed": "por {author} foi fechado {time}",
-  "issues.list.merged": "por {author} teve o merge aplicado {time}",
+  "issues.list.opened": "{author} abriu {date|em}",
+  "issues.list.closed": "por {author} foi fechado {date|em}",
+  "issues.list.merged": "por {author} teve o merge aplicado {date|em}",
   "issues.list.tasks": {
     "one": "{done} de {count} tarefa",
     "other": "{done} de {count} tarefas"
@@ -151,7 +151,9 @@
     "one": "{count} tarefa concluída",
     "other": "{count} tarefas concluídas"
   },
-  "issues.list.updated": "Atualizado {time}",
+  "issues.list.updated": "Atualizado {date|em}",
+  "pulls.review.approved": "Aprovado",
+  "pulls.review.changes_requested": "Alterações solicitadas",
   "commits.committed": "fez commit {time}",
   "commits.authored": "criou {time}",
   "commits.on_date": "Commits em {date}",

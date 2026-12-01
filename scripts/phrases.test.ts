@@ -76,7 +76,35 @@ describe("theme phrases", () => {
     const template = buildPhraseTemplate(phrases);
     for (const language of Object.keys(phrases)) expect(template).toContain(`eq $lang "${language}"`);
     expect(template).toContain("{{.Fallback}}");
-    // Text is quoted, so the template escapes it.
-    expect(template).not.toMatch(/\}\}[^{\n]*<[a-z]/i);
+    // Text is quoted, so the template escapes it; the only markup is a date's element.
+    expect(template).not.toMatch(/\}\}[^{\n]*<(?!absolute-date[ {])[a-z]/i);
+  });
+
+  describe("render a date", () => {
+    const render = (text: string) => buildPhraseTemplate({ "en-US": { ...english, key: text } });
+    const absolute =
+      '<absolute-date{{if ne .Date.AsTime.Year .Now.Year}} year="numeric"{{end}} month="short" day="numeric" date="{{.Date.AsTime.Format "2006-01-02T15:04:05Z07:00"}}">{{.Date.AsTime.Format "2006-01-02"}}</absolute-date>';
+
+    it("within 30 days as Forgejo's relative time, before that as a date after its prefix", () => {
+      expect(render("opened {date|on}")).toContain(
+        `{{"opened "}}{{if .Date.AsTime.Before (.Now.AddDate 0 0 -30)}}{{"on "}}${absolute}{{else}}{{DateUtils.TimeSince .Date}}{{end}}`
+      );
+    });
+
+    it("without a prefix when it has none", () => {
+      expect(render("{date} に更新")).toContain(
+        `{{if .Date.AsTime.Before (.Now.AddDate 0 0 -30)}}${absolute}{{else}}{{DateUtils.TimeSince .Date}}{{end}}{{" に更新"}}`
+      );
+    });
+
+    it("as the placeholder date, whatever its prefix", () => {
+      expect(placeholdersOf("{author} opened {date|on}")).toEqual(["author", "date"]);
+      expect(placeholdersOf("{author} hat {date|am} eröffnet")).toEqual(placeholdersOf("{date} {author}"));
+    });
+
+    it("quotes the prefix as text and refuses one on another placeholder", () => {
+      expect(render('{date|<b>"on"</b>}')).toContain(`{{${JSON.stringify('<b>"on"</b> ')}}}`);
+      expect(() => render("{time|on}")).toThrow("Only {date} takes a prefix");
+    });
   });
 });

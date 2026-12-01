@@ -14,11 +14,6 @@
 				<div class="flex-item-header">
 					<div class="flex-item-title">
 						<a class="tw-no-underline issue-title" href="{{if .Link}}{{.Link}}{{else}}{{$.Link}}/{{.Index}}{{end}}">{{RenderRefIssueTitle $.Context .Title}}</a>
-						<span class="labels-list tw-ml-1">
-							{{range .Labels}}
-								<a href="?q={{$.Keyword}}&type={{$.ViewType}}&state={{$.State}}&labels={{.ID}}{{if ne $.listType "milestone"}}&milestone={{$.MilestoneID}}{{end}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}" rel="nofollow">{{template "components/repository/label/label" .}}</a>
-							{{end}}
-						</span>
 					</div>
 					{{if or .TotalTrackedTime .Assignees .NumComments}}
 					<div class="flex-item-trailing">
@@ -49,7 +44,7 @@
 					{{end}}
 				</div>
 				<div class="flex-item-body issue-meta">
-					<span>
+					<span class="issue-meta-lead">
 						<a class="index" href="{{if .Link}}{{.Link}}{{else}}{{$.Link}}/{{.Index}}{{end}}">
 							{{- if eq $.listType "dashboard" -}}
 								{{.Repo.FullName}}#{{.Index}}
@@ -72,10 +67,9 @@
 						{{/* GitHub: "#8 · [avatar] user opened yesterday", "#5 · by user was closed 2 weeks ago". */}}
 						{{$eventKey := "issues.list.opened"}}
 						{{if and .IsPull .PullRequest.HasMerged}}{{$eventKey = "issues.list.merged"}}{{else if .IsClosed}}{{$eventKey = "issues.list.closed"}}{{end}}
-						<span class="issue-meta-event">{{template "theme/phrase" dict "Key" $eventKey "Author" $author "Time" $timeStr "Fallback" $forgejoEvent}}</span>
+						<span class="issue-meta-event">{{template "theme/phrase" dict "Key" $eventKey "Author" $author "Date" .GetLastEventTimestamp "Now" $.PageStartTime "Fallback" $forgejoEvent}}</span>
 						{{if or (eq $.SortType "recentupdate") (eq $.SortType "leastupdate")}}
-							{{$updated := DateUtils.TimeSince .UpdatedUnix}}
-							<span class="issue-meta-updated">{{template "theme/phrase" dict "Key" "issues.list.updated" "Time" $updated "Fallback" (ctx.Locale.Tr "issues.updated" $updated)}}</span>
+							<span class="issue-meta-updated">{{template "theme/phrase" dict "Key" "issues.list.updated" "Date" .UpdatedUnix "Now" $.PageStartTime "Fallback" (ctx.Locale.Tr "issues.updated" (DateUtils.TimeSince .UpdatedUnix))}}</span>
 						{{end}}
 					</span>
 					{{$tasks := .GetTasks}}
@@ -92,6 +86,18 @@
 								{{end}}
 							</span>
 						{{end}}
+						{{/* GitHub: "Changes requested", else "Approved"; Forgejo has no "Review required" per row, so a
+						requested review keeps Forgejo's "1 waiting". */}}
+						{{$reject := call $approvalCounts .ID "reject"}}
+						{{$approve := call $approvalCounts .ID "approve"}}
+						{{$waiting := call $approvalCounts .ID "waiting"}}
+						{{if gt $reject 0}}
+							<span class="issue-meta-review">{{template "theme/phrase" dict "Key" "pulls.review.changes_requested" "Fallback" (ctx.Locale.TrN $reject "repo.pulls.reject_count_1" "repo.pulls.reject_count_n" $reject)}}</span>
+						{{else if gt $approve 0}}
+							<span class="issue-meta-review">{{template "theme/phrase" dict "Key" "pulls.review.approved" "Fallback" (ctx.Locale.TrN $approve "repo.pulls.approve_count_1" "repo.pulls.approve_count_n" $approve)}}</span>
+						{{else if gt $waiting 0}}
+							<span class="issue-meta-review">{{ctx.Locale.TrN $waiting "repo.pulls.waiting_count_1" "repo.pulls.waiting_count_n" $waiting}}</span>
+						{{end}}
 						{{if (index $.CommitStatuses .PullRequest.ID)}}
 							<span class="issue-meta-checks">{{template "repo/commit_statuses" dict "Status" (index $.CommitLastStatus .PullRequest.ID) "Statuses" (index $.CommitStatuses .PullRequest.ID) "Count" true}}</span>
 						{{end}}
@@ -101,17 +107,6 @@
 							{{svg "octicon-milestone" 16}}
 							<span class="gt-ellipsis">{{.Milestone.Name}}</span>
 						</a>
-					{{end}}
-					{{if .IsPull}}
-						{{svg "gitea-double-chevron-right" 12}}
-						<div class="flex-text-inline issue-meta-branch">
-							<div class="branch">
-								<a href="{{.PullRequest.BaseRepo.Link}}/src/branch/{{PathEscapeSegments .PullRequest.BaseBranch}}">
-									{{/* inline to remove the spaces between spans */}}
-									{{if ne .RepoID .PullRequest.BaseRepoID}}<span class="truncated-name">{{.PullRequest.BaseRepo.OwnerName}}</span>:{{end}}<span class="truncated-name">{{.PullRequest.BaseBranch}}</span>
-								</a>
-							</div>
-						</div>
 					{{end}}
 					{{if .Project}}
 						<a class="project flex-text-inline tw-max-w-[300px]" href="{{.Project.Link ctx}}">
@@ -138,27 +133,6 @@
 						</span>
 					{{end}}
 					{{if .IsPull}}
-						{{$approveOfficial := call $approvalCounts .ID "approve"}}
-						{{$rejectOfficial := call $approvalCounts .ID "reject"}}
-						{{$waitingOfficial := call $approvalCounts .ID "waiting"}}
-						{{if gt $approveOfficial 0}}
-							<span class="approvals flex-text-inline">
-								{{svg "octicon-check" 14 "text green"}}
-								{{ctx.Locale.TrN $approveOfficial "repo.pulls.approve_count_1" "repo.pulls.approve_count_n" $approveOfficial}}
-							</span>
-						{{end}}
-						{{if gt $rejectOfficial 0}}
-							<span class="rejects flex-text-inline">
-								{{svg "octicon-diff" 14 "text red"}}
-								{{ctx.Locale.TrN $rejectOfficial "repo.pulls.reject_count_1" "repo.pulls.reject_count_n" $rejectOfficial}}
-							</span>
-						{{end}}
-						{{if gt $waitingOfficial 0}}
-							<span class="waiting flex-text-inline">
-								{{svg "octicon-eye" 14 "text blue"}}
-								{{ctx.Locale.TrN $waitingOfficial "repo.pulls.waiting_count_1" "repo.pulls.waiting_count_n" $waitingOfficial}}
-							</span>
-						{{end}}
 						{{if and (not .PullRequest.HasMerged) .PullRequest.ConflictedFiles}}
 							<span class="conflicting flex-text-inline">
 								{{svg  "octicon-x" 14 "text red"}}
@@ -167,6 +141,14 @@
 						{{end}}
 					{{end}}
 				</div>
+				{{/* GitHub: the labels on their own line below the meta line. */}}
+				{{if .Labels}}
+					<div class="labels-list">
+						{{range .Labels}}
+							<a href="?q={{$.Keyword}}&type={{$.ViewType}}&state={{$.State}}&labels={{.ID}}{{if ne $.listType "milestone"}}&milestone={{$.MilestoneID}}{{end}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}" rel="nofollow">{{template "components/repository/label/label" .}}</a>
+						{{end}}
+					</div>
+				{{end}}
 			</div>
 		</div>
 	{{else}}

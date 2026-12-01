@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Alle statussen",
   "projects.create_issue_in": "Issue aanmaken in repository",
   "projects.open_in_new_tab": "Openen in nieuw tabblad",
-  "issues.list.opened": "{author} opende {time}",
-  "issues.list.closed": "door {author} werd {time} gesloten",
-  "issues.list.merged": "door {author} werd {time} samengevoegd",
+  "issues.list.opened": "{author} opende {date|op}",
+  "issues.list.closed": "door {author} werd {date|op} gesloten",
+  "issues.list.merged": "door {author} werd {date|op} samengevoegd",
   "issues.list.tasks": {
     "one": "{done} van {count} taak",
     "other": "{done} van {count} taken"
@@ -151,7 +151,9 @@
     "one": "{count} taak voltooid",
     "other": "{count} taken voltooid"
   },
-  "issues.list.updated": "Bijgewerkt {time}",
+  "issues.list.updated": "Bijgewerkt {date|op}",
+  "pulls.review.approved": "Goedgekeurd",
+  "pulls.review.changes_requested": "Wijzigingen gevraagd",
   "commits.committed": "committe {time}",
   "commits.authored": "schreef {time}",
   "commits.on_date": "Commits op {date}",

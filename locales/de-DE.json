@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Alle Status",
   "projects.create_issue_in": "Issue in Repository erstellen",
   "projects.open_in_new_tab": "In neuem Tab öffnen",
-  "issues.list.opened": "{author} hat {time} eröffnet",
-  "issues.list.closed": "von {author} wurde {time} geschlossen",
-  "issues.list.merged": "von {author} wurde {time} zusammengeführt",
+  "issues.list.opened": "{author} hat {date|am} eröffnet",
+  "issues.list.closed": "von {author} wurde {date|am} geschlossen",
+  "issues.list.merged": "von {author} wurde {date|am} zusammengeführt",
   "issues.list.tasks": {
     "one": "{done} von {count} Aufgabe",
     "other": "{done} von {count} Aufgaben"
@@ -151,7 +151,9 @@
     "one": "{count} Aufgabe erledigt",
     "other": "{count} Aufgaben erledigt"
   },
-  "issues.list.updated": "Aktualisiert {time}",
+  "issues.list.updated": "Aktualisiert {date|am}",
+  "pulls.review.approved": "Genehmigt",
+  "pulls.review.changes_requested": "Änderungen angefordert",
   "commits.committed": "hat {time} committet",
   "commits.authored": "hat {time} verfasst",
   "commits.on_date": "Commits am {date}",

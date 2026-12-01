@@ -150,9 +150,9 @@
   "issues.filter.all_states": "Все состояния",
   "projects.create_issue_in": "Создать задачу в репозитории",
   "projects.open_in_new_tab": "Открыть в новой вкладке",
-  "issues.list.opened": "{author} открыл(а) {time}",
-  "issues.list.closed": "от {author}, закрыт {time}",
-  "issues.list.merged": "от {author}, слит {time}",
+  "issues.list.opened": "{author} открыл(а) {date}",
+  "issues.list.closed": "от {author}, закрыт {date}",
+  "issues.list.merged": "от {author}, слит {date}",
   "issues.list.tasks": {
     "one": "{done} из {count} задачи",
     "few": "{done} из {count} задач",
@@ -163,7 +163,9 @@
     "few": "{count} задачи выполнены",
     "many": "{count} задач выполнено"
   },
-  "issues.list.updated": "Обновлено {time}",
+  "issues.list.updated": "Обновлено {date}",
+  "pulls.review.approved": "Одобрено",
+  "pulls.review.changes_requested": "Запрошены изменения",
   "commits.committed": "закоммитил(а) {time}",
   "commits.authored": "создал(а) {time}",
   "commits.on_date": "Коммиты за {date}",

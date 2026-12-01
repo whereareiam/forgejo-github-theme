@@ -1150,19 +1150,23 @@ describe("Forgejo 15 native integration", () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
-  it("lists labels right after the title for issues and pull requests alike", () => {
+  it("lists labels on their own line below the meta line for issues and pull requests alike", () => {
     const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
     expect(list.match(/class="labels-list/g)).toHaveLength(1);
-    expect(list.indexOf('class="labels-list')).toBeGreaterThan(list.indexOf("issue-title"));
-    expect(list.indexOf('class="labels-list')).toBeLessThan(list.indexOf("flex-item-trailing"));
+    expect(list.indexOf('<div class="labels-list">')).toBeGreaterThan(
+      list.indexOf('class="flex-item-body issue-meta"')
+    );
+    expect(list).toContain('{{if .Labels}}\n\t\t\t\t\t<div class="labels-list">');
     expect(list).not.toMatch(/themeList "issues"\)? *\.Labels|ne \$\.themeList "issues"/);
+    // The theme files no longer flow labels after the title; the page stylesheet lays out their line.
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
-    expect(css).not.toContain(".flex-item-main>.labels-list");
-    // Inline on phones too: the labels follow the title at every width.
-    const style = fs.readFileSync(path.join(ROOT_DIR, "styles", "components", "issues", "issue_list.ts"), "utf-8");
-    const titleLabels = style.slice(style.indexOf("const titleLabels"), style.indexOf("export default"));
-    expect(titleLabels).toContain("& #issue-list .flex-item-title > .labels-list {\n      display: inline;");
-    expect(titleLabels).not.toContain("@media");
+    expect(css).not.toContain(".flex-item-title>.labels-list");
+    const page = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "issue-list.css"),
+      "utf-8"
+    );
+    expect(page).toContain("#issue-list .flex-item-main > .labels-list {\n  display: flex;");
+    expect(page).toContain("margin-top: 2px;");
   });
 
   it("shows a row's tracked time and comment count in GitHub's muted 12px text", () => {
@@ -1223,14 +1227,13 @@ describe("Forgejo 15 native integration", () => {
     const at = (part: string) => list.indexOf(part);
     // "opened 2 weeks ago · Updated yesterday", in the event's place instead of a history icon at the end.
     expect(list).toContain(
-      '"Key" "issues.list.updated" "Time" $updated "Fallback" (ctx.Locale.Tr "issues.updated" $updated)'
+      '"Key" "issues.list.updated" "Date" .UpdatedUnix "Now" $.PageStartTime "Fallback" (ctx.Locale.Tr "issues.updated" (DateUtils.TimeSince .UpdatedUnix))'
     );
     expect(at('<span class="issue-meta-updated">')).toBeGreaterThan(at('<span class="issue-meta-event">'));
     expect(at('<span class="issue-meta-updated">')).toBeLessThan(at('<span class="issue-meta-tasks">'));
     expect(list).not.toContain("octicon-history");
-    // The milestone follows the checks with a 16px icon, before Forgejo's branch.
+    // The milestone follows the checks with a 16px icon.
     expect(at('<a class="milestone')).toBeGreaterThan(at('<span class="issue-meta-checks">'));
-    expect(at('<a class="milestone')).toBeLessThan(at("gitea-double-chevron-right"));
     expect(list).toContain('{{svg "octicon-milestone" 16}}');
     // The comment count comes before the assignees.
     expect(at('{{svg "octicon-comment" 16}}')).toBeLessThan(at("{{range .Assignees}}"));
@@ -1241,6 +1244,45 @@ describe("Forgejo 15 native integration", () => {
     expect(page).toContain("--color-thin-red: var(--github-bgColor-danger-emphasis);");
     expect(page).toContain(".issue-meta-checks .commit-status {\n  width: 16px;\n  height: 16px;\n}");
     expect(page).toContain(".milestone > span {\n  text-decoration: underline dotted;");
+  });
+
+  it("words a list row's review and dates like GitHub's, without the base branch, every separator 4px apart", () => {
+    const dist = (...parts: string[]) => fs.readFileSync(path.join(DIST_DIR, "forgejo", ...parts), "utf-8");
+    const list = dist("templates", "shared", "issuelist.tmpl");
+    const at = (part: string) => list.indexOf(part);
+    // One review decision between the tasks and the checks: changes requested, else approved, else Forgejo's waiting.
+    const review = list.slice(at("{{$reject := call $approvalCounts"), at('<span class="issue-meta-checks">'));
+    expect(at("{{$reject := call $approvalCounts")).toBeGreaterThan(at('<span class="issue-meta-tasks">'));
+    expect(review).toContain('{{if gt $reject 0}}\n\t\t\t\t\t\t\t<span class="issue-meta-review">');
+    expect(review).toContain('"Key" "pulls.review.changes_requested"');
+    expect(review).toContain("{{else if gt $approve 0}}");
+    expect(review).toContain('"Key" "pulls.review.approved"');
+    expect(review).toContain("{{else if gt $waiting 0}}");
+    expect(list.match(/call \$approvalCounts/g)).toHaveLength(3);
+    for (const gone of ['class="approvals', 'class="rejects', 'class="waiting', "issue-meta-branch", "double-chevron"])
+      expect(list).not.toContain(gone);
+    // The project, due date and conflicting files stay.
+    for (const kept of ['class="project', 'class="due-date', 'class="conflicting']) expect(list).toContain(kept);
+    // The phrases render the event's and the update's dates, so GitHub's wording can say "opened on Oct 28".
+    expect(list).toContain(
+      '"Author" $author "Date" .GetLastEventTimestamp "Now" $.PageStartTime "Fallback" $forgejoEvent'
+    );
+    const wording = fs.readFileSync(
+      path.join(DIST_DIR, "github-wording", "templates", "theme", "phrase.tmpl"),
+      "utf-8"
+    );
+    expect(wording).toContain('{{" opened "}}{{if .Date.AsTime.Before (.Now.AddDate 0 0 -30)}}{{"on "}}<absolute-date');
+    expect(wording).toContain('{{"Updated "}}{{if .Date.AsTime.Before (.Now.AddDate 0 0 -30)}}{{"on "}}<absolute-date');
+    // Every part of the meta line after the first starts with a "·", 4px from what is on either side.
+    const page = dist("public", "assets", "css", "components", "pages", "issue-list.css");
+    expect(page).toContain("#issue-list .issue-meta {\n  gap: 0 4px;\n}");
+    expect(page).toContain("#issue-list .issue-meta > .issue-meta-lead {\n  display: contents;\n}");
+    expect(page).toContain('#issue-list .issue-meta .index::after {\n  content: "·";\n  margin-left: 4px;\n}');
+    expect(list).toContain('<span class="issue-meta-lead">');
+    // The author is dotted with GitHub's wording and with Forgejo's sentence, whose link has no class (#216).
+    expect(page).toContain(
+      "#issue-list .issue-meta .issue-meta-event a {\n  color: inherit;\n  text-decoration: underline dotted;\n  text-underline-offset: 2px;\n}"
+    );
   });
 
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {

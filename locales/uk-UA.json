@@ -150,9 +150,9 @@
   "issues.filter.all_states": "Усі стани",
   "projects.create_issue_in": "Створити задачу в репозиторії",
   "projects.open_in_new_tab": "Відкрити в новій вкладці",
-  "issues.list.opened": "{author} відкрив(ла) {time}",
-  "issues.list.closed": "від {author}, закрито {time}",
-  "issues.list.merged": "від {author}, злито {time}",
+  "issues.list.opened": "{author} відкрив(ла) {date}",
+  "issues.list.closed": "від {author}, закрито {date}",
+  "issues.list.merged": "від {author}, злито {date}",
   "issues.list.tasks": {
     "one": "{done} з {count} завдання",
     "few": "{done} з {count} завдань",
@@ -163,7 +163,9 @@
     "few": "{count} завдання виконано",
     "many": "{count} завдань виконано"
   },
-  "issues.list.updated": "Оновлено {time}",
+  "issues.list.updated": "Оновлено {date}",
+  "pulls.review.approved": "Схвалено",
+  "pulls.review.changes_requested": "Запитано зміни",
   "commits.committed": "закомітив(ла) {time}",
   "commits.authored": "створив(ла) {time}",
   "commits.on_date": "Коміти за {date}",
