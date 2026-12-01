@@ -32,11 +32,13 @@
       "milestone": null,
       "state": "open",
       "daysAgo": 1,
+      "reactions": [],
       "comments": [
         {
           "author": "alex",
           "daysAgo": 1,
-          "body": "Big one; I'll go through it by component group."
+          "body": "Big one; I'll go through it by component group.",
+          "reactions": []
         }
       ],
       "reviews": []

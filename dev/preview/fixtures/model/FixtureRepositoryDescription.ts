@@ -27,10 +27,17 @@ export interface FixtureMilestone {
   readonly dueInDays: number;
 }
 
+/** Users who reacted with one emoji, named as in Forgejo's allowed reactions, such as `+1` or `rocket`. */
+export interface FixtureReaction {
+  readonly content: string;
+  readonly users: readonly string[];
+}
+
 export interface FixtureComment {
   readonly author: string;
   readonly daysAgo: number;
   readonly body: string;
+  readonly reactions: readonly FixtureReaction[];
 }
 
 export interface FixtureIssue {
@@ -44,6 +51,7 @@ export interface FixtureIssue {
   readonly assignees: readonly string[];
   readonly state: "open" | "closed";
   readonly daysAgo: number;
+  readonly reactions: readonly FixtureReaction[];
   readonly comments: readonly FixtureComment[];
 }
 
@@ -61,6 +69,7 @@ export interface FixturePull {
   /** Deletes a merged pull request's branch with the merge, which adds a branch deletion to the timeline. */
   readonly deleteBranch?: boolean;
   readonly daysAgo: number;
+  readonly reactions: readonly FixtureReaction[];
   readonly comments: readonly FixtureComment[];
   readonly reviews: readonly FixtureReview[];
 }

@@ -26,13 +26,15 @@
       "assignees": ["sam"],
       "state": "closed",
       "daysAgo": 34,
+      "reactions": [],
       "comments": [
         {
           "author": "alex",
           "daysAgo": 33,
-          "body": "Reproduced. Three attempts with no delay should be enough for now."
+          "body": "Reproduced. Three attempts with no delay should be enough for now.",
+          "reactions": []
         },
-        { "author": "sam", "daysAgo": 30, "body": "Fixed on `main`." }
+        { "author": "sam", "daysAgo": 30, "body": "Fixed on `main`.", "reactions": [] }
       ]
     },
     {
@@ -44,7 +46,23 @@
       "assignees": ["sam"],
       "state": "open",
       "daysAgo": 21,
-      "comments": [{ "author": "sam", "daysAgo": 4, "body": "A first version is up as a pull request." }]
+      "reactions": [
+        { "content": "+1", "users": ["sam", "jordan", "riley", "alex"] },
+        { "content": "heart", "users": ["sam", "jordan"] },
+        { "content": "rocket", "users": ["alex"] },
+        { "content": "eyes", "users": ["riley"] }
+      ],
+      "comments": [
+        {
+          "author": "sam",
+          "daysAgo": 4,
+          "body": "A first version is up as a pull request.",
+          "reactions": [
+            { "content": "hooray", "users": ["alex", "jordan"] },
+            { "content": "+1", "users": ["riley"] }
+          ]
+        }
+      ]
     },
     {
       "title": "Login redirect accepts external URLs",
@@ -55,6 +73,7 @@
       "assignees": [],
       "state": "closed",
       "daysAgo": 26,
+      "reactions": [],
       "comments": []
     },
     {
@@ -66,6 +85,7 @@
       "assignees": [],
       "state": "open",
       "daysAgo": 15,
+      "reactions": [],
       "comments": []
     },
     {
@@ -78,9 +98,15 @@
       "assignees": ["alex"],
       "state": "open",
       "daysAgo": 9,
+      "reactions": [],
       "comments": [
-        { "author": "sam", "daysAgo": 8, "body": "Is anyone still calling them?" },
-        { "author": "alex", "daysAgo": 8, "body": "Not according to the access logs of the last month." }
+        { "author": "sam", "daysAgo": 8, "body": "Is anyone still calling them?", "reactions": [] },
+        {
+          "author": "alex",
+          "daysAgo": 8,
+          "body": "Not according to the access logs of the last month.",
+          "reactions": []
+        }
       ]
     },
     {
@@ -92,6 +118,7 @@
       "assignees": [],
       "state": "open",
       "daysAgo": 1,
+      "reactions": [],
       "comments": []
     }
   ],
@@ -106,7 +133,8 @@
       "milestone": "1.2",
       "state": "merged",
       "daysAgo": 25,
-      "comments": [{ "author": "alex", "daysAgo": 24, "body": "Looks good, thanks." }],
+      "reactions": [],
+      "comments": [{ "author": "alex", "daysAgo": 24, "body": "Looks good, thanks.", "reactions": [] }],
       "reviews": [{ "author": "alex", "state": "approved", "daysAgo": 24, "body": "Only local paths get through now." }]
     },
     {
@@ -118,7 +146,10 @@
       "milestone": null,
       "state": "closed",
       "daysAgo": 8,
-      "comments": [{ "author": "alex", "daysAgo": 7, "body": "Closing: this belongs in the changelog instead." }],
+      "reactions": [],
+      "comments": [
+        { "author": "alex", "daysAgo": 7, "body": "Closing: this belongs in the changelog instead.", "reactions": [] }
+      ],
       "reviews": []
     },
     {
@@ -130,8 +161,17 @@
       "milestone": "2.0",
       "state": "open",
       "daysAgo": 4,
+      "reactions": [
+        { "content": "+1", "users": ["alex", "jordan", "riley"] },
+        { "content": "laugh", "users": ["riley"] }
+      ],
       "comments": [
-        { "author": "alex", "daysAgo": 3, "body": "Could the toggle also respect the system preference on first load?" }
+        {
+          "author": "alex",
+          "daysAgo": 3,
+          "body": "Could the toggle also respect the system preference on first load?",
+          "reactions": [{ "content": "+1", "users": ["sam"] }]
+        }
       ],
       "reviews": [
         {
@@ -152,6 +192,7 @@
       "milestone": null,
       "state": "open",
       "daysAgo": 2,
+      "reactions": [],
       "comments": [],
       "reviews": [{ "author": "alex", "state": "requested", "daysAgo": 1, "body": "" }]
     }

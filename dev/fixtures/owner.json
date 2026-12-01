@@ -1,7 +1,9 @@
 {
   "users": [
     { "login": "alex", "fullName": "Alex Rivera", "email": "alex@fixtures.local", "joinedDaysAgo": 400 },
-    { "login": "sam", "fullName": "Sam Chen", "email": "sam@fixtures.local", "joinedDaysAgo": 210 }
+    { "login": "sam", "fullName": "Sam Chen", "email": "sam@fixtures.local", "joinedDaysAgo": 210 },
+    { "login": "jordan", "fullName": "Jordan Patel", "email": "jordan@fixtures.local", "joinedDaysAgo": 150 },
+    { "login": "riley", "fullName": "Riley Brooks", "email": "riley@fixtures.local", "joinedDaysAgo": 90 }
   ],
   "organizations": [
     {
