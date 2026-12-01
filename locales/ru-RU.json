@@ -62,6 +62,7 @@
   },
   "issues.header.opened": "{author} открыл(а) {time}",
   "issues.comment.heading": "Добавить комментарий",
+  "issues.event.change_title": "изменил(а) заголовок {old} {new} {time}",
   "actions.sidebar.workflows": "Рабочие процессы",
   "actions.runs.count": {
     "one": "{count} запуск рабочего процесса",

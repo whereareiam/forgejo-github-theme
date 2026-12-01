@@ -239,7 +239,9 @@
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
 					{{template "shared/user/authorlink" .Poster}}
-					{{ctx.Locale.Tr "repo.issues.change_title_at" (RenderRefIssueTitle $.Context .OldTitle) (RenderRefIssueTitle $.Context .NewTitle) $createdStr}}
+					{{$oldTitle := RenderRefIssueTitle $.Context .OldTitle}}{{$newTitle := RenderRefIssueTitle $.Context .NewTitle}}
+					{{/* GitHub: "changed the title ~old~ new". The titles keep the markup of Forgejo's translation, so one rule styles both wordings. */}}
+					{{template "theme/phrase" dict "Key" "issues.event.change_title" "Old" (HTMLFormat `<b><strike>%s</strike></b>` $oldTitle) "New" (HTMLFormat `<b>%s</b>` $newTitle) "Time" $createdStr "Fallback" (ctx.Locale.Tr "repo.issues.change_title_at" $oldTitle $newTitle $createdStr)}}
 				</span>
 			</div>
 		{{else if eq .Type 11}}

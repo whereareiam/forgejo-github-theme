@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} hett {time} opmaakt",
   "issues.comment.heading": "Kommentar hentofögen",
+  "issues.event.change_title": "hett den Titel ännert {old} {new} {time}",
   "actions.sidebar.workflows": "Warkwiesen",
   "actions.runs.count": {
     "one": "{count} Warkwies-Loop",

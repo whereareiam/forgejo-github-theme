@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} megnyitotta {time}",
   "issues.comment.heading": "Megjegyzés hozzáadása",
+  "issues.event.change_title": "módosította a címet {old} {new} {time}",
   "actions.sidebar.workflows": "Munkafolyamatok",
   "actions.runs.count": {
     "one": "{count} munkafolyamat-futtatás",

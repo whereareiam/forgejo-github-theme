@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} abrió {time}",
   "issues.comment.heading": "Añadir un comentario",
+  "issues.event.change_title": "cambió el título {old} {new} {time}",
   "actions.sidebar.workflows": "Flujos de trabajo",
   "actions.runs.count": {
     "one": "{count} ejecución de flujo de trabajo",

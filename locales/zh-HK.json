@@ -48,6 +48,7 @@
   },
   "issues.header.opened": "{author} 於 {time} 建立",
   "issues.comment.heading": "新增留言",
+  "issues.event.change_title": "修改了標題 {old} {new} {time}",
   "actions.sidebar.workflows": "工作流程",
   "actions.runs.count": {
     "other": "{count} 次工作流程執行"

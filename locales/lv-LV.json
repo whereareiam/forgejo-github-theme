@@ -62,6 +62,7 @@
   },
   "issues.header.opened": "{author} atvēra {time}",
   "issues.comment.heading": "Pievienot komentāru",
+  "issues.event.change_title": "mainīja nosaukumu {old} {new} {time}",
   "actions.sidebar.workflows": "Darbplūsmas",
   "actions.runs.count": {
     "zero": "{count} darbplūsmu izpildes",

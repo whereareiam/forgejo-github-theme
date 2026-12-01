@@ -1370,6 +1370,26 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("shows a title change as GitHub does, in a muted event sentence with an underlined time", () => {
+    const comments = fs.readFileSync(
+      path.join(ROOT_DIR, "templates", "repo", "issue", "view_content", "comments.tmpl"),
+      "utf-8"
+    );
+    // GitHub's "changed the title ~old~ new" with the add-on, Forgejo's sentence without it, in the same markup.
+    expect(comments).toContain(
+      '{{template "theme/phrase" dict "Key" "issues.event.change_title" "Old" (HTMLFormat `<b><strike>%s</strike></b>` $oldTitle) "New" (HTMLFormat `<b>%s</b>` $newTitle) "Time" $createdStr "Fallback" (ctx.Locale.Tr "repo.issues.change_title_at" $oldTitle $newTitle $createdStr)}}'
+    );
+    const english = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "locales", "en-US.json"), "utf-8"));
+    expect(english["issues.event.change_title"]).toBe("changed the title {old} {new} {time}");
+    // Both installs: the titles in the sentence's weight, the sentence muted although Forgejo's .text.grey forces
+    // --color-text-light, and every event's time underlined and kept on one line.
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain("&:has(>.badge>.octicon-pencil)>.text b{font-weight:inherit}");
+    expect(css).toContain(
+      ">.text.grey.muted-links{--color-text-light:var(--color-text-light-1);& b,& b a{color:var(--color-text)}& a:has(relative-time){text-decoration:underline}& relative-time{white-space:nowrap}}"
+    );
+  });
+
   it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");

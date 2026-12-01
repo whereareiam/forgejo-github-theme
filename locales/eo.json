@@ -55,6 +55,7 @@
   },
   "issues.header.opened": "{author} malfermis {time}",
   "issues.comment.heading": "Aldoni komenton",
+  "issues.event.change_title": "ŝanĝis la titolon {old} {new} {time}",
   "actions.sidebar.workflows": "Laborfluoj",
   "actions.runs.count": {
     "one": "{count} plenumo de laborfluo",

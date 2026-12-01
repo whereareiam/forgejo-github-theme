@@ -48,6 +48,7 @@
   },
   "issues.header.opened": "{author} が {time} にオープン",
   "issues.comment.heading": "コメントを追加",
+  "issues.event.change_title": "がタイトルを変更 {old} {new} {time}",
   "actions.sidebar.workflows": "ワークフロー",
   "actions.runs.count": {
     "other": "{count} 件のワークフロー実行"
