@@ -1,0 +1,24 @@
+{{/* Forgejo's description or comment editor, with the attach line inside the editor's box below the text area, as
+GitHub's has it, instead of a field of its own below the box. A new issue's description takes GitHub's placeholder
+with the wording add-on. */}}
+{{$textareaContent := .BodyQuery}}
+{{if not $textareaContent}}{{$textareaContent = .IssueTemplate}}{{end}}
+{{if not $textareaContent}}{{$textareaContent = .PullRequestTemplate}}{{end}}
+{{if not $textareaContent}}{{$textareaContent = .content}}{{end}}
+{{$upload := false}}
+{{if .IsAttachmentEnabled}}{{$upload = .}}{{end}}
+{{$placeholderKey := ""}}
+{{if and (not .Issue) (not .PageIsComparePull)}}{{$placeholderKey = "issues.new.description_placeholder"}}{{end}}
+
+<div class="field">
+	{{template "shared/combomarkdowneditor" (dict
+		"MarkdownPreviewUrl" (print .Repository.Link "/markup")
+		"MarkdownPreviewContext" .RepoLink
+		"TextareaName" "content"
+		"TextareaContent" $textareaContent
+		"TextareaPlaceholder"  (ctx.Locale.Tr "repo.diff.comment.placeholder")
+		"TextareaPlaceholderKey" $placeholderKey
+		"DropzoneParentContainer" "form, .ui.form"
+		"Upload" $upload
+	)}}
+</div>

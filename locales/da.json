@@ -190,5 +190,14 @@
     "one": "{number} tag",
     "other": "{number} tags"
   },
-  "tags.notes": "Noter"
+  "tags.notes": "Noter",
+  "issues.new.heading": "Opret nyt problem",
+  "issues.new.title_label": "Tilføj en titel",
+  "issues.new.description_label": "Tilføj en beskrivelse",
+  "issues.new.description_placeholder": "Skriv din beskrivelse her…",
+  "issues.new.create": "Opret",
+  "issues.sidebar.no_assignees": "Ingen",
+  "issues.sidebar.assign_yourself": "Tildel dig selv",
+  "issues.sidebar.no_projects": "Ingen projekter",
+  "editor.attach_files": "Indsæt, slip eller klik for at tilføje filer"
 }

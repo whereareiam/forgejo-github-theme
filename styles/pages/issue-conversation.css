@@ -372,9 +372,6 @@
       & > .field:first-child {
         grid-column: 1 / -1;
       }
-      & > .field:has(.dropzone) {
-        align-self: start;
-      }
       & > .field.footer {
         grid-column: 2;
       }

@@ -7,8 +7,11 @@ Template Attributes:
 * TextareaName: name attribute for the textarea
 * TextareaContent: content for the textarea
 * TextareaPlaceholder: placeholder attribute for the textarea
+* TextareaPlaceholderKey: a theme phrase that replaces TextareaPlaceholder with the wording add-on
 * TextareaAriaLabel: aria-label attribute for the textarea
 * DropzoneParentContainer: container for file upload (leave it empty if no upload)
+* Upload: the page's data, to show its attach line inside the editor below the text area, as GitHub's comment box does
+  (leave it empty for none)
 * DisableAutosize: whether to disable automatic height resizing
 * EasyMDE: whether to display button for switching to legacy editor
 */}}
@@ -57,11 +60,12 @@ Template Attributes:
 		<text-expander keys=": @ # !" multiword="# !" suffix="">
 			<textarea class="markdown-text-editor js-quick-submit"
 				{{- if .TextareaName}} name="{{.TextareaName}}"{{end -}}
-				{{if .TextareaPlaceholder}} placeholder="{{.TextareaPlaceholder}}"{{end -}}
+				{{if .TextareaPlaceholderKey}} placeholder="{{template "theme/phrase" dict "Key" .TextareaPlaceholderKey "Fallback" .TextareaPlaceholder}}"{{else if .TextareaPlaceholder}} placeholder="{{.TextareaPlaceholder}}"{{end -}}
 				{{if .TextareaAriaLabel}} aria-label="{{.TextareaAriaLabel}}"{{end -}}
 				{{if .DisableAutosize}} data-disable-autosize="{{.DisableAutosize}}"{{end -}}
 			>{{.TextareaContent}}</textarea>
 		</text-expander>
+		{{if .Upload}}{{template "repo/upload" dict "Root" .Upload "Editor" true}}{{end}}
 	</div>
 	<div class="ui tab markup" data-tab-panel="markdown-previewer">
 		{{ctx.Locale.Tr "loading"}}

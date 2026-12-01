@@ -1,8 +1,15 @@
 {{template "base/head" .}}
 <div role="main" aria-label="{{.Title}}" class="page-content repository new issue github-issue-new">
 	<div class="ui container">
+		{{/* GitHub's "Create new issue" puts the author's avatar to the left of the heading and indents the form under the
+			heading; issue-new.css lays it out and leaves it out on phones and in a project's side panel. */}}
+		<div class="issue-new-author">
+		{{if .IsSigned}}
+			<a class="issue-new-avatar" href="{{.SignedUser.HomeLink}}" aria-hidden="true" tabindex="-1">{{ctx.AvatarUtils.Avatar .SignedUser 32}}</a>
+		{{end}}
+		<div class="issue-new-main">
 		<h1 class="issue-new-heading">
-			{{ctx.Locale.Tr "repo.issues.new"}}
+			{{template "theme/phrase" dict "Key" "issues.new.heading" "Fallback" (ctx.Locale.Tr "repo.issues.new")}}
 			{{/* Shown in the side panel of organization and user projects, like on the issue itself (view_title). */}}
 			<a class="github-issue-repository" href="{{.Repository.Link}}" target="_top">
 				{{svg "octicon-repo" 16}}
@@ -17,6 +24,8 @@
 		{{if .redirect_after_creation}}
 			<input type="hidden" name="redirect_after_creation" value="{{.redirect_after_creation}}" form="new-issue">
 		{{end}}
+		</div>
+		</div>
 	</div>
 </div>
 {{template "base/footer" .}}

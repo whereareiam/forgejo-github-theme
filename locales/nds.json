@@ -190,5 +190,14 @@
     "one": "{number} Mark",
     "other": "{number} Marken"
   },
-  "tags.notes": "Notizen"
+  "tags.notes": "Notizen",
+  "issues.new.heading": "Nejes Gefall maken",
+  "issues.new.title_label": "Titel hentofögen",
+  "issues.new.description_label": "Beschrieven hentofögen",
+  "issues.new.description_placeholder": "Schriev dien Beschrieven hier…",
+  "issues.new.create": "Maken",
+  "issues.sidebar.no_assignees": "Nüms",
+  "issues.sidebar.assign_yourself": "Di sülvst towiesen",
+  "issues.sidebar.no_projects": "Keene Projekten",
+  "editor.attach_files": "Inföögen, hentrecken oder klicken, um Dateien hentotofögen"
 }

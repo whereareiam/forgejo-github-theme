@@ -173,5 +173,14 @@
   "repo.home.tags": {
     "other": "태그 {number}개"
   },
-  "tags.notes": "노트"
+  "tags.notes": "노트",
+  "issues.new.heading": "새 이슈 만들기",
+  "issues.new.title_label": "제목 추가",
+  "issues.new.description_label": "설명 추가",
+  "issues.new.description_placeholder": "여기에 설명을 입력하세요…",
+  "issues.new.create": "만들기",
+  "issues.sidebar.no_assignees": "없음",
+  "issues.sidebar.assign_yourself": "나에게 할당",
+  "issues.sidebar.no_projects": "프로젝트 없음",
+  "editor.attach_files": "붙여넣기, 끌어다 놓기 또는 클릭하여 파일 추가"
 }

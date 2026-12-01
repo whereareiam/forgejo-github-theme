@@ -190,5 +190,14 @@
     "one": "{number} etiqueta",
     "other": "{number} etiquetas"
   },
-  "tags.notes": "Notas"
+  "tags.notes": "Notas",
+  "issues.new.heading": "Crear nueva incidencia",
+  "issues.new.title_label": "Añade un título",
+  "issues.new.description_label": "Añade una descripción",
+  "issues.new.description_placeholder": "Escribe aquí tu descripción…",
+  "issues.new.create": "Crear",
+  "issues.sidebar.no_assignees": "Nadie",
+  "issues.sidebar.assign_yourself": "Asignártela",
+  "issues.sidebar.no_projects": "Sin proyectos",
+  "editor.attach_files": "Pega, suelta o haz clic para añadir archivos"
 }

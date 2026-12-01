@@ -190,5 +190,14 @@
     "one": "{number} etikedo",
     "other": "{number} etikedoj"
   },
-  "tags.notes": "Notoj"
+  "tags.notes": "Notoj",
+  "issues.new.heading": "Krei novan problemon",
+  "issues.new.title_label": "Aldonu titolon",
+  "issues.new.description_label": "Aldonu priskribon",
+  "issues.new.description_placeholder": "Tajpu vian priskribon ĉi tie…",
+  "issues.new.create": "Krei",
+  "issues.sidebar.no_assignees": "Neniu",
+  "issues.sidebar.assign_yourself": "Atribui al vi mem",
+  "issues.sidebar.no_projects": "Neniuj projektoj",
+  "editor.attach_files": "Algluu, demetu aŭ alklaku por aldoni dosierojn"
 }

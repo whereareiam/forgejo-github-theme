@@ -190,5 +190,14 @@
     "one": "{number} tag",
     "other": "{number} tags"
   },
-  "tags.notes": "Notities"
+  "tags.notes": "Notities",
+  "issues.new.heading": "Nieuw probleem aanmaken",
+  "issues.new.title_label": "Voeg een titel toe",
+  "issues.new.description_label": "Voeg een beschrijving toe",
+  "issues.new.description_placeholder": "Typ hier je beschrijving…",
+  "issues.new.create": "Aanmaken",
+  "issues.sidebar.no_assignees": "Niemand",
+  "issues.sidebar.assign_yourself": "Aan jezelf toewijzen",
+  "issues.sidebar.no_projects": "Geen projecten",
+  "editor.attach_files": "Plak, sleep of klik om bestanden toe te voegen"
 }

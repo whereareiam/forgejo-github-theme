@@ -190,5 +190,14 @@
     "one": "{number} etichetta",
     "other": "{number} etichette"
   },
-  "tags.notes": "Note"
+  "tags.notes": "Note",
+  "issues.new.heading": "Crea nuova segnalazione",
+  "issues.new.title_label": "Aggiungi un titolo",
+  "issues.new.description_label": "Aggiungi una descrizione",
+  "issues.new.description_placeholder": "Scrivi qui la tua descrizione…",
+  "issues.new.create": "Crea",
+  "issues.sidebar.no_assignees": "Nessuno",
+  "issues.sidebar.assign_yourself": "Assegnala a te",
+  "issues.sidebar.no_projects": "Nessun progetto",
+  "editor.attach_files": "Incolla, trascina o fai clic per aggiungere file"
 }

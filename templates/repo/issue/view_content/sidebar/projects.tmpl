@@ -50,7 +50,7 @@ filter and "Clear projects" in place and scrolls only its choices. */}}
 	</div>
 </div>
 <div class="ui select-project list">
-	<span class="no-select item {{if .Issue.Project}}tw-hidden{{end}}">{{ctx.Locale.Tr "repo.issues.new.no_projects"}}</span>
+	<span class="no-select item {{if .Issue.Project}}tw-hidden{{end}}">{{template "theme/phrase" dict "Key" "issues.sidebar.no_projects" "Fallback" (ctx.Locale.Tr "repo.issues.new.no_projects")}}</span>
 	<div class="selected">
 		{{if .Issue.Project}}
 			<a class="item muted sidebar-item-link" href="{{.Issue.Project.Link ctx}}">

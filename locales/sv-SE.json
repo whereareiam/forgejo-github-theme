@@ -190,5 +190,14 @@
     "one": "{number} tagg",
     "other": "{number} taggar"
   },
-  "tags.notes": "Anteckningar"
+  "tags.notes": "Anteckningar",
+  "issues.new.heading": "Skapa nytt ärende",
+  "issues.new.title_label": "Lägg till en titel",
+  "issues.new.description_label": "Lägg till en beskrivning",
+  "issues.new.description_placeholder": "Skriv din beskrivning här…",
+  "issues.new.create": "Skapa",
+  "issues.sidebar.no_assignees": "Ingen",
+  "issues.sidebar.assign_yourself": "Tilldela dig själv",
+  "issues.sidebar.no_projects": "Inga projekt",
+  "editor.attach_files": "Klistra in, släpp eller klicka för att lägga till filer"
 }

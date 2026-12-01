@@ -245,6 +245,7 @@ const TEMPLATE_ONLY_SCOPES: Record<string, string[]> = {
     "repo-about-modal-overlay",
     "repo-latest-commit-row",
   ],
+  "issue-new.css": ["github-issue-new", "theme-issue-form", "theme-issue-choose"],
 };
 
 it("keeps rules for template-only markup out of the theme stylesheets", () => {
@@ -1993,7 +1994,7 @@ describe("Forgejo 15 native integration", () => {
     // No page restyles the pickers' triggers or rows.
     expect(fs.existsSync(path.join(ROOT_DIR, "styles", "public", "dropdown", "label_dropdown.ts"))).toBe(false);
     expect(read("styles", "pages", "issue-conversation.css")).not.toContain(".ui.dropdown > :is(a, span).text");
-    expect(read("styles", "components", "issues", "issue_new.ts")).not.toContain(".ui.dropdown > :is(a, span).text");
+    expect(read("styles", "pages", "issue-new.css")).not.toContain(".ui.dropdown > :is(a, span).text");
     expect(read("styles", "components", "issues", "issue_sidebar.ts")).not.toContain(
       "> .ui.dropdown > :is(a, span).text.muted"
     );
@@ -2021,12 +2022,78 @@ describe("Forgejo 15 native integration", () => {
     expect(templates("view_content", "sidebar", "branch_selector_field.tmpl")).not.toContain("tw-max-w-full");
   });
 
+  it("puts the author's avatar beside the new issue heading and form, as GitHub's Create new issue does", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    const page = read("templates", "repo", "issue", "new.tmpl");
+    expect(page).toContain("{{ctx.AvatarUtils.Avatar .SignedUser 32}}");
+    expect(page.indexOf('<div class="issue-new-main">')).toBeLessThan(page.indexOf('<h1 class="issue-new-heading">'));
+    expect(page.indexOf('<h1 class="issue-new-heading">')).toBeLessThan(
+      page.indexOf('{{template "repo/issue/new_form" .}}')
+    );
+    const css = read("styles", "pages", "issue-new.css");
+    // 32px avatar, 12px to the heading and form; gone below GitHub's medium breakpoint and in a project's side panel.
+    expect(css).toMatch(/\.issue-new-author \{[^}]*gap: 12px;/);
+    expect(css).toMatch(/\.issue-new-avatar > img\.ui\.avatar \{[^}]*width: 32px;[^}]*height: 32px;/);
+    expect(css).toMatch(/@media \(max-width: 767\.98px\) \{[^@]*& \.issue-new-avatar \{\s*display: none;/);
+    expect(css).toMatch(/\.github-embedded \.page-content\.github-issue-new \.issue-new-avatar \{\s*display: none;/);
+  });
+
+  it("puts the attach line inside the editor's box, in GitHub's words with the add-on", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    // The description and comment editors take their attach line inside the box instead of a field below it.
+    const tab = read("templates", "repo", "issue", "comment_tab.tmpl");
+    expect(tab).toContain('"Upload" $upload');
+    expect(tab).not.toContain('{{template "repo/upload" .}}');
+    const editor = read("templates", "shared", "combomarkdowneditor.tmpl");
+    const writer = editor.slice(
+      editor.indexOf('data-tab-panel="markdown-writer"'),
+      editor.indexOf('data-tab-panel="markdown-previewer"')
+    );
+    expect(writer).toContain('{{if .Upload}}{{template "repo/upload" dict "Root" .Upload "Editor" true}}{{end}}');
+    // One owner of the drop area's markup; only the editor's line takes GitHub's wording.
+    const upload = read("templates", "repo", "upload.tmpl");
+    expect(upload).toContain("{{if .Editor}}{{$root = .Root}}{{$editor = true}}{{end}}");
+    expect(upload).toContain(
+      '{{if $editor}}{{template "theme/phrase" dict "Key" "editor.attach_files" "Fallback" (ctx.Locale.Tr "dropzone.default_message")}}'
+    );
+    // GitHub's 36px row with the paperclip 15px in, the text area's bottom margin given up to it.
+    const css = read("components", "common", "editor", "editor.css");
+    expect(css).toMatch(
+      /& \[data-tab-panel="markdown-writer"\]:has\(> \.ui\.dropzone\) textarea \{\s*margin-bottom: 0;/
+    );
+    expect(css).toMatch(/& \[data-tab-panel="markdown-writer"\] > \.ui\.dropzone \{\s*padding: 2px 7px;/);
+    const en = JSON.parse(read("locales", "en-US.json"));
+    expect(en["editor.attach_files"]).toBe("Paste, drop, or click to add files");
+    expect(en["issues.new.heading"]).toBe("Create new issue");
+    expect(en["issues.new.description_placeholder"]).toBe("Type your description here…");
+    expect(en["issues.sidebar.assign_yourself"]).toBe("Assign yourself");
+  });
+
+  it("spaces the new issue form and its sidebar as GitHub's measured page", () => {
+    const css = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "issue-new.css"), "utf-8");
+    // 8px from the heading to the first label, 4px from a label to its field, a 438px description box.
+    expect(css).toMatch(/& \.issue-new-heading \{\s*margin: 0 0 8px;/);
+    expect(css).toMatch(/& > \.issue-content-left > \.field > h3 \{\s*display: block;\s*margin: 0 0 4px;/);
+    expect(css).toContain("--theme-editor-min-height: 438px;");
+    // 280px of section content beside the form, whose triggers make it GitHub's 296px sidebar 24px from the form.
+    expect(css).toContain("grid-template-columns: minmax(0, 1fr) 280px;");
+    expect(css).toMatch(
+      /:is\(\.page-content\.repository\.new\.issue, \.page-content\.repository\.diff\.compare\.pull\)\s+\.ui\.form\.theme-issue-form\.issue-content \{\s*column-gap: 32px;/
+    );
+    // 15px from a value to the divider, 8px from it to the next trigger, which rises 4px.
+    expect(css).toMatch(/& > \.divider \{\s*width: 100%;\s*margin: 15px 0 12px;/);
+  });
+
   it("shares GitHub's create form between new issues and pull requests, with the chooser and compare page", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const form = read("templates", "repo", "issue", "new_form.tmpl");
     expect(form).toContain('class="issue-content ui comment form form-fetch-action theme-issue-form" id="new-issue"');
-    expect(form).toContain('<label for="issue_title">{{ctx.Locale.Tr "repo.milestones.title"}}');
-    expect(form).toContain('{{ctx.Locale.Tr "form.Description"}}');
+    expect(form).toContain(
+      '<label for="issue_title">{{template "theme/phrase" dict "Key" "issues.new.title_label" "Fallback" (ctx.Locale.Tr "repo.milestones.title")}}'
+    );
+    expect(form).toContain(
+      '{{template "theme/phrase" dict "Key" "issues.new.description_label" "Fallback" (ctx.Locale.Tr "form.Description")}}'
+    );
     expect(form).toContain('href="{{.RepoLink}}/issues">{{ctx.Locale.Tr "cancel"}}</a>');
     expect(form).not.toContain("AvatarUtils.Avatar");
     // The editor, the attach line and the 32px buttons follow the form on both pages, not one page class.
@@ -2034,10 +2101,10 @@ describe("Forgejo 15 native integration", () => {
     expect(read("components", "common", "button", "button.css")).toContain(
       ".theme-issue-form-actions > .ui.ui.ui.button"
     );
-    const issues = read("styles", "components", "issues", "index.ts");
-    expect(issues.indexOf("  issueNew,")).toBeGreaterThan(issues.indexOf("  issueSidebar,"));
+    // The form's rules ship with the templates (issue-new.css), not in the theme stylesheets.
+    expect(fs.existsSync(path.join(ROOT_DIR, "styles", "components", "issues", "issue_new.ts"))).toBe(false);
     // A template's fields share the title's 32px input and GitHub's muted caption.
-    const issueNew = read("styles", "components", "issues", "issue_new.ts");
+    const issueNew = read("styles", "pages", "issue-new.css");
     expect(issueNew).toContain('& > .issue-content-left > .field > input:is([type="text"], [type="number"])');
     expect(issueNew).toContain("& > .issue-content-left > .field > .help {");
 
@@ -2132,7 +2199,7 @@ describe("Forgejo 15 native integration", () => {
     expect(editor).toContain("--theme-editor-min-height: 200px;");
     expect(editor.slice(0, editor.indexOf(".ui.dropzone"))).not.toContain("!important");
     for (const page of [
-      path.join(ROOT_DIR, "styles", "components", "issues", "issue_new.ts"),
+      path.join(ROOT_DIR, "styles", "pages", "issue-new.css"),
       path.join(ROOT_DIR, "styles", "pages", "releases.css"),
     ])
       expect(fs.readFileSync(page, "utf-8"), page).not.toContain(".combo-markdown-editor textarea");

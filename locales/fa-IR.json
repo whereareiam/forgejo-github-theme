@@ -190,5 +190,14 @@
     "one": "{number} برچسب",
     "other": "{number} برچسب"
   },
-  "tags.notes": "یادداشت‌ها"
+  "tags.notes": "یادداشت‌ها",
+  "issues.new.heading": "ایجاد مسئله جدید",
+  "issues.new.title_label": "یک عنوان اضافه کنید",
+  "issues.new.description_label": "یک توضیح اضافه کنید",
+  "issues.new.description_placeholder": "توضیح خود را اینجا بنویسید…",
+  "issues.new.create": "ایجاد",
+  "issues.sidebar.no_assignees": "هیچ‌کس",
+  "issues.sidebar.assign_yourself": "به خودتان واگذار کنید",
+  "issues.sidebar.no_projects": "بدون پروژه",
+  "editor.attach_files": "برای افزودن پرونده‌ها، جای‌گذاری کنید، رها کنید یا کلیک کنید"
 }

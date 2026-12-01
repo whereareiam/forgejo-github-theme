@@ -5,7 +5,7 @@ below the name. Forgejo opens the new issue form straight away when a repository
 <div role="main" aria-label="{{.Title}}" class="page-content repository new issue github-issue-new theme-issue-choose">
 	<div class="ui container">
 		{{template "base/alert" .}}
-		<h1 class="issue-new-heading">{{ctx.Locale.Tr "repo.issues.new"}}</h1>
+		<h1 class="issue-new-heading">{{template "theme/phrase" dict "Key" "issues.new.heading" "Fallback" (ctx.Locale.Tr "repo.issues.new")}}</h1>
 		<ul class="theme-box-list theme-box-list-rows theme-issue-choose-list">
 			{{range .IssueTemplates}}
 				<li class="theme-box-list-row">

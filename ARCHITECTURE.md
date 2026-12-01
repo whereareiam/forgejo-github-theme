@@ -159,14 +159,15 @@ and scripts and the page stylesheets, so they load on every page with the navbar
 ### Page stylesheets and page assets
 
 `styles/pages/*.css` is plain CSS for the layout of one page or a family of pages, scoped by a page prefix such as
-`profile-` or `org-`. `issue-conversation.css`, `pull-review.css`, `commit.css` and `repository.css` hold the rules for
-the conversation, pull request, commit and Code tab templates that used to be in every theme stylesheet; their values
-are the same theme variables, so they follow the selected theme. `component_assets.tmpl` links them first, right after
-the theme stylesheet, so the cascade is the theme's: the component and page stylesheets after them override them, as
-they overrode the theme. A test keeps that order, and another fails when a theme file styles one of their scope classes
-again. The assembly copies every file in `styles/pages` to `public/assets/css/components/pages/`; a new one only needs
-its `<link>` in `templates/base/component_assets.tmpl`, which a test checks. `public/` holds stylesheets and scripts
-that a template links itself, such as the Actions run view's; they load only on the pages that render that template.
+`profile-` or `org-`. `issue-conversation.css`, `pull-review.css`, `commit.css`, `repository.css` and `issue-new.css`
+hold the rules for the conversation, pull request, commit, Code tab and new issue templates that used to be in every
+theme stylesheet; their values are the same theme variables, so they follow the selected theme. `component_assets.tmpl`
+links them first, right after the theme stylesheet, so the cascade is the theme's: the component and page stylesheets
+after them override them, as they overrode the theme. A test keeps that order, and another fails when a theme file
+styles one of their scope classes again. The assembly copies every file in `styles/pages` to
+`public/assets/css/components/pages/`; a new one only needs its `<link>` in `templates/base/component_assets.tmpl`,
+which a test checks. `public/` holds stylesheets and scripts that a template links itself, such as the Actions run
+view's; they load only on the pages that render that template.
 
 ### Browser scripts
 

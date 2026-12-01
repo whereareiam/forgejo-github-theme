@@ -138,6 +138,17 @@
       outline-offset: -2px;
     }
   }
+  /*
+   * The attach line inside the box, below the text area (shared/combomarkdowneditor's Upload), as
+   * GitHub's: a 36px row with the paperclip 15px from the box's edge, the text area's bottom margin
+   * given up to it.
+   */
+  & [data-tab-panel="markdown-writer"]:has(> .ui.dropzone) textarea {
+    margin-bottom: 0;
+  }
+  & [data-tab-panel="markdown-writer"] > .ui.dropzone {
+    padding: 2px 7px;
+  }
 }
 .ui.form.theme-issue-form,
 .page-content.repository.new.release {
@@ -158,6 +169,7 @@
     margin: 0;
     text-align: left;
   }
+  /* Forgejo colours the button with !important (features/dropzone.css). */
   & .dz-button {
     display: inline-flex;
     align-items: center;
@@ -167,14 +179,10 @@
     font-size: 12px;
     line-height: 18px;
     font-weight: 400;
-    color: var(--color-text-light-1);
+    color: var(--color-text-light-1) !important;
     background: transparent;
     border: 0;
     box-shadow: none;
-  }
-  border: 0 !important;
-  & .dz-button {
-    color: var(--color-text-light-1) !important;
   }
 }
 
