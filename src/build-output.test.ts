@@ -1538,6 +1538,10 @@ describe("Forgejo 15 native integration", () => {
     expect(css).toContain(
       "&.event{min-height:48px;padding:13px 0 8px 23px;&>.badge{width:32px;height:32px;margin:-5px 0 0;position:absolute;inset-inline-start:-15px}&>a.avatar>img.ui.avatar{width:16px;height:16px;margin-inline-end:4px}&>.text{vertical-align:baseline;line-height:21px}"
     );
+    // A review's 40px avatar sits in the gutter 72px before the event, centred on the badge like GitHub's, from the
+    // sentence's line rather than the event's edge, with or without the review's comment.
+    expect(css).toContain("&>.timeline-avatar{margin-top:-9px;inset-inline-start:-72px}");
+    expect(css).not.toMatch(/\.timeline-avatar\{top:4px\}/);
     // The issue page only moves the row onto its own line, 20px in; sizes, colours, the time and the badge are the
     // theme's.
     const page = fs.readFileSync(
