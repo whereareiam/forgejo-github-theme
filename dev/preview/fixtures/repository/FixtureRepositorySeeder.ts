@@ -64,10 +64,16 @@ export class FixtureRepositorySeeder {
       const labels = await this.seedLabels(path, description);
       const milestones = await this.seedMilestones(path, description);
       for (const issue of description.issues) await this.seedIssue(path, issue, labels, milestones, seeded);
+      // Branch protection comes after the last pull request that is merged or closed, so it never blocks them, and
+      // before the open ones: Forgejo tests a pull request against the rules, changed protected files included, when
+      // it is opened, and its API does not test the open ones again when a rule is added.
+      const lastEnded = description.pulls.findLastIndex(pull => pull.state !== "open");
+      if (lastEnded < 0) await this.seedBranchProtections(path, description);
       const pulls = new Map<FixturePull, number>();
-      for (const pull of description.pulls)
+      for (const [position, pull] of description.pulls.entries()) {
         pulls.set(pull, await this.seedPull(path, pull, labels, milestones, seeded));
-      await this.seedBranchProtections(path, description);
+        if (position === lastEnded) await this.seedBranchProtections(path, description);
+      }
       for (const [pull, index] of pulls)
         if (pull.mergeScheduledBy !== null) await this.scheduleMerge(path, index, pull.mergeScheduledBy);
       await this.seedReleases(path, seeded);
@@ -215,6 +221,7 @@ export class FixtureRepositorySeeder {
         required_approvals: protection.requiredApprovals,
         enable_status_check: protection.statusChecks.length > 0,
         status_check_contexts: protection.statusChecks,
+        protected_file_patterns: protection.protectedFiles.join(";"),
       });
   }
 

@@ -106,6 +106,14 @@
       "message": "docs: add contributing notes"
     },
     {
+      "id": "17-pin-actions",
+      "branch": "ci/pin-actions",
+      "author": "sam",
+      "daysAgo": 3,
+      "time": "09:20",
+      "message": "ci: pin actions to commit hashes"
+    },
+    {
       "id": "12-prepare-v2",
       "branch": "main",
       "author": "alex",

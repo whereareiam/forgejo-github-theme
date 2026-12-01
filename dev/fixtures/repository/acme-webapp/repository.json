@@ -266,13 +266,36 @@
         }
       ],
       "mergeScheduledBy": "alex"
+    },
+    {
+      "title": "Pin the CI workflow's actions to commit hashes",
+      "body": "Pins `actions/checkout` to a full commit hash, so a moved tag cannot change what CI runs.",
+      "author": "sam",
+      "head": "ci/pin-actions",
+      "labels": [],
+      "milestone": null,
+      "state": "open",
+      "daysAgo": 3,
+      "reactions": [],
+      "comments": [],
+      "reviews": [
+        {
+          "author": "alex",
+          "state": "approved",
+          "daysAgo": 2,
+          "body": "Thanks for pinning these.",
+          "comments": []
+        }
+      ],
+      "mergeScheduledBy": null
     }
   ],
   "branchProtections": [
     {
       "branch": "main",
       "requiredApprovals": 1,
-      "statusChecks": ["CI / build (pull_request)", "CI / test (pull_request)"]
+      "statusChecks": ["CI / build (pull_request)", "CI / test (pull_request)"],
+      "protectedFiles": [".forgejo/workflows/*.yml"]
     }
   ],
   "releases": [

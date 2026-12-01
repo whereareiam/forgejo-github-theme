@@ -67,7 +67,16 @@ describe.each(archive.repositories().map(fixture => [fixture.name, fixture] as c
           expect(pull.state, pull.title).toBe("open");
         }
       }
-      for (const protection of description.branchProtections) expect(branches).toContain(protection.branch);
+      for (const protection of description.branchProtections) {
+        expect(branches).toContain(protection.branch);
+        // Forgejo takes the patterns as one string separated by semicolons.
+        for (const pattern of protection.protectedFiles) expect(pattern, protection.branch).not.toMatch(/;|^\s*$/);
+      }
+      // The rules come after the last merged or closed pull request; an open one before it would never be tested
+      // against them.
+      const firstOpen = description.pulls.findIndex(pull => pull.state === "open");
+      const lastEnded = description.pulls.findLastIndex(pull => pull.state !== "open");
+      if (description.branchProtections.length > 0 && firstOpen >= 0) expect(firstOpen).toBeGreaterThan(lastEnded);
     });
 
     it("gives each user at most one of each of Forgejo's default reactions", () => {

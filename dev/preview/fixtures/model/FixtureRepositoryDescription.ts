@@ -96,12 +96,14 @@ export interface FixtureReviewComment {
   readonly body: string;
 }
 
-/** A branch protection rule, added after the pull requests are merged or closed so it never blocks them. */
+/** A branch protection rule, added after the last merged or closed pull request and before the open ones. */
 export interface FixtureBranchProtection {
   readonly branch: string;
   readonly requiredApprovals: number;
   /** Required check contexts, such as `CI / test (pull_request)` for a workflow run's job. */
   readonly statusChecks: readonly string[];
+  /** Glob patterns of files a pull request may not change without an administrator, such as `.forgejo/workflows/*.yml`. */
+  readonly protectedFiles: readonly string[];
 }
 
 export interface FixtureRelease {
