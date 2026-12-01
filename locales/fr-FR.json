@@ -174,5 +174,14 @@
     "one": "{number} étiquette",
     "other": "{number} étiquettes"
   },
-  "tags.notes": "Notes"
+  "tags.notes": "Notes",
+  "issues.new.heading": "Créer un nouveau ticket",
+  "issues.new.title_label": "Ajouter un titre",
+  "issues.new.description_label": "Ajouter une description",
+  "issues.new.description_placeholder": "Saisissez votre description ici…",
+  "issues.new.create": "Créer",
+  "issues.sidebar.no_assignees": "Personne",
+  "issues.sidebar.assign_yourself": "Vous l’assigner",
+  "issues.sidebar.no_projects": "Aucun projet",
+  "editor.attach_files": "Collez, déposez ou cliquez pour ajouter des fichiers"
 }

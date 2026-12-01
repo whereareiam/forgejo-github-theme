@@ -189,5 +189,14 @@
     "few": "{number} značky",
     "other": "{number} značek"
   },
-  "tags.notes": "Poznámky"
+  "tags.notes": "Poznámky",
+  "issues.new.heading": "Vytvořit nový úkol",
+  "issues.new.title_label": "Přidejte název",
+  "issues.new.description_label": "Přidejte popis",
+  "issues.new.description_placeholder": "Sem napište popis…",
+  "issues.new.create": "Vytvořit",
+  "issues.sidebar.no_assignees": "Nikdo",
+  "issues.sidebar.assign_yourself": "Přiřadit sobě",
+  "issues.sidebar.no_projects": "Žádné projekty",
+  "editor.attach_files": "Vložte, přetáhněte nebo klikněte pro přidání souborů"
 }

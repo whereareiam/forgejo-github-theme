@@ -21,7 +21,6 @@ import { cssCombine } from "@lutinglt/gitea-github-theme/core";
 import issue from "./issue";
 import issueComment from "./issue_comment";
 import issueList from "./issue_list";
-import issueNew from "./issue_new";
 import issueOverview from "./issue_overview";
 import issuePicker from "./issue_picker";
 import issueSidebar from "./issue_sidebar";
@@ -35,8 +34,6 @@ export default cssCombine(
   issueOverview,
   pullFilesReview,
   issueSidebar,
-  // After issueSidebar: the new issue form replaces its padded sidebar rows with the issue page's.
-  issueNew,
   // After the sidebars: the pickers are one component on every issue page.
   issuePicker,
   issueTimeline

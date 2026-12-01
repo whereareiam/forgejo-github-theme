@@ -159,5 +159,14 @@
   "repo.home.tags": {
     "other": "{number} tag"
   },
-  "tags.notes": "Catatan"
+  "tags.notes": "Catatan",
+  "issues.new.heading": "Buat isu baru",
+  "issues.new.title_label": "Tambahkan judul",
+  "issues.new.description_label": "Tambahkan deskripsi",
+  "issues.new.description_placeholder": "Ketik deskripsi Anda di sini…",
+  "issues.new.create": "Buat",
+  "issues.sidebar.no_assignees": "Tidak ada",
+  "issues.sidebar.assign_yourself": "Tugaskan ke diri sendiri",
+  "issues.sidebar.no_projects": "Tidak ada proyek",
+  "editor.attach_files": "Tempel, letakkan, atau klik untuk menambahkan berkas"
 }

@@ -174,5 +174,14 @@
     "one": "{number} етикет",
     "other": "{number} етикета"
   },
-  "tags.notes": "Бележки"
+  "tags.notes": "Бележки",
+  "issues.new.heading": "Създаване на нова задача",
+  "issues.new.title_label": "Добавете заглавие",
+  "issues.new.description_label": "Добавете описание",
+  "issues.new.description_placeholder": "Въведете описанието си тук…",
+  "issues.new.create": "Създаване",
+  "issues.sidebar.no_assignees": "Никой",
+  "issues.sidebar.assign_yourself": "Възложете на себе си",
+  "issues.sidebar.no_projects": "Няма проекти",
+  "editor.attach_files": "Поставете, пуснете или щракнете, за да добавите файлове"
 }

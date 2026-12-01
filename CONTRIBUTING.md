@@ -268,11 +268,11 @@ Choose the place by the markup a rule styles and the pages that need it:
 - **Reusable UI:** a directory under `components/<group>/<name>/` with its template partials, stylesheet, script and
   tests. Link its stylesheet and script in `templates/base/component_assets.tmpl`; `bun bundle` copies the files.
 - **Layout of one page or a family of pages:** plain CSS in `styles/pages/<page>.css`, linked in
-  `templates/base/component_assets.tmpl`; `bun bundle` copies every file in `styles/pages`. The first four links there,
-  `issue-conversation.css`, `pull-review.css`, `commit.css` and `repository.css`, hold the rules for the theme's
-  conversation, pull request, commit and Code tab templates that were part of the theme stylesheets. They load right
-  after the theme stylesheet, so every other component and page stylesheet overrides them as it overrode the theme; add
-  a rule there when it must give way like a theme rule.
+  `templates/base/component_assets.tmpl`; `bun bundle` copies every file in `styles/pages`. The first five links there,
+  `issue-conversation.css`, `pull-review.css`, `commit.css`, `repository.css` and `issue-new.css`, hold the rules for
+  the theme's conversation, pull request, commit, Code tab and new issue templates that were part of the theme
+  stylesheets. They load right after the theme stylesheet, so every other component and page stylesheet overrides them
+  as it overrode the theme; add a rule there when it must give way like a theme rule.
 - **An asset that one page template loads:** `public/<page>.css` or `public/assets/js/<page>.js`, linked from that
   template. Styles that several pages share belong in a component.
 

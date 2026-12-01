@@ -174,5 +174,14 @@
     "one": "{number} ετικέτα",
     "other": "{number} ετικέτες"
   },
-  "tags.notes": "Σημειώσεις"
+  "tags.notes": "Σημειώσεις",
+  "issues.new.heading": "Δημιουργία νέου ζητήματος",
+  "issues.new.title_label": "Προσθέστε τίτλο",
+  "issues.new.description_label": "Προσθέστε περιγραφή",
+  "issues.new.description_placeholder": "Πληκτρολογήστε την περιγραφή σας εδώ…",
+  "issues.new.create": "Δημιουργία",
+  "issues.sidebar.no_assignees": "Κανείς",
+  "issues.sidebar.assign_yourself": "Ανάθεση στον εαυτό σας",
+  "issues.sidebar.no_projects": "Κανένα έργο",
+  "editor.attach_files": "Επικολλήστε, αποθέστε ή κάντε κλικ για να προσθέσετε αρχεία"
 }

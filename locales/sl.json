@@ -204,5 +204,14 @@
     "few": "{number} oznake",
     "other": "{number} oznak"
   },
-  "tags.notes": "Opombe"
+  "tags.notes": "Opombe",
+  "issues.new.heading": "Ustvari novo zadevo",
+  "issues.new.title_label": "Dodajte naslov",
+  "issues.new.description_label": "Dodajte opis",
+  "issues.new.description_placeholder": "Tukaj vnesite opis…",
+  "issues.new.create": "Ustvari",
+  "issues.sidebar.no_assignees": "Nihče",
+  "issues.sidebar.assign_yourself": "Dodeli sebi",
+  "issues.sidebar.no_projects": "Ni projektov",
+  "editor.attach_files": "Prilepite, spustite ali kliknite, da dodate datoteke"
 }

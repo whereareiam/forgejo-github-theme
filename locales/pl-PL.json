@@ -189,5 +189,14 @@
     "few": "{number} tagi",
     "many": "{number} tagów"
   },
-  "tags.notes": "Notatki"
+  "tags.notes": "Notatki",
+  "issues.new.heading": "Utwórz nowe zgłoszenie",
+  "issues.new.title_label": "Dodaj tytuł",
+  "issues.new.description_label": "Dodaj opis",
+  "issues.new.description_placeholder": "Wpisz tutaj opis…",
+  "issues.new.create": "Utwórz",
+  "issues.sidebar.no_assignees": "Nikt",
+  "issues.sidebar.assign_yourself": "Przypisz do siebie",
+  "issues.sidebar.no_projects": "Brak projektów",
+  "editor.attach_files": "Wklej, upuść lub kliknij, aby dodać pliki"
 }

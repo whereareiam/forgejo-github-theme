@@ -174,5 +174,14 @@
     "one": "{number} etiket",
     "other": "{number} etiket"
   },
-  "tags.notes": "Notlar"
+  "tags.notes": "Notlar",
+  "issues.new.heading": "Yeni konu oluştur",
+  "issues.new.title_label": "Başlık ekleyin",
+  "issues.new.description_label": "Açıklama ekleyin",
+  "issues.new.description_placeholder": "Açıklamanızı buraya yazın…",
+  "issues.new.create": "Oluştur",
+  "issues.sidebar.no_assignees": "Kimse",
+  "issues.sidebar.assign_yourself": "Kendine ata",
+  "issues.sidebar.no_projects": "Proje yok",
+  "editor.attach_files": "Dosya eklemek için yapıştırın, bırakın veya tıklayın"
 }

@@ -189,5 +189,14 @@
     "few": "{number} тега",
     "many": "{number} тегов"
   },
-  "tags.notes": "Заметки"
+  "tags.notes": "Заметки",
+  "issues.new.heading": "Создать новую задачу",
+  "issues.new.title_label": "Добавьте заголовок",
+  "issues.new.description_label": "Добавьте описание",
+  "issues.new.description_placeholder": "Введите описание здесь…",
+  "issues.new.create": "Создать",
+  "issues.sidebar.no_assignees": "Никто",
+  "issues.sidebar.assign_yourself": "Назначить себя",
+  "issues.sidebar.no_projects": "Нет проектов",
+  "editor.attach_files": "Вставьте, перетащите или нажмите, чтобы добавить файлы"
 }

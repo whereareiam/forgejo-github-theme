@@ -159,5 +159,14 @@
   "repo.home.tags": {
     "other": "{number} 個標籤"
   },
-  "tags.notes": "說明"
+  "tags.notes": "說明",
+  "issues.new.heading": "建立新問題",
+  "issues.new.title_label": "新增標題",
+  "issues.new.description_label": "新增描述",
+  "issues.new.description_placeholder": "在此輸入描述…",
+  "issues.new.create": "建立",
+  "issues.sidebar.no_assignees": "沒有人",
+  "issues.sidebar.assign_yourself": "指派給自己",
+  "issues.sidebar.no_projects": "沒有專案",
+  "editor.attach_files": "貼上、拖放或點擊以新增檔案"
 }

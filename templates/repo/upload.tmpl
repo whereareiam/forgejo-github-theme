@@ -1,0 +1,21 @@
+{{/* Forgejo's drop area. The markdown editor shows it as GitHub's attach line inside its box and calls it with
+(dict "Root" <page data> "Editor" true); the line then takes GitHub's wording with the wording add-on. Every other caller
+passes the page data, as in Forgejo. */}}
+{{$root := .}}
+{{$editor := false}}
+{{if .Editor}}{{$root = .Root}}{{$editor = true}}{{end}}
+<div
+	class="ui dropzone"
+	data-link-url="{{$root.UploadLinkUrl}}"
+	data-upload-url="{{$root.UploadUrl}}"
+	data-remove-url="{{$root.UploadRemoveUrl}}"
+	data-accepts="{{$root.UploadAccepts}}"
+	data-max-file="{{$root.UploadMaxFiles}}"
+	data-max-size="{{$root.UploadMaxSize}}"
+	data-default-message="{{if $editor}}{{template "theme/phrase" dict "Key" "editor.attach_files" "Fallback" (ctx.Locale.Tr "dropzone.default_message")}}{{else}}{{ctx.Locale.Tr "dropzone.default_message"}}{{end}}"
+	data-invalid-input-type="{{ctx.Locale.Tr "dropzone.invalid_input_type"}}"
+	data-file-too-big="{{ctx.Locale.Tr "dropzone.file_too_big"}}"
+	data-remove-file="{{ctx.Locale.Tr "dropzone.remove_file"}}"
+>
+	<div class="files"></div>
+</div>

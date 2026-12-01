@@ -174,5 +174,14 @@
     "one": "{number} Tag",
     "other": "{number} Tags"
   },
-  "tags.notes": "Notizen"
+  "tags.notes": "Notizen",
+  "issues.new.heading": "Neues Issue erstellen",
+  "issues.new.title_label": "Titel hinzufügen",
+  "issues.new.description_label": "Beschreibung hinzufügen",
+  "issues.new.description_placeholder": "Beschreibung hier eingeben…",
+  "issues.new.create": "Erstellen",
+  "issues.sidebar.no_assignees": "Niemand",
+  "issues.sidebar.assign_yourself": "Dir selbst zuweisen",
+  "issues.sidebar.no_projects": "Keine Projekte",
+  "editor.attach_files": "Dateien einfügen, ablegen oder zum Hinzufügen klicken"
 }

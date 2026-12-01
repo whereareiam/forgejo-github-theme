@@ -117,6 +117,14 @@ const issueDevelopment = css`
   }
 `;
 
+// "Assign to me" beside "No assignees", underlined as GitHub's inline "Assign yourself" link.
+const assignMe = css`
+  .issue-content-right .ui.assignees.list .select-assign-me {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+`;
+
 const dropdown = css`
   .repository {
     /* Issue/PR 列表下的所有筛选菜单 */
@@ -242,4 +250,4 @@ const reactions = css`
   }
 `;
 
-export default cssCombine(button, babel, prBranch, issueDevelopment, dropdown, issueTitle, reactions);
+export default cssCombine(button, babel, prBranch, issueDevelopment, assignMe, dropdown, issueTitle, reactions);

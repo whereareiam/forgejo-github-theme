@@ -189,5 +189,14 @@
     "few": "{number} теги",
     "many": "{number} тегів"
   },
-  "tags.notes": "Нотатки"
+  "tags.notes": "Нотатки",
+  "issues.new.heading": "Створити нову задачу",
+  "issues.new.title_label": "Додайте заголовок",
+  "issues.new.description_label": "Додайте опис",
+  "issues.new.description_placeholder": "Введіть опис тут…",
+  "issues.new.create": "Створити",
+  "issues.sidebar.no_assignees": "Ніхто",
+  "issues.sidebar.assign_yourself": "Призначити себе",
+  "issues.sidebar.no_projects": "Немає проєктів",
+  "editor.attach_files": "Вставте, перетягніть або натисніть, щоб додати файли"
 }

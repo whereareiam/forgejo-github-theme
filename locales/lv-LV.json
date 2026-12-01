@@ -189,5 +189,14 @@
     "one": "{number} tags",
     "other": "{number} tagi"
   },
-  "tags.notes": "Piezīmes"
+  "tags.notes": "Piezīmes",
+  "issues.new.heading": "Izveidot jaunu problēmu",
+  "issues.new.title_label": "Pievienot nosaukumu",
+  "issues.new.description_label": "Pievienot aprakstu",
+  "issues.new.description_placeholder": "Ierakstiet aprakstu šeit…",
+  "issues.new.create": "Izveidot",
+  "issues.sidebar.no_assignees": "Neviens",
+  "issues.sidebar.assign_yourself": "Piešķirt sev",
+  "issues.sidebar.no_projects": "Nav projektu",
+  "editor.attach_files": "Ielīmējiet, nometiet vai noklikšķiniet, lai pievienotu datnes"
 }

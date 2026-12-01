@@ -36,12 +36,12 @@ from the data-id of a choice's parent, so the list repeats the menu's data-id. *
 </div>
 <div class="ui assignees list">
 	<span class="no-select item {{if .Issue.Assignees}}tw-hidden{{end}}">
-		{{ctx.Locale.Tr "repo.issues.new.no_assignees"}}
+		{{template "theme/phrase" dict "Key" "issues.sidebar.no_assignees" "Fallback" (ctx.Locale.Tr "repo.issues.new.no_assignees")}}
 		{{if and .HasIssuesOrPullsWritePermission (not .Repository.IsArchived)}}
 			{{with index .Assignees 0}}
 				–
 				<a class="select-assign-me" href="#" data-id="{{.ID}}" data-id-selector="#assignee_{{.ID}}" {{if $.isExistingIssue}} data-action="update" {{end}} data-issue-id="{{$.Issue.ID}}" data-update-url="{{$.RepoLink}}/issues/assignee" role="option">
-					{{ctx.Locale.Tr "repo.issues.new.assign_to_me"}}
+					{{template "theme/phrase" dict "Key" "issues.sidebar.assign_yourself" "Fallback" (ctx.Locale.Tr "repo.issues.new.assign_to_me")}}
 				</a>
 			{{end}}
 		{{end}}

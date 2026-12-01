@@ -159,5 +159,14 @@
   "repo.home.tags": {
     "other": "{number} タグ"
   },
-  "tags.notes": "ノート"
+  "tags.notes": "ノート",
+  "issues.new.heading": "新しいイシューを作成",
+  "issues.new.title_label": "タイトルを追加",
+  "issues.new.description_label": "説明を追加",
+  "issues.new.description_placeholder": "ここに説明を入力…",
+  "issues.new.create": "作成",
+  "issues.sidebar.no_assignees": "なし",
+  "issues.sidebar.assign_yourself": "自分を割り当て",
+  "issues.sidebar.no_projects": "プロジェクトなし",
+  "editor.attach_files": "貼り付け、ドロップ、またはクリックしてファイルを追加"
 }

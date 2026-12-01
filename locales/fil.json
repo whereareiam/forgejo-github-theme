@@ -174,5 +174,14 @@
     "one": "{number} tag",
     "other": "{number} tag"
   },
-  "tags.notes": "Mga tala"
+  "tags.notes": "Mga tala",
+  "issues.new.heading": "Gumawa ng bagong isyu",
+  "issues.new.title_label": "Magdagdag ng pamagat",
+  "issues.new.description_label": "Magdagdag ng paglalarawan",
+  "issues.new.description_placeholder": "I-type ang iyong paglalarawan dito…",
+  "issues.new.create": "Gumawa",
+  "issues.sidebar.no_assignees": "Walang tao",
+  "issues.sidebar.assign_yourself": "Italaga sa sarili",
+  "issues.sidebar.no_projects": "Walang mga proyekto",
+  "editor.attach_files": "I-paste, i-drop, o i-click para magdagdag ng mga file"
 }

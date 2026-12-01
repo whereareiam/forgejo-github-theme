@@ -174,5 +174,14 @@
     "one": "{number} tagi",
     "other": "{number} tagia"
   },
-  "tags.notes": "Muistiinpanot"
+  "tags.notes": "Muistiinpanot",
+  "issues.new.heading": "Luo uusi ongelma",
+  "issues.new.title_label": "Lisää otsikko",
+  "issues.new.description_label": "Lisää kuvaus",
+  "issues.new.description_placeholder": "Kirjoita kuvaus tähän…",
+  "issues.new.create": "Luo",
+  "issues.sidebar.no_assignees": "Ei kukaan",
+  "issues.sidebar.assign_yourself": "Osoita itsellesi",
+  "issues.sidebar.no_projects": "Ei projekteja",
+  "editor.attach_files": "Liitä, pudota tai napsauta lisätäksesi tiedostoja"
 }
