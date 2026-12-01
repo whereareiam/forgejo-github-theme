@@ -51,17 +51,34 @@ const timeline = css`
         }
         /* 事件 */
         &.event {
-          /* 修复覆盖后的位置问题 */
-          padding-left: 15px;
-          /* 避免锚中批准的头像 */
-          > a.avatar > img.ui.avatar {
-            width: 20px;
-            height: 20px;
+          /* GitHub's event row: a 32px badge 8px from the top, the sentence 13px from the top in 21px lines, 8px below
+             the last line, and at least the badge's 48px. The badge is taken out of the flow, so the avatar and the
+             sentence wrap as one text and a second line starts under the avatar. It stays centred on Forgejo's
+             timeline line, where its float with a -33px margin put Forgejo's 34px badge, and keeps its place 5px above
+             the sentence, also where Forgejo takes the padding off the first event of a review. */
+          min-height: 48px;
+          padding: 13px 0 8px 23px;
+          > .badge {
+            position: absolute;
+            inset-inline-start: -17px;
+            width: 32px;
+            height: 32px;
+            margin: -5px 0 0;
           }
-          /* 批准时间的头像 */
-          /* 头部居中偏移量(头像高度 - 标准行信息高度) / 2: (40px - 32px) / 2 = 4px */
+          > a.avatar > img.ui.avatar {
+            width: 16px;
+            height: 16px;
+            margin-inline-end: 4px;
+          }
+          /* On the baseline, not Forgejo's middle, which makes every line taller than 21px. */
+          > .text {
+            line-height: 21px;
+            vertical-align: baseline;
+          }
+          /* 批准时间的头像: a review's 40px avatar, which Forgejo moves down beside the review's comment, stays level with
+             that comment's header, 4px above its centre as before. */
           .timeline-avatar {
-            top: -4px;
+            top: 4px;
           }
           /* bot 标签 */
           > .text.grey.muted-links .ui.basic.label {
