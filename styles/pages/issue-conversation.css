@@ -238,14 +238,20 @@
     margin-left: 0;
     padding-left: 0;
   }
+  /* The timeline line runs 16px inside the comment boxes, where the other entries start, on phones too, as on GitHub;
+     the theme puts both on the edge of Forgejo's own phone layout. */
+  & .ui.timeline {
+    --timeline-line-start: 16px;
+  }
+  & .ui.timeline > .timeline-item:not(.comment) {
+    --timeline-entry-start: 16px;
+  }
+  /* Comment boxes start at the timeline's edge; the timeline line runs behind them. */
   & .ui.timeline > .timeline-item.comment {
-    margin-left: 0;
+    --timeline-entry-start: 0px;
 
     & > .content {
       margin-left: 0;
-    }
-    &::before {
-      display: none;
     }
   }
   & .timeline-item.comment > .timeline-avatar {
@@ -316,43 +322,23 @@
       line-height: 18px;
     }
   }
+  /* GitHub's issue view: the comment boxes span the timeline, and the line runs 20px inside them, where the events
+     start. */
   &.github-issue-conversation {
-    & .ui.timeline::before {
-      display: none;
+    & .ui.timeline {
+      --timeline-line-start: 20px;
     }
-    /* The theme's timeline rules give an event GitHub's row; here it sits on the conversation's own line instead of
-       Forgejo's, with its badge centred on that line. */
     & .comment-list .timeline-item.event {
-      margin: 0 0 0 20px;
+      --timeline-entry-start: 20px;
+      margin-block: 0;
       padding-left: 24px;
-      &::before {
-        content: "";
-        position: absolute;
-        left: -1px;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        height: auto;
-        background: var(--color-light-border);
-        z-index: -1;
-      }
-      & > .badge {
-        inset-inline-start: -16px;
-      }
     }
     & .comment.first {
       padding-bottom: 0;
     }
+    /* 16px more above the first event, inside it, so the line runs on through the space. */
     & .comment.first ~ .timeline-item.event:nth-child(1 of .timeline-item.event) {
-      margin-top: 16px;
-      &::before {
-        top: -16px;
-      }
-    }
-    /* The last entry's line stops at its badge instead of trailing below it. */
-    & .comment-list .timeline-item.event:not(:has(~ .timeline-item:not(.form)))::before {
-      bottom: auto;
-      height: 24px;
+      padding-top: 29px;
     }
   }
   & .comment-editor-heading {
@@ -365,9 +351,10 @@
   & .comment.form > .timeline-avatar {
     top: 0 !important;
   }
+  /* 16px below GitHub's 2px rule that closes the timeline. */
   & .comment.form {
     z-index: 1;
-    margin-top: 32px;
+    margin-top: 16px;
     padding: 0;
     background: var(--color-body);
     & #comment-form {
@@ -518,16 +505,13 @@
   & .comment-list .timeline-item.commits-list .singular-commit {
     min-height: 36px;
     /* A commit's muted 16px icon sits on a page-coloured disc that cuts the timeline line around it. Forgejo's badge
-         rule already centres the icon in a round, border-box badge. As on GitHub, the badge stacks above the commit
-         list's line, which is a positioned ::before and would otherwise paint over it. */
+         rule already centres the icon in a round, border-box badge. */
     & > .badge.badge-commit {
-      position: relative;
-      z-index: 1;
       flex: none;
       width: 32px;
       height: 16px !important;
-      /* Forgejo's -33px offset for its 34px badge, kept centred on the timeline line. */
-      margin: 0 9px 0 -32px;
+      /* Centred on the timeline line, 15px into the list, with the commit text where it was. */
+      margin: 0 7px 0 -30px;
       background: var(--color-body);
       color: var(--color-text-light-1);
       & > svg {

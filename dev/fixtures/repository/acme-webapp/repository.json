@@ -136,6 +136,7 @@
       "reactions": [],
       "comments": [{ "author": "alex", "daysAgo": 24, "body": "Looks good, thanks.", "reactions": [] }],
       "reviews": [
+        { "author": "alex", "state": "approved", "daysAgo": 25, "body": "", "comments": [] },
         {
           "author": "alex",
           "state": "approved",

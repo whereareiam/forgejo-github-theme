@@ -87,9 +87,10 @@ Commit hashes differ between seeds because the dates do. Refer to commits by `id
   with `WIP:` makes it a draft. A branch that starts before a later commit on the default branch is behind it, and one
   that changes the same lines as that commit conflicts with it.
 - A pull request's `reviews` come from users other than its author. A `state` of `approved`, `changes_requested` or
-  `commented` submits a review with its `body`, and each of its `comments` opens an unresolved conversation on a `line`
-  of the new file at `path`. `requested` asks the user for a review that has not come yet, so it only fits an open pull
-  request and takes an empty `body` and no `comments`. Reviews are submitted before a pull request is merged or closed.
+  `commented` submits a review with its `body`, which only an approval may leave empty, and each of its `comments` opens
+  an unresolved conversation on a `line` of the new file at `path`. `requested` asks the user for a review that has not
+  come yet, so it only fits an open pull request and takes an empty `body` and no `comments`. Reviews are submitted
+  before a pull request is merged or closed.
 - `branchProtections` protect a branch with `requiredApprovals` and the `statusChecks` its pull requests must pass. A
   workflow run's job reports the check `<run name> / <job id> (<event>)`, such as `CI / test (pull_request)`; a required
   check that no run reports stays pending. The rules are added after the pull requests are merged or closed.

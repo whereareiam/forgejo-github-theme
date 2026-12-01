@@ -97,7 +97,7 @@ describe.each(archive.repositories().map(fixture => [fixture.name, fixture] as c
           if (review.state === "requested") {
             expect(pull.state, pull.title).toBe("open");
             expect(review.comments, pull.title).toEqual([]);
-          } else expect(review.body, pull.title).not.toBe("");
+          } else if (review.state !== "approved") expect(review.body, pull.title).not.toBe("");
           for (const comment of review.comments) expect(comment.line, pull.title).toBeGreaterThan(0);
         }
       }
