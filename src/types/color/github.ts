@@ -104,6 +104,10 @@ export const github = {
        * @action_summary `summaryView` 节点上的端口的填充色
        */
       emphasis: null,
+      /** Muted neutral background
+       * @pages `pull-review.css` fill of an unavailable bar in the pull request overview
+       */
+      muted: null,
     },
   },
   borderColor: {

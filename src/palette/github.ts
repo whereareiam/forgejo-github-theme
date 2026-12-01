@@ -209,7 +209,7 @@ export function github2ThemeColor(githubColor: GitHubColor): ThemeColor {
       attention: { emphasis: githubColor.bgColor.attention.emphasis },
       danger: { emphasis: githubColor.bgColor.danger.emphasis },
       done: { emphasis: githubColor.bgColor.done.emphasis },
-      neutral: { emphasis: githubColor.bgColor.neutral.emphasis },
+      neutral: { emphasis: githubColor.bgColor.neutral.emphasis, muted: githubColor.bgColor.neutral.muted },
     },
     borderColor: {
       accent: { emphasis: githubColor.borderColor.accent.emphasis },

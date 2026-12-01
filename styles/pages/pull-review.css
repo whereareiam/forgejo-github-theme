@@ -510,16 +510,24 @@
     }
   }
   /*
-   * The segments: Checks, Comments and Approvals, each a label, a summary and a bar. Side by side while each gets
-   * 160px of the box, else stacked; the 1px gaps over the divider colour draw the lines between them either way.
+   * The segments: Checks, Comments and Approvals, each a label, a summary and a bar. As on GitHub, they share one row
+   * in equal parts or all stack, never a row and a half with an empty cell: they stack below 768px, as GitHub's do, and
+   * also once the box is narrower than three of GitHub's narrowest segments, 160px each, which Forgejo's wider sidebar
+   * reaches sooner. A column is at least a third of the box while the box is 482px or wider and the whole box below
+   * that; auto-fit drops the column a missing segment leaves. The 1px gaps over the divider colour draw the lines.
    */
   & .github-pull-overview-segments {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(clamp(100% / 3 - 1px, (482px - 100%) * 999, 100%), 1fr));
     gap: 1px;
     border-top: 1px solid var(--merge-section-divider);
     background: var(--merge-section-divider);
+  }
+  @media (max-width: 767.98px) {
+    & .github-pull-overview-segments {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   & .github-pull-overview-segment {
     --segment-success: 100%;
@@ -616,10 +624,12 @@
   & .github-pull-overview-approvals {
     --segment-rest: var(--color-secondary);
   }
-  /* Nothing required: GitHub's hatched bar. */
-  & .github-pull-overview-segment-optional .github-pull-overview-bar {
+  /* Nothing to track, such as no approvals required or no conversations: GitHub's unavailable bar, 2px stripes of
+     the page colour over the muted neutral fill. */
+  & .github-pull-overview-segment-unavailable .github-pull-overview-bar {
     border: 1px solid var(--color-light-border);
-    background: repeating-linear-gradient(-45deg, var(--color-light-border) 0 1px, transparent 1px 6px);
+    background: repeating-linear-gradient(135deg, transparent 0 2px, var(--color-body) 2px 4px)
+      var(--github-bgColor-neutral-muted);
   }
   /* An open segment's list lies over the conversation below, across the whole box, like a menu. */
   & .github-pull-overview-panel {

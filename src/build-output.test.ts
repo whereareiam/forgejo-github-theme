@@ -1699,9 +1699,15 @@ describe("Forgejo 15 native integration", () => {
     // An open segment's list lies over the conversation, across the whole box.
     const css = read("styles", "pages", "pull-review.css");
     expect(css).toMatch(/& \.github-pull-overview-segments \{\s*position: relative;/);
-    // The segments sit side by side while each gets 160px of the box, else they stack; no viewport breakpoint.
-    expect(css).toContain("grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));");
-    expect(css).not.toMatch(/@media[^{]*\{[^@]*\.github-pull-overview-segment/);
+    // GitHub's segments share one row in equal parts or all stack, below 768px or under 160px each; a grid that wraps
+    // by width would leave an empty cell, drawn in the divider colour.
+    expect(css).toContain(
+      "grid-template-columns: repeat(auto-fit, minmax(clamp(100% / 3 - 1px, (482px - 100%) * 999, 100%), 1fr));"
+    );
+    expect(css).toMatch(
+      /@media \(max-width: 767\.98px\) \{\s*& \.github-pull-overview-segments \{\s*grid-template-columns: minmax\(0, 1fr\);/
+    );
+    expect(css).not.toContain("minmax(160px, 1fr)");
     expect(css).toMatch(
       /& \.github-pull-overview-panel \{\s*position: absolute;\s*z-index: 10;\s*inset: 100% -1px auto;/
     );
@@ -1729,12 +1735,24 @@ describe("Forgejo 15 native integration", () => {
 
   it("counts approvals in the overview's Approvals segment with Forgejo's own numbers", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
-    // Missing approvals leave the bar neutral; with nothing required it is hatched.
+    // Missing approvals leave the bar neutral. With nothing required, and in Comments without conversations, it is
+    // GitHub's unavailable bar: 2px stripes of the page colour at 135deg over the muted neutral fill, in a border.
     const css = read("styles", "pages", "pull-review.css");
     expect(css).toMatch(/& \.github-pull-overview-approvals \{\s*--segment-rest: var\(--color-secondary\);/);
-    expect(css).toMatch(
-      /\.github-pull-overview-segment-optional \.github-pull-overview-bar \{[^}]*repeating-linear-gradient/
+    expect(css).toContain(
+      `& .github-pull-overview-segment-unavailable .github-pull-overview-bar {
+    border: 1px solid var(--color-light-border);
+    background: repeating-linear-gradient(135deg, transparent 0 2px, var(--color-body) 2px 4px)
+      var(--github-bgColor-neutral-muted);
+  }`
     );
+    const comments = read("templates", "repo", "issue", "view_content", "pull_overview_comments.tmpl");
+    expect(comments).toContain("{{if not $conversations}} github-pull-overview-segment-unavailable{{end}}");
+    // Every palette defines the fill, so no theme falls back to nothing; an auto theme only imports a light and a dark one.
+    for (const theme of fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name))) {
+      const sheet = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");
+      if (!sheet.startsWith("@import")) expect(sheet, theme).toContain("--github-bgColor-neutral-muted:");
+    }
     const pull = read("templates", "repo", "issue", "view_content", "pull.tmpl");
     const segments = pull.slice(pull.indexOf('<div class="github-pull-overview-segments">'));
     // Forgejo counts the approvals that count (official, not stale) and decides whether they block the merge.
@@ -1750,7 +1768,7 @@ describe("Forgejo 15 native integration", () => {
     const approvals = read("templates", "repo", "issue", "view_content", "pull_overview_approvals.tmpl");
     expect(approvals).toContain('name="pull-overview-segment"');
     // Without a rule that requires approvals, GitHub says so over a hatched bar.
-    expect(approvals).toContain("{{if not .Required}} github-pull-overview-segment-optional{{end}}");
+    expect(approvals).toContain("{{if not .Required}} github-pull-overview-segment-unavailable{{end}}");
     expect(approvals).toContain('"Key" "pulls.overview.approvals_not_required"');
     expect(approvals).toContain('"Key" "pulls.overview.approvals_count" "Granted" .Granted "Required" .Required');
     // Reviewers show the sidebar's review state icons.
@@ -1784,7 +1802,7 @@ describe("Forgejo 15 native integration", () => {
     expect(comments).toContain("{{if not $target}}{{$target = $firstComment}}{{end}}");
     expect(comments).toContain("{{if not $target}}{{$target = .IssueAnchor}}{{end}}");
     expect(comments).toContain(
-      '<a class="github-pull-overview-segment github-pull-overview-comments" href="#{{$target}}"'
+      '<a class="github-pull-overview-segment github-pull-overview-comments{{if not $conversations}} github-pull-overview-segment-unavailable{{end}}" href="#{{$target}}"'
     );
     expect(comments).toContain('"Key" "pulls.overview.unresolved" "Count" $unresolved');
   });
