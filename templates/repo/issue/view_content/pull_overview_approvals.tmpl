@@ -1,0 +1,59 @@
+{{/*
+The Approvals segment of the pull request overview: with branch protection that requires approvals, how many of them
+the pull request has and a bar filled by that share; without, "Not required" over a hatched bar. Opening it lists the
+reviewers with the state of their review, as the sidebar does. The counts are Forgejo's own (GrantedApprovals counts
+official, current approvals); nothing is recounted here.
+GitHub's wording comes from the theme's phrases (locales/); a language without them keeps Forgejo's: "Required
+approvals" or "Reviewers" as the label, the counts as numbers, and the approvals counted the way the sidebar does.
+
+Template Attributes:
+* Required: approvals branch protection requires, 0 without a rule
+* Granted: approvals that count towards Required
+* Blocked: whether too few approvals hold the merge back
+* Reviewers: the sidebar's reviewers, each with User or Team and Review
+* OwnerName: the repository owner, which names a team
+*/}}
+{{$approved := 0}}
+{{range .Reviewers}}{{if eq .Review.Type 1}}{{$approved = Eval $approved "+" 1}}{{end}}{{end}}
+{{$label := ctx.Locale.Tr "repo.issues.review.reviewers"}}
+{{if .Required}}{{$label = ctx.Locale.Tr "repo.settings.protect_required_approvals"}}{{end}}
+{{$filled := .Granted}}
+{{if gt .Granted .Required}}{{$filled = .Required}}{{end}}
+<details class="github-pull-overview-segment github-pull-overview-approvals{{if not .Required}} github-pull-overview-segment-optional{{end}}" name="pull-overview-segment"{{if .Required}} style="--segment-success: {{Eval $filled "*" 100 "/" .Required}}%; --segment-pending: {{Eval $filled "*" 100 "/" .Required}}%"{{end}}>
+	<summary>
+		<span class="github-pull-overview-segment-label">
+			<strong>{{template "theme/phrase" dict "Key" "pulls.overview.approvals" "Fallback" $label}}</strong>
+			<span class="github-pull-overview-segment-text">
+				{{- if .Required -}}
+					{{template "theme/phrase" dict "Key" "pulls.overview.approvals_count" "Granted" .Granted "Required" .Required "Fallback" (printf "%d / %d" .Granted .Required)}}
+				{{- else -}}
+					{{template "theme/phrase" dict "Key" "pulls.overview.approvals_not_required" "Fallback" (ctx.Locale.TrN $approved "repo.pulls.approve_count_1" "repo.pulls.approve_count_n" $approved)}}
+				{{- end -}}
+			</span>
+			{{svg "octicon-chevron-down" 16 "github-pull-overview-segment-chevron"}}
+		</span>
+		<span class="github-pull-overview-bar" aria-hidden="true"></span>
+	</summary>
+	<div class="github-pull-overview-panel">
+		{{if .Blocked}}
+			<p class="github-pull-overview-panel-note">{{ctx.Locale.Tr "repo.pulls.blocked_by_approvals" .Granted .Required}}</p>
+		{{end}}
+		<ul class="github-pull-overview-reviewers">
+			{{range .Reviewers}}
+				<li>
+					{{if .User}}
+						<a class="muted" href="{{.User.HomeLink}}">{{ctx.AvatarUtils.Avatar .User 20}}<span>{{.User.GetDisplayName}}</span></a>
+					{{else if .Team}}
+						<span>{{svg "octicon-people" 20}}<span>{{$.OwnerName}}/{{.Team.Name}}</span></span>
+					{{end}}
+					{{if .Review.Stale}}
+						<span data-tooltip-content="{{ctx.Locale.Tr "repo.issues.is_stale"}}" aria-label="{{ctx.Locale.Tr "repo.issues.is_stale"}}">{{svg "octicon-hourglass" 16}}</span>
+					{{end}}
+					{{svg (printf "octicon-%s" .Review.Type.Icon) 16 (printf "text %s" .Review.HTMLTypeColorName)}}
+				</li>
+			{{else}}
+				<li class="github-pull-overview-panel-note">{{ctx.Locale.Tr "repo.issues.new.no_reviewers"}}</li>
+			{{end}}
+		</ul>
+	</div>
+</details>

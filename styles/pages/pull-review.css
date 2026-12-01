@@ -592,6 +592,14 @@
       var(--segment-rest) var(--segment-pending)
     );
   }
+  & .github-pull-overview-approvals {
+    --segment-rest: var(--color-secondary);
+  }
+  /* Nothing required: GitHub's hatched bar. */
+  & .github-pull-overview-segment-optional .github-pull-overview-bar {
+    border: 1px solid var(--color-light-border);
+    background: repeating-linear-gradient(-45deg, var(--color-light-border) 0 1px, transparent 1px 6px);
+  }
   /* An open segment's list lies over the conversation below, across the whole box, like a menu. */
   & .github-pull-overview-panel {
     position: absolute;
@@ -604,6 +612,38 @@
     border-radius: 0 0 var(--border-radius) var(--border-radius);
     background: var(--color-box-body);
     box-shadow: var(--github-shadow-floating-small);
+  }
+  & .github-pull-overview-panel-note {
+    margin: 0;
+    padding: 4px 16px 8px;
+    color: var(--color-text-light-1);
+    font-size: 12px;
+    line-height: 18px;
+  }
+  & .github-pull-overview-reviewers {
+    margin: 0;
+    padding: 0 8px;
+    list-style: none;
+    & > li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 37px;
+      padding: 2px 6px;
+      & + li {
+        border-top: 1px solid var(--color-light-border);
+      }
+      & > :first-child {
+        display: inline-flex;
+        flex: 1;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+    }
+    & > li.github-pull-overview-panel-note {
+      padding: 4px 8px;
+    }
   }
   /* A group of checks in one state, folded by its heading, as GitHub's "1 failing check". */
   & .pull-merge-check-group > summary {
