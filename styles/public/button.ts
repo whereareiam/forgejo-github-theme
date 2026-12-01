@@ -17,7 +17,7 @@
  * limitations under the License.
  */
 
-import { css, cssCombine, themeVars } from "@lutinglt/gitea-github-theme/core";
+import { css, cssCombine, otherThemeVars, themeVars } from "@lutinglt/gitea-github-theme/core";
 import {
   basicButtonStyle,
   primaryButtonHoverStyle,
@@ -186,4 +186,40 @@ const fixButton = css`
   }
 `;
 
-export default cssCombine(baseButton, greenButton, redButton, fixButtonHeight, fixButton);
+/* The "…" that unfolds a commit message's body, wherever a commit is shown: Forgejo's js-toggle-commit-body and the
+   templates' latest-commit row, which renders the same Forgejo button. GitHub's invisible 28px icon button with the
+   ellipsis octicon, drawn over Forgejo's "..." text. */
+const commitBodyToggle = css`
+  .ui.button:is(.js-toggle-commit-body, .repo-latest-commit-details) {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 0;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: ${otherThemeVars.border.radius};
+    background: transparent;
+    box-shadow: none;
+    color: ${themeVars.color.text.light.num1};
+    font-size: 0;
+    &:hover {
+      background: ${themeVars.github.control.transparent.bgColor.hover};
+    }
+    &:active,
+    &[aria-expanded="true"] {
+      background: ${themeVars.github.control.transparent.bgColor.active};
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      background: currentcolor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 5.75C0 4.784.784 4 1.75 4h12.5c.966 0 1.75.784 1.75 1.75v4.5A1.75 1.75 0 0 1 14.25 12H1.75A1.75 1.75 0 0 1 0 10.25ZM12 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2M7 8a1 1 0 1 0 2 0 1 1 0 0 0-2 0M4 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2'/%3E%3C/svg%3E");
+    }
+  }
+`;
+
+export default cssCombine(baseButton, greenButton, redButton, fixButtonHeight, fixButton, commitBodyToggle);

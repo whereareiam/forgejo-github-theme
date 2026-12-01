@@ -12,11 +12,6 @@ a.ui.label.commit-id-short.gitea-github-theme-commit-sha {
     background-color: unset !important;
     box-shadow: unset;
   }
-  &.commit-is-signed {
-    & span.ui.label.commit-sign-badge.commit-is-signed {
-      margin: unset;
-    }
-  }
   & .gitea-github-theme-sha {
     border-radius: var(--border-radius);
     font-family:
@@ -35,11 +30,47 @@ a.ui.label.commit-id-short.gitea-github-theme-commit-sha {
     }
   }
 }
+/* GitHub's outlined signature pill: "Verified" with the wording add-on, the verified icon without it, coloured by how
+   far the signature is trusted. */
 .ui.label.commit-sign-badge.gitea-github-theme-commit-sign-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid var(--color-light-border);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-text-light-1);
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji";
+  font-size: 12px;
   font-weight: 500;
+  line-height: 1;
+  &.sign-trusted {
+    border-color: var(--github-borderColor-success-emphasis);
+    color: var(--github-fgColor-success);
+  }
+  &.sign-untrusted {
+    border-color: var(--github-borderColor-attention-emphasis);
+    color: var(--color-yellow-badge);
+  }
+  &.sign-unmatched {
+    border-color: var(--color-orange-badge);
+    color: var(--color-orange-badge);
+  }
+  &.sign-warning {
+    border-color: var(--color-red-badge);
+    color: var(--color-red-badge);
+  }
+  & > span {
+    display: inline-flex;
+  }
+  & svg {
+    width: 12px;
+    height: 12px;
+  }
 }
 
 .page-content.repository.diff.commit-page {
@@ -508,18 +539,6 @@ ul.gitea-github-theme-templates-commits-list {
         display: inline-flex; /* 避免 pre-wrap 导致多余的空白 */
         & a {
           font-weight: inherit;
-        }
-      }
-      & .ellipsis-button {
-        padding: unset;
-        height: 1.5rem;
-        min-width: 1.75rem;
-        background: unset;
-        border: unset;
-        vertical-align: bottom;
-        &:hover {
-          background: var(--color-hover);
-          box-shadow: inset 0 0 0 1px var(--github-control-transparent-borderColor-active);
         }
       }
       & .commit-body {

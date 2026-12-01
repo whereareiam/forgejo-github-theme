@@ -693,10 +693,11 @@ html.repo-about-modal-open {
     position: relative;
   }
 
+  /* The title only takes its width, so the body toggle and the checks follow it 8px later, as on GitHub. */
   & .repo-latest-commit-message > .message-wrapper {
     color: var(--color-text-light-1);
     display: block;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     line-height: 21px;
     min-width: 0;
     overflow: hidden;
@@ -713,8 +714,6 @@ html.repo-about-modal-open {
     text-decoration: underline;
   }
 
-  & .repo-latest-commit-details,
-  & .repo-latest-commit-signature,
   & .repo-latest-commit-status > :first-child {
     align-items: center;
     background: transparent !important;
@@ -731,34 +730,15 @@ html.repo-about-modal-open {
     width: 28px;
   }
 
-  & .repo-latest-commit-details:hover,
-  & .repo-latest-commit-signature:hover,
   & .repo-latest-commit-status > :first-child:hover {
     background: var(--github-control-transparent-bgColor-hover) !important;
   }
 
-  & .repo-latest-commit-details svg,
-  & .repo-latest-commit-signature svg,
   & .repo-latest-commit-status svg {
     color: currentcolor;
     height: 16px;
     margin: 0;
     width: 16px;
-  }
-
-  & .repo-latest-commit-signature .signature {
-    align-items: center;
-    background: transparent !important;
-    border: 0 !important;
-    display: flex;
-    height: 16px;
-    justify-content: center;
-    padding: 0;
-    width: 16px;
-  }
-
-  & .repo-latest-commit-signature .signature img {
-    display: none;
   }
 
   & .repo-latest-commit-status {

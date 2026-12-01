@@ -234,6 +234,7 @@ const TEMPLATE_ONLY_SCOPES: Record<string, string[]> = {
   "pull-review.css": ["github-pull-review"],
   "commit.css": [
     "commit-page",
+    "commit-sign-badge",
     "gitea-github-theme-commit",
     "gitea-github-theme-commit-sign-badge",
     "gitea-github-theme-templates-commits-list",
@@ -2034,10 +2035,6 @@ describe("Forgejo 15 native integration", () => {
     expect(latestCommitTemplate).toContain('QueryEscape (printf "author:%s" $latestCommitAuthorName)');
     expect(latestCommitTemplate).toContain('class="repo-latest-commit-actions"');
     expect(latestCommitTemplate).toContain('{{printf "%.7s" .LatestCommit.ID.String}}');
-    expect(latestCommitTemplate).toContain(
-      "{{if and .LatestCommit.Signature .LatestCommitVerification .LatestCommitVerification.Verified}}"
-    );
-    expect(latestCommitTemplate).toContain('template "repo/shabox_badge"');
     expect(latestCommitTemplate).toContain('template "repo/commit_statuses"');
     expect(latestCommitTemplate).toContain('template "repo/commit_message_subject"');
     expect(commitsListTemplate).toContain('template "repo/commit_list_item"');
@@ -2070,6 +2067,64 @@ describe("Forgejo 15 native integration", () => {
     expect(repoSidebarStyle).toContain("margin-right: 8px;");
     expect(repoSidebarStyle).toContain("margin-right: 4px;");
     expect(repoFilesStyle).not.toContain("&.repo-file-last-commit");
+  });
+
+  it("gives the commit body toggle GitHub's look once, and keeps the signature out of the latest-commit bar", () => {
+    const css = (file: string): string => fs.readFileSync(path.join(DIST_DIR, file), "utf-8");
+    const template = (file: string): string => fs.readFileSync(path.join(ROOT_DIR, "templates", file), "utf-8");
+    const latestCommitRow = template("repo/latest_commit_row.tmpl");
+    const commitListItem = template("repo/commit_list_item.tmpl");
+    const signBadge = template("repo/commit_sign_badge.tmpl");
+
+    // One rule in every theme styles Forgejo's toggle and the latest-commit row's copy of it: GitHub's invisible 28px
+    // button with the ellipsis octicon drawn over Forgejo's "..." text.
+    const toggle = ".ui.button:is(.js-toggle-commit-body,.repo-latest-commit-details){";
+    for (const theme of fs
+      .readdirSync(DIST_DIR)
+      .filter(name => /^theme-.+\.css$/.test(name) && !name.endsWith("-auto.css"))) {
+      const themeCss = css(theme);
+      expect(themeCss.split(toggle), `${theme} styles the commit body toggle once`).toHaveLength(2);
+      const rule = themeCss.slice(themeCss.indexOf(toggle), themeCss.indexOf("}}", themeCss.indexOf(toggle)));
+      expect(rule).toContain("width:28px");
+      expect(rule).toContain("height:28px");
+      expect(rule).toContain("font-size:0");
+      expect(rule).toContain("&[aria-expanded=true]{background:var(--github-control-transparent-bgColor-active)}");
+      expect(rule).toContain("M0 5.75C0 4.784.784 4 1.75 4h12.5"); // octicon-ellipsis
+      // GitHub's latest-commit bar shows the hash alone; Forgejo's signature stays in the commit list.
+      expect(themeCss).toContain(
+        ".latest-commit>.sha.label.isSigned{&,&:hover{border-color:var(--color-light-border);"
+      );
+      expect(themeCss).toContain("&>.signature{display:none}");
+    }
+    // No page or component stylesheet keeps its own copy of the toggle.
+    const assets = path.join(DIST_DIR, "forgejo", "public", "assets", "css");
+    const sheets = fs.readdirSync(assets, { recursive: true }).map(String);
+    for (const file of sheets.filter(name => name.endsWith(".css") && !path.basename(name).startsWith("theme-")))
+      expect(fs.readFileSync(path.join(assets, file), "utf-8"), file).not.toMatch(
+        /repo-latest-commit-details|js-toggle-commit-body|& \.ellipsis-button \{/
+      );
+
+    // Both templates render Forgejo's own button; the latest-commit row has no signature.
+    expect(commitListItem).toContain(
+      '<button class="ui button js-toggle-commit-body ellipsis-button" aria-expanded="false">...</button>'
+    );
+    expect(latestCommitRow).toContain(
+      '<button class="ui button ellipsis-button repo-latest-commit-details" aria-expanded="false"'
+    );
+    expect(latestCommitRow).not.toContain("octicon-kebab-horizontal");
+    expect(latestCommitRow).not.toContain("shabox_badge");
+    expect(latestCommitRow).not.toContain("repo-latest-commit-signature");
+
+    // The commit list's signature: GitHub's outlined 20px pill with the phrase or icon only, no signer avatar.
+    expect(signBadge).not.toContain("AvatarUtils");
+    const pill = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "commit.css"), "utf-8");
+    const badge = pill.slice(pill.indexOf(".ui.label.commit-sign-badge.gitea-github-theme-commit-sign-badge {"));
+    expect(badge).toContain("height: 20px;");
+    expect(badge).toContain("padding: 0 6px;");
+    expect(badge).toContain("border-radius: 9999px;");
+    expect(badge).toContain("font-size: 12px;");
+    expect(badge).toContain("border-color: var(--github-borderColor-success-emphasis);");
+    expect(badge).toContain("color: var(--github-fgColor-success);");
   });
 
   it("ports the Forgejo commit page to GitHub's header, metadata card, and diff layout", () => {

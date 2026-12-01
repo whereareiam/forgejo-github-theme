@@ -103,14 +103,22 @@ const commitGraph = css`
     /* 提交图的 SHA 标签 */
     li .ui.label.commit-id-short {
       height: 25px;
-      /* 验证提交 SHA 标签 */
-      &.commit-is-signed {
-        span.ui.label.commit-is-signed {
-          height: 25px;
-        }
-      }
     }
   }
 `;
 
-export default cssCombine(commit, commitStatus, commitGraph);
+/* GitHub's latest-commit bar names the commit by its hash alone, signed or not; the commit list shows the signature. */
+const latestCommitSignature = css`
+  .latest-commit > .sha.label.isSigned {
+    &,
+    &:hover {
+      border-color: ${themeVars.color.light.border};
+      background: ${themeVars.color.label.bg};
+    }
+    & > .signature {
+      display: none;
+    }
+  }
+`;
+
+export default cssCombine(commit, commitStatus, commitGraph, latestCommitSignature);

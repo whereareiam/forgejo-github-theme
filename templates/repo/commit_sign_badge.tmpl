@@ -1,4 +1,4 @@
-{{/* Forgejo 15 commit-signature data adapted to the themed badge. GitHub's "Verified" label comes from the theme's phrases; without the wording add-on the badge is its icon. */}}
+{{/* Forgejo 15 commit-signature data adapted to the themed badge: GitHub's outlined pill without the signer's avatar; the reason in its tooltip names the signer and key. GitHub's "Verified" label comes from the theme's phrases; without the wording add-on the badge is its icon. */}}
 {{/* Template attributes:
 * Commit
 * CommitBaseLink
@@ -14,14 +14,11 @@ so this template should be kept as small as possible, DO NOT put large component
 {{- $extraClass := "" -}}
 {{- $verified := false -}}
 {{- $signingUser := "" -}}
-{{- $signingEmail := "" -}}
 {{- $msgReasonPrefix := "" -}}
 {{- $msgReason := "" -}}
-{{- $msgSigningKey := "" -}}
 
 {{- if $verification -}}
 	{{- $signingUser = $verification.SigningUser -}}
-	{{- $signingEmail = $verification.SigningEmail -}}
 	{{- $extraClass = print $extraClass " commit-is-signed" -}}
 	{{- if $verification.Verified -}}
 		{{- /* reason is "{name} / {key-id}" */ -}}
@@ -48,12 +45,6 @@ so this template should be kept as small as possible, DO NOT put large component
 	{{- if $msgReasonPrefix -}}
 		{{- $msgReason = print $msgReasonPrefix ": " $msgReason -}}
 	{{- end -}}
-
-	{{- if $verification.SigningSSHKey -}}
-		{{- $msgSigningKey = print (ctx.Locale.Tr "repo.commits.ssh_key_fingerprint") ": " $verification.SigningSSHKey.Fingerprint -}}
-	{{- else if $verification.SigningKey -}}{{- /* asymkey.GPGKey */ -}}
-		{{- $msgSigningKey = print (ctx.Locale.Tr "repo.commits.gpg_key_id") ": " $verification.SigningKey.PaddedKeyID -}}
-	{{- end -}}
 {{- end -}}
 
 {{- if $commit -}}
@@ -64,10 +55,8 @@ so this template should be kept as small as possible, DO NOT put large component
 		{{- if $verified -}}
 			{{- if and $signingUser $signingUser.ID -}}
 				<span data-tooltip-content="{{$msgReason}}">{{template "theme/phrase" dict "Key" "commits.verified" "Fallback" (svg "octicon-verified" 16)}}</span>
-				<span data-tooltip-content="{{$msgSigningKey}}">{{ctx.AvatarUtils.Avatar $signingUser 20}}</span>
 			{{- else -}}
 				<span data-tooltip-content="{{$msgReason}}">{{template "theme/phrase" dict "Key" "commits.partially_verified" "Fallback" (svg "octicon-verified" 16)}}</span>
-				<span data-tooltip-content="{{$msgSigningKey}}">{{ctx.AvatarUtils.AvatarByEmail $signingEmail "" 20}}</span>
 			{{- end -}}
 		{{- else -}}
 			<span data-tooltip-content="{{$msgReason}}">{{template "theme/phrase" dict "Key" "commits.unverified" "Fallback" (svg "octicon-unverified" 16)}}</span>

@@ -58,12 +58,8 @@
 							"Metas" ($.Repository.ComposeMetas ctx)
 						}}</span>
 						{{if IsMultilineCommitMessage .LatestCommit.Message}}
-							<button class="btn interact-fg repo-latest-commit-details" aria-expanded="false" aria-controls="repo-latest-commit-body" aria-label="{{ctx.Locale.Tr "repo.commits.message"}}" data-tooltip-content="{{ctx.Locale.Tr "repo.commits.message"}}">{{svg "octicon-kebab-horizontal" 16}}</button>
-						{{end}}
-						{{if and .LatestCommit.Signature .LatestCommitVerification .LatestCommitVerification.Verified}}
-							<a class="repo-latest-commit-signature" href="{{$latestCommitLink}}" rel="nofollow" aria-label="{{ctx.Locale.Tr "repo.commits.signed_by"}}">
-								{{template "repo/shabox_badge" dict "verification" .LatestCommitVerification}}
-							</a>
+							{{/* Forgejo's commit body toggle; its own script unfolds the body below the row, outside Forgejo's reach. */}}
+							<button class="ui button ellipsis-button repo-latest-commit-details" aria-expanded="false" aria-controls="repo-latest-commit-body" aria-label="{{ctx.Locale.Tr "repo.commits.message"}}" data-tooltip-content="{{ctx.Locale.Tr "repo.commits.message"}}">...</button>
 						{{end}}
 						{{if .LatestCommitStatuses}}
 							<span class="repo-latest-commit-status">
