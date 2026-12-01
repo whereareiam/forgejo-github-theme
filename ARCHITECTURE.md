@@ -214,6 +214,10 @@ Admins hide the credit with `--custom-footer-credit: none`.
 custom directory. These are a copy of `dist/forgejo` with the preview's automatic sign-in and page reload added, so the
 hooks never reach a release and `dist` stays as `bun bundle` wrote it. The preview tool in `dev/preview` (started by
 `dev/dev.ts`) builds, starts Forgejo, seeds it from `dev/fixtures`, and rebuilds and restarts on source changes.
+`PreviewConfig` is the one owner of a preview's identity: from `FORGEJO_PREVIEW_PORT` (default 3000) it derives the
+Compose project, container name and SSH port, and `ForgejoCompose` hands them to Compose as `-p` and the
+`FORGEJO_PREVIEW_*` variables, so previews from several checkouts run side by side. The Compose file's fallbacks are
+the port-3000 preview, which a test keeps equal to the constants.
 [README.md](README.md#local-forgejo-preview) covers its use and [dev/fixtures/README.md](dev/fixtures/README.md) the
 fixture format.
 

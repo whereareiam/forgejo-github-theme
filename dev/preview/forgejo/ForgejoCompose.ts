@@ -38,7 +38,11 @@ export class ForgejoCompose {
   }
 
   public capture(args: readonly string[]): string {
-    return this.runner.capture(COMMANDS.docker, this.composeArgs(["exec", "-T", this.config.composeService, ...args]));
+    return this.runner.capture(
+      COMMANDS.docker,
+      this.composeArgs(["exec", "-T", this.config.composeService, ...args]),
+      this.config.composeEnvironment()
+    );
   }
 
   public copyFromContainer(source: string, destination: string): void {
@@ -69,7 +73,7 @@ export class ForgejoCompose {
       "--user",
       "0",
       "--volumes-from",
-      COMPOSE.container,
+      this.config.containerName,
       "--entrypoint",
       "chown",
       COMPOSE.image,
@@ -86,7 +90,7 @@ export class ForgejoCompose {
       "--user",
       "0",
       "--volumes-from",
-      COMPOSE.container,
+      this.config.containerName,
       "--entrypoint",
       "rm",
       COMPOSE.image,
@@ -97,14 +101,14 @@ export class ForgejoCompose {
   }
 
   private run(args: readonly string[]): void {
-    this.runner.run(COMMANDS.docker, this.composeArgs(args));
+    this.runner.run(COMMANDS.docker, this.composeArgs(args), this.config.composeEnvironment());
   }
 
   private composeArgs(args: readonly string[]): string[] {
-    return ["compose", "-f", this.config.composeFile, ...args];
+    return ["compose", "-p", this.config.composeProject, "-f", this.config.composeFile, ...args];
   }
 
   private containerName(): string {
-    return COMPOSE.container;
+    return this.config.containerName;
   }
 }

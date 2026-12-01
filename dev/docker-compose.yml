@@ -1,3 +1,5 @@
+# The defaults are the preview on port 3000. `FORGEJO_PREVIEW_PORT=<port> bun dev:forgejo` runs another one beside it,
+# under its own Compose project (`-p`), container, ports and data volume.
 name: forgejo-github-theme
 
 services:
@@ -16,19 +18,19 @@ services:
 
   forgejo:
     image: code.forgejo.org/forgejo/forgejo:17.0.2-rootless
-    container_name: forgejo-github-theme-dev
+    container_name: ${FORGEJO_PREVIEW_CONTAINER:-forgejo-github-theme-dev}
     environment:
       USER_GID: "1000"
       USER_UID: "1000"
-      FORGEJO__server__ROOT_URL: http://localhost:3000/
-      FORGEJO__server__SSH_PORT: "2222"
+      FORGEJO__server__ROOT_URL: http://localhost:${FORGEJO_PREVIEW_PORT:-3000}/
+      FORGEJO__server__SSH_PORT: ${FORGEJO_PREVIEW_SSH_PORT:-2222}
       FORGEJO__server__LANDING_PAGE: login
       FORGEJO__security__INSTALL_LOCK: "true"
       FORGEJO__ui__DEFAULT_THEME: github-auto
       FORGEJO__ui__THEMES: "${FORGEJO_PREVIEW_THEMES:-github-auto,github-catppuccin-auto,github-catppuccin-frappe,github-catppuccin-latte,github-catppuccin-macchiato,github-catppuccin-mocha,github-colorblind-auto,github-colorblind-dark,github-colorblind-light,github-dark,github-gitea-auto,github-gitea-dark,github-gitea-light,github-high-contrast-auto,github-high-contrast-colorblind-auto,github-high-contrast-colorblind-dark,github-high-contrast-colorblind-light,github-high-contrast-dark,github-high-contrast-light,github-high-contrast-soft-dark,github-high-contrast-tritanopia-auto,github-high-contrast-tritanopia-dark,github-high-contrast-tritanopia-light,github-light,github-pink-auto,github-pink-dark,github-pink-light,github-pink-soft-dark,github-soft-dark,github-tritanopia-auto,github-tritanopia-dark,github-tritanopia-light}"
     ports:
-      - "3000:3000"
-      - "2222:22"
+      - "${FORGEJO_PREVIEW_PORT:-3000}:3000"
+      - "${FORGEJO_PREVIEW_SSH_PORT:-2222}:22"
     depends_on:
       forgejo-init:
         condition: service_completed_successfully
