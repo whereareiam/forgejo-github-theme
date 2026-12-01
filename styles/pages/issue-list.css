@@ -111,8 +111,6 @@
 /* The labels' own line, 2px below the meta line. */
 #issue-list .flex-item-main > .labels-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
   margin-top: 2px;
 }
 

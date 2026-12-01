@@ -1243,6 +1243,32 @@ describe("Forgejo 15 native integration", () => {
     expect(page).toContain("margin-top: 2px;");
   });
 
+  it("draws every issue label as GitHub's IssueLabelToken from one rule per install, 4px apart", () => {
+    // GitHub's label token in its lists, sidebars, timeline and labels page: 20px tall, 12px semibold, 8px either side.
+    const pages = path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components");
+    const component = fs.readFileSync(path.join(pages, "repository", "label", "label.css"), "utf-8");
+    const pill = component.slice(
+      component.indexOf(".repository-label {"),
+      component.indexOf("}\n", component.indexOf(".repository-label {"))
+    );
+    for (const declaration of ["padding: 0 8px;", "font-size: 12px;", "font-weight: 600;", "line-height: 18px;"])
+      expect(pill).toContain(declaration);
+    // Forgejo's own label markup, in installs with or without the templates, gets the same size and spacing.
+    const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
+    expect(theme).toContain(
+      ":is(.ui.label[aria-description],.labels-list .ui.label,.ui.label.scope-parent>.ui.label):not(.scope-parent){padding:0 8px;font-weight:600}"
+    );
+    expect(theme).toContain("}.labels-list{gap:4px}");
+    expect(theme).toContain(".ui.label.scope-parent{border:0}");
+    // No page sizes or spaces labels on its own.
+    expect(theme.match(/labels-list\{[^}]*gap:/g)).toHaveLength(1);
+    for (const sheet of fs.readdirSync(path.join(pages, "pages"))) {
+      const css = fs.readFileSync(path.join(pages, "pages", sheet), "utf-8");
+      expect(css, sheet).not.toMatch(/\.labels-list \{[^}]*\bgap:/);
+      expect(css, sheet).not.toMatch(/\.ui\.labels \.label\b/);
+    }
+  });
+
   it("shows a row's tracked time and comment count in GitHub's muted 12px text", () => {
     const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
     expect(list).toContain('{{svg "octicon-comment" 16}}{{.NumComments}}');

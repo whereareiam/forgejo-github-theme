@@ -245,9 +245,6 @@ const repositoryRows = css`
       line-height: 18px;
     }
     & #issue-list .labels-list {
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
       line-height: 18px;
     }
     & #issue-list .labels-list > a {
