@@ -130,16 +130,16 @@
   "issues.filter.all_states": "Semua status",
   "projects.create_issue_in": "Buat isu di repositori",
   "projects.open_in_new_tab": "Buka di tab baru",
-  "issues.list.opened": "{author} membuka {date}",
-  "issues.list.closed": "oleh {author} ditutup {date}",
-  "issues.list.merged": "oleh {author} digabungkan {date}",
+  "issues.list.opened": "{author} membuka {when}",
+  "issues.list.closed": "oleh {author} ditutup {when}",
+  "issues.list.merged": "oleh {author} digabungkan {when}",
   "issues.list.tasks": {
     "other": "{done} dari {count} tugas"
   },
   "issues.list.tasks_done": {
     "other": "{count} tugas selesai"
   },
-  "issues.list.updated": "Diperbarui {date}",
+  "issues.list.updated": "Diperbarui {when}",
   "pulls.review.approved": "Disetujui",
   "pulls.review.changes_requested": "Perubahan diminta",
   "commits.committed": "melakukan komit {time}",

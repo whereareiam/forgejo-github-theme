@@ -150,9 +150,9 @@
   "issues.filter.all_states": "Visi stāvokļi",
   "projects.create_issue_in": "Izveidot pieteikumu glabātavā",
   "projects.open_in_new_tab": "Atvērt jaunā cilnē",
-  "issues.list.opened": "{author} atvēra {date}",
-  "issues.list.closed": "no {author} tika aizvērts {date}",
-  "issues.list.merged": "no {author} tika apvienots {date}",
+  "issues.list.opened": "{author} atvēra {when}",
+  "issues.list.closed": "no {author} tika aizvērts {when}",
+  "issues.list.merged": "no {author} tika apvienots {when}",
   "issues.list.tasks": {
     "zero": "{done} no {count} uzdevumiem",
     "one": "{done} no {count} uzdevuma",
@@ -163,7 +163,7 @@
     "one": "{count} uzdevums izpildīts",
     "other": "{count} uzdevumi izpildīti"
   },
-  "issues.list.updated": "Atjaunināts {date}",
+  "issues.list.updated": "Atjaunināts {when}",
   "pulls.review.approved": "Apstiprināts",
   "pulls.review.changes_requested": "Pieprasītas izmaiņas",
   "commits.committed": "iesūtīja {time}",

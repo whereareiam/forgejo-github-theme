@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Alla tillstånd",
   "projects.create_issue_in": "Skapa ärende i kodförråd",
   "projects.open_in_new_tab": "Öppna i ny flik",
-  "issues.list.opened": "{author} öppnade {date|den}",
-  "issues.list.closed": "av {author} stängdes {date|den}",
-  "issues.list.merged": "av {author} slogs samman {date|den}",
+  "issues.list.opened": "{author} öppnade {when|den}",
+  "issues.list.closed": "av {author} stängdes {when|den}",
+  "issues.list.merged": "av {author} slogs samman {when|den}",
   "issues.list.tasks": {
     "one": "{done} av {count} uppgift",
     "other": "{done} av {count} uppgifter"
@@ -151,7 +151,7 @@
     "one": "{count} uppgift klar",
     "other": "{count} uppgifter klara"
   },
-  "issues.list.updated": "Uppdaterad {date|den}",
+  "issues.list.updated": "Uppdaterad {when|den}",
   "pulls.review.approved": "Godkänd",
   "pulls.review.changes_requested": "Ändringar begärda",
   "commits.committed": "committade {time}",

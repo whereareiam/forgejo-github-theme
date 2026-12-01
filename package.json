@@ -38,6 +38,7 @@
     "sync:theme": "bun scripts/syncTheme.ts",
     "update:primer": "bun scripts/buildPrimerTSToken.ts",
     "drift": "bun scripts/templateDrift.ts",
+    "check:templates": "bun scripts/templateEscape.ts",
     "update:snapshot": "bun vitest --update",
     "install:clean": "rm -rf node_modules bun.lock bun.lockb && bun install"
   },

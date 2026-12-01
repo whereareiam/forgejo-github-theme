@@ -76,35 +76,46 @@ describe("theme phrases", () => {
     const template = buildPhraseTemplate(phrases);
     for (const language of Object.keys(phrases)) expect(template).toContain(`eq $lang "${language}"`);
     expect(template).toContain("{{.Fallback}}");
-    // Text is quoted, so the template escapes it; the only markup is a date's element.
-    expect(template).not.toMatch(/\}\}[^{\n]*<(?!absolute-date[ {])[a-z]/i);
+    // Everything it prints is an action's value, which html/template escapes for the context of each call: content,
+    // or an attribute value such as an aria-label. Text written into the template would be parsed as markup of that
+    // context instead, and markup in an attribute fails to escape (#209's dates broke repo/home that way).
+    expect(template.replace(/\{\{.*?\}\}/gs, "")).toMatch(/^\s*$/);
   });
 
-  describe("render a date", () => {
+  describe("render a moment", () => {
     const render = (text: string) => buildPhraseTemplate({ "en-US": { ...english, key: text } });
-    const absolute =
-      '<absolute-date{{if ne .Date.AsTime.Year .Now.Year}} year="numeric"{{end}} month="short" day="numeric" date="{{.Date.AsTime.Format "2006-01-02T15:04:05Z07:00"}}">{{.Date.AsTime.Format "2006-01-02"}}</absolute-date>';
+    const element = (year: string) =>
+      `{{HTMLFormat \`<absolute-date${year} month="short" day="numeric" date="%s">%s</absolute-date>\` (.When.AsTime.Format "2006-01-02T15:04:05Z07:00") (.When.AsTime.Format "2006-01-02")}}`;
+    const absolute = `{{if ne .When.AsTime.Year .Now.Year}}${element(' year="numeric"')}{{else}}${element("")}{{end}}`;
 
     it("within 30 days as Forgejo's relative time, before that as a date after its prefix", () => {
-      expect(render("opened {date|on}")).toContain(
-        `{{"opened "}}{{if .Date.AsTime.Before (.Now.AddDate 0 0 -30)}}{{"on "}}${absolute}{{else}}{{DateUtils.TimeSince .Date}}{{end}}`
+      expect(render("opened {when|on}")).toContain(
+        `{{"opened "}}{{if .When.AsTime.Before (.Now.AddDate 0 0 -30)}}{{"on "}}${absolute}{{else}}{{DateUtils.TimeSince .When}}{{end}}`
       );
     });
 
     it("without a prefix when it has none", () => {
-      expect(render("{date} に更新")).toContain(
-        `{{if .Date.AsTime.Before (.Now.AddDate 0 0 -30)}}${absolute}{{else}}{{DateUtils.TimeSince .Date}}{{end}}{{" に更新"}}`
+      expect(render("{when} に更新")).toContain(
+        `{{if .When.AsTime.Before (.Now.AddDate 0 0 -30)}}${absolute}{{else}}{{DateUtils.TimeSince .When}}{{end}}{{" に更新"}}`
       );
     });
 
-    it("as the placeholder date, whatever its prefix", () => {
-      expect(placeholdersOf("{author} opened {date|on}")).toEqual(["author", "date"]);
-      expect(placeholdersOf("{author} hat {date|am} eröffnet")).toEqual(placeholdersOf("{date} {author}"));
+    it("as the placeholder when, whatever its prefix", () => {
+      expect(placeholdersOf("{author} opened {when|on}")).toEqual(["author", "when"]);
+      expect(placeholdersOf("{author} hat {when|am} eröffnet")).toEqual(placeholdersOf("{when} {author}"));
+    });
+
+    it("leaves {date} a plain placeholder, the date its caller rendered", () => {
+      // "Due by {date}" and "Commits on {date}" pass an already rendered date; it must not need a When.
+      expect(render("Due by {date}")).toContain('{{"Due by "}}{{.Date}}');
+      expect(render("Due by {date}")).toMatch(
+        /eq .Key "key" -\}\}\{\{- \$found = true -\}\}\{\{"Due by "\}\}\{\{.Date\}\}\n/
+      );
     });
 
     it("quotes the prefix as text and refuses one on another placeholder", () => {
-      expect(render('{date|<b>"on"</b>}')).toContain(`{{${JSON.stringify('<b>"on"</b> ')}}}`);
-      expect(() => render("{time|on}")).toThrow("Only {date} takes a prefix");
+      expect(render('{when|<b>"on"</b>}')).toContain(`{{${JSON.stringify('<b>"on"</b> ')}}}`);
+      expect(() => render("{time|on}")).toThrow("Only {when} takes a prefix");
     });
   });
 });

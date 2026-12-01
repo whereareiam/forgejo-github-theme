@@ -140,9 +140,9 @@
   "issues.filter.all_states": "Όλες οι καταστάσεις",
   "projects.create_issue_in": "Δημιουργία ζητήματος σε αποθετήριο",
   "projects.open_in_new_tab": "Άνοιγμα σε νέα καρτέλα",
-  "issues.list.opened": "{author} άνοιξε {date}",
-  "issues.list.closed": "από {author} έκλεισε {date}",
-  "issues.list.merged": "από {author} συγχωνεύτηκε {date}",
+  "issues.list.opened": "{author} άνοιξε {when}",
+  "issues.list.closed": "από {author} έκλεισε {when}",
+  "issues.list.merged": "από {author} συγχωνεύτηκε {when}",
   "issues.list.tasks": {
     "one": "{done} από {count} εργασία",
     "other": "{done} από {count} εργασίες"
@@ -151,7 +151,7 @@
     "one": "{count} εργασία ολοκληρώθηκε",
     "other": "{count} εργασίες ολοκληρώθηκαν"
   },
-  "issues.list.updated": "Ενημερώθηκε {date}",
+  "issues.list.updated": "Ενημερώθηκε {when}",
   "pulls.review.approved": "Εγκρίθηκε",
   "pulls.review.changes_requested": "Ζητήθηκαν αλλαγές",
   "commits.committed": "υπέβαλε {time}",

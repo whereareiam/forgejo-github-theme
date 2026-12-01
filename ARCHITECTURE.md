@@ -197,6 +197,16 @@ no Forgejo translation at all keeps the theme's English as the fallback, as befo
 Forgejo's own text or the word-free design it replaced. A test checks that every language has every English key, the
 plural forms its rule needs and the same placeholders.
 
+`{when|on}` is the one placeholder the phrase renders itself: the dict's `When`, a past timestamp, with `Now`, the
+page's `PageStartTime`. It reads "3 days ago" within 30 days and "on Oct 28" before, as GitHub's lists do.
+
+Templates call `theme/phrase` in content and in attribute values such as an `aria-label`, and Go's html/template escapes
+it separately for each context. So everything the phrase template prints is an action's value, never text or markup
+written into the template, and a date element is the value of an `HTMLFormat` action. `bun check:templates` runs after
+`bun bundle` and needs Go. It runs Go's own escaper over the pinned Forgejo's templates with the templates pack on top,
+and again with the wording add-on (`scripts/template-escape`). It fails on any escaping error the theme adds, the error
+Forgejo would show instead of the page. The build check in CI runs it.
+
 ### Asset versions
 
 Forgejo serves custom assets with a long cache lifetime and versions the theme stylesheet link with its own release
