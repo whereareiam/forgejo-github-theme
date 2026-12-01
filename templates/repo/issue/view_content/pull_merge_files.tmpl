@@ -1,0 +1,9 @@
+{{/*
+GitHub's list of files under a merge box row's title, as for conflicting files: each path in monospace after a file
+icon, without bullets. Takes the list of paths.
+*/}}
+<ul class="pull-merge-files">
+	{{range .}}
+	<li>{{svg "octicon-file"}}<code>{{.}}</code></li>
+	{{end}}
+</ul>

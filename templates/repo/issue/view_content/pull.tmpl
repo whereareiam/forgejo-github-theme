@@ -269,11 +269,7 @@ the merge box.
 					<div>
 						<h3>{{template "theme/phrase" dict "Key" "pulls.merge.conflict_title" "Fallback" (ctx.Locale.Tr "repo.pulls.files_conflicted")}}</h3>
 						<p>{{template "theme/phrase" dict "Key" "pulls.merge.conflict_description" "Fallback" (ctx.Locale.Tr "repo.pulls.cannot_auto_merge_helper")}}</p>
-						<ul class="pull-merge-files">
-							{{range .ConflictedFiles}}
-							<li>{{svg "octicon-file"}}<code>{{.}}</code></li>
-							{{end}}
-						</ul>
+						{{template "repo/issue/view_content/pull_merge_files" .ConflictedFiles}}
 					</div>
 				</div>
 			{{else if eq $state "broken"}}
@@ -325,15 +321,14 @@ the merge box.
 						{{ctx.Locale.Tr "repo.pulls.blocked_by_outdated_branch"}}
 					</div>
 				{{else if eq $blocker "protected_files"}}
-					<div class="item">
+					{{/* Forgejo lists the files below the row; GitHub lists files inside the row, under its title. */}}
+					<div class="item pull-merge-row">
 						{{svg "octicon-x"}}
-						{{ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n"}}
+						<div>
+							<h3>{{ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n"}}</h3>
+							{{template "repo/issue/view_content/pull_merge_files" .ChangedProtectedFiles}}
+						</div>
 					</div>
-					<ul>
-						{{range .ChangedProtectedFiles}}
-						<li>{{.}}</li>
-						{{end}}
-					</ul>
 				{{else if eq $blocker "checks_failed"}}
 					<div class="item">
 						{{svg "octicon-x"}}
@@ -370,8 +365,9 @@ the merge box.
 					{{end}}
 					{{if or $notAllOverridableChecksOk (not $hasMergeForm)}}
 						{{if .WillSign}}
-							<div class="item">
-								{{svg "octicon-lock" 16 "text green"}}
+							{{/* A merge that will be signed meets a requirement: GitHub's white icon on green, where Forgejo colours the icon. */}}
+							<div class="item pull-merge-status">
+								{{svg "octicon-lock"}}
 								{{ctx.Locale.Tr "repo.signing.will_sign" .SigningKey}}
 							</div>
 						{{else if .IsSigned}}
@@ -428,15 +424,14 @@ the merge box.
 						{{ctx.Locale.Tr "repo.pulls.blocked_by_outdated_branch"}}
 					</div>
 				{{else if eq $blocker "protected_files"}}
-					<div class="item text red">
+					{{/* Forgejo lists the files below the row; GitHub lists files inside the row, under its title. */}}
+					<div class="item pull-merge-row text red">
 						{{svg "octicon-x"}}
-						{{ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n"}}
+						<div>
+							<h3>{{ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n"}}</h3>
+							{{template "repo/issue/view_content/pull_merge_files" .ChangedProtectedFiles}}
+						</div>
 					</div>
-					<ul>
-						{{range .ChangedProtectedFiles}}
-						<li>{{.}}</li>
-						{{end}}
-					</ul>
 				{{else if or (eq $blocker "checks_failed") (eq $blocker "checks_pending")}}
 					<div class="item text red">
 						{{svg "octicon-x"}}
