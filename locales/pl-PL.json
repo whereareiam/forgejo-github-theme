@@ -131,6 +131,7 @@
   "actions.run.details": "Szczegóły uruchomienia",
   "actions.run.more_actions": "Więcej działań",
   "actions.run.triggered_by": "Uruchomione przez",
+  "actions.run.artifacts_runtime": "Utworzone podczas działania",
   "diff.loading_more": "Wczytywanie kolejnych plików…",
   "diff.large_not_rendered": "Duże różnice nie są domyślnie wyświetlane.",
   "diff.file_deleted": "Ten plik został usunięty.",

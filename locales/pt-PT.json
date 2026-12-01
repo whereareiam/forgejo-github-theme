@@ -119,6 +119,7 @@
   "actions.run.details": "Detalhes da execução",
   "actions.run.more_actions": "Mais ações",
   "actions.run.triggered_by": "Despoletado por",
+  "actions.run.artifacts_runtime": "Gerados durante a execução",
   "diff.loading_more": "A carregar mais ficheiros…",
   "diff.large_not_rendered": "As diferenças grandes não são mostradas por predefinição.",
   "diff.file_deleted": "Este ficheiro foi eliminado.",

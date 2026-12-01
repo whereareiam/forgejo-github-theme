@@ -131,6 +131,7 @@
   "actions.run.details": "Відомості про запуск",
   "actions.run.more_actions": "Інші дії",
   "actions.run.triggered_by": "Запущено",
+  "actions.run.artifacts_runtime": "Створено під час виконання",
   "diff.loading_more": "Завантаження інших файлів…",
   "diff.large_not_rendered": "Великі зміни типово не показуються.",
   "diff.file_deleted": "Цей файл видалено.",

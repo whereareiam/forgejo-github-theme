@@ -119,6 +119,7 @@
   "actions.run.details": "Loop-Details",
   "actions.run.more_actions": "Mehr Aktioonen",
   "actions.run.triggered_by": "Utlööst vun",
+  "actions.run.artifacts_runtime": "Bi’t Lopen maakt",
   "diff.loading_more": "Mehr Dateien worden laadt…",
   "diff.large_not_rendered": "Grote Diffs worden normaal nich wiest.",
   "diff.file_deleted": "Deese Datei is lösket worden.",

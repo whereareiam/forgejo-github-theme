@@ -119,6 +119,7 @@
   "actions.run.details": "Futtatás részletei",
   "actions.run.more_actions": "További műveletek",
   "actions.run.triggered_by": "Indította",
+  "actions.run.artifacts_runtime": "Futás közben létrehozva",
   "diff.loading_more": "További fájlok betöltése…",
   "diff.large_not_rendered": "A nagy eltérések alapértelmezés szerint nem jelennek meg.",
   "diff.file_deleted": "Ezt a fájlt törölték.",

@@ -47,11 +47,16 @@
 		data-theme-search="{{ctx.Locale.Tr "search.search"}}"
 		data-theme-actor="{{template "theme/phrase" dict "Key" "actions.run.triggered_by" "Fallback" (ctx.Locale.Tr "actions.runs.actor")}}"
 		data-theme-status="{{ctx.Locale.Tr "actions.runs.status"}}"
+		data-theme-artifacts-runtime="{{template "theme/phrase" dict "Key" "actions.run.artifacts_runtime" "Fallback" ""}}"
+		data-theme-artifact-name="{{ctx.Locale.Tr "name"}}"
+		data-theme-artifact-size="{{ctx.Locale.Tr "repo.diff.file_byte_size"}}"
+		data-theme-artifact-remove="{{ctx.Locale.Tr "remove"}}"
 	>
 	</div>
 </div>
 
-<template id="actions-nav-icons"><span data-icon="home">{{svg "octicon-home" 16}}</span><span data-icon="file">{{svg "octicon-file-code" 16}}</span><span data-icon="kebab">{{svg "octicon-kebab-horizontal" 16}}</span><span data-icon="back">{{svg "octicon-arrow-left" 16}}</span></template>
+<template id="actions-nav-icons"><span data-icon="home">{{svg "octicon-home" 16}}</span><span data-icon="file">{{svg "octicon-file-code" 16}}</span><span data-icon="kebab">{{svg "octicon-kebab-horizontal" 16}}</span><span data-icon="back">{{svg "octicon-arrow-left" 16}}</span><span data-icon="package">{{svg "octicon-package" 16}}</span><span data-icon="trash">{{svg "octicon-trash" 16}}</span></template>
 <script src="{{AssetUrlPrefix}}/js/actions-run-graph.js" defer></script>
+<script src="{{AssetUrlPrefix}}/js/actions-run-artifacts.js" defer></script>
 <script src="{{AssetUrlPrefix}}/js/actions-run.js" defer></script>
 {{template "base/footer" .}}

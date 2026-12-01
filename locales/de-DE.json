@@ -119,6 +119,7 @@
   "actions.run.details": "Laufdetails",
   "actions.run.more_actions": "Weitere Aktionen",
   "actions.run.triggered_by": "Ausgelöst von",
+  "actions.run.artifacts_runtime": "Während der Laufzeit erzeugt",
   "diff.loading_more": "Weitere Dateien werden geladen…",
   "diff.large_not_rendered": "Große Diffs werden standardmäßig nicht angezeigt.",
   "diff.file_deleted": "Diese Datei wurde gelöscht.",

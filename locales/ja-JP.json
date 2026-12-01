@@ -107,6 +107,7 @@
   "actions.run.details": "実行の詳細",
   "actions.run.more_actions": "その他の操作",
   "actions.run.triggered_by": "起動者",
+  "actions.run.artifacts_runtime": "実行中に生成",
   "diff.loading_more": "さらにファイルを読み込み中…",
   "diff.large_not_rendered": "大きな差分は既定では表示されません。",
   "diff.file_deleted": "このファイルは削除されました。",

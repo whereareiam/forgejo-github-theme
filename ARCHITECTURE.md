@@ -299,14 +299,14 @@ exact GitHub colors, use the `github` path with Primer tokens, as `themes/github
 
 `bunx vitest run` runs every test; `bun bundle` must run first for the build output tests.
 
-| Area         | Location                                                                                | What it verifies                                                                                                                   |
-| ------------ | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Generator    | `src/core`, `src/functions`, `src/utils`                                                | `css()` validation and composition, color scaling, variable name extraction, `deepOverride`                                        |
-| Palette      | `src/palette/*.test.ts`                                                                 | Snapshots of the color conversion chains and valid color values                                                                    |
-| Build output | `src/build-output.test.ts`                                                              | Theme files and their variables, Forgejo-specific rules, every shipped stylesheet unchanged and linked, every asset link versioned |
-| Page scripts | `src/navbar-drawer.test.ts`, `src/repo-mirror.test.ts`, `src/actions-run-graph.test.ts` | Scripts in `public/assets/js`                                                                                                      |
-| Components   | `components/**/*.test.ts`                                                               | Each component's template contract, styles and script behavior                                                                     |
-| Preview      | `dev/preview/**/*.test.ts`, `src/preview-*`                                             | Fixture checks without Docker and the preview's reload hooks                                                                       |
+| Area         | Location                                                                                                                     | What it verifies                                                                                                                   |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Generator    | `src/core`, `src/functions`, `src/utils`                                                                                     | `css()` validation and composition, color scaling, variable name extraction, `deepOverride`                                        |
+| Palette      | `src/palette/*.test.ts`                                                                                                      | Snapshots of the color conversion chains and valid color values                                                                    |
+| Build output | `src/build-output.test.ts`                                                                                                   | Theme files and their variables, Forgejo-specific rules, every shipped stylesheet unchanged and linked, every asset link versioned |
+| Page scripts | `src/navbar-drawer.test.ts`, `src/repo-mirror.test.ts`, `src/actions-run-graph.test.ts`, `src/actions-run-artifacts.test.ts` | Scripts in `public/assets/js`                                                                                                      |
+| Components   | `components/**/*.test.ts`                                                                                                    | Each component's template contract, styles and script behavior                                                                     |
+| Preview      | `dev/preview/**/*.test.ts`, `src/preview-*`                                                                                  | Fixture checks without Docker and the preview's reload hooks                                                                       |
 
 ## Related documents
 

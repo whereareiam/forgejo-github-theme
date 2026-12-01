@@ -143,6 +143,7 @@
   "actions.run.details": "Podrobnosti zagona",
   "actions.run.more_actions": "Več dejanj",
   "actions.run.triggered_by": "Sprožil(a)",
+  "actions.run.artifacts_runtime": "Ustvarjeno med zagonom",
   "diff.loading_more": "Nalaganje več datotek …",
   "diff.large_not_rendered": "Velike razlike privzeto niso prikazane.",
   "diff.file_deleted": "Ta datoteka je bila izbrisana.",

@@ -119,6 +119,7 @@
   "actions.run.details": "Kørselsdetaljer",
   "actions.run.more_actions": "Flere handlinger",
   "actions.run.triggered_by": "Udløst af",
+  "actions.run.artifacts_runtime": "Oprettet under kørslen",
   "diff.loading_more": "Indlæser flere filer…",
   "diff.large_not_rendered": "Store diffs vises ikke som standard.",
   "diff.file_deleted": "Denne fil blev slettet.",

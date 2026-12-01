@@ -119,6 +119,7 @@
   "actions.run.details": "Ajon tiedot",
   "actions.run.more_actions": "Lisää toimintoja",
   "actions.run.triggered_by": "Käynnistäjä",
+  "actions.run.artifacts_runtime": "Tuotettu ajon aikana",
   "diff.loading_more": "Ladataan lisää tiedostoja…",
   "diff.large_not_rendered": "Suuria muutoksia ei näytetä oletuksena.",
   "diff.file_deleted": "Tämä tiedosto poistettiin.",

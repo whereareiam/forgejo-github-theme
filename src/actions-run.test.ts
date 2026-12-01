@@ -60,8 +60,33 @@ function job(index: number, duration: string, status = "octicon-meter") {
   };
 }
 
+// An item of Forgejo's artifact list: a download link and, for those who may delete, a delete button; an expired one is
+// only its name.
+function artifact(
+  name: string,
+  { expired = false, removable = !expired }: { expired?: boolean; removable?: boolean } = {}
+) {
+  const remove = { click: vi.fn() };
+  const link = expired
+    ? null
+    : {
+        textContent: ` ${name} `,
+        getAttribute: (attribute: string) =>
+          attribute === "href" ? `/acme/webapp/actions/runs/70/artifacts/${name}` : "_blank",
+      };
+  return {
+    remove,
+    element: {
+      textContent: ` ${name} `,
+      querySelector: (selector: string) =>
+        selector === ".job-artifacts-link" ? link : selector === ".job-artifacts-delete" && removable ? remove : null,
+    },
+  };
+}
+
 function fixture() {
   const jobs = [job(0, "12s"), job(1, "3s")];
+  const artifacts = [artifact("bundle-report", { expired: true }), artifact("webapp")];
   const lines = [{ textContent: "Compiling app" }, { textContent: "error: missing semicolon" }] as Fake[];
   const result = { textContent: "" };
   const input = { value: "", closest: () => ({ querySelector: () => result }) };
@@ -82,7 +107,12 @@ function fixture() {
   };
   const sidebar = {
     querySelector: () => ({ setAttribute: () => {} }),
-    querySelectorAll: () => jobs.map(item => item.element),
+    querySelectorAll: (selector: string) =>
+      selector === ".job-brief-item"
+        ? jobs.map(item => item.element)
+        : selector === ".job-artifacts-item"
+          ? artifacts.map(item => item.element)
+          : [],
   };
   const parts: Record<string, unknown> = {
     ".action-view-header": header,
@@ -100,10 +130,22 @@ function fixture() {
       initialPostResponse: JSON.stringify({ state: { run } }),
       workflowSourceUrl: "/acme/webapp/src/branch/main/.forgejo/workflows/ci.yml",
       workflowName: "ci.yml",
+      actionsUrl: "/acme/webapp/actions",
+      runIndex: "7",
+      initialArtifactsResponse: JSON.stringify({
+        artifacts: [
+          { name: "bundle-report", size: 44, status: "expired" },
+          { name: "webapp", size: 3_974_103, status: "completed" },
+        ],
+      }),
     },
     querySelector: (selector: string) => parts[selector] ?? null,
-    addEventListener: () => {},
+    querySelectorAll: (selector: string) =>
+      selector === ".job-artifacts-item" ? artifacts.map(item => item.element) : [],
+    addEventListener: (name: string, listener: (event: unknown) => void) => clicks.set(name, listener),
   };
+  const clicks = new Map<string, (event: unknown) => void>();
+  const fetch = vi.fn((_url: string) => new Promise(() => {}));
   const page = { parentElement: {}, classList: { toggle: () => {} } };
   const listeners = new Map<string, (event: unknown) => void>();
   const frames: (() => void)[] = [];
@@ -111,7 +153,7 @@ function fixture() {
   let mutated = () => {};
   runInNewContext(script, {
     location: { hash: "", pathname: "/acme/webapp/actions/runs/7/jobs/0" },
-    fetch: () => new Promise(() => {}),
+    fetch,
     document: {
       querySelector: (selector: string) =>
         selector === "#repo-action-view"
@@ -125,7 +167,10 @@ function fixture() {
       createElementNS: created,
       addEventListener: (name: string, listener: (event: unknown) => void) => listeners.set(name, listener),
     },
-    window: { addEventListener: () => {} },
+    window: {
+      addEventListener: () => {},
+      themeActionsArtifacts: { formatSize: (bytes: number) => `${bytes} B` },
+    },
     requestAnimationFrame: (callback: () => void) => frames.push(callback),
     MutationObserver: class {
       constructor(callback: () => void) {
@@ -146,7 +191,22 @@ function fixture() {
     input.value = value;
     listeners.get("input")?.({ target: { matches: () => true } });
   };
-  return { jobs, lines, result, right, body, mutated: () => mutated(), flush, frames, resizeObservers, search };
+  const click = (target: unknown) => clicks.get("click")?.({ target, button: 0 });
+  return {
+    jobs,
+    artifacts,
+    fetch,
+    click,
+    lines,
+    result,
+    right,
+    body,
+    mutated: () => mutated(),
+    flush,
+    frames,
+    resizeObservers,
+    search,
+  };
 }
 
 describe("Actions run page", () => {
@@ -194,5 +254,49 @@ describe("Actions run page", () => {
     f.mutated();
     f.flush();
     expect(f.right.querySelectorAll).not.toHaveBeenCalled();
+  });
+
+  it("lists Forgejo's artifacts with the page's sizes, and only the downloadable ones get a link and a delete button", () => {
+    const f = fixture();
+    const rows = find(f.body.children[0], "actions-artifact-name");
+    expect(rows.map(name => name.children.at(-1)?.textContent)).toEqual(["bundle-report", "webapp"]);
+    expect(rows.map(name => name.children.at(-1)?.href)).toEqual([
+      undefined,
+      "/acme/webapp/actions/runs/70/artifacts/webapp",
+    ]);
+    expect(find(f.body.children[0], "actions-artifact-remove").map(button => button.dataset)).toEqual([
+      { artifact: "webapp" },
+    ]);
+    const table = find(f.body.children[0], "actions-artifacts-table")[0];
+    const sizes = table.children[1].children.map(row => row.children[1].textContent);
+    expect(sizes).toEqual(["44 B", "3974103 B"]);
+    expect(f.fetch).not.toHaveBeenCalledWith("/acme/webapp/actions/runs/7/artifacts");
+  });
+
+  it("deletes through Forgejo's own button and follows its list once it changes", () => {
+    const f = fixture();
+    const [button] = find(f.body.children[0], "actions-artifact-remove");
+    f.click({ closest: (selector: string) => (selector === ".actions-artifact-remove" ? button : null) });
+    expect(f.artifacts[1].remove.click).toHaveBeenCalledOnce();
+
+    f.artifacts.splice(1, 1);
+    f.mutated();
+    f.flush();
+    expect(find(f.body.children[0], "actions-artifact-name")).toHaveLength(1);
+    f.artifacts.splice(0, 1);
+    f.mutated();
+    f.flush();
+    expect(find(f.body.children[0], "actions-artifacts")).toEqual([]);
+  });
+
+  it("asks Forgejo's artifacts response for the size of an artifact uploaded after the page loaded, once", () => {
+    const f = fixture();
+    f.artifacts.push(artifact("coverage"));
+    f.mutated();
+    f.flush();
+    f.mutated();
+    f.flush();
+    const requests = f.fetch.mock.calls.filter(([url]) => url === "/acme/webapp/actions/runs/7/artifacts");
+    expect(requests).toHaveLength(1);
   });
 });

@@ -107,6 +107,7 @@
   "actions.run.details": "執行詳細資料",
   "actions.run.more_actions": "更多動作",
   "actions.run.triggered_by": "觸發者",
+  "actions.run.artifacts_runtime": "執行期間產生",
   "diff.loading_more": "正在載入更多檔案…",
   "diff.large_not_rendered": "預設不顯示較大的差異。",
   "diff.file_deleted": "此檔案已被刪除。",

@@ -119,6 +119,7 @@
   "actions.run.details": "Mga detalye ng pagtakbo",
   "actions.run.more_actions": "Higit pang aksyon",
   "actions.run.triggered_by": "Pinatakbo ni",
+  "actions.run.artifacts_runtime": "Ginawa habang tumatakbo",
   "diff.loading_more": "Naglo-load ng higit pang file…",
   "diff.large_not_rendered": "Hindi ipinapakita bilang default ang malalaking diff.",
   "diff.file_deleted": "Binura ang file na ito.",

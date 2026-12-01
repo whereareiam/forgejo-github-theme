@@ -119,6 +119,7 @@
   "actions.run.details": "Λεπτομέρειες εκτέλεσης",
   "actions.run.more_actions": "Περισσότερες ενέργειες",
   "actions.run.triggered_by": "Ενεργοποιήθηκε από",
+  "actions.run.artifacts_runtime": "Δημιουργήθηκαν κατά την εκτέλεση",
   "diff.loading_more": "Φόρτωση περισσότερων αρχείων…",
   "diff.large_not_rendered": "Οι μεγάλες διαφορές δεν εμφανίζονται από προεπιλογή.",
   "diff.file_deleted": "Αυτό το αρχείο διαγράφηκε.",

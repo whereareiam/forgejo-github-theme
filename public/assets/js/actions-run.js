@@ -7,7 +7,12 @@
   let fingerprint = "";
   let expandedJob = "";
   let isSummary = location.hash === "#summary";
-  const artifacts = JSON.parse(mount.dataset.initialArtifactsResponse || "{}").artifacts ?? [];
+  // Forgejo's sidebar list is the truth for which artifacts exist, whether they can be downloaded and who may delete
+  // them; only their sizes come from its artifacts response, which the page carries and Forgejo refreshes while a run
+  // uploads more.
+  const sizeMap = response => new Map((response.artifacts ?? []).map(artifact => [artifact.name, artifact.size]));
+  let artifactSizes = sizeMap(JSON.parse(mount.dataset.initialArtifactsResponse || "{}"));
+  let sizesRequested = "";
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     node.className = className;
@@ -25,6 +30,79 @@
       render();
     })
     .catch(() => {});
+  const navIcon = name =>
+    document.querySelector("#actions-nav-icons")?.content.querySelector(`[data-icon="${name}"] svg`);
+  const forgejoArtifacts = sidebar =>
+    [...sidebar.querySelectorAll(".job-artifacts-item")].map(item => {
+      const link = item.querySelector(".job-artifacts-link");
+      return {
+        name: (link ?? item).textContent.trim(),
+        href: link?.getAttribute("href") ?? "",
+        target: link?.getAttribute("target") ?? "",
+        removable: Boolean(item.querySelector(".job-artifacts-delete")),
+      };
+    });
+  // An artifact uploaded after the page loaded has no size yet; Forgejo has just fetched the same response for its list.
+  function requestSizes(list) {
+    const names = list.map(artifact => artifact.name).join("\n");
+    if (list.every(artifact => artifactSizes.has(artifact.name)) || names === sizesRequested) return;
+    sizesRequested = names;
+    fetch(`${mount.dataset.actionsUrl}/runs/${mount.dataset.runIndex}/artifacts`)
+      .then(response => (response.ok ? response.json() : {}))
+      .then(response => {
+        artifactSizes = sizeMap(response);
+        fingerprint = "";
+        render();
+      })
+      .catch(() => {});
+  }
+  // GitHub's "Artifacts" box under the job graph. Downloads use Forgejo's own links, and the delete button presses
+  // Forgejo's, which asks for confirmation, deletes and refreshes its list.
+  function artifactTable(list) {
+    const box = make("section", "actions-artifacts");
+    box.id = "artifacts";
+    const head = make("div", "actions-artifacts-head");
+    head.append(make("h2", "", mount.dataset.localeArtifactsTitle));
+    if (mount.dataset.themeArtifactsRuntime)
+      head.append(make("p", "actions-artifacts-subtitle", mount.dataset.themeArtifactsRuntime));
+    box.append(head);
+    const table = make("table", "actions-artifacts-table");
+    const header = make("tr", "");
+    header.append(
+      make("th", "", mount.dataset.themeArtifactName),
+      make("th", "", mount.dataset.themeArtifactSize),
+      make("th", "")
+    );
+    table.appendChild(make("thead", "")).append(header);
+    const body = table.appendChild(make("tbody", ""));
+    for (const artifact of list) {
+      const row = body.appendChild(make("tr", ""));
+      const name = row.appendChild(make("td", "")).appendChild(make("div", "actions-artifact-name"));
+      const packageIcon = navIcon("package");
+      if (packageIcon) name.append(packageIcon.cloneNode(true));
+      // An expired artifact is only its name, as in Forgejo's list: no download and no delete.
+      const label = make(artifact.href ? "a" : "span", "", artifact.name);
+      if (artifact.href) {
+        label.href = artifact.href;
+        if (artifact.target) label.target = artifact.target;
+      }
+      name.append(label);
+      const size = artifactSizes.get(artifact.name);
+      row.append(make("td", "", size === undefined ? "" : (window.themeActionsArtifacts?.formatSize(size) ?? "")));
+      const actions = row.appendChild(make("td", "actions-artifact-actions"));
+      if (artifact.removable) {
+        const remove = make("button", "actions-artifact-remove");
+        remove.type = "button";
+        remove.dataset.artifact = artifact.name;
+        remove.setAttribute("aria-label", `${mount.dataset.themeArtifactRemove} ${artifact.name}`);
+        const trash = navIcon("trash");
+        if (trash) remove.append(trash.cloneNode(true));
+        actions.append(remove);
+      }
+    }
+    box.append(table);
+    return box;
+  }
   const svgElement = name => document.createElementNS("http://www.w3.org/2000/svg", name);
   const durationOf = job => job.querySelector(".step-summary-duration")?.textContent.trim() ?? "";
   // A live run's durations tick on every poll, so the graph keeps its duration labels by job link and only their text
@@ -130,7 +208,7 @@
     if (!header.querySelector(".actions-run-back")) {
       const back = make("a", "actions-run-back");
       back.href = mount.dataset.workflowUrl;
-      const arrow = document.querySelector("#actions-nav-icons")?.content.querySelector('[data-icon="back"] svg');
+      const arrow = navIcon("back");
       if (arrow) back.append(arrow.cloneNode(true));
       back.append(make("span", "", mount.dataset.workflowName));
       header.prepend(back);
@@ -141,7 +219,7 @@
     if (!sidebar.querySelector(".actions-summary-link")) {
       const summary = make("a", "actions-summary-link", mount.dataset.themeSummary);
       summary.href = run.link + "#summary";
-      const homeIcon = document.querySelector("#actions-nav-icons")?.content.querySelector('[data-icon="home"] svg');
+      const homeIcon = navIcon("home");
       if (homeIcon) summary.prepend(homeIcon.cloneNode(true));
       sidebar.prepend(summary);
       // GitHub heads the jobs "All jobs"; Forgejo has no string for it, so a rule sets them apart.
@@ -150,7 +228,7 @@
       summary.after(jobs);
       const source = make("a", "actions-workflow-source", mount.dataset.themeWorkflow);
       source.href = mount.dataset.workflowSourceUrl;
-      const fileIcon = document.querySelector("#actions-nav-icons")?.content.querySelector('[data-icon="file"] svg');
+      const fileIcon = navIcon("file");
       if (fileIcon) source.prepend(fileIcon.cloneNode(true));
       sidebar.append(make("h3", "actions-details-heading", mount.dataset.themeDetails), source);
     }
@@ -162,7 +240,7 @@
       menu.dataset.themeDropdown = "actions";
       const summary = make("summary", "theme-control button");
       summary.setAttribute("aria-label", mount.dataset.themeMore);
-      const kebab = document.querySelector("#actions-nav-icons")?.content.querySelector('[data-icon="kebab"] svg');
+      const kebab = navIcon("kebab");
       if (kebab) summary.append(kebab.cloneNode(true));
       const panel = make("div", "theme-dropdown-panel");
       // Forgejo renders Delete only once it knows the permissions, so the items are built when the menu opens.
@@ -205,8 +283,16 @@
     }
     const jobs = [...sidebar.querySelectorAll(".job-brief-item")];
     const status = header.querySelector(".action-info-summary-title > span")?.getAttribute("aria-label") || run.status;
+    const artifactList = forgejoArtifacts(sidebar);
+    requestSizes(artifactList);
     const next = JSON.stringify([
       status,
+      artifactList.map(artifact => [
+        artifact.name,
+        artifact.href,
+        artifact.removable,
+        artifactSizes.get(artifact.name),
+      ]),
       jobs.map(job => [
         job.href,
         job.querySelector(".job-brief-name")?.textContent.trim(),
@@ -241,7 +327,7 @@
     facts.append(triggered);
     for (const [name, value] of [
       [mount.dataset.themeStatus, status],
-      [mount.dataset.localeArtifactsTitle, artifacts.length ? String(artifacts.length) : "–"],
+      [mount.dataset.localeArtifactsTitle, artifactList.length ? String(artifactList.length) : "–"],
     ]) {
       const fact = make("div", "actions-run-fact");
       fact.append(make("span", "actions-fact-label", name), make("strong", "", value));
@@ -254,6 +340,7 @@
     workflow.append(heading);
     workflow.append(jobGraph(jobs));
     overview.append(workflow);
+    if (artifactList.length) overview.append(artifactTable(artifactList));
     body.querySelector(".actions-run-overview")?.remove();
     body.append(overview);
   }
@@ -290,6 +377,15 @@
     if (event.target.matches(".actions-log-search input")) filterLogs();
   });
   mount.addEventListener("click", event => {
+    const remove = event.target.closest(".actions-artifact-remove");
+    if (remove) {
+      const item = [...mount.querySelectorAll(".job-artifacts-item")].find(
+        candidate =>
+          (candidate.querySelector(".job-artifacts-link") ?? candidate).textContent.trim() === remove.dataset.artifact
+      );
+      item?.querySelector(".job-artifacts-delete")?.click();
+      return;
+    }
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest("a");
     if (link?.matches(".actions-summary-link")) {
