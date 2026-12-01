@@ -172,6 +172,20 @@ const prMerge = css`
       }
       /* 合并信息和操作 */
       .merge-section {
+        /* GitHub hangs the merge method menu from the caret's outer edge, with the 4px gap every menu
+           has; Forgejo hangs it from the whole button group. The 1px offsets step past the caret's
+           border. On a phone the caret is too far right for a 320px menu, so it stays on the group. */
+        .merge-button > .ui.dropdown.icon.button {
+          @media (min-width: 768px) {
+            position: relative;
+            > .menu {
+              inset: calc(100% + 1px) auto auto -1px;
+            }
+          }
+          > .menu {
+            width: min(320px, calc(100vw - 32px));
+          }
+        }
         /* 检查状态 */
         .commit-status-header {
           padding: 16px;
