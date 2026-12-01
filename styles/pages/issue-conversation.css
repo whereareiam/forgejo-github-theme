@@ -84,7 +84,7 @@
       height: 20px;
     }
     /* The sidebar's values; the pickers' triggers and menus are the theme's issue_picker. */
-    & :is(.ui.form, .no-select, p, .text):not(.ui.dropdown > *, .ui.dropdown > .menu *) {
+    & :is(.ui.form, .no-select, p, .text):not(:where(.ui.dropdown > *, .ui.dropdown > .menu *)) {
       font-size: 12px;
       line-height: 18px;
       color: var(--color-text-light-1);

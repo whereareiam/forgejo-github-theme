@@ -114,7 +114,7 @@ export default css`
         margin: 0;
         padding: 0;
       }
-      & :is(.ui.list > .no-select, .theme-issue-development-ref) {
+      & :is(.no-select:not(:where(.menu *)), .theme-issue-development-ref) {
         padding: 0;
         font-size: 12px;
         line-height: 18px;
