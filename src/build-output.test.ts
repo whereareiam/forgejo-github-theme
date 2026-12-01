@@ -1386,6 +1386,36 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("lays out a timeline event as GitHub's in both installs, the templates keeping only their own line", () => {
+    // GitHub's row: a 32px badge 8px down, 21px lines from 13px down, 8px below, at least 48px; a second line starts
+    // under the 16px avatar because the badge is out of the flow.
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain(
+      "&.event{min-height:48px;padding:13px 0 8px 23px;&>.badge{width:32px;height:32px;margin:-5px 0 0;position:absolute;inset-inline-start:-17px}&>a.avatar>img.ui.avatar{width:16px;height:16px;margin-inline-end:4px}&>.text{vertical-align:baseline;line-height:21px}"
+    );
+    // The conversation page only moves the row onto its own line; sizes, colours and the time are the theme's.
+    const page = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "issue-conversation.css"),
+      "utf-8"
+    );
+    const event = page.slice(
+      page.indexOf("& .comment-list .timeline-item.event {"),
+      page.indexOf("& .comment.first {")
+    );
+    expect(event).toContain("margin: 0 0 0 20px;\n      padding-left: 24px;");
+    expect(event).toContain("& > .badge {\n        inset-inline-start: -16px;\n      }");
+    for (const moved of ["min-height", "line-height", "relative-time", "width: 32px", "& > a.avatar", "display: flex"])
+      expect(event).not.toContain(moved);
+    expect(page).not.toContain(".timeline-item > .text.grey.muted-links");
+    // A pull request's connectors meet the badge's top (8px) and bottom (40px).
+    const review = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "pull-review.css"),
+      "utf-8"
+    );
+    expect(review).toContain("top: 0;\n      height: 8px;");
+    expect(review).toContain("& > .timeline-item.event::after {\n      top: 40px;\n    }");
+  });
+
   it("links a milestone or project in an event in the sentence's weight and underlined, as GitHub does", () => {
     // Forgejo's translations put the link in <b>; people in other events stay bold, as on GitHub.
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");

@@ -184,7 +184,7 @@
     & > .timeline-item.event::before,
     & > .timeline-item-group > .timeline-item.event:first-child::before {
       top: 0;
-      height: 12px;
+      height: 8px;
     }
     & > .timeline-item.commits-list::before {
       top: 0;
@@ -199,7 +199,7 @@
       display: block;
     }
     & > .timeline-item.event::after {
-      top: 46px;
+      top: 40px;
     }
     & > .timeline-item.commits-list::after {
       height: 27px;

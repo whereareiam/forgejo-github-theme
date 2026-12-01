@@ -352,14 +352,11 @@
     & .ui.timeline::before {
       display: none;
     }
+    /* The theme's timeline rules give an event GitHub's row; here it sits on the conversation's own line instead of
+       Forgejo's, with its badge centred on that line. */
     & .comment-list .timeline-item.event {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      align-items: flex-start;
-      min-height: 48px;
       margin: 0 0 0 20px;
-      padding: 13px 0 13px 24px;
+      padding-left: 24px;
       &::before {
         content: "";
         position: absolute;
@@ -371,42 +368,8 @@
         background: var(--color-light-border);
         z-index: -1;
       }
-      & .badge {
-        position: absolute;
-        left: -16px;
-        top: 8px;
-        display: grid;
-        place-items: center;
-        width: 32px;
-        height: 32px;
-        margin: 0;
-        border: 2px solid var(--color-body);
-        border-radius: 50%;
-        background: var(--github-control-bgColor-rest);
-        color: var(--color-text-light-1);
-      }
-      & > a.avatar {
-        margin-top: 2.5px;
-        display: flex;
-        flex-shrink: 0;
-        width: 16px;
-        height: 16px;
-        & > img.ui.avatar {
-          width: 16px;
-          height: 16px;
-          margin: 0;
-        }
-      }
-      & > .text.grey.muted-links {
-        font-size: 14px;
-        line-height: 21px;
-        color: var(--color-text-light-1);
-        & .author {
-          color: var(--color-text);
-        }
-        & a:has(relative-time) {
-          text-decoration: underline;
-        }
+      & > .badge {
+        inset-inline-start: -16px;
       }
     }
     & .comment.first {
@@ -594,8 +557,7 @@
     }
   }
   /* Forgejo forces .text.grey to --color-text-light, which this theme maps to the default text colour. */
-  & .comment-header-left > .text.grey,
-  & .comment-list .timeline-item > .text.grey.muted-links {
+  & .comment-header-left > .text.grey {
     color: var(--color-text-light-1) !important;
     & b,
     & b a {
