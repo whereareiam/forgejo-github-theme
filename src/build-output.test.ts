@@ -1547,6 +1547,60 @@ describe("Forgejo 15 native integration", () => {
     expect(dropdown).toContain("{{if .Primary}} primary{{end}}");
   });
 
+  it("styles every issue sidebar picker once, as GitHub's SelectPanel, with its choices in a list of their own", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    // One owner in the theme stylesheets, so installs without the templates get the pickers too.
+    const picker = read("styles", "components", "issues", "issue_picker.ts");
+    for (const name of [
+      ".select-reviewers-modify",
+      ".select-assignees",
+      ".select-assignees-modify",
+      ".select-label",
+      ".select-project",
+      ".select-milestone",
+      ".theme-issue-development",
+    ])
+      expect(picker).toContain(name);
+    expect(picker).toMatch(/\$\{picker\} > \.menu \{\s*left: auto;\s*right: 0;\s*width: 320px;/);
+    expect(picker).toMatch(/\$\{picker\} > \.text \{[^}]*height: 28px;[^}]*padding: 0 12px 0 8px;/);
+    expect(picker).toContain("${checkboxStyle};");
+    expect(picker).toContain("&.checked::before {\n        ${checkboxCheckedStyle};");
+    const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
+    expect(theme).toContain("select-reviewers-modify");
+    expect(theme).toContain("width:320px");
+    // The checkbox look has one owner, shared with native checkboxes.
+    expect(read("styles", "public", "input.ts")).toContain("${checkboxStyle};");
+    // No page restyles the pickers' triggers or rows.
+    expect(fs.existsSync(path.join(ROOT_DIR, "styles", "public", "dropdown", "label_dropdown.ts"))).toBe(false);
+    expect(read("styles", "pages", "issue-conversation.css")).not.toContain(".ui.dropdown > :is(a, span).text");
+    expect(read("styles", "components", "issues", "issue_new.ts")).not.toContain(".ui.dropdown > :is(a, span).text");
+    expect(read("styles", "components", "issues", "issue_sidebar.ts")).not.toContain(
+      "> .ui.dropdown > :is(a, span).text.muted"
+    );
+    // The choices scroll in a list of their own; the new issue form's lists repeat the data-id Forgejo's script reads
+    // from a choice's parent.
+    const templates = (...parts: string[]) => read("templates", "repo", "issue", ...parts);
+    expect(templates("view_content", "sidebar", "assignees.tmpl")).toContain(
+      '<div class="scrolling menu"{{if not .isExistingIssue}} data-id="#assignee_ids"{{end}}>'
+    );
+    expect(templates("labels", "labels_selector_field.tmpl")).toContain(
+      '<div class="scrolling menu"{{if not .Issue}} data-id="#label_ids"{{end}}>'
+    );
+    expect(templates("labels", "labels_selector_field.tmpl")).toContain(
+      '<div class="no-select item">{{ctx.Locale.Tr "repo.issues.new.clear_labels"}}</div>'
+    );
+    for (const file of [
+      ["view_content", "sidebar", "projects.tmpl"],
+      ["view_content", "sidebar", "pull_review.tmpl"],
+      ["milestone", "select_menu.tmpl"],
+      ["new_form.tmpl"],
+    ])
+      expect(templates(...file), file.join("/")).toContain('<div class="scrolling menu">');
+    // A team sits in a person's column, and the Development picker is as wide as the others.
+    expect(templates("view_content", "sidebar", "pull_review.tmpl")).not.toContain("tw-ml-4");
+    expect(templates("view_content", "sidebar", "branch_selector_field.tmpl")).not.toContain("tw-max-w-full");
+  });
+
   it("shares GitHub's create form between new issues and pull requests, with the chooser and compare page", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const form = read("templates", "repo", "issue", "new_form.tmpl");

@@ -22,3 +22,4 @@ export { animation, animationDown, animationUp } from "./animation";
 export { basicButtonStyle, primaryButtonHoverStyle, primaryButtonStyle } from "./button";
 export { deleteHoverActiveStyle } from "./delete";
 export { botLabelStyle, labelStyle } from "./label";
+export { checkboxCheckedStyle, checkboxStyle } from "./checkbox";

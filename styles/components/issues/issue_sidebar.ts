@@ -17,7 +17,7 @@
  * limitations under the License.
  */
 
-import { css, cssCombine, cssStyle, otherThemeVars, themeVars } from "@lutinglt/gitea-github-theme/core";
+import { css, cssCombine, cssStyle, themeVars } from "@lutinglt/gitea-github-theme/core";
 import { deleteHoverActiveStyle } from "@lutinglt/gitea-github-theme/styles/common";
 
 const sidebarPadding = cssStyle({
@@ -44,25 +44,19 @@ const issueSidebar = css`
         .ui.button {
           font-size: 12px;
         }
-        .ui.form,
-        span.text,
-        /* 列表项为空时的文字 */
-        .no-select,
-        p {
+        /* The sidebar's values; the pickers' triggers and menus are issue_picker's. */
+        :is(.ui.form, span.text, .no-select, p):not(.ui.dropdown > *, .ui.dropdown > .menu *) {
           color: ${themeVars.color.text.light.num1};
           font-size: 12px;
         }
         /* WIP 前缀提示 */
         > a,
-        .ui.dropdown.select-branch,
-        .ui.form,
-        span.text,
-        .ui.watching > div,
-        .ui.depending > div,
-        .flex-text-block,
-        .ui.list,
-        .toggle-wip,
-        p {
+        /* Forgejo's own branch selector, a button; the theme's Development picker is issue_picker's. */
+        .ui.dropdown.select-branch:has(> .button),
+        :is(.ui.form, span.text, .ui.watching > div, .ui.depending > div, .flex-text-block, .ui.list, .toggle-wip, p):not(
+            .ui.dropdown > *,
+            .ui.dropdown > .menu *
+          ) {
           ${sidebarPadding};
         }
         /* 允许维护者编辑 */
@@ -70,18 +64,6 @@ const issueSidebar = css`
           margin: 4px 8px;
           strong {
             font-weight: 400;
-          }
-        }
-        > .ui.dropdown > :is(a, span).text.muted,
-        > #milestone-section > .ui.dropdown > a.text.muted {
-          align-items: center;
-          border-radius: ${otherThemeVars.border.radius};
-          display: flex;
-          height: 28px;
-          text-decoration-line: none;
-          &:hover {
-            background: ${themeVars.github.control.transparent.bgColor.hover};
-            box-shadow: inset 0 0 0 1px ${themeVars.github.control.transparent.borderColor.active};
           }
         }
         > .ui.list,
@@ -100,11 +82,6 @@ const issueSidebar = css`
               }
             }
           }
-        }
-        /* 修复菜单下拉打开时, 无法聚焦输入框 */
-        > .ui.dropdown .menu input,
-        > #milestone-section > .ui.dropdown .menu input {
-          transition: none;
         }
         /* 时间追踪 */
         > div:not([class]):not([id]) {

@@ -1,5 +1,8 @@
 {{- /* Forgejo's label menu in the issue sidebar, with every label as components/repository/label/option. The menu's
-classes and data attributes are what Forgejo's menu script binds to. */ -}}
+classes and data attributes are what Forgejo's menu script binds to. The labels scroll in a list of their own
+(.scrolling.menu) below the filter and "Clear labels", as in GitHub's panel; Forgejo's script fills the new issue form's
+hidden field from the data-id of a label's parent, so the list repeats the menu's data-id. "Clear labels" is a
+div, as the other pickers' "Clear ..." rows are. */ -}}
 <div class="ui {{if or (not .HasIssuesOrPullsWritePermission) .Repository.IsArchived}}disabled{{end}} floating jump select-label dropdown">
 	<span class="text muted flex-text-block">
 		<strong>{{ctx.Locale.Tr "repo.issues.new.labels"}}</strong>
@@ -14,11 +17,13 @@ classes and data attributes are what Forgejo's menu script binds to. */ -}}
 				<input class="tw-w-auto" type="text" placeholder="{{ctx.Locale.Tr "issues.search.filter.labels"}}">
 			</div>
 		{{end}}
-		<a class="no-select item" href="#">{{ctx.Locale.Tr "repo.issues.new.clear_labels"}}</a>
+		<div class="no-select item">{{ctx.Locale.Tr "repo.issues.new.clear_labels"}}</div>
 		{{if or .Labels .OrgLabels}}
-			{{template "components/repository/label/options" .Labels}}
-			<div class="divider"></div>
-			{{template "components/repository/label/options" .OrgLabels}}
+			<div class="scrolling menu"{{if not .Issue}} data-id="#label_ids"{{end}}>
+				{{template "components/repository/label/options" .Labels}}
+				<div class="divider"></div>
+				{{template "components/repository/label/options" .OrgLabels}}
+			</div>
 		{{else}}
 			<div class="disabled item">{{ctx.Locale.Tr "repo.issues.new.no_items"}}</div>
 		{{end}}

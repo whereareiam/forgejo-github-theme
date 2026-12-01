@@ -83,6 +83,7 @@ compare page renders the same form for a pull request, so both pages share the t
 						{{ctx.Locale.Tr "repo.issues.new.no_items"}}
 					</div>
 				{{else}}
+					<div class="scrolling menu">
 					{{if .OpenProjects}}
 						<div class="divider"></div>
 						<div class="header">
@@ -105,6 +106,7 @@ compare page renders the same form for a pull request, so both pages share the t
 							</a>
 						{{end}}
 					{{end}}
+					</div>
 				{{end}}
 			</div>
 		</div>

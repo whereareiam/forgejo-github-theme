@@ -18,6 +18,7 @@
  */
 
 import { css, cssCombine, otherThemeVars, themeVars } from "@lutinglt/gitea-github-theme/core";
+import { checkboxCheckedStyle, checkboxStyle } from "@lutinglt/gitea-github-theme/styles/common";
 
 const input = css`
   :root {
@@ -87,16 +88,11 @@ const checkBoxAndRadio = css`
   .ui.checkbox input[type="checkbox"],
   .markup .task-list-item input[type="checkbox"] {
     appearance: none;
-    box-sizing: border-box;
+    ${checkboxStyle};
     display: inline-grid;
     place-content: center;
     flex-shrink: 0;
-    width: 16px;
-    height: 16px;
     vertical-align: middle;
-    border: 1px solid ${themeVars.github.borderColor.emphasis};
-    border-radius: 3px;
-    background-color: ${themeVars.color.body};
     cursor: pointer;
     &:focus-visible {
       outline: 2px solid ${themeVars.github.fgColor.accent};
@@ -108,8 +104,7 @@ const checkBoxAndRadio = css`
     }
     &:checked,
     &:indeterminate {
-      background-color: ${themeVars.github.bgColor.accent.emphasis};
-      border-color: ${themeVars.github.bgColor.accent.emphasis};
+      ${checkboxCheckedStyle};
     }
     &::before {
       content: "";
