@@ -32,6 +32,7 @@ export const github = {
      * @repo `repoTopic` 仓库主题标签文本颜色
      * @actions `actions` 分支标签按钮文本颜色
      * @actions `actionViewHeader` 分支标签按钮文本颜色
+     * @issue `issueList` 列表行标题的悬停颜色
      */
     accent: null,
     /** 成功的文本颜色

@@ -1,7 +1,7 @@
 /* The templates' issue and pull request rows, kept out of the theme files, which are at their size limit. They follow
    GitHub's list for a signed-in reader:
 
-     #8 · [avatar] user opened on Oct 28 · Updated yesterday · ◔ 1 of 3 tasks · Approved · ✓ 2/2 · ⚑ 2.0
+     #8 · user opened on Oct 28 · Updated yesterday · ◔ 1 of 3 tasks · Approved · ✓ 2/2 · ⚑ 2.0
      [label] [label]
 
    the update only when the list is sorted by it, a pull request's tasks, review and checks after the event, the
@@ -58,26 +58,12 @@
   content: "·";
 }
 
-#issue-list .issue-meta .issue-meta-event .author {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  vertical-align: top;
-}
-
 /* GitHub underlines the author with dots and the checks' tally with a line, as links in text. The author is the
    phrase's .author or, with Forgejo's wording, the link in Forgejo's sentence. */
 #issue-list .issue-meta .issue-meta-event a {
   color: inherit;
   text-decoration: underline dotted;
   text-underline-offset: 2px;
-}
-
-#issue-list .issue-meta .issue-meta-event .author img.ui.avatar {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  border-radius: 9999px;
 }
 
 #issue-list .issue-meta .issue-meta-tasks {
@@ -116,7 +102,21 @@
   margin-top: 2px;
 }
 
-/* GitHub's trailing column: the comment count, then the assignees, 8px apart. */
-#issue-list .flex-item-trailing {
+/* GitHub's trailing column: the comment count, then the assignees, 8px apart, centred beside the whole row however
+   many lines it has. On a phone it moves below the labels, in line with the title. */
+#issue-list > .flex-item > .flex-item-trailing {
+  align-self: center;
   gap: 8px;
+}
+
+@media (max-width: 767.98px) {
+  #issue-list > .flex-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  #issue-list > .flex-item > .flex-item-trailing {
+    grid-column: 2;
+    justify-content: start;
+  }
 }
