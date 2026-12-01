@@ -197,8 +197,12 @@ const issueRows = css`
       padding-top: 8px;
     }
 
+    /* Forgejo colours the tracked time and comment count with .text.grey, forced to --color-text-light, which is the
+       default text colour here; GitHub shows them in 12px muted text. */
     & #issue-list > .flex-item > .flex-item-main > .flex-item-header > .flex-item-trailing {
       margin-right: 32px;
+      ${extractVarName(themeVars.color.text.light.self)}: ${themeVars.color.text.light.num1};
+      font-size: 12px;
     }
 
     & #issue-list > .flex-item > .flex-item-main > .flex-item-body {
