@@ -7,3 +7,6 @@ package-lock.json
 /dev/.generated/
 
 /screenshots/reviews/
+
+# Worktrees that Claude Code creates inside the checkout; each is a full checkout of its own.
+/.claude/worktrees/
