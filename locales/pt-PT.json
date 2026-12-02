@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Este pedido de integração ainda é um trabalho em andamento",
   "pulls.merge.draft_description": "Pedidos de integração em andamento não podem ser integrados.",
   "pulls.merge.command_line_hint": "Também pode integrar isto pela linha de comandos.",
+  "pulls.merge_style.menu_label": "Escolher método de integração",
   "pulls.merge_style.merge_description": "Todos os cometimentos deste ramo serão adicionados ao ramo base através de um cometimento de integração.",
   "pulls.merge_style.rebase_description": "Os cometimentos deste ramo serão rebaseados e adicionados ao ramo base.",
   "pulls.merge_style.rebase_merge_description": "Os cometimentos deste ramo serão rebaseados e adicionados ao ramo base através de um cometimento de integração.",

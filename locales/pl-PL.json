@@ -38,6 +38,7 @@
   "pulls.merge.draft_title": "Ten pull request jest wciąż pracą w toku",
   "pulls.merge.draft_description": "Pull requestów w toku nie można scalić.",
   "pulls.merge.command_line_hint": "Możesz też scalić to z wiersza poleceń.",
+  "pulls.merge_style.menu_label": "Wybierz metodę scalania",
   "pulls.merge_style.merge_description": "Wszystkie commity z tej gałęzi zostaną dodane do gałęzi bazowej przez commit scalający.",
   "pulls.merge_style.rebase_description": "Commity z tej gałęzi zostaną przebazowane i dodane do gałęzi bazowej.",
   "pulls.merge_style.rebase_merge_description": "Commity z tej gałęzi zostaną przebazowane i dodane do gałęzi bazowej przez commit scalający.",

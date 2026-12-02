@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Tämä vetopyyntö on vielä keskeneräinen",
   "pulls.merge.draft_description": "Keskeneräisiä vetopyyntöjä ei voi yhdistää.",
   "pulls.merge.command_line_hint": "Voit myös yhdistää tämän komentorivillä.",
+  "pulls.merge_style.menu_label": "Valitse yhdistämistapa",
   "pulls.merge_style.merge_description": "Kaikki tämän haaran commitit lisätään perushaaraan yhdistämiscommitin kautta.",
   "pulls.merge_style.rebase_description": "Tämän haaran commitit uudelleenpohjustetaan (rebase) ja lisätään perushaaraan.",
   "pulls.merge_style.rebase_merge_description": "Tämän haaran commitit uudelleenpohjustetaan (rebase) ja lisätään perushaaraan yhdistämiscommitin kautta.",

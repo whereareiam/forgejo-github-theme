@@ -228,9 +228,11 @@ knows checking (it is still testing the merge), ancestor, an empty pull request 
 					window.config.pageData.pullRequestMergeForm = mergeForm;
 				</script>
 				<div id="pull-request-merge-form" class="github-pull-overview-merge"></div>
-				{{/* GitHub describes each merge method under its name in the caret's menu; pull-review.js adds these to
-				Forgejo's menu by the method's name. Forgejo has no such text, so there is none without the wording add-on. */}}
-				<template id="pull-merge-style-descriptions">
+				{{/* The caret's menu's text that Forgejo's menu lacks, which pull-review.js adds to it: its name, which
+				Forgejo has as the repository setting's, and GitHub's line under each merge method's name, by the method's
+				name. Forgejo has no such line, so there is none without the wording add-on. */}}
+				<template id="pull-merge-menu-phrases">
+					<span data-merge-menu-label>{{template "theme/phrase" dict "Key" "pulls.merge_style.menu_label" "Fallback" (ctx.Locale.Tr "repo.settings.merge_style_desc")}}</span>
 					<span data-merge-style="merge">{{template "theme/phrase" dict "Key" "pulls.merge_style.merge_description" "Fallback" ""}}</span>
 					<span data-merge-style="rebase">{{template "theme/phrase" dict "Key" "pulls.merge_style.rebase_description" "Fallback" ""}}</span>
 					<span data-merge-style="rebase-merge">{{template "theme/phrase" dict "Key" "pulls.merge_style.rebase_merge_description" "Fallback" ""}}</span>

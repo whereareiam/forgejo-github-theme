@@ -28,6 +28,7 @@
   "pulls.merge.draft_title": "此合并请求仍在进行中",
   "pulls.merge.draft_description": "进行中的合并请求无法合并。",
   "pulls.merge.command_line_hint": "你也可以使用命令行合并。",
+  "pulls.merge_style.menu_label": "选择合并方式",
   "pulls.merge_style.merge_description": "此分支的所有提交将通过合并提交添加到基础分支。",
   "pulls.merge_style.rebase_description": "此分支的提交将被变基并添加到基础分支。",
   "pulls.merge_style.rebase_merge_description": "此分支的提交将被变基，并通过合并提交添加到基础分支。",

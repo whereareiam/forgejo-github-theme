@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Dit pull request is nog werk in uitvoering",
   "pulls.merge.draft_description": "Pull requests in uitvoering kunnen niet worden samengevoegd.",
   "pulls.merge.command_line_hint": "Je kunt dit ook samenvoegen via de opdrachtregel.",
+  "pulls.merge_style.menu_label": "Samenvoegmethode kiezen",
   "pulls.merge_style.merge_description": "Alle commits van deze branch worden via een merge-commit aan de basisbranch toegevoegd.",
   "pulls.merge_style.rebase_description": "De commits van deze branch worden gerebased en aan de basisbranch toegevoegd.",
   "pulls.merge_style.rebase_merge_description": "De commits van deze branch worden gerebased en via een merge-commit aan de basisbranch toegevoegd.",

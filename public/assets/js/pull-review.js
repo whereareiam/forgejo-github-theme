@@ -44,13 +44,14 @@
   // the merge; such a label is never primary, since Forgejo offers no auto-merge to a pull request that is ready.
   // The caret's menu is GitHub's single-select menu: it marks the merge style the button runs, and gives each style
   // the description the template holds for it under its name, as GitHub lists each method with a line about it. A
-  // menu item names its style by Forgejo's label, with the auto-merge suffix where it only schedules the merge.
+  // menu item names its style by Forgejo's label, with the auto-merge suffix where it only schedules the merge. It
+  // also has GitHub's roles and keyboard, below, which Forgejo's menu of plain elements lacks.
   const overview = document.querySelector(".github-pull-overview");
   const actions = overview?.querySelector(".github-pull-overview-actions");
   const form = actions?.querySelector(":scope > #pull-request-merge-form");
   if (!form) return;
   const data = window.config?.pageData?.pullRequestMergeForm;
-  const descriptions = actions.querySelector(":scope > #pull-merge-style-descriptions")?.content;
+  const phrases = actions.querySelector(":scope > #pull-merge-menu-phrases")?.content;
   const text = value => value?.replace(/\s+/g, " ").trim() ?? "";
   // Forgejo's own text of an item, without the description added to it.
   const ownText = element =>
@@ -65,7 +66,7 @@
     const style = data?.mergeStyles?.find(entry =>
       [entry.textDoMerge, `${entry.textDoMerge} ${suffix}`].includes(name)
     );
-    const description = text(descriptions?.querySelector(`[data-merge-style="${style?.name}"]`)?.textContent);
+    const description = text(phrases?.querySelector(`[data-merge-style="${style?.name}"]`)?.textContent);
     let line = action?.querySelector(":scope > .merge-style-description");
     item.toggleAttribute("data-merge-style-described", Boolean(description));
     if (!description) return line?.remove();
@@ -85,11 +86,119 @@
     const style = scheduling ? text(label.slice(0, -suffix.length)) : label;
     for (const item of form.querySelectorAll(".merge-button .menu > .item")) {
       const name = ownText(item.querySelector(".action-text"));
-      item.toggleAttribute("data-merge-style-selected", Boolean(label) && (name === label || name === style));
+      const selected = Boolean(label) && (name === label || name === style);
+      item.toggleAttribute("data-merge-style-selected", selected);
       describe(item, name, suffix);
+      announce(item, name, suffix, selected, scheduling);
+    }
+    const caret = caretOf();
+    if (caret) {
+      const menuLabel = text(phrases?.querySelector("[data-merge-menu-label]")?.textContent);
+      setAttributes(caret, {
+        role: "button",
+        tabindex: "0",
+        "aria-haspopup": "menu",
+        "aria-expanded": String(isOpen()),
+        "aria-label": menuLabel,
+      });
+      setAttributes(menuOf(), { role: "menu", "aria-label": menuLabel });
     }
     place(form.querySelector(".merge-button .menu.show"));
   };
+  // The menu's roles for a screen reader, GitHub's single-select menu's: each merge method is a menuitemradio, and so
+  // is Forgejo's clock beside it, which picks the same method for when checks succeed, named as Forgejo's button then
+  // reads. The row around them is only layout. A method that carries a line about it is described by it.
+  const setAttributes = (element, attributes) => {
+    for (const [name, value] of Object.entries(attributes))
+      if (element && value !== undefined && element.getAttribute(name) !== value) element.setAttribute(name, value);
+  };
+  const announce = (item, name, suffix, selected, scheduling) => {
+    const action = item.querySelector(":scope > .action-text");
+    const clock = item.querySelector(":scope > .auto-merge-small");
+    // Where the method has its clock beside it, the clock is the checked entry while the button schedules the merge.
+    const scheduled = Boolean(clock) && scheduling;
+    const line = action?.querySelector(":scope > .merge-style-description");
+    if (line && !line.id) line.id = `merge-style-description-${[...item.parentElement.children].indexOf(item)}`;
+    setAttributes(item, { role: "none" });
+    setAttributes(action, {
+      role: "menuitemradio",
+      tabindex: "-1",
+      "aria-label": name,
+      "aria-checked": String(selected && !scheduled),
+    });
+    if (line) setAttributes(action, { "aria-describedby": line.id });
+    else action?.removeAttribute("aria-describedby");
+    if (clock)
+      setAttributes(clock, {
+        role: "menuitemradio",
+        tabindex: "-1",
+        "aria-label": `${name} ${suffix}`,
+        "aria-checked": String(selected && scheduled),
+      });
+  };
+  const caretOf = () => form.querySelector(".merge-button > .ui.dropdown.icon.button");
+  const menuOf = () => caretOf()?.querySelector(":scope > .menu");
+  const isOpen = () => Boolean(menuOf()?.classList.contains("show"));
+  // The keyboard, as in GitHub's menus: on the caret, Enter, Space and the down arrow open the menu at the chosen
+  // method, and the up arrow at the last one. In the menu, the arrows move and wrap, Home and End jump, Enter and Space
+  // pick and close it, and Escape closes it; both give the focus back to the caret, which Tab leaves for the next
+  // control. Forgejo's menu opens and closes by a click on the caret and picks by a click on an entry.
+  const entries = () => [
+    ...(menuOf()?.querySelectorAll(":scope > .item > :is(.action-text, .auto-merge-small)") ?? []),
+  ];
+  const toggle = () => caretOf()?.click();
+  const openAt = choose => {
+    if (!isOpen()) toggle();
+    requestAnimationFrame(() => {
+      const list = entries();
+      choose(list)?.focus();
+    });
+  };
+  const close = () => {
+    if (isOpen()) toggle();
+  };
+  form.addEventListener("keydown", event => {
+    const caret = caretOf();
+    if (!caret || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target === caret) {
+      if (["Enter", " ", "ArrowDown"].includes(event.key)) {
+        event.preventDefault();
+        openAt(list => list.find(entry => entry.getAttribute("aria-checked") === "true") ?? list[0]);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        openAt(list => list.at(-1));
+      } else if (event.key === "Escape" && isOpen()) {
+        event.preventDefault();
+        close();
+      }
+      return;
+    }
+    const list = entries();
+    const index = list.indexOf(event.target);
+    if (index < 0) return;
+    const move = {
+      ArrowDown: (index + 1) % list.length,
+      ArrowUp: (index - 1 + list.length) % list.length,
+      Home: 0,
+      End: list.length - 1,
+    }[event.key];
+    if (move !== undefined) {
+      event.preventDefault();
+      list[move].focus();
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      event.target.click();
+      close();
+      caret.focus();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+      caret.focus();
+    } else if (event.key === "Tab") {
+      close();
+      caret.focus();
+    }
+  });
   // GitHub keeps an open menu on the screen. Hung from the caret's right edge, the 320px menu of a narrow button on a
   // phone would start off the screen's left edge, so it moves right until it starts 16px from it.
   const place = menu => {

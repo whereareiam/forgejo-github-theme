@@ -105,15 +105,58 @@
   .merge-button
   .ui.dropdown
   .menu
-  > .item:is(:hover, :active)
+  > .item:is(:hover, :active, :has(> .action-text:focus-visible))
   + .item::after,
 .page-content.repository.view.issue.github-pull-review
   .github-pull-overview-actions
   .merge-button
   .ui.dropdown
   .menu
-  > .item:is(:hover, :active)::after {
+  > .item:is(:hover, :active, :has(> .action-text:focus-visible))::after {
   visibility: hidden;
+}
+
+/* The keyboard's place in the menu, GitHub's 2px focus ring: around the row of a focused method, which pull-review.js
+   makes a menu item, and around Forgejo's clock when it has the focus. */
+.page-content.repository.view.issue.github-pull-review
+  .github-pull-overview-actions
+  .merge-button
+  .ui.dropdown
+  .menu
+  > .item:has(> .action-text:focus-visible),
+.page-content.repository.view.issue.github-pull-review
+  .github-pull-overview-actions
+  .merge-button
+  .ui.dropdown
+  .menu
+  > .item
+  > .auto-merge-small:focus-visible {
+  outline: 2px solid var(--github-borderColor-accent-emphasis);
+  outline-offset: 0;
+}
+
+.page-content.repository.view.issue.github-pull-review
+  .github-pull-overview-actions
+  .merge-button
+  .ui.dropdown
+  .menu
+  > .item
+  > .action-text:focus {
+  outline: none;
+}
+
+.page-content.repository.view.issue.github-pull-review
+  .github-pull-overview-actions
+  .merge-button
+  .ui.dropdown
+  .menu
+  > .item
+  > .auto-merge-small:focus-visible {
+  border-radius: var(--border-radius);
+  /* Forgejo shows the clock's meaning beside it on hover; the keyboard gets it too. */
+  & > .auto-merge-tip {
+    display: flex;
+  }
 }
 
 .page-content.repository.view.issue.github-pull-review
