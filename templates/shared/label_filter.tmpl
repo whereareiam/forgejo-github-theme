@@ -1,6 +1,7 @@
-{{- /* Forgejo's label filter as GitHub's: a label is a checkbox, its colour dot, name and description
-(components/repository/label/dot); "All labels" and "No label", which replace the choice, show GitHub's check instead,
-and "No label" an empty dot. The checkbox only shows the state: the row stays the link Forgejo's script handles. */ -}}
+{{- /* Forgejo's label filter as GitHub's: the labels in the filter under "Selected", then "No labels" and the others
+under "Labels"; each row a checkbox, the label's colour dot, name and description (components/repository/label/dot),
+"No labels" an empty dot. The checkbox only shows the state: the row stays the link Forgejo's script handles, and a
+chosen label's link removes it from the filter. */ -}}
 <!-- Label -->
 <div class="ui {{if not .Labels}}disabled{{end}} dropdown jump item label-filter">
 	<span class="text">
@@ -11,7 +12,7 @@ and "No label" an empty dot. The checkbox only shows the state: the row stays th
 		<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.by_label" "Fallback" (ctx.Locale.Tr "repo.issues.filter_label")}}</div>
 		<div class="ui icon search input">
 			<i class="icon">{{svg "octicon-search" 16}}</i>
-			<input type="text" placeholder="{{ctx.Locale.Tr "repo.issues.filter_label"}}">
+			<input type="text" placeholder="{{template "theme/phrase" dict "Key" "issues.filter.find_labels" "Fallback" (ctx.Locale.Tr "repo.issues.filter_label")}}">
 		</div>
 		<div class="ui checkbox compact archived-label-filter">
 			<input name="archived" type="checkbox"
@@ -26,17 +27,14 @@ and "No label" an empty dot. The checkbox only shows the state: the row stays th
 			</label>
 		</div>
 		<div class="divider"></div>
-		<a rel="nofollow" class="{{if .AllLabels}}theme-select-panel-chosen {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels=&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_label_no_select"}}</a>
-		<a rel="nofollow" class="{{if .NoLabel}}theme-select-panel-chosen {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels=0&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}<span class="repository-label-dot repository-label-dot-none"></span>{{ctx.Locale.Tr "repo.issues.filter_label_select_no_label"}}</a>
-		{{$previousExclusiveScope := "_no_scope"}}
-		{{range .Labels}}
-			{{$exclusiveScope := .ExclusiveScope}}
-			{{if and (ne $previousExclusiveScope $exclusiveScope)}}
-				<div class="divider"></div>
-			{{end}}
-			{{$previousExclusiveScope = $exclusiveScope}}
-			<div class="item" {{if and .IsSelected (not .IsExcluded)}}data-selected{{end}}>
-				<input type="checkbox" class="theme-select-panel-checkbox" tabindex="-1" aria-hidden="true"{{if and .IsSelected (not .IsExcluded)}} checked{{end}}>
+		{{- /* GitHub's groups: the labels in the filter first, then "No labels" and the others. A label's link toggles
+		it, so unticking the chosen ones clears the filter, as GitHub's has no "All labels". */}}
+		{{$selected := false}}{{range .Labels}}{{if .IsSelected}}{{$selected = true}}{{end}}{{end}}
+		{{if $selected}}
+			<div class="header">{{template "theme/phrase" dict "Key" "issues.filter.selected" "Fallback" "Selected"}}</div>
+			{{range .Labels}}{{if .IsSelected}}
+			<div class="item"{{if and .IsSelected (not .IsExcluded)}} data-selected{{end}}>
+				<span class="theme-select-panel-checkbox{{if and .IsSelected (not .IsExcluded)}} checked{{end}}" aria-hidden="true"></span>
 				<a rel="nofollow" class="label-filter-item tw-flex tw-flex-1" {{if .IsArchived}}data-is-archived{{end}} href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&labels={{.QueryString}}&state={{$.State}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}" data-label-id="{{.ID}}">
 					{{template "components/repository/label/dot" .}}
 				</a>
@@ -50,6 +48,29 @@ and "No label" an empty dot. The checkbox only shows the state: the row stays th
 					{{svg "octicon-no-entry"}}
 				</button>
 			</div>
+			{{end}}{{end}}
 		{{end}}
+		<div class="header">{{ctx.Locale.Tr "repo.labels"}}</div>
+		<div class="item"{{if .NoLabel}} data-selected{{end}}>
+			<span class="theme-select-panel-checkbox{{if .NoLabel}} checked{{end}}" aria-hidden="true"></span>
+			<a rel="nofollow" class="tw-flex tw-flex-1" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{if not .NoLabel}}0{{end}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}"><span class="repository-label-dot repository-label-dot-none"></span>{{ctx.Locale.Tr "repo.issues.filter_label_select_no_label"}}</a>
+		</div>
+		{{range .Labels}}{{if not .IsSelected}}
+			<div class="item"{{if and .IsSelected (not .IsExcluded)}} data-selected{{end}}>
+				<span class="theme-select-panel-checkbox{{if and .IsSelected (not .IsExcluded)}} checked{{end}}" aria-hidden="true"></span>
+				<a rel="nofollow" class="label-filter-item tw-flex tw-flex-1" {{if .IsArchived}}data-is-archived{{end}} href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&labels={{.QueryString}}&state={{$.State}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}" data-label-id="{{.ID}}">
+					{{template "components/repository/label/dot" .}}
+				</a>
+				{{template "repo/issue/labels/label_archived" .}}
+
+				{{$exclusionTooltip := ctx.Locale.TrString "issues.filters.labels.exclude"}}
+				{{if .IsExcluded}}
+					{{$exclusionTooltip = ctx.Locale.TrString "issues.filters.labels.unexclude"}}
+				{{end}}
+				<button type="button" data-tooltip-content="{{$exclusionTooltip}}" class="label-exclude-item-btn {{if .IsExcluded}}active{{end}}">
+					{{svg "octicon-no-entry"}}
+				</button>
+			</div>
+		{{end}}{{end}}
 	</div>
 </div>

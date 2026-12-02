@@ -259,6 +259,21 @@
   --theme-select-panel-marker: 24px;
 }
 
+/* The authors Forgejo's script adds have no check of their own: their avatar keeps its room, as GitHub's rows do, and
+   the line between them starts at their text. */
+.issue-list-toolbar-right .filter.menu .ui.dropdown.item.user-remote-search > .menu > .item.dynamic-item {
+  --theme-select-panel-marker: 24px;
+}
+
+.issue-list-toolbar-right
+  .filter.menu
+  .ui.dropdown.item.user-remote-search
+  > .menu
+  > .item.dynamic-item
+  > img.ui.avatar {
+  margin-inline-start: 24px;
+}
+
 .issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu > .item:has(.repository-label-dot) {
   --theme-select-panel-visual: 22px;
 }
@@ -276,11 +291,6 @@
   > .item.theme-select-panel-chosen
   > .theme-select-panel-check {
   visibility: visible;
-}
-
-.issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu > .item > .theme-select-panel-checkbox {
-  margin: 2px 0 0;
-  pointer-events: none;
 }
 
 /* GitHub's compact display density (components/common/density), from 768px; phones keep the rows above, as GitHub's

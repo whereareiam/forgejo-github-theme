@@ -338,7 +338,9 @@ export default css`
     & > .item ~ .header {
       margin-top: 8px;
     }
-    & > :is(.divider:has(+ .header), .archived-label-filter.tw-hidden + .divider) {
+    /* Forgejo's dividers before a heading, after the hidden archived-labels toggle and before the authors its script
+       adds; GitHub separates a panel's choices only by headings and the lines between them. */
+    & > :is(.divider:has(+ .header), .archived-label-filter.tw-hidden + .divider, .divider.dynamic-item) {
       display: none;
     }
 
@@ -379,7 +381,7 @@ export default css`
        Fomantic sets a menu item's background and shadow with !important and the secondary menu hides its ::before,
        so the line is the top border, drawn only there by a border image, and the choice rises by its 1px to keep the
        rows 32px apart. */
-    & > .item + .item {
+    & > :is(.item, .divider.dynamic-item) + .item {
       --theme-select-panel-lead: calc(8px + var(--theme-select-panel-marker, 0px) + var(--theme-select-panel-visual));
       margin-top: -1px;
       border-top: 1px solid transparent;
@@ -393,17 +395,35 @@ export default css`
         1 0 0;
     }
     /* As GitHub's, a hovered or highlighted choice shows no line above or below it. */
-    & > .item + .item:is(:hover, .selected),
-    & > .item:is(:hover, .selected) + .item {
+    & > :is(.item, .divider.dynamic-item) + .item:is(:hover, .selected),
+    & > .item:is(:hover, .selected) + :is(.item, .divider.dynamic-item + .item) {
       border-image-source: none;
     }
-    /* A label row takes the panel's width, its link the row; Forgejo narrows the row and indents an unchosen label
-       for the check it draws, where the template pack draws a checkbox. Forgejo's exclude button stays over the
-       row's end. */
+    /* The template pack's checkbox before a label (shared/label_filter, filter_actions): GitHub's checkbox on the
+       first line, filled and ticked when the label is in the filter. It only shows the state; the row is the link. */
+    & > .item > .theme-select-panel-checkbox {
+      position: relative;
+      flex: none;
+      margin-top: 2px;
+      ${checkboxStyle};
+      &.checked {
+        ${checkboxCheckedStyle};
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 2px;
+          background-color: ${themeVars.github.fgColor.onEmphasis};
+          clip-path: polygon(14% 44%, 0 59%, 38% 95%, 100% 20%, 84% 7%, 36% 66%);
+        }
+      }
+    }
+    /* A label row, and "No labels", takes the panel's width, its link the row in the text's colour; Forgejo narrows the
+       row and indents an unchosen label for the check it draws, where the template pack draws a checkbox. Forgejo's
+       exclude button stays over the row's end. */
     & > .item:has(> .label-filter-item) {
       max-width: none;
     }
-    & > .item > .label-filter-item {
+    & > .item > a {
       align-items: flex-start;
       gap: 8px;
       min-width: 0;
