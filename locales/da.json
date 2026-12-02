@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Denne pull-anmodning er stadig et igangværende arbejde",
   "pulls.merge.draft_description": "Igangværende pull-anmodninger kan ikke flettes.",
   "pulls.merge.command_line_hint": "Du kan også flette dette via kommandolinjen.",
+  "pulls.merge_style.menu_label": "Vælg merge-metode",
   "pulls.merge_style.merge_description": "Alle commits fra denne gren tilføjes til basisgrenen via en merge-commit.",
   "pulls.merge_style.rebase_description": "Commits fra denne gren rebases og tilføjes til basisgrenen.",
   "pulls.merge_style.rebase_merge_description": "Commits fra denne gren rebases og tilføjes til basisgrenen via en merge-commit.",

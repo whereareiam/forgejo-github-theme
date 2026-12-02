@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Ĉi tiu tirpeto ankoraŭ estas prilaborata",
   "pulls.merge.draft_description": "Prilaborataj tirpetoj ne povas esti kunfanditaj.",
   "pulls.merge.command_line_hint": "Vi ankaŭ povas kunfandi ĉi tion per la komandlinio.",
+  "pulls.merge_style.menu_label": "Elekti kunfandan metodon",
   "pulls.merge_style.merge_description": "Ĉiuj enmetoj de ĉi tiu branĉo aldoniĝos al la baza branĉo per kunfanda enmeto.",
   "pulls.merge_style.rebase_description": "La enmetoj de ĉi tiu branĉo rebaziĝos kaj aldoniĝos al la baza branĉo.",
   "pulls.merge_style.rebase_merge_description": "La enmetoj de ĉi tiu branĉo rebaziĝos kaj aldoniĝos al la baza branĉo per kunfanda enmeto.",

@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Ginagawa pa ang hiling sa paghila na ito",
   "pulls.merge.draft_description": "Hindi maisasali ang mga hiling sa paghila na ginagawa pa.",
   "pulls.merge.command_line_hint": "Maaari mo rin itong isali gamit ang command line.",
+  "pulls.merge_style.menu_label": "Pumili ng paraan ng pag-merge",
   "pulls.merge_style.merge_description": "Lahat ng commit mula sa branch na ito ay idadagdag sa base branch sa pamamagitan ng merge commit.",
   "pulls.merge_style.rebase_description": "Ang mga commit mula sa branch na ito ay ire-rebase at idadagdag sa base branch.",
   "pulls.merge_style.rebase_merge_description": "Ang mga commit mula sa branch na ito ay ire-rebase at idadagdag sa base branch sa pamamagitan ng merge commit.",

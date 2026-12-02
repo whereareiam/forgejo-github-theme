@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Αυτό το pull request είναι ακόμη εργασία σε εξέλιξη",
   "pulls.merge.draft_description": "Τα pull request σε εξέλιξη δεν μπορούν να συγχωνευθούν.",
   "pulls.merge.command_line_hint": "Μπορείτε επίσης να το συγχωνεύσετε από τη γραμμή εντολών.",
+  "pulls.merge_style.menu_label": "Επιλογή μεθόδου συγχώνευσης",
   "pulls.merge_style.merge_description": "Όλες οι υποβολές από αυτόν τον κλάδο θα προστεθούν στον βασικό κλάδο μέσω υποβολής συγχώνευσης.",
   "pulls.merge_style.rebase_description": "Οι υποβολές από αυτόν τον κλάδο θα επανατοποθετηθούν (rebase) και θα προστεθούν στον βασικό κλάδο.",
   "pulls.merge_style.rebase_merge_description": "Οι υποβολές από αυτόν τον κλάδο θα επανατοποθετηθούν (rebase) και θα προστεθούν στον βασικό κλάδο μέσω υποβολής συγχώνευσης.",

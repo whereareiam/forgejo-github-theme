@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Bu değişiklik isteği hâlâ üzerinde çalışılıyor",
   "pulls.merge.draft_description": "Üzerinde çalışılan değişiklik istekleri birleştirilemez.",
   "pulls.merge.command_line_hint": "Bunu komut satırından da birleştirebilirsiniz.",
+  "pulls.merge_style.menu_label": "Birleştirme yöntemini seç",
   "pulls.merge_style.merge_description": "Bu daldaki tüm işlemeler bir birleştirme işlemesiyle temel dala eklenecek.",
   "pulls.merge_style.rebase_description": "Bu daldaki işlemeler yeniden temellendirilip temel dala eklenecek.",
   "pulls.merge_style.rebase_merge_description": "Bu daldaki işlemeler yeniden temellendirilip bir birleştirme işlemesiyle temel dala eklenecek.",

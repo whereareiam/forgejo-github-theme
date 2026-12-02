@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "This pull request is still a work in progress",
   "pulls.merge.draft_description": "Draft pull requests cannot be merged.",
   "pulls.merge.command_line_hint": "You can also merge this with the command line.",
+  "pulls.merge_style.menu_label": "Select merge method",
   "pulls.merge_style.merge_description": "All commits from this branch will be added to the base branch via a merge commit.",
   "pulls.merge_style.rebase_description": "The commits from this branch will be rebased and added to the base branch.",
   "pulls.merge_style.rebase_merge_description": "The commits from this branch will be rebased and added to the base branch via a merge commit.",

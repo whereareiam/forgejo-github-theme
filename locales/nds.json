@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Deeser Haalvörslag is noch in de Maak",
   "pulls.merge.draft_description": "Haalvörslagen in de Maak könen nich tosamenföhrt worden.",
   "pulls.merge.command_line_hint": "Du kannst dat ok över de Befehlsreeg tosamenföhren.",
+  "pulls.merge_style.menu_label": "Tosamenföhrens-Aard utkören",
   "pulls.merge_style.merge_description": "All Kommitterens ut deesen Twieg worden över een Tosamenföhrens-Kommitteren to de Grund-Twieg hentoföögt.",
   "pulls.merge_style.rebase_description": "De Kommitterens ut deesen Twieg worden umbaseert un to de Grund-Twieg hentoföögt.",
   "pulls.merge_style.rebase_merge_description": "De Kommitterens ut deesen Twieg worden umbaseert un över een Tosamenföhrens-Kommitteren to de Grund-Twieg hentoföögt.",

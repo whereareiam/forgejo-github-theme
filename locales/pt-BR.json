@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Este pull request ainda é um trabalho em andamento",
   "pulls.merge.draft_description": "Pull requests em andamento não podem receber merge.",
   "pulls.merge.command_line_hint": "Você também pode aplicar o merge pela linha de comando.",
+  "pulls.merge_style.menu_label": "Selecionar método de merge",
   "pulls.merge_style.merge_description": "Todos os commits deste branch serão adicionados ao branch base por meio de um commit de merge.",
   "pulls.merge_style.rebase_description": "Os commits deste branch serão rebaseados e adicionados ao branch base.",
   "pulls.merge_style.rebase_merge_description": "Os commits deste branch serão rebaseados e adicionados ao branch base por meio de um commit de merge.",

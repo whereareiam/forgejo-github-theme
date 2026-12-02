@@ -38,6 +38,7 @@
   "pulls.merge.draft_title": "Tato žádost o sloučení je stále rozpracovaná",
   "pulls.merge.draft_description": "Rozpracované žádosti o sloučení nelze sloučit.",
   "pulls.merge.command_line_hint": "Můžete ji také sloučit z příkazové řádky.",
+  "pulls.merge_style.menu_label": "Vybrat způsob sloučení",
   "pulls.merge_style.merge_description": "Všechny commity z této větve budou do základní větve přidány pomocí slučovacího commitu.",
   "pulls.merge_style.rebase_description": "Commity z této větve budou přeskládány (rebase) a přidány do základní větve.",
   "pulls.merge_style.rebase_merge_description": "Commity z této větve budou přeskládány (rebase) a do základní větve přidány pomocí slučovacího commitu.",
