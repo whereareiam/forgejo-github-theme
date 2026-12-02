@@ -18,7 +18,6 @@
  */
 
 import { css, cssCombine, otherThemeVars, themeVars } from "@lutinglt/gitea-github-theme/core";
-import { activeItemAfterStyle } from "@lutinglt/gitea-github-theme/styles/common";
 
 const button = css`
   /* 工单&PR标题右侧按钮 */
@@ -122,19 +121,6 @@ const assignMe = css`
   .issue-content-right .ui.assignees.list .select-assign-me {
     text-decoration: underline;
     text-underline-offset: 0.2rem;
-  }
-`;
-
-const dropdown = css`
-  .repository {
-    /* Issue/PR 列表下的所有筛选菜单 */
-    &.issue-list .ui.dropdown .menu, .ui.menu .ui.dropdown .menu,
-    /* Issue/PR 详情下的右侧的上半部分选项菜单 */
-    &.issue.view .issue-content-right .ui.dropdown .scrolling.menu {
-      .item:hover:after {
-        ${activeItemAfterStyle}
-      }
-    }
   }
 `;
 
@@ -250,4 +236,4 @@ const reactions = css`
   }
 `;
 
-export default cssCombine(button, babel, prBranch, issueDevelopment, assignMe, dropdown, issueTitle, reactions);
+export default cssCombine(button, babel, prBranch, issueDevelopment, assignMe, issueTitle, reactions);

@@ -21,9 +21,10 @@ import { css, cssCombine, otherThemeVars, themeVars } from "@lutinglt/gitea-gith
 import { basicButtonStyle } from "@lutinglt/gitea-github-theme/styles/common";
 
 const secondaryMenu = css`
-  /* 二级菜单, 比如 Issue/PR/Actions 的筛选菜单 */
+  /* 二级菜单, 比如 Issue/PR/Actions 的筛选菜单. Its own items only: the choices of a dropdown it holds are the
+     dropdown's, which may be taller than 32px and of normal weight. */
   .ui.secondary.menu {
-    .item {
+    .item:where(:not(.ui.dropdown > .menu .item)) {
       padding: 0px 12px;
       height: 32px;
       font-weight: 500;

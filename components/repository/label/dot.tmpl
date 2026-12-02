@@ -1,0 +1,9 @@
+{{- /* An issue label as GitHub's choice menus list it, such as the issue list's label filter: a 14px dot of the
+label's colour, then its name, and its description below on a line of its own. A scoped label ("Kind/Bug") shows its
+whole name. label.css draws the parts; the menu row places them beside its checkbox
+(styles/components/issues/select_panel). */ -}}
+<span class="repository-label-dot" style="--repository-label-color: {{.Color}}"></span>
+<span class="repository-label-text">
+	<span class="repository-label-name">{{RenderEmoji ctx .Name}}</span>
+	{{- if .Description}}<span class="repository-label-description">{{.Description | RenderEmoji ctx}}</span>{{end -}}
+</span>

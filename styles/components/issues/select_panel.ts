@@ -2,10 +2,16 @@ import { css, otherThemeVars, themeVars } from "@lutinglt/gitea-github-theme/cor
 import { checkboxCheckedStyle, checkboxStyle } from "@lutinglt/gitea-github-theme/styles/common";
 
 /**
- * The pickers of the issue sidebar as GitHub's SelectPanel, on the new issue and compare pages and on issues and pull
- * requests alike: reviewers, assignees, labels, projects, milestone and Development. Each is Forgejo's dropdown with its
- * heading as the trigger and a menu holding a filter field, a "Clear ..." row and the choices; the template pack moves
- * the choices into a list of their own (.scrolling.menu), which scrolls below the filter as GitHub's does.
+ * GitHub's SelectPanel, the one look of the theme's choice menus, for two kinds of Forgejo dropdowns:
+ *
+ * - the pickers of the issue sidebar, on the new issue and compare pages and on issues and pull requests alike:
+ *   reviewers, assignees, labels, projects, milestone and Development. Each is Forgejo's dropdown with its heading as
+ *   the trigger and a menu holding a filter field, a "Clear ..." row and the choices; the template pack moves the
+ *   choices into a list of their own (.scrolling.menu), which scrolls below the filter as GitHub's does;
+ * - the menus of the issue and pull request lists' filter bar (author, label, milestone, project, assignee, type and
+ *   sort) and, while issues are ticked, of the bulk actions in its place. Each is Forgejo's dropdown with the filter
+ *   field, the choices, group headings and dividers in one menu; the template pack adds GitHub's title above them
+ *   (styles/pages/issue-list.css) and draws a label as GitHub's colour dot and name.
  *
  * Values from Primer: the trigger is a small invisible block Button (28px, 6px radius, the hover background, muted
  * title and gear, 12px right padding) reaching 8px past the section's content on each side; the panel is an Overlay
@@ -18,6 +24,12 @@ const pickers =
   ":is(.select-reviewers-modify, .select-assignees, .select-assignees-modify, .select-label, .select-project, .select-milestone, .theme-issue-development)";
 const multiple = ":is(.select-reviewers-modify, .select-assignees, .select-assignees-modify, .select-label)";
 const picker = `.issue-content-right .ui.dropdown${pickers}`;
+/** A menu of the list's filter bar, in the row or moved into its "⋯" menu (components/common/overflow places it). The
+ * filter menu and the item in the selector outrank the item rules of every dropdown menu (styles/public/dropdown). */
+const filter = ".issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu";
+/** The menus of the filter bar that stay in its row, under their trigger. */
+const filterInRow = ".issue-list-toolbar-right .filter.menu > .ui.dropdown.item > .menu";
+const panel = `:is(${picker} > .menu, ${filter})`;
 
 export default css`
   /* The picker reaches 8px past the section's content on each side, so its trigger and panel line up as GitHub's. The
@@ -67,7 +79,7 @@ export default css`
     }
   }
   /* The panel. Forgejo caps the menu at 270px; GitHub's panel is 320px and ends where the trigger ends. */
-  ${picker} > .menu {
+  ${panel} {
     left: auto;
     right: 0;
     width: 320px;
@@ -146,7 +158,7 @@ export default css`
       border-top: 1px solid ${themeVars.color.secondary.self} !important;
     }
     /* Without a filter (no choices to filter), "Clear ..." starts 8px below the panel's edge. */
-    &:not(:has(> .ui.input)) {
+    &:not(:has(> .ui.input, > .theme-select-panel-title)) {
       padding-top: 8px;
     }
 
@@ -261,7 +273,7 @@ export default css`
   /* GitHub's label rows: the checkbox beside the label, the description below the label, and the row as tall as its
      text. Forgejo writes two &nbsp; between the check and the label, which become an unplaced grid item; at font size
      0 it takes no room, and every child sets its own size. The selector names the menu by all of Forgejo's classes to
-     outrank the fixed 32px rows of every menu, and leaves out the rows the filter field hides. */
+     outrank the flex rows of every menu, and leaves out the rows the filter field hides. */
   .ui.dropdown.select-label > .filter.menu.ugc-labels .item:not(.no-select):not(.tw-hidden):not(.filtered) {
     display: grid !important;
     grid-template-columns: 16px auto minmax(0, 1fr);
@@ -270,7 +282,6 @@ export default css`
       ". description description";
     align-items: center;
     gap: 4px 8px;
-    height: auto !important;
     font-size: 0;
     line-height: 0;
     white-space: normal;
@@ -299,6 +310,105 @@ export default css`
       font-size: 12px;
       line-height: 16px;
       overflow-wrap: anywhere;
+    }
+  }
+
+  /* The list's panels, measured on GitHub's issue list. A panel in the row hangs from its trigger's end as the
+     sidebar's do, at most 432px tall: the choices scroll under the filter field, which stays. */
+  ${filterInRow} {
+    max-height: min(432px, calc(100vh - 32px));
+    overflow-y: auto;
+    & > .ui.input {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: ${themeVars.color.menu};
+    }
+  }
+  ${filter} {
+    /* A group's heading on a filled band between two lines, 8px above its first choice and 8px below the previous
+       group, which Forgejo's divider would otherwise separate. */
+    & > .header,
+    & > .header:has(+ .item:first-of-type) {
+      margin: 0 0 8px;
+      padding: 6px 16px;
+      border-block: 1px solid ${themeVars.color.secondary.alpha.num70};
+      background: ${themeVars.color.box.header};
+    }
+    & > .item ~ .header {
+      margin-top: 8px;
+    }
+    & > :is(.divider:has(+ .header), .archived-label-filter.tw-hidden + .divider) {
+      display: none;
+    }
+
+    /* A choice: its parts on the first line, a second line (a label's description) below the text. Where the text
+       starts sets where the line between two choices starts: after the 8px padding, the check or checkbox the
+       template pack adds (--theme-select-panel-marker, styles/pages/issue-list.css) and a 20px avatar or a 16px icon,
+       each followed by 8px. */
+    & > .item {
+      --theme-select-panel-visual: 0px;
+      position: relative;
+      align-items: flex-start;
+      /* Forgejo clips a menu item's overflow, which would hide the keyboard highlight's bar outside it; the text
+         parts ellipsize themselves. */
+      overflow: visible;
+      &:has(> img.ui.avatar) {
+        --theme-select-panel-visual: 28px;
+      }
+      &:has(> svg:not(.theme-select-panel-check)) {
+        --theme-select-panel-visual: 24px;
+      }
+      & > img.ui.avatar {
+        margin: 0;
+      }
+      & > svg {
+        margin: 2px 0 0;
+      }
+      /* The highlight of the choice the keyboard is on spans the row less 4px at each end, however tall the row; the
+         chosen choice shows no highlight of its own. */
+      &::after {
+        top: 4px;
+        height: calc(100% - 8px);
+      }
+      &.active:not(.selected)::after {
+        content: none;
+      }
+    }
+    /* The line between two choices, on the second one's top edge, from where its text starts to 8px before its end.
+       Fomantic sets a menu item's background and shadow with !important and the secondary menu hides its ::before,
+       so the line is the top border, drawn only there by a border image, and the choice rises by its 1px to keep the
+       rows 32px apart. */
+    & > .item + .item {
+      --theme-select-panel-lead: calc(8px + var(--theme-select-panel-marker, 0px) + var(--theme-select-panel-visual));
+      margin-top: -1px;
+      border-top: 1px solid transparent;
+      border-image: linear-gradient(
+          to right,
+          transparent var(--theme-select-panel-lead),
+          ${themeVars.color.secondary.alpha.num70} var(--theme-select-panel-lead),
+          ${themeVars.color.secondary.alpha.num70} calc(100% - 8px),
+          transparent calc(100% - 8px)
+        )
+        1 0 0;
+    }
+    /* As GitHub's, a hovered or highlighted choice shows no line above or below it. */
+    & > .item + .item:is(:hover, .selected),
+    & > .item:is(:hover, .selected) + .item {
+      border-image: none;
+    }
+    /* A label row takes the panel's width, its link the row; Forgejo narrows the row and indents an unchosen label
+       for the check it draws, where the template pack draws a checkbox. Forgejo's exclude button stays over the
+       row's end. */
+    & > .item:has(> .label-filter-item) {
+      max-width: none;
+    }
+    & > .item > .label-filter-item {
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      padding-inline-start: 0;
+      color: inherit;
     }
   }
 `;

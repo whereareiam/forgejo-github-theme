@@ -54,6 +54,7 @@
 .ui.menu .theme-overflow-items > .ui.dropdown.item > .menu {
   position: static;
   flex: 1 1 100%;
+  width: auto;
   min-width: 0;
   max-width: none;
   margin: 6px -8px -6px;

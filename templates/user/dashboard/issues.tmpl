@@ -66,11 +66,12 @@
 						<span class="text tw-whitespace-nowrap">{{ctx.Locale.Tr "repo.issues.filter_project"}}</span>
 						{{svg "octicon-triangle-down" 14 "dropdown icon"}}
 						<div class="ui menu">
-							<a class="item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&q={{$.Keyword}}">{{ctx.Locale.Tr "repo.issues.filter_project_all"}}</a>
-							<a class="item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&project=-1&state={{$.State}}&q={{$.Keyword}}">{{ctx.Locale.Tr "repo.issues.filter_project_none"}}</a>
+							<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.by_project" "Fallback" (ctx.Locale.Tr "repo.issues.filter_project")}}</div>
+							<a class="item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&q={{$.Keyword}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_project_all"}}</a>
+							<a class="item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&project=-1&state={{$.State}}&q={{$.Keyword}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_project_none"}}</a>
 							<div class="divider"></div>
 							{{range $project := $.Projects}}
-								<a class="{{if eq $.ProjectID $project.ID}}active {{end}}item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&project={{$project.ID}}&state={{$.State}}&q={{$.Keyword}}">{{svg $project.IconName 16 "tw-mr-2 tw-shrink-0"}}{{$project.Title}}</a>
+								<a class="{{if eq $.ProjectID $project.ID}}theme-select-panel-chosen {{end}}item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&project={{$project.ID}}&state={{$.State}}&q={{$.Keyword}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{svg $project.IconName 16 "tw-mr-2 tw-shrink-0"}}{{$project.Title}}</a>
 							{{end}}
 						</div>
 					</div>
@@ -78,11 +79,12 @@
 						<span class="text tw-whitespace-nowrap">{{ctx.Locale.Tr "repo.issues.filter_sort"}}</span>
 						{{svg "octicon-triangle-down" 14 "dropdown icon"}}
 						<div class="menu">
+							<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.sort_by" "Fallback" (ctx.Locale.Tr "repo.issues.filter_sort")}}</div>
 							{{$sortKeyword := StringUtils.RemoveAllPrefix $.Keyword "sort:"}}
 							{{$o := .}}
 							{{range $opt := StringUtils.Make "recentupdate" "leastupdate" "latest" "oldest" "mostcomment" "leastcomment" "nearduedate" "farduedate"}}
 								{{$text := ctx.Locale.Tr (printf "issues.search.sort.%s" $opt)}}
-								<a class="{{if or (eq $o.SortType $opt) (and (eq $opt "latest") (not $o.SortType))}}active {{end}}item" href="?type={{$.ViewType}}&sort={{$opt}}&project={{$.ProjectID}}&state={{$.State}}&labels={{$o.SelectLabels}}&q={{$sortKeyword}}">{{$text}}</a>
+								<a class="{{if or (eq $o.SortType $opt) (and (eq $opt "latest") (not $o.SortType))}}theme-select-panel-chosen {{end}}item" href="?type={{$.ViewType}}&sort={{$opt}}&project={{$.ProjectID}}&state={{$.State}}&labels={{$o.SelectLabels}}&q={{$sortKeyword}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{$text}}</a>
 							{{end}}
 						</div>
 					</div>
