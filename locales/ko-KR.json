@@ -28,6 +28,7 @@
   "pulls.merge.draft_title": "이 pull 요청은 아직 진행 중인 작업입니다",
   "pulls.merge.draft_description": "진행 중인 pull 요청은 병합할 수 없습니다.",
   "pulls.merge.command_line_hint": "명령줄에서 병합할 수도 있습니다.",
+  "pulls.merge_style.menu_label": "병합 방법 선택",
   "pulls.merge_style.merge_description": "이 브랜치의 모든 커밋이 병합 커밋을 통해 기본 브랜치에 추가됩니다.",
   "pulls.merge_style.rebase_description": "이 브랜치의 커밋이 리베이스되어 기본 브랜치에 추가됩니다.",
   "pulls.merge_style.rebase_merge_description": "이 브랜치의 커밋이 리베이스된 뒤 병합 커밋을 통해 기본 브랜치에 추가됩니다.",

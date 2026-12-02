@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Denna ändringsförfrågan är fortfarande ett pågående arbete",
   "pulls.merge.draft_description": "Pågående ändringsförfrågningar kan inte slås samman.",
   "pulls.merge.command_line_hint": "Du kan också slå samman detta via kommandoraden.",
+  "pulls.merge_style.menu_label": "Välj sammanfogningsmetod",
   "pulls.merge_style.merge_description": "Alla commits från den här grenen läggs till i basgrenen via en merge-commit.",
   "pulls.merge_style.rebase_description": "Commits från den här grenen rebasas och läggs till i basgrenen.",
   "pulls.merge_style.rebase_merge_description": "Commits från den här grenen rebasas och läggs till i basgrenen via en merge-commit.",

@@ -4,51 +4,136 @@ import { describe, expect, it } from "vitest";
 
 const script = readFileSync(new URL("../public/assets/js/pull-review.js", import.meta.url), "utf8");
 
-type Line = { className: string; textContent: string; removed?: boolean; remove: () => void };
+/** A small stand-in for the DOM parts of Forgejo's merge form that the script reads and writes. */
+class Node {
+  readonly attributes = new Map<string, string>();
+  readonly children: Node[] = [];
+  parentElement: Node | null = null;
+  textContent = "";
+  className = "";
+  id = "";
+  style = { translate: "" };
+  left = 100;
+  onClick = () => {};
+  readonly name: string;
+  constructor(name: string) {
+    this.name = name;
+  }
+  get childNodes(): object[] {
+    return [{ nodeType: 3, textContent: this.textContent }, ...this.children];
+  }
+  append(child: Node) {
+    child.parentElement = this;
+    this.children.push(child);
+  }
+  remove() {
+    this.parentElement?.children.splice(this.parentElement.children.indexOf(this), 1);
+  }
+  child(name: string) {
+    return this.children.find(node => node.name === name || node.className === name) ?? null;
+  }
+  setAttribute(name: string, value: string) {
+    this.attributes.set(name, value);
+  }
+  getAttribute(name: string) {
+    return this.attributes.get(name) ?? null;
+  }
+  removeAttribute(name: string) {
+    this.attributes.delete(name);
+  }
+  hasAttribute(name: string) {
+    return this.attributes.has(name);
+  }
+  toggleAttribute(name: string, value: boolean) {
+    if (value) this.attributes.set(name, "");
+    else this.attributes.delete(name);
+  }
+  getBoundingClientRect() {
+    return { left: this.left };
+  }
+  click() {
+    this.onClick();
+  }
+}
 
-function fixture(label: string, tone = "attention", itemTexts = ["Create merge commit", "Create squash commit"]) {
+function fixture(
+  label: string,
+  tone = "attention",
+  itemTexts = ["Create merge commit", "Create squash commit"],
+  clocks = true
+) {
   const button = { textContent: label };
-  const item = (text: string) => {
-    const attributes = new Set<string>();
-    let line: Line | null = null;
-    const action = {
-      childNodes: [{ nodeType: 3, textContent: `\n  ${text}\n  ` }],
-      querySelector: () => line,
-      append: (node: Line) => {
-        line = node;
-        node.remove = () => (line = null);
-      },
-    };
-    return {
-      text,
-      attributes,
-      line: () => line?.textContent,
-      querySelector: () => action,
-      toggleAttribute: (name: string, value: boolean) => (value ? attributes.add(name) : attributes.delete(name)),
-    };
-  };
-  const items = itemTexts.map(item);
-  const menu = { left: 100, style: { translate: "" }, getBoundingClientRect: () => ({ left: menu.left }) };
   let open = false;
-  const form = {
-    querySelector: (selector: string) => (selector.endsWith(".menu.show") ? (open ? menu : null) : button),
-    querySelectorAll: (selector: string) => (selector === ".merge-button .menu > .item" ? items : []),
+  let focused: Node | null = null;
+  const menu = new Node("menu");
+  const caret = new Node("caret");
+  caret.append(menu);
+  const items = itemTexts.map(text => {
+    const item = new Node("item");
+    const action = new Node("action-text");
+    action.textContent = `\n  ${text}\n  `;
+    item.append(action);
+    action.onClick = () => item.onClick();
+    if (clocks) item.append(new Node("auto-merge-small"));
+    menu.append(item);
+    return item;
+  });
+  const entries = () => items.flatMap(item => item.children);
+  for (const node of [caret, ...items.flatMap(item => item.children)])
+    Object.assign(node, { focus: () => (focused = node) });
+  caret.onClick = () => {
+    open = !open;
+    sync();
   };
-  const descriptions: Record<string, string> = {
+  const picked: string[] = [];
+  for (const [index, item] of items.entries()) {
+    item.onClick = () => picked.push(itemTexts[index]);
+    const clock = item.child("auto-merge-small");
+    if (clock) clock.onClick = () => picked.push(`${itemTexts[index]} (When checks succeed)`);
+  }
+  let keydown = (_: object) => {};
+  const form = {
+    querySelector: (selector: string) =>
+      selector === ".merge-button .button-text"
+        ? button
+        : selector === ".merge-button .menu.show"
+          ? open
+            ? menu
+            : null
+          : selector === ".merge-button > .ui.dropdown.icon.button"
+            ? caret
+            : null,
+    querySelectorAll: (selector: string) => (selector === ".merge-button .menu > .item" ? items : []),
+    addEventListener: (_: string, listener: typeof keydown) => (keydown = listener),
+  };
+  Object.assign(caret, { querySelector: () => menu });
+  Object.assign(menu, {
+    classList: { contains: () => open },
+    querySelectorAll: () => entries(),
+  });
+  for (const item of items) {
+    Object.assign(item, { querySelector: (selector: string) => item.child(selector.split(".").at(-1)!) });
+    const action = item.child("action-text")!;
+    Object.assign(action, {
+      querySelector: () => action.child("merge-style-description"),
+    });
+  }
+  const phrases: Record<string, string> = {
     merge: "\n  All commits will be added via a merge commit.\n",
     squash: "",
   };
   const template = {
     content: {
       querySelector: (selector: string) => {
+        if (selector === "[data-merge-menu-label]") return { textContent: " Select merge method " };
         const name = /data-merge-style="([^"]*)"/.exec(selector)?.[1] ?? "";
-        return name in descriptions ? { textContent: descriptions[name] } : null;
+        return name in phrases ? { textContent: phrases[name] } : null;
       },
     },
   };
   const actions = {
     dataset: {} as Record<string, string>,
-    querySelector: (selector: string) => (selector.includes("descriptions") ? template : form),
+    querySelector: (selector: string) => (selector.includes("phrases") ? template : form),
   };
   const overview = { dataset: { mergeTone: tone }, querySelector: () => actions };
   let sync = () => {};
@@ -56,7 +141,7 @@ function fixture(label: string, tone = "attention", itemTexts = ["Create merge c
     document: {
       querySelector: (selector: string) => (selector === ".github-pull-overview" ? overview : null),
       querySelectorAll: () => [],
-      createElement: () => ({ className: "", textContent: "", remove() {} }),
+      createElement: () => new Node("span"),
     },
     window: {
       config: {
@@ -71,6 +156,7 @@ function fixture(label: string, tone = "attention", itemTexts = ["Create merge c
         },
       },
     },
+    requestAnimationFrame: (callback: () => void) => callback(),
     MutationObserver: class {
       constructor(callback: () => void) {
         sync = callback;
@@ -83,14 +169,35 @@ function fixture(label: string, tone = "attention", itemTexts = ["Create merge c
     sync();
   };
   const variant = () => actions.dataset.mergeButton;
-  const selected = () =>
-    items.filter(entry => entry.attributes.has("data-merge-style-selected")).map(entry => entry.text);
+  const selected = () => itemTexts.filter((_, i) => items[i].hasAttribute("data-merge-style-selected"));
+  const line = (index: number) => items[index].child("action-text")?.child("merge-style-description")?.textContent;
   const show = (left: number) => {
     menu.left = left;
     open = true;
     sync();
   };
-  return { variant, selected, relabel, items, sync, menu, show };
+  const press = (key: string, target: Node | null = focused) => {
+    let prevented = false;
+    keydown({ key, target, preventDefault: () => (prevented = true) });
+    return prevented;
+  };
+  const name = (node: Node | null) => (node === caret ? "caret" : node?.getAttribute("aria-label"));
+  return {
+    variant,
+    selected,
+    relabel,
+    items,
+    sync,
+    menu,
+    caret,
+    entries,
+    show,
+    line,
+    press,
+    picked,
+    isOpen: () => open,
+    focused: () => name(focused),
+  };
 }
 
 describe("pull request merge button", () => {
@@ -119,18 +226,103 @@ describe("pull request merge button", () => {
   it("describes each merge style in the caret's menu by its name, once, and not one without a description", () => {
     const f = fixture("Create merge commit");
     const [merge, squash] = f.items;
-    expect(merge.line()).toBe("All commits will be added via a merge commit.");
-    expect(merge.attributes.has("data-merge-style-described")).toBe(true);
-    expect(squash.line()).toBeUndefined();
-    expect(squash.attributes.has("data-merge-style-described")).toBe(false);
+    expect(f.line(0)).toBe("All commits will be added via a merge commit.");
+    expect(merge.hasAttribute("data-merge-style-described")).toBe(true);
+    expect(f.line(1)).toBeUndefined();
+    expect(squash.hasAttribute("data-merge-style-described")).toBe(false);
     f.sync();
-    expect(merge.line()).toBe("All commits will be added via a merge commit.");
+    expect(merge.child("action-text")!.children).toHaveLength(1);
     // An item that only schedules the merge carries Forgejo's suffix, and its style's description all the same.
     const scheduled = fixture("Create merge commit (When checks succeed)", "attention", [
       "Create merge commit (When checks succeed)",
     ]);
-    expect(scheduled.items[0].line()).toBe("All commits will be added via a merge commit.");
+    expect(scheduled.line(0)).toBe("All commits will be added via a merge commit.");
     expect(scheduled.selected()).toEqual(["Create merge commit (When checks succeed)"]);
+  });
+
+  it("gives the caret and its menu GitHub's roles for a screen reader", () => {
+    const f = fixture("Create squash commit (When checks succeed)");
+    expect(Object.fromEntries(f.caret.attributes)).toEqual({
+      role: "button",
+      tabindex: "0",
+      "aria-haspopup": "menu",
+      "aria-expanded": "false",
+      "aria-label": "Select merge method",
+    });
+    expect(Object.fromEntries(f.menu.attributes)).toEqual({ role: "menu", "aria-label": "Select merge method" });
+    expect(f.items.map(item => item.getAttribute("role"))).toEqual(["none", "none"]);
+    const [mergeName, mergeClock, squashName, squashClock] = f.entries();
+    expect(Object.fromEntries(mergeName.attributes)).toEqual({
+      role: "menuitemradio",
+      tabindex: "-1",
+      "aria-label": "Create merge commit",
+      "aria-checked": "false",
+      "aria-describedby": mergeName.child("merge-style-description")!.id,
+    });
+    expect(mergeName.child("merge-style-description")!.id).not.toBe("");
+    expect(mergeClock.getAttribute("aria-label")).toBe("Create merge commit (When checks succeed)");
+    // The button schedules the squash: its clock is the checked entry, not its name.
+    expect([mergeClock, squashName, squashClock].map(entry => entry.getAttribute("aria-checked"))).toEqual([
+      "false",
+      "false",
+      "true",
+    ]);
+    expect(squashName.hasAttribute("aria-describedby")).toBe(false);
+    f.relabel("Create merge commit");
+    expect(f.entries().map(entry => entry.getAttribute("aria-checked"))).toEqual(["true", "false", "false", "false"]);
+  });
+
+  it("checks the method itself where Forgejo offers only scheduled merges, without clocks", () => {
+    const f = fixture(
+      "Create squash commit (When checks succeed)",
+      "attention",
+      ["Create merge commit (When checks succeed)", "Create squash commit (When checks succeed)"],
+      false
+    );
+    expect(f.entries().map(entry => entry.getAttribute("aria-checked"))).toEqual(["false", "true"]);
+  });
+
+  it("opens, moves through, picks from and closes the menu with the keyboard", () => {
+    const f = fixture("Create squash commit");
+    expect(f.press("Enter", f.caret)).toBe(true);
+    expect(f.isOpen()).toBe(true);
+    expect(f.caret.getAttribute("aria-expanded")).toBe("true");
+    // It opens at the chosen method.
+    expect(f.focused()).toBe("Create squash commit");
+    f.press("ArrowDown");
+    expect(f.focused()).toBe("Create squash commit (When checks succeed)");
+    f.press("ArrowDown");
+    expect(f.focused()).toBe("Create merge commit");
+    f.press("ArrowUp");
+    expect(f.focused()).toBe("Create squash commit (When checks succeed)");
+    f.press("Home");
+    expect(f.focused()).toBe("Create merge commit");
+    f.press("End");
+    expect(f.focused()).toBe("Create squash commit (When checks succeed)");
+    f.press("Escape");
+    expect(f.isOpen()).toBe(false);
+    expect(f.focused()).toBe("caret");
+    f.press("ArrowUp", f.caret);
+    expect(f.focused()).toBe("Create squash commit (When checks succeed)");
+    f.press("Home");
+    expect(f.press(" ")).toBe(true);
+    expect(f.picked).toEqual(["Create merge commit"]);
+    expect(f.isOpen()).toBe(false);
+    expect(f.focused()).toBe("caret");
+    // Forgejo then runs the picked method; the menu opens at it next time.
+    f.relabel("Create merge commit");
+    f.press("ArrowDown", f.caret);
+    expect(f.focused()).toBe("Create merge commit");
+    f.press("ArrowDown");
+    f.press("Enter");
+    expect(f.picked).toEqual(["Create merge commit", "Create merge commit (When checks succeed)"]);
+    // Tab closes the menu and leaves from the caret, to the next control.
+    f.press(" ", f.caret);
+    expect(f.press("Tab")).toBe(false);
+    expect(f.isOpen()).toBe(false);
+    expect(f.focused()).toBe("caret");
+    // Other keys are the browser's.
+    expect(f.press("a", f.caret)).toBe(false);
   });
 
   it("keeps the open menu on the screen, 16px from its left edge, where the caret is too far left for it", () => {

@@ -38,6 +38,7 @@
   "pulls.merge.draft_title": "Цей запит на злиття ще в роботі",
   "pulls.merge.draft_description": "Запити на злиття, які ще в роботі, не можна злити.",
   "pulls.merge.command_line_hint": "Це також можна злити з командного рядка.",
+  "pulls.merge_style.menu_label": "Вибрати спосіб злиття",
   "pulls.merge_style.merge_description": "Усі коміти з цієї гілки буде додано до базової гілки комітом злиття.",
   "pulls.merge_style.rebase_description": "Коміти з цієї гілки буде перебазовано й додано до базової гілки.",
   "pulls.merge_style.rebase_merge_description": "Коміти з цієї гілки буде перебазовано й додано до базової гілки комітом злиття.",

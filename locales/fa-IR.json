@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "این تقاضای واکشی هنوز در حال انجام است",
   "pulls.merge.draft_description": "تقاضاهای واکشی در حال انجام قابل ادغام نیستند.",
   "pulls.merge.command_line_hint": "می‌توانید این را با خط فرمان نیز ادغام کنید.",
+  "pulls.merge_style.menu_label": "انتخاب روش ادغام",
   "pulls.merge_style.merge_description": "همه کامیت‌های این شاخه با یک کامیت ادغام به شاخه پایه افزوده می‌شوند.",
   "pulls.merge_style.rebase_description": "کامیت‌های این شاخه بازپایه (rebase) شده و به شاخه پایه افزوده می‌شوند.",
   "pulls.merge_style.rebase_merge_description": "کامیت‌های این شاخه بازپایه (rebase) شده و با یک کامیت ادغام به شاخه پایه افزوده می‌شوند.",

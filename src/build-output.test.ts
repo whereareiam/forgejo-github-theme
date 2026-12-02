@@ -1872,7 +1872,17 @@ describe("Forgejo 15 native integration", () => {
       expect(pull).toContain(
         `<span data-merge-style="${style}">{{template "theme/phrase" dict "Key" "pulls.merge_style.${style.replaceAll("-", "_")}_description" "Fallback" ""}}</span>`
       );
-    expect(script).toContain('querySelector(":scope > #pull-merge-style-descriptions")');
+    expect(script).toContain('querySelector(":scope > #pull-merge-menu-phrases")');
+    // The menu works with the keyboard and tells a screen reader what it is: the caret is a button that opens a menu
+    // named by the theme's phrase, with Forgejo's name for the setting as the fallback, and the methods are radio
+    // items. The keyboard's place is GitHub's focus ring.
+    expect(pull).toContain(
+      '<span data-merge-menu-label>{{template "theme/phrase" dict "Key" "pulls.merge_style.menu_label" "Fallback" (ctx.Locale.Tr "repo.settings.merge_style_desc")}}</span>'
+    );
+    for (const attribute of ['"aria-haspopup": "menu"', 'role: "menu"', 'role: "menuitemradio"', '"aria-checked"'])
+      expect(script).toContain(attribute);
+    for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Tab"]) expect(script).toContain(key);
+    expect(read("components", "common", "menu", "menu.css")).toContain("> .item:has(> .action-text:focus-visible),");
   });
 
   it("draws Forgejo's grey buttons, such as the merge of a pull request that adds no changes, as default buttons", () => {

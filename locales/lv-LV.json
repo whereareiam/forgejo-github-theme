@@ -38,6 +38,7 @@
   "pulls.merge.draft_title": "Šis izmaiņu pieprasījums vēl ir nepabeigts darbs",
   "pulls.merge.draft_description": "Nepabeigtus izmaiņu pieprasījumus nevar apvienot.",
   "pulls.merge.command_line_hint": "To var apvienot arī no komandrindas.",
+  "pulls.merge_style.menu_label": "Izvēlēties apvienošanas veidu",
   "pulls.merge_style.merge_description": "Visi šī zara iesūtījumi tiks pievienoti pamata zaram ar apvienošanas iesūtījumu.",
   "pulls.merge_style.rebase_description": "Šī zara iesūtījumi tiks pārbāzēti un pievienoti pamata zaram.",
   "pulls.merge_style.rebase_merge_description": "Šī zara iesūtījumi tiks pārbāzēti un pievienoti pamata zaram ar apvienošanas iesūtījumu.",

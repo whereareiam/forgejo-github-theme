@@ -43,6 +43,7 @@
   "pulls.merge.draft_title": "Ta zahteva za združitev je še v delu",
   "pulls.merge.draft_description": "Zahtev za združitev, ki so še v delu, ni mogoče združiti.",
   "pulls.merge.command_line_hint": "To lahko združite tudi iz ukazne vrstice.",
+  "pulls.merge_style.menu_label": "Izberi način združevanja",
   "pulls.merge_style.merge_description": "Vse uveljavitve iz te veje bodo dodane v osnovno vejo z uveljavitvijo združitve.",
   "pulls.merge_style.rebase_description": "Uveljavitve iz te veje bodo prestavljene (rebase) in dodane v osnovno vejo.",
   "pulls.merge_style.rebase_merge_description": "Uveljavitve iz te veje bodo prestavljene (rebase) in dodane v osnovno vejo z uveljavitvijo združitve.",

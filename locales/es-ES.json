@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Este pull request sigue siendo un trabajo en curso",
   "pulls.merge.draft_description": "Los pull requests en curso no se pueden fusionar.",
   "pulls.merge.command_line_hint": "También puedes fusionarlo desde la línea de comandos.",
+  "pulls.merge_style.menu_label": "Seleccionar método de fusión",
   "pulls.merge_style.merge_description": "Todos los commits de esta rama se añadirán a la rama base mediante un commit de fusión.",
   "pulls.merge_style.rebase_description": "Los commits de esta rama se reorganizarán (rebase) y se añadirán a la rama base.",
   "pulls.merge_style.rebase_merge_description": "Los commits de esta rama se reorganizarán (rebase) y se añadirán a la rama base mediante un commit de fusión.",

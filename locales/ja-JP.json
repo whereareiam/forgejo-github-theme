@@ -28,6 +28,7 @@
   "pulls.merge.draft_title": "このプルリクエストはまだ作業中です",
   "pulls.merge.draft_description": "作業中のプルリクエストはマージできません。",
   "pulls.merge.command_line_hint": "コマンドラインでマージすることもできます。",
+  "pulls.merge_style.menu_label": "マージ方法を選択",
   "pulls.merge_style.merge_description": "このブランチのすべてのコミットが、マージコミットでベースブランチに追加されます。",
   "pulls.merge_style.rebase_description": "このブランチのコミットがリベースされ、ベースブランチに追加されます。",
   "pulls.merge_style.rebase_merge_description": "このブランチのコミットがリベースされ、マージコミットでベースブランチに追加されます。",

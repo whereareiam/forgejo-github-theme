@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Dieser Pull-Request ist noch in Bearbeitung",
   "pulls.merge.draft_description": "Pull-Requests in Bearbeitung können nicht zusammengeführt werden.",
   "pulls.merge.command_line_hint": "Dies kann auch über die Kommandozeile zusammengeführt werden.",
+  "pulls.merge_style.menu_label": "Merge-Methode auswählen",
   "pulls.merge_style.merge_description": "Alle Commits aus diesem Branch werden dem Basis-Branch über einen Merge-Commit hinzugefügt.",
   "pulls.merge_style.rebase_description": "Die Commits aus diesem Branch werden per Rebase dem Basis-Branch hinzugefügt.",
   "pulls.merge_style.rebase_merge_description": "Die Commits aus diesem Branch werden per Rebase und über einen Merge-Commit dem Basis-Branch hinzugefügt.",

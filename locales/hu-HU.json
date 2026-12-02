@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Ez az egyesítési kérés még folyamatban lévő munka",
   "pulls.merge.draft_description": "A folyamatban lévő egyesítési kérések nem egyesíthetők.",
   "pulls.merge.command_line_hint": "Ezt parancssorból is egyesítheti.",
+  "pulls.merge_style.menu_label": "Egyesítési mód kiválasztása",
   "pulls.merge_style.merge_description": "Az ág összes commitja egy egyesítő committal kerül az alapágba.",
   "pulls.merge_style.rebase_description": "Az ág commitjai újraalapozás (rebase) után kerülnek az alapágba.",
   "pulls.merge_style.rebase_merge_description": "Az ág commitjai újraalapozás (rebase) után egy egyesítő committal kerülnek az alapágba.",

@@ -38,6 +38,7 @@
   "pulls.merge.draft_title": "Этот запрос на слияние ещё в работе",
   "pulls.merge.draft_description": "Запросы на слияние, которые ещё в работе, нельзя слить.",
   "pulls.merge.command_line_hint": "Это также можно слить из командной строки.",
+  "pulls.merge_style.menu_label": "Выбрать способ слияния",
   "pulls.merge_style.merge_description": "Все коммиты из этой ветки будут добавлены в базовую ветку коммитом слияния.",
   "pulls.merge_style.rebase_description": "Коммиты из этой ветки будут перебазированы и добавлены в базовую ветку.",
   "pulls.merge_style.rebase_merge_description": "Коммиты из этой ветки будут перебазированы и добавлены в базовую ветку коммитом слияния.",

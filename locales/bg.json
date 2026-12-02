@@ -33,6 +33,7 @@
   "pulls.merge.draft_title": "Тази заявка за сливане все още е в процес на работа",
   "pulls.merge.draft_description": "Заявки за сливане в процес на работа не могат да бъдат слети.",
   "pulls.merge.command_line_hint": "Можете също да слеете това от командния ред.",
+  "pulls.merge_style.menu_label": "Избор на метод за сливане",
   "pulls.merge_style.merge_description": "Всички комитове от този клон ще бъдат добавени към базовия клон чрез комит за сливане.",
   "pulls.merge_style.rebase_description": "Комитовете от този клон ще бъдат пребазирани и добавени към базовия клон.",
   "pulls.merge_style.rebase_merge_description": "Комитовете от този клон ще бъдат пребазирани и добавени към базовия клон чрез комит за сливане.",
