@@ -1,12 +1,20 @@
 import { css, otherThemeVars, themeVars } from "@lutinglt/gitea-github-theme/core";
 
 export default css`
-  /* "Finish review" opens Forgejo's form in a popup; GitHub shows it as a 640px dialog. */
+  /*
+   * "Finish review" opens Forgejo's form in a popup; GitHub shows it as a 640px dialog. Nothing in it reaches its
+   * rounded corners, so it does not clip, and the editor's "⋯" menu may hang out of it. A dialog has no arrow,
+   * which the clipping hid before.
+   */
   .tippy-box[data-theme="menu"]:has(.review-box-panel) {
     width: 640px;
     max-width: calc(100vw - 32px) !important;
+    overflow: visible;
     & > .tippy-content {
       padding: 0;
+    }
+    & > .tippy-svg-arrow {
+      display: none;
     }
   }
   /* The pending comment count on the green button: GitHub's counter inside a primary button. */
@@ -113,14 +121,6 @@ export default css`
       /* Forgejo fixes this editor at 730px; it fills the dialog instead. */
       width: auto;
       max-width: none;
-      /* The dialog is narrower than the toolbar's buttons at their usual spacing. */
-      & markdown-toolbar {
-        gap: 0 !important;
-        padding-right: 4px !important;
-      }
-      & .markdown-toolbar-group {
-        gap: 0 !important;
-      }
     }
   }
   /* The comment form opened on a diff line */

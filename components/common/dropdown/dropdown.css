@@ -41,6 +41,18 @@
   background: var(--github-control-transparent-bgColor-hover);
 }
 
+.theme-dropdown.theme-dropdown-quiet > summary.theme-control:active {
+  background: var(--github-control-transparent-bgColor-active);
+}
+
+/*
+ * A closed <details> hides its content with content-visibility, which keeps the content's boxes: scripts that skip
+ * controls without a box, such as the markdown toolbar's arrow keys, would still count a closed menu's items.
+ */
+.theme-dropdown:not([open]) > .theme-dropdown-panel {
+  display: none;
+}
+
 .theme-dropdown-panel {
   position: absolute;
   z-index: 50;

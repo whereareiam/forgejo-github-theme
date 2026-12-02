@@ -37,6 +37,14 @@
     },
     true
   );
+  // A menu closes when the keyboard or a script moves focus out of it, such as a markdown toolbar button in the editor's
+  // "⋯" menu that applies its format and focuses the text area. Pressing a part of the menu that takes no focus moves
+  // focus to nothing or to an element around the menu, such as the markdown toolbar, and keeps it open.
+  document.addEventListener("focusout", event => {
+    const dropdown = event.target.closest?.(".theme-dropdown[open]");
+    const next = event.relatedTarget;
+    if (dropdown && next && !dropdown.contains(next) && !next.contains(dropdown)) closeDropdown(dropdown, false);
+  });
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
     for (const dropdown of document.querySelectorAll(".theme-dropdown[open]")) closeDropdown(dropdown, true);

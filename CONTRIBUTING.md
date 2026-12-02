@@ -329,9 +329,10 @@ page stylesheet and pass the page's existing routes, permissions, and form value
   `Quiet`, and `Primary` (a green trigger, as on GitHub's Code menu) customize the header and trigger; `Class` adds a
   page layout hook to the menu. Use `components/common/dropdown/option` for radio or checkbox rows; action rows are
   links or buttons with `theme-dropdown-action`. Single-choice menus use checkmarks, multiple-choice menus use native
-  checkboxes, and action menus omit selection indicators. The controller handles Escape, outside clicks, and opening one
-  menu at a time. See `components/repository/filter/filter`, `components/repository/sort/sort`, and
-  `org/action_menu_items`.
+  checkboxes, and action menus omit selection indicators. The controller handles Escape, outside clicks, focus leaving
+  the menu, and opening one menu at a time. `ToolbarItem` makes the trigger one of the buttons of the markdown toolbar
+  around it, reached with the arrow keys. See `components/repository/filter/filter`, `components/repository/sort/sort`,
+  and `org/action_menu_items`.
 - **Choice menus:** Forgejo's choice dropdowns that GitHub draws as a SelectPanel, the issue sidebar's pickers and the
   filter bars' menus (the issue lists' filters and bulk actions and the Actions run list's filters), have one owner,
   `styles/components/issues/select_panel.ts`, so installs without the templates get the panel too; it also draws the
@@ -341,6 +342,12 @@ page stylesheet and pass the page's existing routes, permissions, and form value
   with `theme-select-panel-chosen` instead of Fomantic's `active`; and draws a label as
   `<span class="theme-select-panel-checkbox">` (`checked` when chosen) and `components/repository/label/dot`, as
   `shared/label_filter.tmpl` does. Its script makes the arrow keys highlight a choice without selecting it.
+- **Overflowing row:** mark a row that must stay on one line with `data-theme-overflow` and end it with
+  `components/common/overflow/overflow` (pass `dict`, or `dict "Toolbar" true` in the markdown editor). Its controller
+  moves the items that do not fit, from the end, into GitHub's "⋯" menu and back as the row widens. The items are the
+  row's children, or the elements a selector in the attribute names, such as the editor's buttons inside their groups,
+  which return to the group they came from. See `templates/repo/issue/filters.tmpl` and
+  `templates/shared/combomarkdowneditor.tmpl`.
 - **Buttons:** keep Forgejo's native `ui button` classes on buttons Forgejo already renders; the theme styles those
   globally. For a button the theme adds, use `button theme-control` (32px, 12px inline padding) instead of sizing it in
   a page stylesheet, with `theme-control-wide` for the 16px padding GitHub uses on profile pages or

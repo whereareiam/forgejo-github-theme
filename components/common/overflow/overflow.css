@@ -1,19 +1,21 @@
-/* The "⋯" menu of a row whose items do not all fit (overflow.js), measured on GitHub's issue list: 192px wide, the
+/* The "⋯" menu of a row whose items do not all fit (overflow.js), measured on GitHub's issue list: 192px wide, or as
+   wide as the longest name where a name is longer than GitHub's, such as the editor's buttons, within the viewport; the
    moved items one per line, 8px in from its edges, each with its icon and, when it opens a menu of its own, "…" after
    its name instead of the caret. A moved item's menu opens on its own over the page, where it would open from the
    row, as GitHub's filter panels do; the "⋯" menu stays open behind it, so it may not clip it. A moved item is a menu
    item or one of Forgejo's buttons, such as the issue list's bulk actions; a button loses its outline, fill and shadow
    to be a row like the others. The selector outranks the width of every actions menu (components/common/dropdown). */
 .theme-dropdown.theme-overflow[data-theme-dropdown] > .theme-dropdown-panel {
-  width: 192px;
+  width: max-content;
+  min-width: 192px;
   max-height: none;
   overflow: visible;
 }
 
+/* The moved items sit in the actions menu's 8px padding (components/common/dropdown), 176px wide in its 192px. */
 .theme-overflow-items {
   display: flex;
   flex-direction: column;
-  padding: 8px;
 }
 
 /* The icon a template gives a filter for the "⋯" menu (theme-overflow-icon) shows only there. */

@@ -2064,7 +2064,7 @@ describe("Forgejo 15 native integration", () => {
       const right = markup.slice(markup.indexOf('<div class="issue-list-toolbar-right">'));
       expect(
         right.indexOf('{{template "components/common/density/density" dict "List" ' + list + "}}")
-      ).toBeGreaterThan(right.indexOf('{{template "components/common/overflow/overflow" .}}'));
+      ).toBeGreaterThan(right.indexOf('{{template "components/common/overflow/overflow" dict}}'));
     }
     expect(dist("templates", "base", "component_assets.tmpl")).toContain("/css/components/common/density/density.css");
     const toggle = dist("public", "assets", "css", "components", "common", "density", "density.css");
@@ -2426,7 +2426,7 @@ describe("Forgejo 15 native integration", () => {
     const header = toolbarRule.slice(0, toolbarRule.indexOf("    & "));
     for (const declaration of ["min-height: 38px;", "border-bottom: 1px solid var(--color-light-border);"])
       expect(header).toContain(declaration);
-    expect(header).not.toContain("overflow");
+    expect(header).not.toMatch(/overflow(-[xy])?:/);
     expect(block("    & .switch")).toContain("margin: -1px 0 -1px -1px;");
     // Every tab is GitHub's 39px tab with rounded top corners and no bottom edge, whichever one is selected.
     const tab = block("    & .switch .item");
@@ -2442,34 +2442,72 @@ describe("Forgejo 15 native integration", () => {
     expect(block("    & .switch .item.active")).toContain("border-color: var(--color-light-border);");
     expect(block("    & .switch .item:focus-visible")).toContain("outline-offset: -6px;");
     expect(editor).not.toContain(".switch .item.active:first-child");
-    // The button groups share one wrapper beside the tabs, which Forgejo's toolbar does not have ...
+    // The button groups share one wrapper beside the tabs, which Forgejo's toolbar does not have, and it ends with
+    // GitHub's "⋯" menu, which takes the buttons that do not fit (components/common/overflow).
     const template = fs.readFileSync(
       path.join(DIST_DIR, "forgejo", "templates", "shared", "combomarkdowneditor.tmpl"),
       "utf-8"
     );
-    const actions = template.indexOf('<div class="theme-markdown-toolbar-actions">');
+    const actions = template.indexOf(
+      '<div class="theme-markdown-toolbar-actions" data-theme-overflow=".markdown-toolbar-button">'
+    );
     expect(actions).toBeGreaterThan(template.indexOf('<div class="switch">'));
     expect(actions).toBeLessThan(template.indexOf('<div class="markdown-toolbar-group">'));
     const toolbar = template.slice(actions, template.indexOf("</markdown-toolbar>"));
     expect(toolbar.match(/<div class="markdown-toolbar-group">/g)).toHaveLength(5);
-    expect(toolbar.trimEnd()).toMatch(/<\/div>\s*<\/div>$/);
-    // ... and that wrapper alone scrolls, in one row, with a scrollbar mouse users can see.
-    const scroller = block("    & .theme-markdown-toolbar-actions");
-    for (const declaration of ["flex: 1 1 0;", "min-width: 0;", "overflow-x: auto;", "scrollbar-width: thin;"])
-      expect(scroller).toContain(declaration);
+    expect(toolbar.trimEnd()).toMatch(
+      /<\/div>\s*\{\{template "components\/common\/overflow\/overflow" dict "Toolbar" true\}\}\s*<\/div>$/
+    );
+    // Every button closes the menu when clicked in it, and keeps Forgejo's class for its script.
+    expect(toolbar.match(/class="markdown-toolbar-button /g)).toHaveLength(16);
+    expect(toolbar.match(/class="markdown-toolbar-button theme-dropdown-action/g)).toHaveLength(16);
+    // The "⋯" button is one of the toolbar's buttons for the arrow keys, and a closed menu's buttons have no box, so
+    // the arrow keys skip them.
+    const dropdown = (...parts: string[]) => fs.readFileSync(path.join(DIST_DIR, "forgejo", ...parts), "utf-8");
+    expect(dropdown("templates", "components", "common", "dropdown", "dropdown.tmpl")).toContain(
+      "{{if .ToolbarItem}} data-md-button{{end}}"
+    );
+    expect(dropdown("public", "assets", "css", "components", "common", "dropdown", "dropdown.css")).toMatch(
+      /\.theme-dropdown:not\(\[open\]\) > \.theme-dropdown-panel \{\s*display: none;/
+    );
+    // The row never scrolls, which would clip the menu, and the review dialog no longer squeezes the buttons.
+    const row = block("    & .theme-markdown-toolbar-actions");
+    for (const declaration of ["flex: 1 1 0;", "min-width: 0;"]) expect(row).toContain(declaration);
     for (const workaround of [
+      "overflow-x: auto",
+      "scrollbar-width",
       "position: sticky",
       "scroll-snap",
       "scroll-padding",
-      "scrollbar-width: none",
       "inset 1px",
     ])
       expect(editor).not.toContain(workaround);
-    // The buttons' focus ring sits inside them, so the scrolling row never clips it.
+    const review = fs.readFileSync(
+      path.join(ROOT_DIR, "styles", "components", "issues", "pull_files_review.ts"),
+      "utf-8"
+    );
+    expect(review).not.toContain("markdown-toolbar");
+    // GitHub's 32px invisible buttons, split into groups by its 17px divider, with the ring inside them.
     const buttonRules = editor.slice(editor.indexOf("  & .markdown-toolbar-button {"));
+    for (const declaration of ["width: 32px;", "height: 32px;", "padding: 8px;"])
+      expect(buttonRules.slice(0, buttonRules.indexOf("&:hover"))).toContain(declaration);
+    expect(buttonRules).toMatch(/&:active \{\s*background: var\(--github-control-transparent-bgColor-active\);/);
     expect(buttonRules.slice(buttonRules.indexOf("&:focus-visible"))).toMatch(
       /^&:focus-visible \{\s*outline: 2px solid var\(--github-fgColor-accent\);\s*outline-offset: -2px;/
     );
+    expect(block("    & .markdown-toolbar-group ~ .markdown-toolbar-group::before")).toContain("margin: 0 8px;");
+    // The "⋯" menu's shell is the overflow component's, for the editor as for the issue filters: at least GitHub's
+    // 192px, wider for Forgejo's longer button names.
+    expect(editor).not.toContain(".theme-overflow > .theme-dropdown-panel");
+    const overflowMenu = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "common", "overflow", "overflow.css"),
+      "utf-8"
+    );
+    expect(overflowMenu).toMatch(
+      /\.theme-overflow\[data-theme-dropdown\] > \.theme-dropdown-panel \{\s*width: max-content;\s*min-width: 192px;/
+    );
+    // The rows sit in the menu's own 8px padding, 176px wide as GitHub's, with no second padding around them.
+    expect(overflowMenu).toMatch(/\.theme-overflow-items \{\s*display: flex;\s*flex-direction: column;\s*\}/);
     // The textarea shows GitHub's focus ring in place of its border.
     expect(block("    &:focus")).toContain("outline: 2px solid var(--github-borderColor-accent-emphasis);");
     // The editor has one owner: forms that want a taller editor set its height there instead of overriding it.
@@ -3161,7 +3199,7 @@ describe("Forgejo 15 native integration", () => {
       const markup = fs.readFileSync(path.join(ROOT_DIR, "templates", template), "utf-8");
       const row = markup.slice(markup.indexOf('<div class="ui secondary filter menu" data-theme-overflow>'));
       expect(row.length, template).toBeLessThan(markup.length);
-      expect(row).toContain('{{template "components/common/overflow/overflow" .}}');
+      expect(row).toContain('{{template "components/common/overflow/overflow" dict}}');
     }
     // Both bars show Open and Closed the same way, as GitHub's tabs with their counters.
     const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "issue", "list.tmpl"), "utf-8");
