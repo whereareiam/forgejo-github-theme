@@ -2033,7 +2033,9 @@ describe("Forgejo 15 native integration", () => {
     // Forgejo's title editor binds the button by id inside #issue-title-display; issues and pull requests share it.
     expect(title.match(/id="issue-title-edit-show"/g)).toHaveLength(1);
     const heading = title.slice(title.indexOf('<h1 class="tw-break-anywhere">'), title.indexOf("</h1>"));
-    expect(heading).toContain('<button id="issue-title-edit-show" type="button" class="theme-icon-button"');
+    expect(heading).toContain(
+      '<button id="issue-title-edit-show" type="button" class="theme-icon-button" data-tooltip-placement="bottom"'
+    );
     expect(heading).toContain('{{svg "octicon-pencil" 16}}');
     expect(heading).toContain('"Fallback" (ctx.Locale.Tr "repo.issues.edit")');
     expect(title).toContain('"Primary" true "Class" "pull-code-menu" "Items" "repo/issue/view_title_code"');
