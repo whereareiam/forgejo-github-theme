@@ -83,6 +83,7 @@
   "pulls.title.edit": "Изменить заголовок",
   "issues.title.copy_reference": "Копировать ссылку",
   "issues.comment.heading": "Добавить комментарий",
+  "issues.comment.edit": "Редактировать комментарий",
   "issues.event.change_title": "изменил(а) заголовок {old} {new} {time}",
   "actions.sidebar.workflows": "Рабочие процессы",
   "actions.runs.count": {

@@ -74,6 +74,7 @@
   "pulls.title.edit": "Muokkaa otsikkoa",
   "issues.title.copy_reference": "Kopioi viittaus",
   "issues.comment.heading": "Lisää kommentti",
+  "issues.comment.edit": "Muokkaa kommenttia",
   "issues.event.change_title": "muutti otsikkoa {old} {new} {time}",
   "actions.sidebar.workflows": "Työnkulut",
   "actions.runs.count": {

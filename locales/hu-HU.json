@@ -74,6 +74,7 @@
   "pulls.title.edit": "Cím szerkesztése",
   "issues.title.copy_reference": "Hivatkozás másolása",
   "issues.comment.heading": "Megjegyzés hozzáadása",
+  "issues.comment.edit": "Megjegyzés szerkesztése",
   "issues.event.change_title": "módosította a címet {old} {new} {time}",
   "actions.sidebar.workflows": "Munkafolyamatok",
   "actions.runs.count": {

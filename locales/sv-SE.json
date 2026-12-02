@@ -74,6 +74,7 @@
   "pulls.title.edit": "Redigera titel",
   "issues.title.copy_reference": "Kopiera referens",
   "issues.comment.heading": "Lägg till en kommentar",
+  "issues.comment.edit": "Redigera kommentar",
   "issues.event.change_title": "ändrade titeln {old} {new} {time}",
   "actions.sidebar.workflows": "Arbetsflöden",
   "actions.runs.count": {
