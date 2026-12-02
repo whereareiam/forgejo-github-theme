@@ -1,5 +1,7 @@
 /* The "⋯" menu of a row whose items do not all fit (overflow.js). It lists the moved items one per line, as GitHub's
-   overflow menu does, and an item's own menu opens below it inside the list instead of floating over its neighbours. */
+   overflow menu does, and an item's own menu opens below it inside the list instead of floating over its neighbours.
+   A moved item is a menu item or one of Forgejo's buttons, such as the issue list's bulk actions; a button loses its
+   outline, fill and shadow to be a row like the others. */
 .theme-overflow > .theme-dropdown-panel {
   width: 256px;
 }
@@ -9,7 +11,7 @@
   flex-direction: column;
 }
 
-.ui.menu .theme-overflow-items > .item {
+.ui.menu .theme-overflow-items > :is(.item, .ui.button) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -20,13 +22,33 @@
   margin: 0;
   padding: 6px 8px;
   border-radius: var(--border-radius);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--color-text);
   font-size: 14px;
+  font-weight: 400;
   line-height: 20px;
 }
 
-.ui.menu .theme-overflow-items > .item:hover {
+.ui.menu .theme-overflow-items > :is(.item, .ui.button):hover {
   background: var(--github-control-transparent-bgColor-hover);
+}
+
+.ui.menu .theme-overflow-items > :is(.item, .ui.button):active {
+  background: var(--github-control-transparent-bgColor-active);
+}
+
+.ui.menu .theme-overflow-items > :is(.item, .ui.button):focus-visible {
+  outline: 2px solid var(--github-borderColor-accent-emphasis);
+  outline-offset: 0;
+}
+
+/* A disabled item, as GitHub's: the disabled colour at full opacity and no hover background. */
+.ui.menu .theme-overflow-items > .disabled.item {
+  background: transparent;
+  color: var(--github-fgColor-disabled);
+  opacity: 1;
 }
 
 .ui.menu .theme-overflow-items > .ui.dropdown.item > .menu {

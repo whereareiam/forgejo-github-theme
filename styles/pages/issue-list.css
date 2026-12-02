@@ -167,19 +167,20 @@
    the room left over and the ones that do not fit go behind the "⋯" menu at the end of the row
    (components/common/overflow). Only when not even that menu fits beside Open and Closed, on a phone, do the filters
    move to a row of their own, still at the right. The row keeps the template's order: Forgejo reorders the sort menu
-   on phones. */
-#issue-filters {
+   on phones. Ticking issues swaps the bar for the bulk actions (#issue-actions), which keep the same row: Open and
+   Closed on the left and the actions in the filters' place, with the same "⋯" menu. */
+:is(#issue-filters, #issue-actions) {
   flex-wrap: wrap;
   row-gap: 8px;
 }
 
-#issue-filters > .issue-list-toolbar-left {
+:is(#issue-filters, #issue-actions) > .issue-list-toolbar-left {
   flex: none;
 }
 
 /* 32px: the "⋯" button. The display density toggle follows the filters, 4px after Sort or the "⋯" button, outside
    the overflowing row, which overflow.js sizes to the room the toggle leaves. */
-#issue-filters > .issue-list-toolbar-right {
+:is(#issue-filters, #issue-actions) > .issue-list-toolbar-right {
   display: flex;
   flex: 1 1 32px;
   gap: 4px;
@@ -187,15 +188,30 @@
   min-width: 0;
 }
 
-#issue-filters > .issue-list-toolbar-right > .filter.menu {
+:is(#issue-filters, #issue-actions) > .issue-list-toolbar-right > .filter.menu {
   flex-wrap: nowrap;
   margin: 0;
   overflow: visible;
 }
 
-#issue-filters > .issue-list-toolbar-right > .filter.menu > * {
+:is(#issue-filters, #issue-actions) > .issue-list-toolbar-right > .filter.menu > * {
   order: 0;
   margin-inline-start: 0;
+}
+
+/* Delete, moved into the "⋯" menu, is GitHub's danger menu item: red text, and a red background on hover and press. */
+#issue-actions .theme-overflow-items > .issue-action[data-action="delete"] {
+  color: var(--color-red);
+}
+
+#issue-actions .theme-overflow-items > .issue-action[data-action="delete"]:hover {
+  background: var(--github-control-danger-bgColor-hover);
+  color: var(--github-control-danger-fgColor-hover);
+}
+
+#issue-actions .theme-overflow-items > .issue-action[data-action="delete"]:active {
+  background: var(--github-control-danger-bgColor-active);
+  color: var(--github-control-danger-fgColor-hover);
 }
 
 /* GitHub's compact display density (components/common/density), from 768px; phones keep the rows above, as GitHub's

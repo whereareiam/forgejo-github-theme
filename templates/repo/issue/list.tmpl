@@ -36,7 +36,7 @@
 
 		<div id="issue-actions" class="issue-list-toolbar tw-hidden">
 			<div class="issue-list-toolbar-left">
-				{{template "repo/issue/openclose" .}}
+				{{template "repo/issue/openclose" dict "." . "themeList" $themeList}}
 				<!-- Total Tracked Time -->
 				{{if .TotalTrackedTime}}
 					<div class="ui compact tiny secondary menu">

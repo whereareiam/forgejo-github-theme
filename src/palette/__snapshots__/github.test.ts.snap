@@ -574,6 +574,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
     "fgColor": {
       "accent": "#4493f8",
       "attention": "#d29922",
+      "disabled": "#656c76",
       "done": "#ab7df8",
       "onEmphasis": "#ffffff",
       "success": "#3fb950",
@@ -1201,6 +1202,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
     "fgColor": {
       "accent": "#0969da",
       "attention": "#9a6700",
+      "disabled": "#818b98",
       "done": "#8250df",
       "onEmphasis": "#ffffff",
       "success": "#1a7f37",

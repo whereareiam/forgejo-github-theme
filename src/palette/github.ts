@@ -203,6 +203,7 @@ export function github2ThemeColor(githubColor: GitHubColor): ThemeColor {
       done: githubColor.fgColor.done,
       attention: githubColor.fgColor.attention,
       onEmphasis: githubColor.fgColor.onEmphasis,
+      disabled: githubColor.fgColor.disabled,
     },
     bgColor: {
       accent: { emphasis: githubColor.bgColor.accent.emphasis, muted: githubColor.bgColor.accent.muted },
