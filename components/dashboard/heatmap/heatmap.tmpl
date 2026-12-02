@@ -1,0 +1,14 @@
+{{/* Forgejo's contribution heatmap over Home's activity feed, as on the profile. GitHub's home has none, so it is off
+unless an admin or a user stylesheet sets --custom-home-heatmap: 1 on :root.
+
+Forgejo's dashboard handler already loads the heatmap's data, and Forgejo's index.js mounts the graph on #user-heatmap
+once the page is parsed, loading the graph's script for it. So the graph waits inert in a template: the script runs as
+soon as the parser reaches it, before index.js at the end of the page, and puts the graph in the page only while the
+switch is 1. Off, there is no #user-heatmap for Forgejo to find, so nothing shows and nothing more loads. */}}
+<template data-theme-home-heatmap>{{template "user/heatmap" .}}</template>
+<script>
+	((graph) => {
+		if (Number(getComputedStyle(document.documentElement).getPropertyValue("--custom-home-heatmap").trim()) !== 1) return;
+		graph.replaceWith(graph.content);
+	})(document.currentScript.previousElementSibling);
+</script>

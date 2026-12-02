@@ -1,0 +1,29 @@
+/* Forgejo's contribution heatmap as GitHub's contribution graph, wherever the templates render user/heatmap: the
+   profile's activity and, with --custom-home-heatmap, Home. The theme stylesheets colour the cells and style the
+   tooltip, which installs without the templates keep; here the total reads as the graph's heading over a bordered box.
+   The id and the class outrank the theme's #user-heatmap > div box. */
+#user-heatmap.theme-heatmap {
+  margin-bottom: 24px;
+}
+
+#user-heatmap.theme-heatmap .total-contributions {
+  position: static;
+  margin-bottom: 8px;
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Keep contribution cells readable instead of shrinking a full year to phone width: the box scrolls instead. */
+#user-heatmap.theme-heatmap > .vch__container {
+  overflow-x: auto;
+  padding: 16px;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--border-radius);
+  box-shadow: none;
+}
+
+#user-heatmap.theme-heatmap .vch__wrapper {
+  min-width: 663px;
+  overflow: visible;
+}

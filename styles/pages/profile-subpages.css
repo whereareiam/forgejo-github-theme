@@ -19,15 +19,6 @@
   line-height: 20px;
 }
 
-:is(.github-profile, .github-org) .profile-activity #user-heatmap {
-  margin-bottom: 24px;
-}
-
-:is(.github-profile, .github-org) .profile-activity #user-heatmap > .vch__container {
-  border: 1px solid var(--color-secondary);
-  box-shadow: none;
-}
-
 :is(.github-profile, .github-org) #activity-feed.profile-activity-feed {
   border: 0;
   border-radius: 0;
@@ -319,10 +310,6 @@
 
 :is(.github-profile, .github-org) .profile-subpage-title {
   overflow-wrap: anywhere;
-}
-
-:is(.github-profile, .github-org) .profile-activity .vch__wrapper {
-  overflow: visible;
 }
 
 :is(.github-profile, .github-org) .profile-person-bio > p:not(:last-child) {

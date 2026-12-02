@@ -1,7 +1,7 @@
 {{/* GitHub's home: a sidebar with the dashboard context, the dashboard pages and the top repositories, beside a
 greeting over the activity feed and the work rail (review requests, assigned issues, milestones due and releases). The
-contribution graph stays on the profile, as on GitHub. Organization dashboards share the layout with the
-organization's pages in the sidebar. */}}
+contribution graph is on the profile, as on GitHub; --custom-home-heatmap: 1 also shows it over the feed. Organization
+dashboards share the layout with the organization's pages in the sidebar. */}}
 {{template "base/head" .}}
 {{$user := .ContextUser}}
 {{$isOrg := $user.IsOrganization}}
@@ -79,6 +79,7 @@ organization's pages in the sidebar. */}}
 		</div>
 		<div class="github-home-columns">
 			<section class="github-home-feed" aria-labelledby="github-home-feed-title">
+				{{template "components/dashboard/heatmap/heatmap" .}}
 				{{if .Feeds}}
 					<div class="theme-box-list">
 						<div class="theme-box-list-header">

@@ -117,6 +117,7 @@ in a user stylesheet.
     --custom-file-icons: 1;
     --custom-own-highlight: 1;
     --custom-list-avatars: inline-block;
+    --custom-home-heatmap: 1;
   }
 </style>
 ```
@@ -181,6 +182,18 @@ The variable takes the avatar's display value: `inline-block` shows it, and `non
 needs the templates, and the author's name shows its avatar only with the [GitHub wording](#githubs-wording-optional)
 add-on; without it, the rows keep Forgejo's own sentence, "opened 3 days ago by user". Compact lists, below, show no
 avatar, as GitHub's.
+
+</details>
+
+<details>
+<summary><b>Contribution heatmap on Home</b>: <code>--custom-home-heatmap: 1;</code></summary>
+
+With the templates, Home follows GitHub's home page, which has no contribution graph, so the heatmap is on your profile
+instead. It can be shown on Home again, over the activity feed, as on the profile: the contributions of the last 12
+months with the count of each day on hover, and the feed of a day on click. Until it is on, Home loads nothing for it.
+
+It needs the templates, and Forgejo's `[service] ENABLE_USER_HEATMAP`, which is on unless an admin turned it off; with
+the theme stylesheets alone Forgejo's own dashboard keeps its heatmap.
 
 </details>
 
