@@ -628,6 +628,31 @@ describe("Forgejo 15 native integration", () => {
     expect(navbarTemplate).toContain("{{svg $repoIcon 16}}");
   });
 
+  it("gives the header's icon buttons one look with GitHub's states", () => {
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    const navbarTemplate = fs.readFileSync(path.join(ROOT_DIR, "templates", "base", "head_navbar.tmpl"), "utf-8");
+    const owner =
+      "& #navbar-drawer-toggle,& .navbar-right:has(.user-menu)>.item:not(:last-child),& .navbar-mobile-right>.item{";
+
+    // The menu button, the desktop buttons and the phone's buttons share one rule, and no other rule draws their border.
+    expect(css.split(owner).length - 1).toBe(1);
+    const bordered = css.match(
+      /(?:navbar-drawer-toggle|navbar-right:has\(\.user-menu\)|navbar-mobile-right)[^{}]*\{(?:[^{}]*\{)?[^{}]*border:1px solid var\(--color-light-border\)/g
+    );
+    expect(bordered).toHaveLength(1);
+    expect(navbarTemplate).toContain('<button type="button" id="navbar-drawer-toggle"');
+    // GitHub: no fill at rest or while focused, the transparent control's fills on hover and while pressed, and a
+    // focus ring inside the border; Forgejo's fill on hover and focus does not show through.
+    const rule = css.slice(css.indexOf(owner));
+    expect(rule).toContain(
+      "&:focus{background:0 0}&:hover{background:var(--github-control-transparent-bgColor-hover)}&:active{background:var(--github-control-transparent-bgColor-active)}&:focus-visible{outline:2px solid var(--github-borderColor-accent-emphasis);outline-offset:-2px}"
+    );
+    // The unread dot keeps its ring in the header's colour on hover: a shadow, not Forgejo's recoloured border.
+    expect(css).toContain(
+      "& .notification_count,& .header-stopwatch-dot{content-visibility:hidden;background-color:var(--github-fgColor-accent);box-shadow:0 0 0 2px var(--color-nav-bg);border:0;"
+    );
+  });
+
   it("keeps code in rendered titles small and tight to the text, as GitHub does", () => {
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
     expect(css).toContain("code.inline-code-block{border-radius:6px;padding:2px 4px;font-size:.9em;line-height:1}");
