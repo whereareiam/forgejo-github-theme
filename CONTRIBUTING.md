@@ -338,7 +338,8 @@ page stylesheet and pass the page's existing routes, permissions, and form value
   `<div class="theme-select-panel-title">` with a theme phrase; marks a single choice with
   `{{svg "octicon-check" 16 "theme-select-panel-check"}}` and the chosen one with `theme-select-panel-chosen` instead of
   Fomantic's `active`; and draws a label as `<input type="checkbox" class="theme-select-panel-checkbox" ...>` and
-  `components/repository/label/dot`, as `shared/label_filter.tmpl` does.
+  `components/repository/label/dot`, as `shared/label_filter.tmpl` does. A page with the list's filter bar links
+  `public/assets/js/issue-list-filters.js`, which makes the arrow keys highlight a choice without selecting it.
 - **Buttons:** keep Forgejo's native `ui button` classes on buttons Forgejo already renders; the theme styles those
   globally. For a button the theme adds, use `button theme-control` (32px, 12px inline padding) instead of sizing it in
   a page stylesheet, with `theme-control-wide` for the 16px padding GitHub uses on profile pages or
