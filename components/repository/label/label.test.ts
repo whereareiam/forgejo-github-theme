@@ -39,6 +39,7 @@ it("lists the label menu's labels as shared options", () => {
   expect(field).toContain('{{template "components/repository/label/options" .Labels}}');
   expect(field).toContain('{{template "components/repository/label/options" .OrgLabels}}');
   const option = read("components", "repository", "label", "option.tmpl");
-  for (const hook of ["data-id=", "data-scope=", "data-id-selector=", '"octicon-check', 'class="desc"'])
-    expect(option).toContain(hook);
+  for (const hook of ["data-id=", "data-scope=", "data-id-selector=", '"octicon-check']) expect(option).toContain(hook);
+  // As GitHub's, a label in the menu is its colour dot, name and description.
+  expect(option).toContain('{{template "components/repository/label/dot" .}}');
 });

@@ -268,31 +268,19 @@ export default css`
     }
   }
 
-  /* GitHub's label rows: the checkbox beside the label, the description below the label, and the row as tall as its
-     text. Forgejo writes two &nbsp; between the check and the label, which become an unplaced grid item; at font size
-     0 it takes no room, and every child sets its own size. The selector names the menu by all of Forgejo's classes to
-     outrank the flex rows of every menu, and leaves out the rows the filter field hides. */
+  /* GitHub's label rows: the checkbox, the label's colour dot and name, and its description below the name
+     (components/repository/label/dot), all from the first line, the archived hint at the row's end. The selector
+     names the menu by all of Forgejo's classes to outrank the rows of every menu, and leaves out the rows the filter
+     field hides. */
   .ui.dropdown.select-label > .filter.menu.ugc-labels .item:not(.no-select):not(.tw-hidden):not(.filtered) {
-    display: grid !important;
-    grid-template-columns: 16px auto minmax(0, 1fr);
-    grid-template-areas:
-      "check label hint"
-      ". description description";
-    align-items: center;
-    gap: 4px 8px;
-    font-size: 0;
-    line-height: 0;
+    align-items: flex-start;
     white-space: normal;
-    > .octicon-check {
-      grid-area: check;
-    }
-    > :is(.ui.label, .repository-label, .repository-label-scoped) {
-      grid-area: label;
-      justify-self: start;
+    > .repository-label-text {
+      flex: 1 1 auto;
     }
     > .archived-label-hint {
       display: flex;
-      grid-area: hint;
+      flex: none;
       float: none;
       margin: 0;
       font-size: 12px;
@@ -300,14 +288,6 @@ export default css`
       .archived-label-indicator {
         margin: 0 !important;
       }
-    }
-    > .desc {
-      grid-area: description;
-      padding: 0;
-      color: ${themeVars.color.text.light.num1};
-      font-size: 12px;
-      line-height: 16px;
-      overflow-wrap: anywhere;
     }
   }
 
