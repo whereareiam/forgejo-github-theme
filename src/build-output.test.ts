@@ -2164,7 +2164,9 @@ describe("Forgejo 15 native integration", () => {
     // A hovered or highlighted choice hides the lines beside it. LightningCSS drops the border-image shorthand's
     // "none", so the built theme must keep the longhand.
     const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
-    expect(theme).toContain("item:is(:hover,.selected)+.item{border-image-source:none}");
+    expect(theme).toContain(
+      "item:is(:hover,.selected)+:is(.item,.divider.dynamic-item+.item){border-image-source:none}"
+    );
     expect(fs.existsSync(path.join(ROOT_DIR, "styles", "components", "issues", "issue_picker.ts"))).toBe(false);
     // A choice may have a second line: no shared rule pins menu items to 32px, nor makes a secondary menu's dropdown
     // choices its own 32px items.
@@ -2190,10 +2192,15 @@ describe("Forgejo 15 native integration", () => {
     const actions = read("templates", "repo", "issue", "filter_actions.tmpl");
     for (const template of [labels, actions]) {
       expect(template).toContain('{{template "components/repository/label/dot" .}}');
-      expect(template).toContain(
-        '<input type="checkbox" class="theme-select-panel-checkbox" tabindex="-1" aria-hidden="true"'
-      );
+      expect(template).toContain('<span class="theme-select-panel-checkbox{{if');
     }
+    // GitHub's label panel: the chosen labels under "Selected", then "No labels" and the others, and no "All
+    // labels"; the single-choice panels have no "All ..." row either, the chosen choice's link clearing the filter.
+    expect(labels).toContain('"Key" "issues.filter.selected"');
+    expect(labels).not.toContain("repo.issues.filter_label_no_select");
+    for (const key of ["filter_milestone_all", "filter_project_all", "filter_assginee_no_select"])
+      expect(filters).not.toContain(`repo.issues.${key}`);
+    expect(filters).toContain("&milestone={{if eq $.MilestoneID .ID}}0{{else}}{{.ID}}{{end}}&");
   });
 
   it("puts the author's avatar beside the new issue heading and form, as GitHub's Create new issue does", () => {

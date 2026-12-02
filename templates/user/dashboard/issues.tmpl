@@ -67,11 +67,9 @@
 						{{svg "octicon-triangle-down" 14 "dropdown icon"}}
 						<div class="ui menu">
 							<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.by_project" "Fallback" (ctx.Locale.Tr "repo.issues.filter_project")}}</div>
-							<a class="item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&q={{$.Keyword}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_project_all"}}</a>
-							<a class="item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&project=-1&state={{$.State}}&q={{$.Keyword}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_project_none"}}</a>
-							<div class="divider"></div>
+							<a class="{{if eq $.ProjectID -1}}theme-select-panel-chosen {{end}}item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&project={{if eq $.ProjectID -1}}{{else}}-1{{end}}&state={{$.State}}&q={{$.Keyword}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{svg "octicon-project" 16}}{{ctx.Locale.Tr "repo.issues.filter_project_none"}}</a>
 							{{range $project := $.Projects}}
-								<a class="{{if eq $.ProjectID $project.ID}}theme-select-panel-chosen {{end}}item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&project={{$project.ID}}&state={{$.State}}&q={{$.Keyword}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{svg $project.IconName 16 "tw-mr-2 tw-shrink-0"}}{{$project.Title}}</a>
+								<a class="{{if eq $.ProjectID $project.ID}}theme-select-panel-chosen {{end}}item" rel="nofollow" href="?type={{$.ViewType}}&sort={{$.SortType}}&project={{if eq $.ProjectID $project.ID}}{{else}}{{$project.ID}}{{end}}&state={{$.State}}&q={{$.Keyword}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{svg $project.IconName 16 "tw-mr-2 tw-shrink-0"}}{{$project.Title}}</a>
 							{{end}}
 						</div>
 					</div>

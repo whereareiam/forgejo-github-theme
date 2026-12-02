@@ -13,9 +13,11 @@
 		<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.by_author" "Fallback" (ctx.Locale.Tr "repo.issues.filter_poster")}}</div>
 		<div class="ui icon search input">
 			<i class="icon">{{svg "octicon-search" 16}}</i>
-			<input type="text" placeholder="{{ctx.Locale.Tr "repo.issues.filter_poster"}}">
+			<input type="text" placeholder="{{template "theme/phrase" dict "Key" "issues.filter.find_authors" "Fallback" (ctx.Locale.Tr "repo.issues.filter_poster")}}">
 		</div>
-		<a class="item" data-value="0">{{ctx.Locale.Tr "repo.issues.filter_poster_no_select"}}</a>
+		{{- /* Forgejo's script adds the authors after a divider; "All authors" stays, as the chosen author's row cannot
+		clear the filter as GitHub's does. */}}
+		<a class="{{if not $.PosterID}}theme-select-panel-chosen {{end}}item" data-value="0">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_poster_no_select"}}</a>
 	</div>
 </div>
 
@@ -33,16 +35,14 @@
 		<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.by_milestone" "Fallback" (ctx.Locale.Tr "repo.issues.filter_milestone")}}</div>
 		<div class="ui icon search input">
 			<i class="icon">{{svg "octicon-search" 16}}</i>
-			<input type="text" placeholder="{{ctx.Locale.Tr "repo.issues.filter_milestone"}}">
+			<input type="text" placeholder="{{template "theme/phrase" dict "Key" "issues.filter.find_milestones" "Fallback" (ctx.Locale.Tr "repo.issues.filter_milestone")}}">
 		</div>
-		<div class="divider"></div>
-		<a rel="nofollow" class="{{if not $.MilestoneID}}theme-select-panel-chosen {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{.SelectLabels}}&milestone=0&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_milestone_all"}}</a>
-		<a rel="nofollow" class="{{if $.MilestoneID}}{{if eq $.MilestoneID -1}}theme-select-panel-chosen {{end}}{{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{.SelectLabels}}&milestone=-1&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_milestone_none"}}</a>
+		<a rel="nofollow" class="{{if $.MilestoneID}}{{if eq $.MilestoneID -1}}theme-select-panel-chosen {{end}}{{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{.SelectLabels}}&milestone={{if eq $.MilestoneID -1}}0{{else}}-1{{end}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{svg "octicon-milestone" 16}}{{ctx.Locale.Tr "repo.issues.filter_milestone_none"}}</a>
+		{{- /* GitHub lists the open milestones after "No milestone" and no "All milestones": the chosen milestone's link
+		clears the filter. Forgejo's closed milestones follow under their heading. */}}
 		{{if .OpenMilestones}}
-			<div class="divider"></div>
-			<div class="header">{{ctx.Locale.Tr "repo.issues.filter_milestone_open"}}</div>
 			{{range .OpenMilestones}}
-			<a rel="nofollow" class="{{if $.MilestoneID}}{{if eq $.MilestoneID .ID}}theme-select-panel-chosen {{end}}{{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{.ID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
+			<a rel="nofollow" class="{{if $.MilestoneID}}{{if eq $.MilestoneID .ID}}theme-select-panel-chosen {{end}}{{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{if eq $.MilestoneID .ID}}0{{else}}{{.ID}}{{end}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
 				{{svg "octicon-milestone" 16 "mr-2"}}
 				{{.Name}}
 			</a>
@@ -52,7 +52,7 @@
 			<div class="divider"></div>
 			<div class="header">{{ctx.Locale.Tr "repo.issues.filter_milestone_closed"}}</div>
 			{{range .ClosedMilestones}}
-			<a rel="nofollow" class="{{if $.MilestoneID}}{{if eq $.MilestoneID .ID}}theme-select-panel-chosen {{end}}{{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{.ID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
+			<a rel="nofollow" class="{{if $.MilestoneID}}{{if eq $.MilestoneID .ID}}theme-select-panel-chosen {{end}}{{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{if eq $.MilestoneID .ID}}0{{else}}{{.ID}}{{end}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
 				{{svg "octicon-milestone" 16 "mr-2"}}
 				{{.Name}}
 			</a>
@@ -72,17 +72,14 @@
 		<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.by_project" "Fallback" (ctx.Locale.Tr "repo.issues.filter_project")}}</div>
 		<div class="ui icon search input">
 			<i class="icon">{{svg "octicon-search" 16}}</i>
-			<input type="text" placeholder="{{ctx.Locale.Tr "repo.issues.filter_project"}}">
+			<input type="text" placeholder="{{template "theme/phrase" dict "Key" "issues.filter.find_projects" "Fallback" (ctx.Locale.Tr "repo.issues.filter_project")}}">
 		</div>
-		<a rel="nofollow" class="{{if not .ProjectID}}theme-select-panel-chosen {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{.SelectLabels}}&milestone={{$.MilestoneID}}&project=&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_project_all"}}</a>
-		<a rel="nofollow" class="{{if eq .ProjectID -1}}theme-select-panel-chosen {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{.SelectLabels}}&milestone={{$.MilestoneID}}&project=-1&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_project_none"}}</a>
+		<a rel="nofollow" class="{{if eq .ProjectID -1}}theme-select-panel-chosen {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{.SelectLabels}}&milestone={{$.MilestoneID}}&project={{if eq .ProjectID -1}}{{else}}-1{{end}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{svg "octicon-project" 16}}{{ctx.Locale.Tr "repo.issues.filter_project_none"}}</a>
+		{{- /* As the milestones: the open projects after "No project", the chosen one's link clears the filter, the closed
+		ones under their heading. */}}
 		{{if .OpenProjects}}
-			<div class="divider"></div>
-			<div class="header">
-				{{ctx.Locale.Tr "repo.issues.new.open_projects"}}
-			</div>
 			{{range .OpenProjects}}
-				<a rel="nofollow" class="{{if $.ProjectID}}{{if eq $.ProjectID .ID}}theme-select-panel-chosen{{end}}{{end}} item tw-flex" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{$.MilestoneID}}&project={{.ID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
+				<a rel="nofollow" class="{{if $.ProjectID}}{{if eq $.ProjectID .ID}}theme-select-panel-chosen{{end}}{{end}} item tw-flex" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{$.MilestoneID}}&project={{if eq $.ProjectID .ID}}{{else}}{{.ID}}{{end}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
 					{{svg .IconName 16 "tw-mr-2 tw-shrink-0"}}<span class="gt-ellipsis">{{.Title}}</span>
 				</a>
 			{{end}}
@@ -93,7 +90,7 @@
 				{{ctx.Locale.Tr "repo.issues.new.closed_projects"}}
 			</div>
 			{{range .ClosedProjects}}
-				<a rel="nofollow" class="{{if $.ProjectID}}{{if eq $.ProjectID .ID}}theme-select-panel-chosen{{end}}{{end}} item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{$.MilestoneID}}&project={{.ID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
+				<a rel="nofollow" class="{{if $.ProjectID}}{{if eq $.ProjectID .ID}}theme-select-panel-chosen{{end}}{{end}} item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{$.MilestoneID}}&project={{if eq $.ProjectID .ID}}{{else}}{{.ID}}{{end}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
 					{{svg .IconName 16 "tw-mr-2"}}{{.Title}}
 				</a>
 			{{end}}
@@ -111,14 +108,13 @@
 		<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.by_assignees" "Fallback" (ctx.Locale.Tr "repo.issues.filter_assignee")}}</div>
 		<div class="ui icon search input">
 			<i class="icon">{{svg "octicon-search" 16}}</i>
-			<input type="text" placeholder="{{ctx.Locale.Tr "repo.issues.filter_assignee"}}">
+			<input type="text" placeholder="{{template "theme/phrase" dict "Key" "issues.filter.find_assignees" "Fallback" (ctx.Locale.Tr "repo.issues.filter_assignee")}}">
 		</div>
+		{{- /* GitHub's: "No assignees" and the people, no "All assignees"; the chosen person's link clears the filter. */}}
 		{{$keyword := StringUtils.RemoveAllPrefix $.Keyword "assignee:"}}
-		<a rel="nofollow" class="{{if not .AssigneeID}}theme-select-panel-chosen {{end}}item" href="?q={{$keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{.SelectLabels}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee=&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_assginee_no_select"}}</a>
-		<a rel="nofollow" class="{{if eq .AssigneeID -1}}theme-select-panel-chosen {{end}}item" href="?q={{$keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{.SelectLabels}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee=-1&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_assginee_no_assignee"}}</a>
-		<div class="divider"></div>
+		<a rel="nofollow" class="{{if eq .AssigneeID -1}}theme-select-panel-chosen {{end}}item" href="?q={{$keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{.SelectLabels}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{if eq .AssigneeID -1}}{{else}}-1{{end}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{svg "octicon-person" 16}}{{ctx.Locale.Tr "repo.issues.filter_assginee_no_assignee"}}</a>
 		{{range .Assignees}}
-			<a rel="nofollow" class="{{if eq $.AssigneeID .ID}}theme-select-panel-chosen{{end}} item tw-flex" href="?q={{$keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{.ID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
+			<a rel="nofollow" class="{{if eq $.AssigneeID .ID}}theme-select-panel-chosen{{end}} item tw-flex" href="?q={{$keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{if eq $.AssigneeID .ID}}{{else}}{{.ID}}{{end}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}
 				{{ctx.AvatarUtils.Avatar . 20}}{{template "repo/search_name" .}}
 			</a>
 		{{end}}

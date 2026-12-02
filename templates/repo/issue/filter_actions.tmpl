@@ -32,7 +32,7 @@ label's colour dot, name and description, as in the label filter. */ -}}
 					{{end}}
 					{{$previousExclusiveScope = $exclusiveScope}}
 					<div class="item issue-action" data-action="toggle" data-element-id="{{.ID}}" data-url="{{$.RepoLink}}/issues/labels">
-						<input type="checkbox" class="theme-select-panel-checkbox" tabindex="-1" aria-hidden="true"{{if SliceUtils.Contains $.SelLabelIDs .ID}} checked{{end}}>{{template "components/repository/label/dot" .}}
+						<span class="theme-select-panel-checkbox{{if SliceUtils.Contains $.SelLabelIDs .ID}} checked{{end}}" aria-hidden="true"></span>{{template "components/repository/label/dot" .}}
 						{{template "repo/issue/labels/label_archived" .}}
 					</div>
 				{{end}}
