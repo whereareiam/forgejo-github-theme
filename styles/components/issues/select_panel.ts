@@ -24,11 +24,9 @@ const pickers =
   ":is(.select-reviewers-modify, .select-assignees, .select-assignees-modify, .select-label, .select-project, .select-milestone, .theme-issue-development)";
 const multiple = ":is(.select-reviewers-modify, .select-assignees, .select-assignees-modify, .select-label)";
 const picker = `.issue-content-right .ui.dropdown${pickers}`;
-/** A menu of the list's filter bar, in the row or moved into its "⋯" menu (components/common/overflow places it). The
+/** A menu of the list's filter bar, from the row or from its "⋯" menu (components/common/overflow). The
  * filter menu and the item in the selector outrank the item rules of every dropdown menu (styles/public/dropdown). */
 const filter = ".issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu";
-/** The menus of the filter bar that stay in its row, under their trigger. */
-const filterInRow = ".issue-list-toolbar-right .filter.menu > .ui.dropdown.item > .menu";
 const panel = `:is(${picker} > .menu, ${filter})`;
 
 export default css`
@@ -313,9 +311,10 @@ export default css`
     }
   }
 
-  /* The list's panels, measured on GitHub's issue list. A panel in the row hangs from its trigger's end as the
-     sidebar's do, at most 432px tall: the choices scroll under the filter field, which stays. */
-  ${filterInRow} {
+  /* The list's panels, measured on GitHub's issue list. A panel hangs from its trigger's end as the sidebar's do, in
+     the row and from the "⋯" menu alike, at most 432px tall: the choices scroll under the filter field, which
+     stays. */
+  ${filter} {
     max-height: min(432px, calc(100vh - 32px));
     overflow-y: auto;
     & > .ui.input {
@@ -429,6 +428,47 @@ export default css`
       min-width: 0;
       padding-inline-start: 0;
       color: inherit;
+    }
+    /* Forgejo's exclude button (⊖), which puts "not this label" in the filter. GitHub's panel has no such control,
+       but Forgejo has no other way to exclude a label, so it stays, placed as GitHub places a row's trailing visual:
+       a 24px invisible icon button at the end of the first line, the icon flush with the row's content and muted, the
+       hover background and the default colour when hovered or reached with the arrow keys, the focus ring, and the
+       danger colour, always shown, while it excludes the label. As in Forgejo it shows on the hovered or highlighted
+       row only, and always on a touch screen. The label's text keeps clear of it. */
+    & > .item:has(> .label-exclude-item-btn) > .label-filter-item {
+      padding-inline-end: 24px;
+    }
+    & > .item > .label-exclude-item-btn {
+      top: 4px;
+      inset-inline-end: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: ${otherThemeVars.border.radius};
+      background: transparent;
+      color: ${themeVars.color.text.light.num1};
+      &:is(:hover, .selected) {
+        background: ${themeVars.github.control.transparent.bgColor.hover};
+        color: ${themeVars.color.text.self};
+      }
+      &:active {
+        background: ${themeVars.github.control.transparent.bgColor.active};
+      }
+      &:focus-visible {
+        outline: 2px solid ${themeVars.github.borderColor.accent.emphasis};
+        outline-offset: -2px;
+      }
+      &.active {
+        color: ${themeVars.color.red.self};
+        opacity: 1;
+      }
+      & > svg {
+        margin: 0;
+      }
     }
   }
 `;

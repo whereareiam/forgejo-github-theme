@@ -2257,6 +2257,14 @@ describe("Forgejo 15 native integration", () => {
     for (const key of ["filter_milestone_all", "filter_project_all", "filter_assginee_no_select"])
       expect(filters).not.toContain(`repo.issues.${key}`);
     expect(filters).toContain("&milestone={{if eq $.MilestoneID .ID}}0{{else}}{{.ID}}{{end}}&");
+    // A filter moved into the "⋯" menu opens its panel on its own, as GitHub's: the overflow lists it with its icon
+    // and "…", and never lays its menu out inside the list.
+    const overflow = read("components", "common", "overflow", "overflow.css");
+    expect(overflow).not.toContain("position: static");
+    expect(overflow).toContain('content: "…";');
+    for (const icon of ["octicon-person", "octicon-milestone", "octicon-table", "octicon-mention", "octicon-sort-desc"])
+      expect(filters).toContain(`{{svg "${icon}" 16 "theme-overflow-icon"}}`);
+    expect(labels).toContain('{{svg "octicon-tag" 16 "theme-overflow-icon"}}');
   });
 
   it("puts the author's avatar beside the new issue heading and form, as GitHub's Create new issue does", () => {

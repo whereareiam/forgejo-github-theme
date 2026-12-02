@@ -225,9 +225,12 @@
 }
 
 /* GitHub's title at the top of a filter menu's panel (styles/components/issues/select_panel): 14px semibold, 8px from
-   the panel's edges. In the row it stays with the filter field below it while the choices scroll; a menu moved into
-   the "⋯" menu scrolls with it. */
+   the panel's edges. It stays with the filter field below it while the choices scroll, from the row and from the "⋯"
+   menu alike. */
 .issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu > .theme-select-panel-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   padding: 8px 8px 0;
   background: var(--color-menu);
   color: var(--color-text);
@@ -236,13 +239,7 @@
   line-height: 21px;
 }
 
-.issue-list-toolbar-right .filter.menu > .ui.dropdown.item > .menu > .theme-select-panel-title {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
-.issue-list-toolbar-right .filter.menu > .ui.dropdown.item > .menu > .theme-select-panel-title + .ui.input {
+.issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu > .theme-select-panel-title + .ui.input {
   top: 29px;
 }
 

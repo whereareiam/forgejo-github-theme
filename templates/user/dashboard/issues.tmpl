@@ -63,6 +63,7 @@
 						{{template "shared/label_filter" .}}
 					{{end}}
 					<div class="list-header ui dropdown type jump item" data-test-tag="filter-project">
+						{{svg "octicon-table" 16 "theme-overflow-icon"}}
 						<span class="text tw-whitespace-nowrap">{{ctx.Locale.Tr "repo.issues.filter_project"}}</span>
 						{{svg "octicon-triangle-down" 14 "dropdown icon"}}
 						<div class="ui menu">
@@ -74,6 +75,7 @@
 						</div>
 					</div>
 					<div class="list-header-sort ui dropdown type jump item">
+						{{svg "octicon-sort-desc" 16 "theme-overflow-icon"}}
 						<span class="text tw-whitespace-nowrap">{{ctx.Locale.Tr "repo.issues.filter_sort"}}</span>
 						{{svg "octicon-triangle-down" 14 "dropdown icon"}}
 						<div class="menu">

@@ -5,6 +5,7 @@
 	data-selected-user-id="{{$.PosterID}}"
 	data-action-jump-url="?q={{StringUtils.RemoveAllPrefix $.Keyword "author:"}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels={{$.SelectLabels}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={user_id}{{if $.ShowArchivedLabels}}&archived=true{{end}}"
 >
+	{{svg "octicon-person" 16 "theme-overflow-icon"}}
 	<span class="text">
 		{{ctx.Locale.Tr "repo.issues.filter_poster"}}
 	</span>
@@ -27,6 +28,7 @@
 {{if not .Milestone}}
 <!-- Milestone -->
 <div class="list-header-milestone ui {{if not (or .OpenMilestones .ClosedMilestones)}}disabled{{end}} dropdown jump item">
+	{{svg "octicon-milestone" 16 "theme-overflow-icon"}}
 	<span class="text">
 		{{ctx.Locale.Tr "repo.issues.filter_milestone"}}
 	</span>
@@ -64,6 +66,7 @@
 
 <!-- Project -->
 <div class="list-header-project ui{{if not (or .OpenProjects .ClosedProjects)}} disabled{{end}} dropdown jump item">
+	{{svg "octicon-table" 16 "theme-overflow-icon"}}
 	<span class="text">
 		{{ctx.Locale.Tr "repo.issues.filter_project"}}
 	</span>
@@ -100,6 +103,7 @@
 
 <!-- Assignee -->
 <div class="list-header-assignee ui {{if not .Assignees}}disabled{{end}} dropdown jump item">
+	{{svg "octicon-mention" 16 "theme-overflow-icon"}}
 	<span class="text">
 		{{ctx.Locale.Tr "repo.issues.filter_assignee"}}
 	</span>
@@ -124,6 +128,7 @@
 {{if .IsSigned}}
 	<!-- Type -->
 	<div class="list-header-type ui dropdown type jump item">
+		{{svg "octicon-issue-opened" 16 "theme-overflow-icon"}}
 		<span class="text">
 			{{ctx.Locale.Tr "repo.issues.filter_type"}}
 		</span>
@@ -145,6 +150,7 @@
 
 <!-- Sort -->
 <div class="list-header-sort ui dropdown downward type jump item">
+	{{svg "octicon-sort-desc" 16 "theme-overflow-icon"}}
 	<span class="text">
 		{{ctx.Locale.Tr "repo.issues.filter_sort"}}
 	</span>
