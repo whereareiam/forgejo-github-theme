@@ -70,6 +70,8 @@
     "other": "{count} commitot egyesített a(z) {head}{copy} ágból a(z) {base} ágba {time}"
   },
   "issues.header.opened": "{author} megnyitotta {time}",
+  "issues.title.edit": "Hibajegy címének szerkesztése",
+  "pulls.title.edit": "Cím szerkesztése",
   "issues.comment.heading": "Megjegyzés hozzáadása",
   "issues.event.change_title": "módosította a címet {old} {new} {time}",
   "actions.sidebar.workflows": "Munkafolyamatok",

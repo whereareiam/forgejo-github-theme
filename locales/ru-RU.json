@@ -79,6 +79,8 @@
     "many": "слил(а) {count} коммитов в {base} из {head}{copy} {time}"
   },
   "issues.header.opened": "{author} открыл(а) {time}",
+  "issues.title.edit": "Изменить заголовок задачи",
+  "pulls.title.edit": "Изменить заголовок",
   "issues.comment.heading": "Добавить комментарий",
   "issues.event.change_title": "изменил(а) заголовок {old} {new} {time}",
   "actions.sidebar.workflows": "Рабочие процессы",

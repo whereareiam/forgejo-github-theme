@@ -596,3 +596,15 @@
     }
   }
 }
+
+/* The number after a title and GitHub's pen that edits it, which templates/repo/issue/view_title.tmpl renders on every
+   issue and pull request page: one inline row, centred on one another, the pen 8px from an issue's number and 4px from
+   a pull request's. */
+.issue-title-header .issue-title-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-content.github-pull-review .issue-title-header .issue-title-index {
+  gap: 4px;
+}

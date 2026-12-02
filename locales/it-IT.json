@@ -70,6 +70,8 @@
     "other": "ha fuso {count} commit in {base} da {head}{copy} {time}"
   },
   "issues.header.opened": "{author} ha aperto {time}",
+  "issues.title.edit": "Modifica il titolo della segnalazione",
+  "pulls.title.edit": "Modifica il titolo",
   "issues.comment.heading": "Aggiungi un commento",
   "issues.event.change_title": "ha modificato il titolo {old} {new} {time}",
   "actions.sidebar.workflows": "Flussi di lavoro",

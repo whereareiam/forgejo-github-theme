@@ -61,6 +61,8 @@
     "other": "於 {time} 將 {count} 個提交從 {head}{copy} 合併至 {base}"
   },
   "issues.header.opened": "{author} 於 {time} 建立",
+  "issues.title.edit": "編輯問題標題",
+  "pulls.title.edit": "編輯標題",
   "issues.comment.heading": "新增留言",
   "issues.event.change_title": "修改了標題 {old} {new} {time}",
   "actions.sidebar.workflows": "工作流程",

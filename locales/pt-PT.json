@@ -70,6 +70,8 @@
     "other": "integrou {count} cometimentos em {base} a partir de {head}{copy} {time}"
   },
   "issues.header.opened": "{author} abriu {time}",
+  "issues.title.edit": "Editar título da questão",
+  "pulls.title.edit": "Editar título",
   "issues.comment.heading": "Adicionar um comentário",
   "issues.event.change_title": "alterou o título {old} {new} {time}",
   "actions.sidebar.workflows": "Sequências de trabalho",

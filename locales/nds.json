@@ -70,6 +70,8 @@
     "other": "hett {count} Commits vun {head}{copy} in {base} tosamenföhrt {time}"
   },
   "issues.header.opened": "{author} hett {time} opmaakt",
+  "issues.title.edit": "Gefall-Titel bewarken",
+  "pulls.title.edit": "Titel bewarken",
   "issues.comment.heading": "Kommentar hentofögen",
   "issues.event.change_title": "hett den Titel ännert {old} {new} {time}",
   "actions.sidebar.workflows": "Warkwiesen",

@@ -79,6 +79,8 @@
     "many": "злив(ла) {count} комітів у {base} з {head}{copy} {time}"
   },
   "issues.header.opened": "{author} відкрив(ла) {time}",
+  "issues.title.edit": "Редагувати заголовок задачі",
+  "pulls.title.edit": "Редагувати заголовок",
   "issues.comment.heading": "Додати коментар",
   "issues.event.change_title": "змінив(ла) заголовок {old} {new} {time}",
   "actions.sidebar.workflows": "Робочі процеси",

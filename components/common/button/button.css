@@ -93,6 +93,7 @@ details > summary.button.theme-control-small {
 .theme-icon-button:hover {
   background: var(--github-control-transparent-bgColor-hover);
 }
+.theme-icon-button:active,
 .theme-icon-button[aria-expanded="true"],
 .theme-menu[open] > .theme-icon-button {
   background: var(--github-control-transparent-bgColor-active);
@@ -107,9 +108,10 @@ details > summary.button.theme-control-small {
   height: 16px;
   margin: 0;
 }
+/* GitHub's IconButton draws its focus ring inside its edge, in the focus outline colour. */
 .theme-icon-button:focus-visible {
-  outline: 2px solid var(--github-fgColor-accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--github-borderColor-accent-emphasis);
+  outline-offset: -2px;
 }
 
 /*

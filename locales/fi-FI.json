@@ -70,6 +70,8 @@
     "other": "yhdisti {count} kommittia haarasta {head}{copy} haaraan {base} {time}"
   },
   "issues.header.opened": "{author} avasi {time}",
+  "issues.title.edit": "Muokkaa ongelman otsikkoa",
+  "pulls.title.edit": "Muokkaa otsikkoa",
   "issues.comment.heading": "Lisää kommentti",
   "issues.event.change_title": "muutti otsikkoa {old} {new} {time}",
   "actions.sidebar.workflows": "Työnkulut",

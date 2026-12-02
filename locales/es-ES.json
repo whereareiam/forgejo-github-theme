@@ -70,6 +70,8 @@
     "other": "fusionó {count} commits en {base} desde {head}{copy} {time}"
   },
   "issues.header.opened": "{author} abrió {time}",
+  "issues.title.edit": "Editar el título de la incidencia",
+  "pulls.title.edit": "Editar título",
   "issues.comment.heading": "Añadir un comentario",
   "issues.event.change_title": "cambió el título {old} {new} {time}",
   "actions.sidebar.workflows": "Flujos de trabajo",

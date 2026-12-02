@@ -70,6 +70,8 @@
     "other": "hat {count} Commits von {head}{copy} in {base} zusammengeführt {time}"
   },
   "issues.header.opened": "{author} hat {time} eröffnet",
+  "issues.title.edit": "Issue-Titel bearbeiten",
+  "pulls.title.edit": "Titel bearbeiten",
   "issues.comment.heading": "Kommentar hinzufügen",
   "issues.event.change_title": "hat den Titel geändert {old} {new} {time}",
   "actions.sidebar.workflows": "Workflows",

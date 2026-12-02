@@ -70,6 +70,8 @@
     "other": "{head}{copy} dalından {base} dalına {count} işlemeyi {time} birleştirdi"
   },
   "issues.header.opened": "{author} {time} açtı",
+  "issues.title.edit": "Konu başlığını düzenle",
+  "pulls.title.edit": "Başlığı düzenle",
   "issues.comment.heading": "Yorum ekle",
   "issues.event.change_title": "başlığı değiştirdi {old} {new} {time}",
   "actions.sidebar.workflows": "İş akışları",

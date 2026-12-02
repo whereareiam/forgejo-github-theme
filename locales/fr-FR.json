@@ -70,6 +70,8 @@
     "other": "a fusionné {count} révisions dans {base} depuis {head}{copy} {time}"
   },
   "issues.header.opened": "{author} a ouvert {time}",
+  "issues.title.edit": "Modifier le titre du ticket",
+  "pulls.title.edit": "Modifier le titre",
   "issues.comment.heading": "Ajouter un commentaire",
   "issues.event.change_title": "a modifié le titre {old} {new} {time}",
   "actions.sidebar.workflows": "Workflows",
