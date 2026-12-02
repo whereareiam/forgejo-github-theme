@@ -184,7 +184,11 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
       done: { emphasis: flavor.colors.mauve.hex },
     },
     button: {
-      default: { bgColor: { active: flavor.colors.surface2.hex } },
+      default: {
+        bgColor: { active: flavor.colors.surface2.hex, disabled: buttonColor },
+        fgColor: { disabled: flavor.colors.overlay0.hex },
+        borderColor: { disabled: rgba(flavor.colors.overlay0.hex, 0.1) },
+      },
       primary: {
         fgColor: { rest: flavor.colors.base.hex },
         bgColor: {
@@ -193,6 +197,7 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
           active: saturate(flavor.colors.green.hex, 0.05),
         },
         borderColor: { rest: flavor.colors.green.hex, hover: flavor.colors.green.hex },
+        shadow: { selected: `inset 0 1px 0 0 ${rgba(flavor.colors.crust.hex, 0.3)}` },
       },
       danger: {
         fgColor: { rest: flavor.colors.red.hex, hover: flavor.colors.base.hex },

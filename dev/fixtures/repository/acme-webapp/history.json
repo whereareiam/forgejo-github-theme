@@ -114,6 +114,14 @@
       "message": "ci: pin actions to commit hashes"
     },
     {
+      "id": "18-version-bump",
+      "branch": "chore/version-bump",
+      "author": "sam",
+      "daysAgo": 3,
+      "time": "15:40",
+      "message": "chore: bump the version to 2.0.0-rc.1"
+    },
+    {
       "id": "12-prepare-v2",
       "branch": "main",
       "author": "alex",

@@ -182,6 +182,15 @@ const redButton = css`
     }
   }
 `;
+// Forgejo's grey buttons: Fomantic paints them a fixed #767676 with white text, which no theme variable reaches, so
+// they read as disabled. GitHub has no grey button. Forgejo's merge form uses grey for a merge that adds no changes,
+// which GitHub draws as a default button.
+const greyButton = css`
+  .ui.grey.button,
+  .ui.grey.buttons .button {
+    ${basicButtonStyle}
+  }
+`;
 
 // 修复按钮高度
 const fixButtonHeight = css`
@@ -260,4 +269,4 @@ const commitBodyToggle = css`
   }
 `;
 
-export default cssCombine(baseButton, greenButton, redButton, fixButtonHeight, fixButton, commitBodyToggle);
+export default cssCombine(baseButton, greenButton, redButton, greyButton, fixButtonHeight, fixButton, commitBodyToggle);

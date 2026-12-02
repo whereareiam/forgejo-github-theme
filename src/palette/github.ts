@@ -221,7 +221,14 @@ export function github2ThemeColor(githubColor: GitHubColor): ThemeColor {
       emphasis: githubColor.borderColor.emphasis,
     },
     button: {
-      default: { bgColor: { active: githubColor.button.default.bgColor.active } },
+      default: {
+        bgColor: {
+          active: githubColor.button.default.bgColor.active,
+          disabled: githubColor.button.default.bgColor.disabled,
+        },
+        fgColor: { disabled: githubColor.button.default.fgColor.disabled },
+        borderColor: { disabled: githubColor.button.default.borderColor.disabled },
+      },
       primary: {
         fgColor: {
           rest: githubColor.button.primary.fgColor.rest,
@@ -235,6 +242,7 @@ export function github2ThemeColor(githubColor: GitHubColor): ThemeColor {
           rest: githubColor.button.primary.borderColor.rest,
           hover: githubColor.button.primary.borderColor.hover,
         },
+        shadow: { selected: githubColor.button.primary.shadow.selected },
       },
       danger: {
         fgColor: { rest: githubColor.button.danger.fgColor.rest, hover: githubColor.button.danger.fgColor.hover },

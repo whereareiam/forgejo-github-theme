@@ -1852,8 +1852,24 @@ describe("Forgejo 15 native integration", () => {
       "{{- else if .HasPendingPullRequestMerge}}{{if not $showGeneralMergeForm}}{{$hasPendingPullRequestMergeTip}}{{end}}"
     );
     const script = read("public", "assets", "js", "pull-review.js");
-    expect(script).toContain('document.querySelector(".github-pull-overview-actions")');
+    expect(script).toContain('document.querySelector(".github-pull-overview")');
     expect(script).toContain("[data-pull-overview-reveal]");
+    // The merge button's variant has one owner: pull-review.js reads the template's tone and Forgejo's label and
+    // writes data-merge-button, and the stylesheet paints only that. Forgejo's own colours of the group (grey, red,
+    // primary) and the header's icon decide nothing in the overview.
+    expect(pull).toContain('data-merge-tone="{{$tone}}"');
+    expect(script.match(/actions\.dataset\.mergeButton = /g)).toHaveLength(1);
+    expect(css).toContain('& .github-pull-overview-actions[data-merge-button="primary"] .merge-button {');
+    expect(css).not.toMatch(/\.ui\.(red|primary|grey)\.buttons|merge-scheduled|:has\(> \.github-pull-overview-icon/);
+    // The caret's menu is GitHub's single-choice menu: the method the button runs, which the script marks, carries
+    // the check mark.
+    expect(script).toContain('item.toggleAttribute("data-merge-style-selected"');
+    expect(read("components", "common", "menu", "menu.css")).toContain("> .item[data-merge-style-selected]::before,");
+  });
+
+  it("draws Forgejo's grey buttons, such as the merge of a pull request that adds no changes, as default buttons", () => {
+    const theme = fs.readFileSync(path.join(DIST_DIR, "theme-github-dark.css"), "utf-8");
+    expect(theme).toContain(".ui.grey.button,.ui.grey.buttons .button{background-color:var(--color-button);");
   });
 
   it("shows the merge rows' icons whole and their files as GitHub's file list, in both installs (#223)", () => {

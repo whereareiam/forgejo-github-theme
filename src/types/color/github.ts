@@ -191,6 +191,22 @@ export const github = {
          * @issue `reactions` 添加表情回应按钮的按下颜色
          */
         active: null,
+        /** Disabled background
+         * @pages `pull-review.css` the overview's disabled merge button
+         */
+        disabled: null,
+      },
+      fgColor: {
+        /** Disabled text
+         * @pages `pull-review.css` the overview's disabled merge button
+         */
+        disabled: null,
+      },
+      borderColor: {
+        /** Disabled border
+         * @pages `pull-review.css` the overview's disabled merge button
+         */
+        disabled: null,
       },
     },
     /** 主色调按钮 */
@@ -227,6 +243,12 @@ export const github = {
          * @setting `tinyHoverStyle` 按钮的悬停边框颜色
          */
         hover: null,
+      },
+      shadow: {
+        /** Inset shadow while pressed or while its menu is open
+         * @pages `pull-review.css` the overview's merge button and caret
+         */
+        selected: null,
       },
     },
     danger: {
