@@ -70,6 +70,8 @@
     "other": "merged {count} commits into {base} from {head}{copy} {time}"
   },
   "issues.header.opened": "{author} opened {time}",
+  "issues.title.edit": "Edit issue title",
+  "pulls.title.edit": "Edit title",
   "issues.comment.heading": "Add a comment",
   "issues.event.change_title": "changed the title {old} {new} {time}",
   "actions.sidebar.workflows": "Workflows",

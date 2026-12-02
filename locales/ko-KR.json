@@ -61,6 +61,8 @@
     "other": "{head}{copy}에서 {base}(으)로 커밋 {count}개를 병합했습니다 {time}"
   },
   "issues.header.opened": "{author} 님이 {time} 열었습니다",
+  "issues.title.edit": "이슈 제목 편집",
+  "pulls.title.edit": "제목 편집",
   "issues.comment.heading": "댓글 추가",
   "issues.event.change_title": "님이 제목을 변경 {old} {new} {time}",
   "actions.sidebar.workflows": "워크플로",

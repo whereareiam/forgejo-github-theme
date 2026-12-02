@@ -79,6 +79,8 @@
     "many": "scalił(a) {count} commitów do {base} z {head}{copy} {time}"
   },
   "issues.header.opened": "{author} otworzył(a) {time}",
+  "issues.title.edit": "Edytuj tytuł zgłoszenia",
+  "pulls.title.edit": "Edytuj tytuł",
   "issues.comment.heading": "Dodaj komentarz",
   "issues.event.change_title": "zmienił(a) tytuł {old} {new} {time}",
   "actions.sidebar.workflows": "Przepływy pracy",

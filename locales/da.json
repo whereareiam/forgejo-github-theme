@@ -70,6 +70,8 @@
     "other": "flettede {count} commits ind i {base} fra {head}{copy} {time}"
   },
   "issues.header.opened": "{author} oprettede {time}",
+  "issues.title.edit": "Rediger sagens titel",
+  "pulls.title.edit": "Rediger titel",
   "issues.comment.heading": "Tilføj en kommentar",
   "issues.event.change_title": "ændrede titlen {old} {new} {time}",
   "actions.sidebar.workflows": "Arbejdsgange",

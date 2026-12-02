@@ -70,6 +70,8 @@
     "other": "συγχώνευσε {count} υποβολές στο {base} από το {head}{copy} {time}"
   },
   "issues.header.opened": "{author} άνοιξε {time}",
+  "issues.title.edit": "Επεξεργασία τίτλου ζητήματος",
+  "pulls.title.edit": "Επεξεργασία τίτλου",
   "issues.comment.heading": "Προσθήκη σχολίου",
   "issues.event.change_title": "άλλαξε τον τίτλο {old} {new} {time}",
   "actions.sidebar.workflows": "Ροές εργασιών",

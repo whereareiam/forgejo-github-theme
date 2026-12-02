@@ -70,6 +70,8 @@
     "other": "isinali ang {count} na commit sa {base} mula sa {head}{copy} {time}"
   },
   "issues.header.opened": "Binuksan ni {author} {time}",
+  "issues.title.edit": "I-edit ang pamagat ng isyu",
+  "pulls.title.edit": "I-edit ang pamagat",
   "issues.comment.heading": "Magdagdag ng komento",
   "issues.event.change_title": "binago ang pamagat {old} {new} {time}",
   "actions.sidebar.workflows": "Mga workflow",

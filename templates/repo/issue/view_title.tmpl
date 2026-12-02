@@ -1,4 +1,5 @@
-{{/* Forgejo 17 view_title.tmpl; a pull request's title row has GitHub's Edit button and Code menu. */}}
+{{/* Forgejo 17 view_title.tmpl; GitHub's pen after the number edits the title, and a pull request's title row has
+	GitHub's Code menu. */}}
 {{if .Flash}}
 	<div class="sixteen wide column tw-mb-2">
 		{{template "base/alert" .}}
@@ -8,12 +9,18 @@
 	{{$canEditIssueTitle := and (or .HasIssuesOrPullsWritePermission .IsIssuePoster) (not .Repository.IsArchived)}}
 	<div class="issue-title" id="issue-title-display">
 		<h1 class="tw-break-anywhere">
-			{{RenderIssueTitle $.Context .Issue.Title ($.Repository.ComposeMetas ctx)}}				<span class="index">#{{.Issue.Index}}</span>
+			{{RenderIssueTitle $.Context .Issue.Title ($.Repository.ComposeMetas ctx)}}
+			{{- /* GitHub keeps the number and its pen together. Forgejo's title editor binds the pen by its id. */}}
+			<span class="issue-title-index">
+				<span class="index">#{{.Issue.Index}}</span>
+				{{if $canEditIssueTitle}}
+					{{$editTitleKey := "issues.title.edit"}}
+					{{if .Issue.IsPull}}{{$editTitleKey = "pulls.title.edit"}}{{end}}
+					<button id="issue-title-edit-show" type="button" class="theme-icon-button" aria-label="{{template "theme/phrase" dict "Key" $editTitleKey "Fallback" (ctx.Locale.Tr "repo.issues.edit")}}" data-tooltip-content="{{template "theme/phrase" dict "Key" $editTitleKey "Fallback" (ctx.Locale.Tr "repo.issues.edit")}}">{{svg "octicon-pencil" 16}}</button>
+				{{end}}
+			</span>
 		</h1>
 		<div class="button-row">
-			{{if $canEditIssueTitle}}
-			<button id="issue-title-edit-show" class="ui small basic button">{{ctx.Locale.Tr "repo.issues.edit"}}</button>
-			{{end}}
 			{{if and (not .Issue.IsPull) (not .Repository.IsArchived)}}
 			<a role="button" class="ui small primary button" href="{{.RepoLink}}/issues/new{{if .NewIssueChooseTemplate}}/choose{{end}}">{{ctx.Locale.Tr "repo.issues.new"}}</a>
 			{{end}}

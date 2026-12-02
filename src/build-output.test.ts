@@ -2027,13 +2027,15 @@ describe("Forgejo 15 native integration", () => {
     }
   });
 
-  it("gives a pull request's title row GitHub's Edit button and green Code menu", () => {
+  it("edits a title from GitHub's pen after its number and gives a pull request's title row the green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");
-    // Forgejo's title editor binds the button by id; issues and pull requests share it.
+    // Forgejo's title editor binds the button by id inside #issue-title-display; issues and pull requests share it.
     expect(title.match(/id="issue-title-edit-show"/g)).toHaveLength(1);
-    expect(title).toContain('<button id="issue-title-edit-show" class="ui small basic button">');
-    expect(title).not.toContain("issue-title-edit-pencil");
+    const heading = title.slice(title.indexOf('<h1 class="tw-break-anywhere">'), title.indexOf("</h1>"));
+    expect(heading).toContain('<button id="issue-title-edit-show" type="button" class="theme-icon-button"');
+    expect(heading).toContain('{{svg "octicon-pencil" 16}}');
+    expect(heading).toContain('"Fallback" (ctx.Locale.Tr "repo.issues.edit")');
     expect(title).toContain('"Primary" true "Class" "pull-code-menu" "Items" "repo/issue/view_title_code"');
     expect(title).toContain(
       "(not .Issue.PullRequest.HasMerged) (not .Issue.IsClosed) (.Permission.CanRead $.UnitTypeCode)"

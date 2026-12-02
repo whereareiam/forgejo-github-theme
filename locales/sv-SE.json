@@ -70,6 +70,8 @@
     "other": "slog samman {count} commits till {base} från {head}{copy} {time}"
   },
   "issues.header.opened": "{author} öppnade {time}",
+  "issues.title.edit": "Redigera ärendets titel",
+  "pulls.title.edit": "Redigera titel",
   "issues.comment.heading": "Lägg till en kommentar",
   "issues.event.change_title": "ändrade titeln {old} {new} {time}",
   "actions.sidebar.workflows": "Arbetsflöden",

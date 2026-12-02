@@ -61,6 +61,8 @@
     "other": "于 {time} 将 {count} 个提交从 {head}{copy} 合并到 {base}"
   },
   "issues.header.opened": "{author} 于 {time} 创建",
+  "issues.title.edit": "编辑工单标题",
+  "pulls.title.edit": "编辑标题",
   "issues.comment.heading": "添加评论",
   "issues.event.change_title": "修改了标题 {old} {new} {time}",
   "actions.sidebar.workflows": "工作流",

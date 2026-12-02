@@ -88,6 +88,8 @@
     "other": "je združil(a) {count} uveljavitev v {base} iz {head}{copy} {time}"
   },
   "issues.header.opened": "{author} je odprl(a) {time}",
+  "issues.title.edit": "Uredi naslov zadeve",
+  "pulls.title.edit": "Uredi naslov",
   "issues.comment.heading": "Dodaj komentar",
   "issues.event.change_title": "je spremenil(a) naslov {old} {new} {time}",
   "actions.sidebar.workflows": "Poteki dela",

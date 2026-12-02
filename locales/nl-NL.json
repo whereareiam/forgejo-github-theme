@@ -70,6 +70,8 @@
     "other": "heeft {count} commits samengevoegd in {base} vanuit {head}{copy} {time}"
   },
   "issues.header.opened": "{author} opende {time}",
+  "issues.title.edit": "Titel van issue bewerken",
+  "pulls.title.edit": "Titel bewerken",
   "issues.comment.heading": "Opmerking toevoegen",
   "issues.event.change_title": "wijzigde de titel {old} {new} {time}",
   "actions.sidebar.workflows": "Workflows",
