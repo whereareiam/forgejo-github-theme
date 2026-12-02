@@ -72,6 +72,7 @@
   "issues.header.opened": "Binuksan ni {author} {time}",
   "issues.title.edit": "I-edit ang pamagat ng isyu",
   "pulls.title.edit": "I-edit ang pamagat",
+  "issues.title.copy_reference": "Kopyahin ang reperensya",
   "issues.comment.heading": "Magdagdag ng komento",
   "issues.event.change_title": "binago ang pamagat {old} {new} {time}",
   "actions.sidebar.workflows": "Mga workflow",

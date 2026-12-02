@@ -72,6 +72,7 @@
   "issues.header.opened": "{author} отвори {time}",
   "issues.title.edit": "Редактиране на заглавието на задачата",
   "pulls.title.edit": "Редактиране на заглавието",
+  "issues.title.copy_reference": "Копиране на препратката",
   "issues.comment.heading": "Добавяне на коментар",
   "issues.event.change_title": "промени заглавието {old} {new} {time}",
   "actions.sidebar.workflows": "Работни потоци",

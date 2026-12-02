@@ -169,20 +169,6 @@
         color: var(--github-fgColor-accent);
       }
     }
-    & .reference > .ui {
-      align-items: center;
-      gap: 8px;
-    }
-    & .reference .ui.button {
-      flex: 0 0 28px;
-      width: 28px;
-      height: 28px;
-      min-height: 28px;
-      padding: 6px !important;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-    }
     & .ui.action.input:has(> .selection.dropdown > .text > .text) {
       height: auto;
       align-items: stretch;
@@ -606,5 +592,9 @@
   gap: 8px;
 }
 .page-content.github-pull-review .issue-title-header .issue-title-index {
+  gap: 4px;
+}
+/* GitHub's header actions are 4px apart: New issue or Code, then the copy button. */
+.issue-title-header .issue-title > .button-row {
   gap: 4px;
 }

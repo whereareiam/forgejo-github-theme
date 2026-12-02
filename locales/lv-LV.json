@@ -81,6 +81,7 @@
   "issues.header.opened": "{author} atvēra {time}",
   "issues.title.edit": "Labot pieteikuma nosaukumu",
   "pulls.title.edit": "Labot nosaukumu",
+  "issues.title.copy_reference": "Kopēt atsauci",
   "issues.comment.heading": "Pievienot komentāru",
   "issues.event.change_title": "mainīja nosaukumu {old} {new} {time}",
   "actions.sidebar.workflows": "Darbplūsmas",

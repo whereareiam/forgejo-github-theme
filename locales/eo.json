@@ -72,6 +72,7 @@
   "issues.header.opened": "{author} malfermis {time}",
   "issues.title.edit": "Redakti la titolon de la problemo",
   "pulls.title.edit": "Redakti titolon",
+  "issues.title.copy_reference": "Kopii referencon",
   "issues.comment.heading": "Aldoni komenton",
   "issues.event.change_title": "ŝanĝis la titolon {old} {new} {time}",
   "actions.sidebar.workflows": "Laborfluoj",

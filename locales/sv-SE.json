@@ -72,6 +72,7 @@
   "issues.header.opened": "{author} öppnade {time}",
   "issues.title.edit": "Redigera ärendets titel",
   "pulls.title.edit": "Redigera titel",
+  "issues.title.copy_reference": "Kopiera referens",
   "issues.comment.heading": "Lägg till en kommentar",
   "issues.event.change_title": "ändrade titeln {old} {new} {time}",
   "actions.sidebar.workflows": "Arbetsflöden",

@@ -72,6 +72,7 @@
   "issues.header.opened": "{author} {time} açtı",
   "issues.title.edit": "Konu başlığını düzenle",
   "pulls.title.edit": "Başlığı düzenle",
+  "issues.title.copy_reference": "Referansı kopyala",
   "issues.comment.heading": "Yorum ekle",
   "issues.event.change_title": "başlığı değiştirdi {old} {new} {time}",
   "actions.sidebar.workflows": "İş akışları",

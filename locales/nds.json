@@ -72,6 +72,7 @@
   "issues.header.opened": "{author} hett {time} opmaakt",
   "issues.title.edit": "Gefall-Titel bewarken",
   "pulls.title.edit": "Titel bewarken",
+  "issues.title.copy_reference": "Verwies koperen",
   "issues.comment.heading": "Kommentar hentofögen",
   "issues.event.change_title": "hett den Titel ännert {old} {new} {time}",
   "actions.sidebar.workflows": "Warkwiesen",

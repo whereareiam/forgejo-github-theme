@@ -1,5 +1,5 @@
-{{/* Forgejo 17 view_title.tmpl; GitHub's pen after the number edits the title, and a pull request's title row has
-	GitHub's Code menu. */}}
+{{/* Forgejo 17 view_title.tmpl; GitHub's pen after the number edits the title, a pull request's title row has
+	GitHub's Code menu, and the row ends with the button that copies the reference. */}}
 {{if .Flash}}
 	<div class="sixteen wide column tw-mb-2">
 		{{template "base/alert" .}}
@@ -29,6 +29,11 @@
 			{{if and .Issue.IsPull .Issue.PullRequest.HeadRepo (not .Issue.PullRequest.HasMerged) (not .Issue.IsClosed) (.Permission.CanRead $.UnitTypeCode)}}
 				{{template "components/common/dropdown/dropdown" dict "Kind" "actions" "Label" (ctx.Locale.Tr "repo.code") "Icon" "octicon-code" "Primary" true "Class" "pull-code-menu" "Items" "repo/issue/view_title_code" "Data" $}}
 			{{end}}
+			{{/* GitHub's copy button closes the header's actions. It copies Forgejo's reference, which the sidebar showed
+				before (repo/issue/view_content/sidebar/reference): owner/repo#1 for an issue, owner/repo!1 for a pull request. */}}
+			{{$issueReference := printf "%s#%d" .Issue.Repo.FullName .Issue.Index}}
+			{{if .Issue.IsPull}}{{$issueReference = printf "%s!%d" .Issue.Repo.FullName .Issue.Index}}{{end}}
+			<button type="button" class="theme-icon-button" data-clipboard-text="{{$issueReference}}" data-tooltip-placement="bottom" aria-label="{{template "theme/phrase" dict "Key" "issues.title.copy_reference" "Fallback" (ctx.Locale.Tr "copy")}}" data-tooltip-content="{{template "theme/phrase" dict "Key" "issues.title.copy_reference" "Fallback" (ctx.Locale.Tr "copy")}}">{{svg "octicon-copy" 16}}</button>
 		</div>
 	</div>
 	{{if $canEditIssueTitle}}

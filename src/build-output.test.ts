@@ -2063,6 +2063,17 @@ describe("Forgejo 15 native integration", () => {
     );
     expect(heading).toContain('{{svg "octicon-pencil" 16}}');
     expect(heading).toContain('"Fallback" (ctx.Locale.Tr "repo.issues.edit")');
+    // The header's copy button is the one owner of Forgejo's reference; the sidebar no longer shows it.
+    const actions = title.slice(
+      title.indexOf('<div class="button-row">'),
+      title.indexOf("{{if $canEditIssueTitle}}\n\t<div")
+    );
+    expect(actions).toContain(
+      '<button type="button" class="theme-icon-button" data-clipboard-text="{{$issueReference}}" data-tooltip-placement="bottom"'
+    );
+    expect(actions).toContain('printf "%s#%d" .Issue.Repo.FullName .Issue.Index');
+    expect(actions).toContain('printf "%s!%d" .Issue.Repo.FullName .Issue.Index');
+    expect(read("templates", "repo", "issue", "view_content", "sidebar.tmpl")).not.toContain("sidebar/reference");
     expect(title).toContain('"Primary" true "Class" "pull-code-menu" "Items" "repo/issue/view_title_code"');
     expect(title).toContain(
       "(not .Issue.PullRequest.HasMerged) (not .Issue.IsClosed) (.Permission.CanRead $.UnitTypeCode)"
