@@ -434,12 +434,15 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
       },
       "attention": {
         "emphasis": "#9e6a03",
+        "muted": "#bb800926",
       },
       "danger": {
         "emphasis": "#da3633",
+        "muted": "#f851491a",
       },
       "done": {
         "emphasis": "#8957e5",
+        "muted": "#ab7df826",
       },
       "neutral": {
         "emphasis": "#656c76",
@@ -447,6 +450,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
       },
       "success": {
         "emphasis": "#238636",
+        "muted": "#2ea04326",
       },
     },
     "borderColor": {
@@ -569,6 +573,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
     },
     "fgColor": {
       "accent": "#4493f8",
+      "attention": "#d29922",
       "done": "#ab7df8",
       "onEmphasis": "#ffffff",
       "success": "#3fb950",
@@ -1056,12 +1061,15 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
       },
       "attention": {
         "emphasis": "#9a6700",
+        "muted": "#fff8c5",
       },
       "danger": {
         "emphasis": "#cf222e",
+        "muted": "#ffebe9",
       },
       "done": {
         "emphasis": "#8250df",
+        "muted": "#fbefff",
       },
       "neutral": {
         "emphasis": "#59636e",
@@ -1069,6 +1077,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
       },
       "success": {
         "emphasis": "#1f883d",
+        "muted": "#dafbe1",
       },
     },
     "borderColor": {
@@ -1191,6 +1200,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
     },
     "fgColor": {
       "accent": "#0969da",
+      "attention": "#9a6700",
       "done": "#8250df",
       "onEmphasis": "#ffffff",
       "success": "#1a7f37",

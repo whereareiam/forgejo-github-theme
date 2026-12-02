@@ -1,0 +1,33 @@
+{{- /*
+GitHub's status icon, as its pull request overview draws a state: a 42px ring of the tone's muted colour around a 28px
+glyph of its emphasis colour with a white icon. Decorative; the title beside it says the state.
+dict "Class" "github-pull-overview-icon" "Tone" "success" "Icon" "theme-review-approved" "Size" 16
+Tone: success, attention, danger, neutral or done.
+Icon: an octicon, one of GitHub's own glyphs below (theme-*), or "theme-checks-spinner", GitHub's checks spinner in
+place of the glyph: an attention ring around a turning arc and a dot.
+Size: the icon's width and height. GitHub draws its own glyphs on a 12px grid at that size, and the clock hands on the
+octicons' 16px grid, so the glyph circle becomes the clock's face.
+*/ -}}
+<span class="theme-status-icon theme-status-icon-{{.Tone}}{{if .Class}} {{.Class}}{{end}}" aria-hidden="true">
+{{- if eq .Icon "theme-checks-spinner" -}}
+<span class="theme-status-icon-spinner">
+<svg class="theme-status-icon-spinner-arc" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M15 8a7.002 7.002 0 00-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+{{- svg "octicon-circle" 16 "theme-status-icon-spinner-still" -}}
+<span class="theme-status-icon-spinner-dot"></span>
+</span>
+{{- else -}}
+<span class="theme-status-icon-glyph">
+{{- if eq .Icon "theme-review-approved" -}}
+<svg class="svg theme-review-approved" width="{{.Size}}" height="{{.Size}}" viewBox="0 0 12 12" fill="currentColor"><path d="M9.79 4.477 5.257 9.008a.72.72 0 0 1-.504.21.72.72 0 0 1-.511-.21L2.21 6.978l-.006-.006a.72.72 0 0 1-.193-.488.72.72 0 0 1 .21-.51.25.25 0 0 1 .323-.027L4.723 7.51l.184-.183.307-.306.284-.281.389-.383.345-.338.356-.346.331-.319.305-.29.262-.246.225-.209.195-.177.247-.222.2-.173.205-.174.164-.13.17-.13a3 3 0 0 1 .153-.104 2 2 0 0 1 .146-.084 1 1 0 0 1 .145-.06.5.5 0 0 1 .15-.025.4.4 0 0 1 .12.016l.01.003a.43.43 0 0 1 .177.115.72.72 0 0 1 .207.5.72.72 0 0 1-.21.511Z"/></svg>
+{{- else if eq .Icon "theme-changes-requested" -}}
+<svg class="svg theme-changes-requested" width="{{.Size}}" height="{{.Size}}" viewBox="0 0 12 12" fill="currentColor"><path d="M6 1a.75.75 0 0 1 .75.75V3.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.25a.75.75 0 0 1-1.5 0V5h-1.5a.75.75 0 0 1 0-1.5h1.5V1.75A.75.75 0 0 1 6 1ZM3.25 9.5a.75.75 0 0 1 .75-.75h4a.75.75 0 0 1 0 1.5H4A.75.75 0 0 1 3.25 9.5Z"/></svg>
+{{- else if eq .Icon "theme-mergeability-failure" -}}
+<svg class="svg theme-mergeability-failure" width="{{.Size}}" height="{{.Size}}" viewBox="0 0 12 12" fill="currentColor"><path d="M2.293 3.707a1 1 0 0 1 1.414-1.414L6 4.586l2.293-2.293a1 1 0 1 1 1.414 1.414L7.414 6l2.293 2.293a1 1 0 0 1-1.414 1.414L6 7.414 3.707 9.707a1 1 0 0 1-1.414-1.414L4.586 6Z"/></svg>
+{{- else if eq .Icon "theme-clock-hands" -}}
+<svg class="svg theme-clock-hands" width="{{.Size}}" height="{{.Size}}" viewBox="0 0 16 16" fill="currentColor"><path d="M8.5 4.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5a.75.75 0 0 1 1.5 0Z"/></svg>
+{{- else -}}
+{{- svg .Icon .Size -}}
+{{- end -}}
+</span>
+{{- end -}}
+</span>

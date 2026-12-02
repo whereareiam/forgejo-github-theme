@@ -160,6 +160,7 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
       accent: accentColor,
       success: flavor.colors.green.hex,
       done: flavor.colors.mauve.hex,
+      attention: flavor.colors.yellow.hex,
       onEmphasis: flavor.colors.base.hex,
     },
     bgColor: {
@@ -167,12 +168,11 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
         emphasis: accentColor,
         muted: rgba(accentColor, 0.2),
       },
-      success: { emphasis: flavor.colors.green.hex },
-      attention: {
-        emphasis: flavor.colors.yellow.hex,
-      },
-      danger: { emphasis: flavor.colors.red.hex },
-      done: { emphasis: flavor.colors.mauve.hex },
+      // GitHub's muted backgrounds are their colour at these opacities.
+      success: { emphasis: flavor.colors.green.hex, muted: rgba(flavor.colors.green.hex, 0.15) },
+      attention: { emphasis: flavor.colors.yellow.hex, muted: rgba(flavor.colors.yellow.hex, 0.15) },
+      danger: { emphasis: flavor.colors.red.hex, muted: rgba(flavor.colors.red.hex, 0.1) },
+      done: { emphasis: flavor.colors.mauve.hex, muted: rgba(flavor.colors.mauve.hex, 0.15) },
       neutral: { emphasis: flavor.colors.subtext0.hex, muted: rgba(flavor.colors.subtext0.hex, 0.2) },
     },
     borderColor: {

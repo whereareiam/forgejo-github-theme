@@ -434,12 +434,15 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 1`] = `
       },
       "attention": {
         "emphasis": "#b88a03",
+        "muted": "rgba(184, 138, 3, 0.15)",
       },
       "danger": {
         "emphasis": "#d15a5a",
+        "muted": "rgba(209, 90, 90, 0.1)",
       },
       "done": {
         "emphasis": "#a742c9",
+        "muted": "rgba(167, 66, 201, 0.15)",
       },
       "neutral": {
         "emphasis": "#3f4248",
@@ -447,6 +450,7 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 1`] = `
       },
       "success": {
         "emphasis": "#7a9e55",
+        "muted": "rgba(122, 158, 85, 0.15)",
       },
     },
     "borderColor": {
@@ -569,6 +573,7 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 1`] = `
     },
     "fgColor": {
       "accent": "#679cd0",
+      "attention": "#cc9903",
       "done": "#b259d0",
       "onEmphasis": "#ffffff",
       "success": "#87ab63",
@@ -1056,12 +1061,15 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 2`] = `
       },
       "attention": {
         "emphasis": "#fbbd08",
+        "muted": "rgba(251, 189, 8, 0.15)",
       },
       "danger": {
         "emphasis": "#e45e5e",
+        "muted": "rgba(228, 94, 94, 0.1)",
       },
       "done": {
         "emphasis": "#a333c8",
+        "muted": "rgba(163, 51, 200, 0.15)",
       },
       "neutral": {
         "emphasis": "#d0d7de",
@@ -1069,6 +1077,7 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 2`] = `
       },
       "success": {
         "emphasis": "#46de6a",
+        "muted": "rgba(70, 222, 106, 0.15)",
       },
     },
     "borderColor": {
@@ -1191,6 +1200,7 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 2`] = `
     },
     "fgColor": {
       "accent": "#4183c4",
+      "attention": "#fbbd08",
       "done": "#a333c8",
       "onEmphasis": "#ffffff",
       "success": "#21ba45",

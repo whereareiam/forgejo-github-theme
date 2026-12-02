@@ -1669,8 +1669,13 @@ describe("Forgejo 15 native integration", () => {
     expect(pull.match(/\{\{\$blocker := /g)).toHaveLength(1);
     for (const state of ["merged", "closed", "conflict", "broken", "draft", "checking", "ancestor", "mergeable"])
       expect(pull.split(`{{$state = "${state}"}}`).length - 1, state).toBe(1);
-    // The header's icon takes its colour from the state, not from a chain of its own.
-    expect(pull).toContain('<span class="github-pull-overview-icon {{$colour}}">');
+    // The header's status icon is one decision, its tone, icon and size together, read from the state and the blocker.
+    expect(pull).toContain(
+      '{{template "components/common/status-icon/status-icon" dict "Class" "github-pull-overview-icon" "Tone" $tone "Icon" $icon "Size" $iconSize}}'
+    );
+    for (const variable of ["$tone", "$icon", "$iconSize"])
+      expect(pull.split(`{{${variable} := `).length - 1, variable).toBe(1);
+    expect(pull).not.toContain("$colour");
     expect(pull).not.toContain(".IsFilesConflicted");
     expect(pull.indexOf("{{$state := ")).toBeLessThan(pull.indexOf('<section id="pull-overview"'));
   });
