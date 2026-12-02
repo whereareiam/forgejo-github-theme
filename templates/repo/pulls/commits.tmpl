@@ -3,6 +3,7 @@
 	<div class="ui container">
 		{{template "repo/issue/view_title" .}}
 		{{template "repo/pulls/tab_menu" .}}
+		{{template "components/repository/issue-sticky/issue-sticky" dict "Data" .}}
 		{{template "repo/commits_table" .}}
 	</div>
 </div>

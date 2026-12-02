@@ -1,0 +1,147 @@
+/* GitHub's sticky header of an issue or pull request (issue-sticky.tmpl). GitHub shows and hides it at once, without
+   a transition, so it has no motion for prefers-reduced-motion to take away. */
+.theme-issue-sticky[hidden] {
+  display: none;
+}
+
+/* The bar: 56px on an issue; a pull request's has its branches below the title, 60px in all. */
+.page-content.github-conversation,
+.page-content.github-pull-review {
+  --issue-sticky-height: 56px;
+}
+
+.page-content.github-pull-review {
+  --issue-sticky-height: 60px;
+}
+
+/* A comment the conversation jumps to stops below the bar instead of under it. */
+.page-content.github-conversation :target {
+  scroll-margin-top: calc(var(--issue-sticky-height) + 16px);
+}
+
+/* Fixed to the window's top, the bar takes no room on the page, so the content does not move when it appears; the
+   navbar has scrolled away by then. It rises above the page's sticky parts (the diff toolbar is at 21) and stays below
+   its popovers (up to 100), so a menu opened under it still covers it. */
+.theme-issue-sticky-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--issue-sticky-height);
+  background: var(--color-body);
+  border-bottom: 1px solid var(--color-secondary);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.github-pull-review .theme-issue-sticky-bar {
+  box-shadow: var(--github-shadow-resting-small);
+}
+
+.theme-issue-sticky-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The bar's content lines up with the page's: the width and side margins of the conversation's container. */
+.theme-issue-sticky-bar > .theme-issue-sticky-content {
+  width: calc(100% - 64px);
+  max-width: 1232px;
+  margin: 0 auto;
+}
+
+.github-pull-review .theme-issue-sticky-bar > .theme-issue-sticky-content {
+  max-width: 1216px;
+}
+
+.theme-issue-sticky .issue-state-label {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.theme-issue-sticky-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.theme-issue-sticky-title {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.theme-issue-sticky-link {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text);
+  font-weight: 600;
+
+  &:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--github-borderColor-accent-emphasis);
+    outline-offset: -2px;
+  }
+}
+
+.theme-issue-sticky-index {
+  flex-shrink: 0;
+  color: var(--color-text-light-1);
+}
+
+/* "<author> wants to merge 2 commits into <base> from <head>" on one 12px line, cut off at the end like the title. */
+.theme-issue-sticky-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-light-1);
+  font-size: 12px;
+  line-height: 18px;
+
+  & .pull-desc,
+  & code {
+    font-size: 12px;
+    line-height: 18px;
+  }
+  /* A merged pull request names its merger before the sentence, as the author's link inside it is drawn. */
+  & > a {
+    color: var(--color-text-light-1);
+    font-weight: 600;
+  }
+}
+
+/* On the Files changed tab the state and title start the diff toolbar while it sticks, from 1012px up as on GitHub. */
+.theme-issue-sticky-inline {
+  display: flex;
+  min-width: 0;
+  max-width: 50%;
+  margin-right: 8px;
+}
+
+@media (max-width: 1011.98px) {
+  .theme-issue-sticky-inline {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .theme-issue-sticky-bar > .theme-issue-sticky-content {
+    width: calc(100% - 32px);
+  }
+}

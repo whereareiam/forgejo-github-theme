@@ -1,0 +1,15 @@
+{{/* The state label of an issue or pull request, as Forgejo's view_title.tmpl draws it. The title row and the sticky
+	header (components/repository/issue-sticky) show the same label. */}}
+{{if .HasMerged}}
+	<div class="ui purple label issue-state-label">{{svg "octicon-git-merge" 16 "tw-mr-1"}} {{if eq .Issue.PullRequest.Status 3}}{{ctx.Locale.Tr "repo.pulls.manually_merged"}}{{else}}{{ctx.Locale.Tr "repo.pulls.merged"}}{{end}}</div>
+{{else if .Issue.IsClosed}}
+	<div class="ui red label issue-state-label">{{if .Issue.IsPull}}{{svg "octicon-git-pull-request-closed"}}{{else}}{{svg "octicon-issue-closed"}}{{end}} {{ctx.Locale.Tr "repo.issues.closed_title"}}</div>
+{{else if .Issue.IsPull}}
+	{{if .IsPullWorkInProgress}}
+		<div class="ui grey label issue-state-label">{{svg "octicon-git-pull-request-draft"}} {{ctx.Locale.Tr "repo.issues.draft_title"}}</div>
+	{{else}}
+		<div class="ui green label issue-state-label">{{svg "octicon-git-pull-request"}} {{ctx.Locale.Tr "repo.issues.open_title"}}</div>
+	{{end}}
+{{else}}
+	<div class="ui green label issue-state-label">{{svg "octicon-issue-opened"}} {{ctx.Locale.Tr "repo.issues.open_title"}}</div>
+{{end}}

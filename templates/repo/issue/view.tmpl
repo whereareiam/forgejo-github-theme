@@ -5,6 +5,7 @@
 		{{if .Issue.IsPull}}
 			{{template "repo/pulls/tab_menu" .}}
 		{{end}}
+		{{template "components/repository/issue-sticky/issue-sticky" dict "Data" .}}
 		{{template "repo/issue/view_content" .}}
 	</div>
 </div>
