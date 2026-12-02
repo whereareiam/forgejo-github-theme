@@ -89,4 +89,24 @@ describe("shared dropdown variants", () => {
     f.emit("click", { target: { closest: (selector: string) => (selector.includes("actions") ? action : null) } });
     expect(f.first.menu.open).toBe(false);
   });
+  it("closes when focus moves out of the menu, but not to nothing or to an element around it", () => {
+    const f = fixture();
+    f.first.menu.open = true;
+    const item = { closest: (selector: string) => (selector === ".theme-dropdown[open]" ? f.first.menu : null) };
+    const around = { contains: (target: unknown) => target === f.first.menu };
+    const outside = { contains: () => false };
+    // A press on a part of the menu that takes no focus.
+    f.emit("focusout", { target: item, relatedTarget: null });
+    expect(f.first.menu.open).toBe(true);
+    // A press on an item that takes no focus focuses the nearest focusable element around it, such as the toolbar.
+    f.emit("focusout", { target: item, relatedTarget: around });
+    expect(f.first.menu.open).toBe(true);
+    // Focus moving to another item of the same menu.
+    f.emit("focusout", { target: item, relatedTarget: f.first.inside });
+    expect(f.first.menu.open).toBe(true);
+    // A markdown toolbar button in the menu applies its format and focuses the text area.
+    f.emit("focusout", { target: item, relatedTarget: outside });
+    expect(f.first.menu.open).toBe(false);
+    expect(f.first.summary.focus).not.toHaveBeenCalled();
+  });
 });

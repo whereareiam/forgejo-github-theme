@@ -24,36 +24,38 @@ Template Attributes:
 				<button type="button" class="item" data-tab-for="markdown-previewer" data-preview-url="{{.MarkdownPreviewUrl}}" data-preview-context="{{.MarkdownPreviewContext}}">{{ctx.Locale.Tr "preview"}}</button>
 		</div>
 		{{end}}
-		{{/* The button groups scroll in one row beside the tabs when they do not fit (components/common/editor/editor.css). */}}
-		<div class="theme-markdown-toolbar-actions">
+		{{/* The buttons stay in one row beside the tabs, and those that do not fit move, from the end, into GitHub's "⋯"
+		menu (components/common/overflow), where they act on the text area as before and close the menu when clicked. */}}
+		<div class="theme-markdown-toolbar-actions" data-theme-overflow=".markdown-toolbar-button">
 		<div class="markdown-toolbar-group">
-			<md-header class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.heading.tooltip"}}">{{svg "octicon-heading"}}</md-header>
-			<md-bold class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.bold.tooltip"}}" data-md-ctrl-shortcut="b">{{svg "octicon-bold"}}</md-bold>
-			<md-italic class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.italic.tooltip"}}" data-md-ctrl-shortcut="i">{{svg "octicon-italic"}}</md-italic>
+			<md-header class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.heading.tooltip"}}">{{svg "octicon-heading"}}</md-header>
+			<md-bold class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.bold.tooltip"}}" data-md-ctrl-shortcut="b">{{svg "octicon-bold"}}</md-bold>
+			<md-italic class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.italic.tooltip"}}" data-md-ctrl-shortcut="i">{{svg "octicon-italic"}}</md-italic>
 		</div>
 		<div class="markdown-toolbar-group">
-			<md-quote class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.quote.tooltip"}}">{{svg "octicon-quote"}}</md-quote>
-			<md-code class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.code.tooltip"}}">{{svg "octicon-code"}}</md-code>
-			<button type="button" class="markdown-toolbar-button show-modal" data-md-button data-md-action="new-link" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.link.tooltip"}}" data-md-ctrl-shortcut="k">{{svg "octicon-link"}}</button>
+			<md-quote class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.quote.tooltip"}}">{{svg "octicon-quote"}}</md-quote>
+			<md-code class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.code.tooltip"}}">{{svg "octicon-code"}}</md-code>
+			<button type="button" class="markdown-toolbar-button theme-dropdown-action show-modal" data-md-button data-md-action="new-link" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.link.tooltip"}}" data-md-ctrl-shortcut="k">{{svg "octicon-link"}}</button>
 		</div>
 		<div class="markdown-toolbar-group">
-			<md-unordered-list class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.list.unordered.tooltip"}}">{{svg "octicon-list-unordered"}}</md-unordered-list>
-			<md-ordered-list class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.list.ordered.tooltip"}}">{{svg "octicon-list-ordered"}}</md-ordered-list>
-			<md-task-list class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.list.task.tooltip"}}">{{svg "octicon-tasklist"}}</md-task-list>
-			<button type="button" class="markdown-toolbar-button" data-md-button data-md-action="unindent" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.unindent.tooltip"}}">{{svg "octicon-arrow-left"}}</button>
-			<button type="button" class="markdown-toolbar-button" data-md-button data-md-action="indent" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.indent.tooltip"}}">{{svg "octicon-arrow-right"}}</button>
+			<md-unordered-list class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.list.unordered.tooltip"}}">{{svg "octicon-list-unordered"}}</md-unordered-list>
+			<md-ordered-list class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.list.ordered.tooltip"}}">{{svg "octicon-list-ordered"}}</md-ordered-list>
+			<md-task-list class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.list.task.tooltip"}}">{{svg "octicon-tasklist"}}</md-task-list>
+			<button type="button" class="markdown-toolbar-button theme-dropdown-action" data-md-button data-md-action="unindent" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.unindent.tooltip"}}">{{svg "octicon-arrow-left"}}</button>
+			<button type="button" class="markdown-toolbar-button theme-dropdown-action" data-md-button data-md-action="indent" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.indent.tooltip"}}">{{svg "octicon-arrow-right"}}</button>
 		</div>
 		<div class="markdown-toolbar-group">
-			<button type="button" class="markdown-toolbar-button show-modal" data-md-button data-md-action="new-table" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.new_table.tooltip"}}">{{svg "octicon-table"}}</button>
-			<md-mention class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.mention.tooltip"}}">{{svg "octicon-mention"}}</md-mention>
-			<md-ref class="markdown-toolbar-button" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.ref.tooltip"}}">{{svg "octicon-cross-reference"}}</md-ref>
+			<button type="button" class="markdown-toolbar-button theme-dropdown-action show-modal" data-md-button data-md-action="new-table" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.new_table.tooltip"}}">{{svg "octicon-table"}}</button>
+			<md-mention class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.mention.tooltip"}}">{{svg "octicon-mention"}}</md-mention>
+			<md-ref class="markdown-toolbar-button theme-dropdown-action" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.ref.tooltip"}}">{{svg "octicon-cross-reference"}}</md-ref>
 		</div>
 		<div class="markdown-toolbar-group">
-			<button type="button" class="markdown-toolbar-button markdown-switch-monospace" data-md-button role="switch" data-enable-text="{{ctx.Locale.Tr "editor.buttons.enable_monospace_font"}}" data-disable-text="{{ctx.Locale.Tr "editor.buttons.disable_monospace_font"}}">{{svg "octicon-typography"}}</button>
+			<button type="button" class="markdown-toolbar-button theme-dropdown-action markdown-switch-monospace" data-md-button role="switch" data-enable-text="{{ctx.Locale.Tr "editor.buttons.enable_monospace_font"}}" data-disable-text="{{ctx.Locale.Tr "editor.buttons.disable_monospace_font"}}">{{svg "octicon-typography"}}</button>
 			{{if .EasyMDE}}
-				<button type="button" class="markdown-toolbar-button markdown-switch-easymde" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.switch_to_legacy.tooltip"}}">{{svg "octicon-arrow-switch"}}</button>
+				<button type="button" class="markdown-toolbar-button theme-dropdown-action markdown-switch-easymde" data-tooltip-content="{{ctx.Locale.Tr "mde.buttons.switch_to_legacy.tooltip"}}">{{svg "octicon-arrow-switch"}}</button>
 			{{end}}
 		</div>
+		{{template "components/common/overflow/overflow" dict "Toolbar" true}}
 		</div>
 	</markdown-toolbar>
 	<div class="ui tab active" data-tab-panel="markdown-writer">

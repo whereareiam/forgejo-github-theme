@@ -1,3 +1,4 @@
 {{/* GitHub's "⋯" menu at the end of a row marked data-theme-overflow: overflow.js moves the row's items that do not fit
-into it and shows it only then. */}}
-{{template "components/common/dropdown/dropdown" dict "Kind" "actions" "Icon" "octicon-kebab-horizontal" "IconOnly" true "Quiet" true "Hidden" true "Label" (ctx.Locale.Tr "more_items") "Class" "theme-overflow" "Items" "components/common/overflow/items" "Data" (dict "Context" ctx)}}
+into it and shows it only then. Toolbar makes it one of the markdown editor's buttons, reached with the arrow keys as
+they are. */}}
+{{template "components/common/dropdown/dropdown" dict "Kind" "actions" "Icon" "octicon-kebab-horizontal" "IconOnly" true "Quiet" true "Hidden" true "ToolbarItem" .Toolbar "Label" (ctx.Locale.Tr "more_items") "Class" "theme-overflow" "Items" "components/common/overflow/items" "Data" (dict "Context" ctx)}}

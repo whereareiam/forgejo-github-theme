@@ -29,23 +29,43 @@
     background: var(--color-box-header);
 
     /*
-     * The button groups, which templates/shared/combomarkdowneditor.tmpl wraps, stay one row beside
-     * the tabs and scroll sideways when they do not fit, as on a phone, spaced as the header is.
+     * The buttons, which templates/shared/combomarkdowneditor.tmpl wraps, stay one row beside the tabs, aligned to
+     * the end. Those that do not fit move into the "⋯" menu at the row's end (components/common/overflow), so the
+     * row never scrolls or clips the menu. Groups are split by GitHub's divider: 17px with a 1px line, 20px high.
      */
     & .theme-markdown-toolbar-actions {
       display: flex;
       flex: 1 1 0;
       align-items: center;
-      gap: inherit;
       min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: thin;
       & > :first-child {
         margin-inline-start: auto;
       }
     }
     & .markdown-toolbar-group {
+      display: flex;
       flex: 0 0 auto;
+      align-items: center;
+      gap: 0;
+    }
+    & .markdown-toolbar-group:not(:has(> .markdown-toolbar-button)) {
+      display: none;
+    }
+    & .markdown-toolbar-group ~ .markdown-toolbar-group::before {
+      content: "";
+      width: 1px;
+      height: 20px;
+      margin: 0 8px;
+      background: color-mix(in srgb, var(--color-light-border) 70%, transparent);
+    }
+    /* The "⋯" button is one of the toolbar's buttons; Forgejo hides those while the preview shows. */
+    & .theme-overflow > summary {
+      width: 32px;
+      padding: 0;
+      color: var(--color-text-light-1);
+    }
+    &.markdown-toolbar-hidden .theme-overflow {
+      display: none;
     }
     /*
      * GitHub's tabs lie on the box's top and left border and on the header's bottom border, and
@@ -91,10 +111,11 @@
       display: none;
     }
   }
+  /* GitHub's invisible 32px icon buttons. */
   & .markdown-toolbar-button {
-    width: 28px;
-    height: 28px;
-    padding: 6px;
+    width: 32px;
+    height: 32px;
+    padding: 8px;
     border: 0;
     border-radius: var(--border-radius);
     background: transparent;
@@ -103,10 +124,43 @@
       background: var(--github-control-transparent-bgColor-hover);
       color: var(--color-text-light-1);
     }
-    /* Inside the button, so the scrolling button row never clips it. */
+    &:active {
+      background: var(--github-control-transparent-bgColor-active);
+    }
+    /* Inside the button, as GitHub draws it. */
     &:focus-visible {
       outline: 2px solid var(--github-fgColor-accent);
       outline-offset: -2px;
+    }
+  }
+  /*
+   * In the "⋯" menu (components/common/overflow) a button is one of its 32px rows, as a moved filter is: its icon,
+   * then its name, with the menu's focus ring.
+   */
+  & .theme-overflow-items > .markdown-toolbar-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 8px;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+    &:focus-visible {
+      outline: 2px solid var(--github-borderColor-accent-emphasis);
+      outline-offset: 0;
+    }
+    & > svg {
+      flex-shrink: 0;
+      color: var(--color-text-light-1);
+    }
+    /* Within the panel's limit of the viewport's width less 32px, as long as the longest name. */
+    &::after {
+      content: attr(data-tooltip-content);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
   /* No background of its own, so it leaves the box's rounded bottom corners visible. */
