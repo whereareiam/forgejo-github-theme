@@ -632,12 +632,13 @@ describe("Forgejo 15 native integration", () => {
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
     const navbarTemplate = fs.readFileSync(path.join(ROOT_DIR, "templates", "base", "head_navbar.tmpl"), "utf-8");
     const owner =
-      "& #navbar-drawer-toggle,& .navbar-right:has(.user-menu)>.item:not(:last-child),& .navbar-mobile-right>.item{";
+      "& #navbar-drawer-toggle,&:not(.navbar-menu-open)>.navbar-right:has(.user-menu,#logout-user-action)>:is(a.item,.ui.dropdown.item:not(:last-child)),&:not(.navbar-menu-open)>.navbar-right:has(#logout-user-action)>details.dropdown:not(:last-child)>summary,& .navbar-mobile-right>.item{";
 
-    // The menu button, the desktop buttons and the phone's buttons share one rule, and no other rule draws their border.
+    // The menu button, the desktop buttons of both the template pack and Forgejo's own header, and the phone's buttons
+    // share one rule, and no other rule draws their border.
     expect(css.split(owner).length - 1).toBe(1);
     const bordered = css.match(
-      /(?:navbar-drawer-toggle|navbar-right:has\(\.user-menu\)|navbar-mobile-right)[^{}]*\{(?:[^{}]*\{)?[^{}]*border:1px solid var\(--color-light-border\)/g
+      /(?:navbar-drawer-toggle|navbar-right:has\(|navbar-mobile-right)[^{}]*\{(?:[^{}]*\{)?[^{}]*border:1px solid var\(--color-light-border\)/g
     );
     expect(bordered).toHaveLength(1);
     expect(navbarTemplate).toContain('<button type="button" id="navbar-drawer-toggle"');
@@ -647,6 +648,14 @@ describe("Forgejo 15 native integration", () => {
     expect(rule).toContain(
       "&:focus{background:0 0}&:hover{background:var(--github-control-transparent-bgColor-hover)}&:active{background:var(--github-control-transparent-bgColor-active)}&:focus-visible{outline:2px solid var(--github-borderColor-accent-emphasis);outline-offset:-2px}"
     );
+    // The avatar, in both headers: a 32px circle with GitHub's focus ring 2px outside it, and no margin utility.
+    expect(css).toContain(
+      "&:not(.navbar-menu-open)>.navbar-right>.ui.dropdown.item:last-child,&:not(.navbar-menu-open)>.navbar-right>details.dropdown:last-child>summary{"
+    );
+    expect(css).toContain(
+      "&:focus-visible{outline:2px solid var(--github-borderColor-accent-emphasis);outline-offset:2px}& .not-mobile{display:none}"
+    );
+    expect(navbarTemplate).not.toMatch(/Avatar \.SignedUser 24 "tw-m/);
     // The unread dot keeps its ring in the header's colour on hover: a shadow, not Forgejo's recoloured border.
     expect(css).toContain(
       "& .notification_count,& .header-stopwatch-dot{content-visibility:hidden;background-color:var(--github-fgColor-accent);box-shadow:0 0 0 2px var(--color-nav-bg);border:0;"
@@ -793,7 +802,7 @@ describe("Forgejo 15 native integration", () => {
     const repoContentTemplate = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "view_content.tmpl"), "utf-8");
 
     expect(navbar).toContain("> .item {\n        border-radius: ${otherThemeVars.border.radius};");
-    expect(navbar).toContain(".navbar-right:not(:has(.user-menu)) {\n      gap: 8px;");
+    expect(navbar).toContain(".navbar-right:not(:has(.user-menu, #logout-user-action)) {\n      gap: 8px;");
     expect(navbar).toContain("> a.item {\n        align-items: center;");
     expect(notification).toContain("text-decoration: none;");
     expect(repoContentTemplate).toContain('class="repo-code-navigation"');

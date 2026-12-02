@@ -60,9 +60,15 @@ const navbarRight = css`
     /* GitHub's header icon buttons, one look for all of them: the menu button, the signed-in buttons on the right
        except the avatar, and the phone's group. A 32px square with the default button's border and a muted icon, the
        transparent control's fill on hover and while pressed, and a focus ring without a fill, where Forgejo fills a
-       focused item like a hovered one. */
+       focused item like a hovered one, and an open menu's trigger too.
+       The right-hand group is signed in when it holds the template pack's .user-menu or, in Forgejo's own header, its
+       sign-out form. There Forgejo's create menu is a <details> whose <summary> is the button. Forgejo's phone menu
+       lists the same items as rows when it is open, so they are buttons only while it is closed. */
     #navbar-drawer-toggle,
-    .navbar-right:has(.user-menu) > .item:not(:last-child),
+    &:not(.navbar-menu-open)
+      > .navbar-right:has(.user-menu, #logout-user-action)
+      > :is(a.item, .ui.dropdown.item:not(:last-child)),
+    &:not(.navbar-menu-open) > .navbar-right:has(#logout-user-action) > details.dropdown:not(:last-child) > summary,
     .navbar-mobile-right > .item {
       align-items: center;
       justify-content: center;
@@ -93,17 +99,63 @@ const navbarRight = css`
         outline-offset: -2px;
       }
       /* The icon's box is the icon itself, so the icon sits in the centre and the dot at its corner. */
-      .tw-relative {
+      .tw-relative,
+      .notification-icon-relative {
         height: 16px;
         width: 16px;
       }
       .svg {
         margin: 0;
       }
+      /* The create menu's button holds the plus and a caret, 8px in from each side. */
+      &:is(.dropdown.item, summary) {
+        padding: 0 8px;
+      }
     }
     /* Forgejo lays out its .item links as flex boxes; the menu button is a <button> and needs it said. */
     #navbar-drawer-toggle {
       display: flex;
+    }
+    /* GitHub's avatar button, the last of the signed-in group: a 32px round avatar without a caret. Its fill is
+       GitHub's neutral one on hover and keyboard focus and the pressed control's while pressed, under the avatar, and
+       its focus ring stands 2px outside it. It is the template pack's menu or the <summary> of Forgejo's own. */
+    &:not(.navbar-menu-open) > .navbar-right > .ui.dropdown.item:last-child,
+    &:not(.navbar-menu-open) > .navbar-right > details.dropdown:last-child > summary {
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      border-radius: 50%;
+      margin: 0;
+      padding: 0;
+      width: 32px;
+      min-width: 32px;
+      height: 32px;
+      min-height: 32px;
+      background: transparent;
+      &:focus {
+        background: transparent;
+      }
+      &:hover,
+      &:focus-visible {
+        background: ${themeVars.github.bgColor.neutral.muted};
+      }
+      &:active {
+        background: ${themeVars.github.control.transparent.bgColor.active};
+      }
+      &:focus-visible {
+        outline: 2px solid ${themeVars.github.borderColor.accent.emphasis};
+        outline-offset: 2px;
+      }
+      .not-mobile {
+        display: none;
+      }
+      img {
+        border-radius: 50%;
+        width: 32px;
+        max-width: 32px;
+        height: 32px;
+        max-height: 32px;
+      }
     }
     /* GitHub names the current context after the logo: the owner, or the page (Dashboard, Issues, Notifications). Like
        the repository breadcrumb, the name starts 6px into its link. */
@@ -191,11 +243,10 @@ const navbarRight = css`
       }
     }
     /* 进入用户页面后, 避免注册, 登录和首页等意外覆盖 */
-    .navbar-right:has(.user-menu) {
+    .navbar-right:has(.user-menu, #logout-user-action) {
       gap: 8px;
       /* 带下拉菜单的按钮 */
       > .item.ui.dropdown:not(:last-child) {
-        padding: 0 8px;
         .text {
           display: grid;
           grid-auto-flow: column;
@@ -209,39 +260,8 @@ const navbarRight = css`
           }
         }
       }
-      .item.ui.dropdown {
-        /* 头像菜单 */
-        &:last-child {
-          padding: 0;
-          .text {
-            /* 不显示头像右侧的小箭头下拉菜单标识 */
-            > .not-mobile {
-              display: none;
-            }
-            /* 手机下的用户名 */
-            > .only-mobile {
-              margin-left: 12px;
-              font-weight: 600;
-            }
-            .navbar-avatar {
-              /* 头像 */
-              img {
-                border-radius: 9999px;
-                height: 32px;
-                max-height: 32px;
-                width: 32px;
-                max-width: 32px;
-                margin: 0 !important;
-              }
-            }
-          }
-          &.active {
-            background: unset;
-          }
-        }
-      }
     }
-    .navbar-right:not(:has(.user-menu)) {
+    .navbar-right:not(:has(.user-menu, #logout-user-action)) {
       gap: 8px;
       > a.item {
         align-items: center;
