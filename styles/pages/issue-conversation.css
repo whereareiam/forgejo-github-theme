@@ -425,16 +425,9 @@
       display: none;
     }
   }
+  /* GitHub sets the role label, the quick-edit pencil and the "…" menu 4px apart. */
   & .comment-header-right {
-    gap: 8px;
-  }
-  & .comment-header .context-dropdown {
-    display: grid;
-    place-items: center;
-    margin: 0;
-    padding: 0;
-    width: 28px;
-    height: 28px;
+    gap: 4px;
   }
 
   @media (max-width: 767.98px) {

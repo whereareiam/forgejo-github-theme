@@ -1,0 +1,6 @@
+{{/* GitHub's quick-edit pencil beside the "…" menu, which it shows its author on an issue's description and comments,
+not on a pull request. It is Forgejo's own .edit-content action, as the menu's Edit row: Forgejo opens the editor of
+the comment whose header holds it. ctxData is the page and IsCommentPoster whether the signed-in user wrote it. */}}
+{{if and .ctxData.IsSigned (not .ctxData.Repository.IsArchived) (not .ctxData.Issue.IsPull) .IsCommentPoster}}
+	<button type="button" class="theme-icon-button theme-icon-button-small edit-content" aria-label="{{template "theme/phrase" dict "Key" "issues.comment.edit" "Fallback" (ctx.Locale.Tr "repo.issues.context.edit")}}" data-tooltip-content="{{template "theme/phrase" dict "Key" "issues.comment.edit" "Fallback" (ctx.Locale.Tr "repo.issues.context.edit")}}" data-tooltip-placement="bottom">{{svg "octicon-pencil" 16}}</button>
+{{end}}

@@ -74,6 +74,7 @@
   "pulls.title.edit": "Редактиране на заглавието",
   "issues.title.copy_reference": "Копиране на препратката",
   "issues.comment.heading": "Добавяне на коментар",
+  "issues.comment.edit": "Редактиране на коментара",
   "issues.event.change_title": "промени заглавието {old} {new} {time}",
   "actions.sidebar.workflows": "Работни потоци",
   "actions.runs.count": {

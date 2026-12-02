@@ -147,6 +147,8 @@ export const github = {
        * @notification `notification` 通知列表悬停时的左边框颜色
        * @pages `releases.css` 发行版目录当前项左侧的指示条颜色
        * @issue `reactions` 自己的表情回应的边框颜色
+       * @issue_comment `commentMenu` focus ring of the comment menu's trigger and rows
+       * @components `common/button` focus ring of an icon button
        * @issue `issueList` focus ring of the filter bar's controls
        * @components `common/overflow` focus ring of a row in the "⋯" menu
        */
@@ -289,7 +291,7 @@ export const github = {
          * @commit `commit` 提交信息的 Action 按钮的悬停背景颜色
          * @filelist `repoFiles` README 栏的按钮的悬停背景颜色
          * @issue_sidebar `issueSidebar` 操作按钮的悬停背景颜色
-         * @issue_comment `issueComment` 操作按钮的悬停背景颜色
+         * @issue_comment `commentMenu` hover background of the comment menu's trigger and rows
          * @issue `issueList` 头部菜单左侧开启关闭菜单的悬停背景颜色, hover background of a bulk action
          * @dashboard `dashboard` 仓库列表项目的悬停背景颜色
          * @notification `notification` 通知列表的按钮悬停背景颜色
@@ -302,7 +304,7 @@ export const github = {
          * @dropdown `dropdown` 下拉框子项的激活背景颜色
          * @menu `verticalMenu` 垂直菜单项的激活背景颜色
          * @issue_sidebar `issueSidebar` 操作按钮的激活背景颜色
-         * @issue_comment `issueComment` 操作按钮的激活背景颜色
+         * @issue_comment `commentMenu` background of the comment menu's trigger while pressed or open, and of a pressed row
          * @button `commitBodyToggle` background of the commit message toggle while pressed or open
          * @issue `issueList` background of a bulk action while pressed
          */
@@ -336,7 +338,7 @@ export const github = {
         hover: null,
         /** 激活色
          * @repo_file_view `repoFileView` 菜单删除操作项激活颜色
-         * @issue_comment `comment` 菜单删除操作项激活颜色
+         * @issue_comment `commentMenu` 菜单删除操作项激活颜色
          * @pages `issue-list.css` the bulk delete action in the "⋯" menu, pressed
          */
         active: null,

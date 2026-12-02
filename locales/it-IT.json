@@ -74,6 +74,7 @@
   "pulls.title.edit": "Modifica il titolo",
   "issues.title.copy_reference": "Copia il riferimento",
   "issues.comment.heading": "Aggiungi un commento",
+  "issues.comment.edit": "Modifica commento",
   "issues.event.change_title": "ha modificato il titolo {old} {new} {time}",
   "actions.sidebar.workflows": "Flussi di lavoro",
   "actions.runs.count": {

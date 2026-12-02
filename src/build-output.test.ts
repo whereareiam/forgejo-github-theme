@@ -1377,6 +1377,62 @@ describe("Forgejo 15 native integration", () => {
     expect(conversation).toContain("& .conversation-body-actions .ui.dropdown.select-reaction > .menu {");
   });
 
+  it("draws a comment's menu as GitHub's ActionMenu and gives its author GitHub's quick-edit pencil on issues", () => {
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    // Forgejo 17 renders the menu as its own <details class="dropdown">; the theme stylesheet styles that markup, so
+    // installs without the templates get it too, and nothing targets Gitea's old .context-dropdown any more.
+    expect(css).not.toContain("context-dropdown");
+    const menu = css.slice(css.indexOf(".comment-header-right>details.dropdown{"));
+    expect(menu).toContain("--dropdown-item-min-height:32px;--dropdown-padding-inline:8px;");
+    expect(menu).toContain("&[open]>summary{background:var(--github-control-transparent-bgColor-active)}");
+    expect(menu).toContain(
+      "&>.content{background:var(--color-menu);width:max-content;min-width:192px;box-shadow:var(--github-shadow-floating-small);border:0;border-radius:12px;margin-top:4px;padding:8px;"
+    );
+    // GitHub's divider between "Quote reply" and "Reference in a new issue", which Forgejo's list does not have.
+    expect(menu).toContain('&>ul>li:has(>.reference-issue):before{content:"";display:block}');
+    // Each of Forgejo's rows gets its Octicon from its action, so the rows keep their own click targets.
+    for (const row of [
+      "[data-clipboard-text-type=url]",
+      "[data-clipboard-target]",
+      ".quote-reply",
+      ".reference-issue",
+      ".edit-content",
+      ".delete-comment",
+      '[href*="/report_abuse?"]',
+    ]) {
+      expect(menu).toContain(`&${row}:before{mask-image:url(`);
+    }
+    expect(menu).toContain(
+      "&>ul>li>.delete-comment{color:var(--color-red);&:before{background:currentColor}&:hover{background:var(--github-control-danger-bgColor-hover);color:var(--github-control-danger-fgColor-hover)}"
+    );
+
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, "templates", ...parts), "utf-8");
+    const edit = read("repo", "issue", "view_content", "edit_button.tmpl");
+    // Forgejo's own .edit-content action, for the author only, never on a pull request or in an archived repository.
+    expect(edit).toContain(
+      "{{if and .ctxData.IsSigned (not .ctxData.Repository.IsArchived) (not .ctxData.Issue.IsPull) .IsCommentPoster}}"
+    );
+    expect(edit).toContain('class="theme-icon-button theme-icon-button-small edit-content"');
+    expect(edit).toContain('data-tooltip-placement="bottom">{{svg "octicon-pencil" 16}}</button>');
+    // Right before the menu, on the description and on every comment.
+    const pencil = '{{template "repo/issue/view_content/edit_button" dict "ctxData" $ "IsCommentPoster"';
+    const menuCall = '{{template "repo/issue/view_content/context_menu" dict "ctxData" $ "item"';
+    for (const [file, poster] of [
+      [read("repo", "issue", "view_content.tmpl"), "$.IsIssuePoster"],
+      [read("repo", "issue", "view_content", "comments.tmpl"), "(and $.IsSigned (eq $.SignedUserID .PosterID))"],
+    ]) {
+      expect(file.split(pencil)).toHaveLength(2);
+      const call = `${pencil} ${poster}}}`;
+      expect(file).toContain(call);
+      expect(
+        file
+          .slice(file.indexOf(call) + call.length)
+          .trimStart()
+          .startsWith(menuCall)
+      ).toBe(true);
+    }
+  });
+
   it("shows a row's tracked time and comment count in GitHub's muted 12px text", () => {
     const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
     expect(list).toContain('{{svg "octicon-comment" 16}}{{.NumComments}}');

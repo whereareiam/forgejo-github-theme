@@ -74,6 +74,7 @@
   "pulls.title.edit": "ویرایش عنوان",
   "issues.title.copy_reference": "رونوشت ارجاع",
   "issues.comment.heading": "افزودن نظر",
+  "issues.comment.edit": "ویرایش نظر",
   "issues.event.change_title": "عنوان را تغییر داد {old} {new} {time}",
   "actions.sidebar.workflows": "گردش‌کارها",
   "actions.runs.count": {

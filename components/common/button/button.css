@@ -102,6 +102,11 @@ details > summary.button.theme-control-small {
   border-color: var(--color-light-border);
   background: var(--color-button);
 }
+/* GitHub's small icon button, a 28px square, such as the pencil beside a comment's "…" menu. */
+.theme-icon-button-small {
+  width: 28px;
+  height: 28px;
+}
 .theme-icon-button > svg {
   flex-shrink: 0;
   width: 16px;

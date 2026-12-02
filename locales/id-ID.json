@@ -65,6 +65,7 @@
   "pulls.title.edit": "Sunting judul",
   "issues.title.copy_reference": "Salin referensi",
   "issues.comment.heading": "Tambahkan komentar",
+  "issues.comment.edit": "Edit komentar",
   "issues.event.change_title": "mengubah judul {old} {new} {time}",
   "actions.sidebar.workflows": "Alur kerja",
   "actions.runs.count": {

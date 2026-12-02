@@ -92,6 +92,7 @@
   "pulls.title.edit": "Uredi naslov",
   "issues.title.copy_reference": "Kopiraj sklic",
   "issues.comment.heading": "Dodaj komentar",
+  "issues.comment.edit": "Uredi komentar",
   "issues.event.change_title": "je spremenil(a) naslov {old} {new} {time}",
   "actions.sidebar.workflows": "Poteki dela",
   "actions.runs.count": {

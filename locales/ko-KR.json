@@ -65,6 +65,7 @@
   "pulls.title.edit": "제목 편집",
   "issues.title.copy_reference": "참조 복사",
   "issues.comment.heading": "댓글 추가",
+  "issues.comment.edit": "댓글 편집",
   "issues.event.change_title": "님이 제목을 변경 {old} {new} {time}",
   "actions.sidebar.workflows": "워크플로",
   "actions.runs.count": {

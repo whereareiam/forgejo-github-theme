@@ -74,6 +74,7 @@
   "pulls.title.edit": "Redakti titolon",
   "issues.title.copy_reference": "Kopii referencon",
   "issues.comment.heading": "Aldoni komenton",
+  "issues.comment.edit": "Redakti komenton",
   "issues.event.change_title": "ŝanĝis la titolon {old} {new} {time}",
   "actions.sidebar.workflows": "Laborfluoj",
   "actions.runs.count": {

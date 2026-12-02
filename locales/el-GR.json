@@ -74,6 +74,7 @@
   "pulls.title.edit": "Επεξεργασία τίτλου",
   "issues.title.copy_reference": "Αντιγραφή αναφοράς",
   "issues.comment.heading": "Προσθήκη σχολίου",
+  "issues.comment.edit": "Επεξεργασία σχολίου",
   "issues.event.change_title": "άλλαξε τον τίτλο {old} {new} {time}",
   "actions.sidebar.workflows": "Ροές εργασιών",
   "actions.runs.count": {

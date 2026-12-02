@@ -74,6 +74,7 @@
   "pulls.title.edit": "Titel bearbeiten",
   "issues.title.copy_reference": "Referenz kopieren",
   "issues.comment.heading": "Kommentar hinzufügen",
+  "issues.comment.edit": "Kommentar bearbeiten",
   "issues.event.change_title": "hat den Titel geändert {old} {new} {time}",
   "actions.sidebar.workflows": "Workflows",
   "actions.runs.count": {

@@ -74,6 +74,7 @@
   "pulls.title.edit": "I-edit ang pamagat",
   "issues.title.copy_reference": "Kopyahin ang reperensya",
   "issues.comment.heading": "Magdagdag ng komento",
+  "issues.comment.edit": "I-edit ang komento",
   "issues.event.change_title": "binago ang pamagat {old} {new} {time}",
   "actions.sidebar.workflows": "Mga workflow",
   "actions.runs.count": {

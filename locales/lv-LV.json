@@ -83,6 +83,7 @@
   "pulls.title.edit": "Labot nosaukumu",
   "issues.title.copy_reference": "Kopēt atsauci",
   "issues.comment.heading": "Pievienot komentāru",
+  "issues.comment.edit": "Rediģēt komentāru",
   "issues.event.change_title": "mainīja nosaukumu {old} {new} {time}",
   "actions.sidebar.workflows": "Darbplūsmas",
   "actions.runs.count": {

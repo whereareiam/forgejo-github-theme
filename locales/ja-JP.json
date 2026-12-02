@@ -65,6 +65,7 @@
   "pulls.title.edit": "タイトルを編集",
   "issues.title.copy_reference": "参照をコピー",
   "issues.comment.heading": "コメントを追加",
+  "issues.comment.edit": "コメントを編集",
   "issues.event.change_title": "がタイトルを変更 {old} {new} {time}",
   "actions.sidebar.workflows": "ワークフロー",
   "actions.runs.count": {

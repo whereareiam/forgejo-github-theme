@@ -74,6 +74,7 @@
   "pulls.title.edit": "Başlığı düzenle",
   "issues.title.copy_reference": "Referansı kopyala",
   "issues.comment.heading": "Yorum ekle",
+  "issues.comment.edit": "Yorumu düzenle",
   "issues.event.change_title": "başlığı değiştirdi {old} {new} {time}",
   "actions.sidebar.workflows": "İş akışları",
   "actions.runs.count": {
