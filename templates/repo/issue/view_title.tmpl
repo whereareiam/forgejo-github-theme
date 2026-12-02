@@ -16,7 +16,7 @@
 				{{if $canEditIssueTitle}}
 					{{$editTitleKey := "issues.title.edit"}}
 					{{if .Issue.IsPull}}{{$editTitleKey = "pulls.title.edit"}}{{end}}
-					<button id="issue-title-edit-show" type="button" class="theme-icon-button" aria-label="{{template "theme/phrase" dict "Key" $editTitleKey "Fallback" (ctx.Locale.Tr "repo.issues.edit")}}" data-tooltip-content="{{template "theme/phrase" dict "Key" $editTitleKey "Fallback" (ctx.Locale.Tr "repo.issues.edit")}}">{{svg "octicon-pencil" 16}}</button>
+					<button id="issue-title-edit-show" type="button" class="theme-icon-button" data-tooltip-placement="bottom" aria-label="{{template "theme/phrase" dict "Key" $editTitleKey "Fallback" (ctx.Locale.Tr "repo.issues.edit")}}" data-tooltip-content="{{template "theme/phrase" dict "Key" $editTitleKey "Fallback" (ctx.Locale.Tr "repo.issues.edit")}}">{{svg "octicon-pencil" 16}}</button>
 				{{end}}
 			</span>
 		</h1>
