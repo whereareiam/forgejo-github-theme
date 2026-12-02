@@ -52,6 +52,7 @@ export const github = {
     attention: null,
     /** 特别强调的文本颜色
      * @input `checkBoxAndRadio` 复选框和单选框的文本颜色
+     * @button `baseButton` the inner ring of a focused primary button
      */
     onEmphasis: null,
     /** Disabled text
@@ -151,6 +152,7 @@ export const github = {
        * @components `common/button` focus ring of an icon button
        * @issue `issueList` focus ring of the filter bar's controls
        * @components `common/overflow` focus ring of a row in the "⋯" menu
+       * @button `baseButton` the keyboard focus ring of every button
        */
       emphasis: null,
     },

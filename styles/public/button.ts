@@ -74,7 +74,7 @@ const baseButton = css`
     &:focus {
       ${primaryButtonStyle}
     }
-    &:is(:hover, :focus-visible) {
+    &:hover {
       ${primaryButtonHoverStyle}
     }
     &:active {
@@ -110,6 +110,27 @@ const baseButton = css`
   .ui.basic.active.button:hover {
     background-color: ${themeVars.github.button.default.bgColor.active};
   }
+
+  /* Keyboard focus as GitHub draws it on every button: the button keeps its colours and gets a 2px ring in the focus
+     outline colour, 2px inside its edge; a primary button also gets a white inner ring. Forgejo styles :focus like
+     :hover, so a focused default button stayed painted as hovered, and drew a translucent 3px ring outside a primary
+     or danger button and none around the others. */
+  .ui.button:not(.primary, .red, .green):focus:not(:hover),
+  .ui.basic.primary.button:focus:not(:hover) {
+    background: ${themeVars.color.button};
+    color: ${themeVars.color.text.self};
+    border-color: ${themeVars.color.light.border};
+  }
+  :is(.button, .theme-control):focus-visible {
+    outline: 2px solid ${themeVars.github.borderColor.accent.emphasis};
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  .ui.primary.button:not(.basic):focus-visible,
+  .ui.primary.buttons .button:focus-visible,
+  .button.primary:not(.ui):focus-visible {
+    box-shadow: inset 0 0 0 3px ${themeVars.github.fgColor.onEmphasis};
+  }
 `;
 // 绿色按钮
 const greenButton = css`
@@ -141,6 +162,12 @@ const redButton = css`
       background-color: ${themeVars.github.button.danger.bgColor.active};
       border-color: ${themeVars.github.button.danger.borderColor.hover};
       box-shadow: ${themeVars.github.shadow.resting.small};
+    }
+    /* Forgejo paints a focused red button dark red; GitHub keeps its rest colours. */
+    &:focus:not(:hover) {
+      color: ${themeVars.github.button.danger.fgColor.rest};
+      background-color: ${themeVars.github.button.danger.bgColor.rest};
+      border-color: ${themeVars.color.light.border};
     }
   }
 `;
