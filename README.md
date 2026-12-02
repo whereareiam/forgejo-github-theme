@@ -98,111 +98,94 @@ translations.
 > another project.
 
 1. Extract `theme-github-templates.tar.gz` into `<forgejo-data>`. It contains `templates` and the JavaScript and
-   page-specific CSS they need under `public/assets`, with the optional [file icons](#file-icons) in
+   page-specific CSS they need under `public/assets`, with the optional [file icons](#optional-features) in
    `public/assets/img/file-icons`.
 2. Restart Forgejo.
 
-#### File Age Colors
+#### Optional Features
 
-With the templates, the age column of a repository's file list can show how recent each entry is, like the
-[Refined GitHub](https://github.com/refined-github/refined-github) extension's `file-age-color`: an entry changed in the
-last 23 days is orange, fading in ten steps to the column's grey, and an entry older than four months is dimmed, more so
-after a year. Each theme's orange and grey are used. It is off by default; to turn it on for everyone, add this line to
+These features need the templates and are off by default. To turn one on for everyone, add its line to
 `<forgejo-data>/templates/custom/header.tmpl` (create the file if it does not exist; the templates archive never
-contains it, so updates keep it) and restart Forgejo:
+contains it, so updates keep it) and restart Forgejo. A user can turn one on for themselves with the same `:root` rule
+in a user stylesheet.
 
 ```html
 <style>
   :root {
     --custom-file-age-color: 1;
-  }
-</style>
-```
-
-A user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates; with the
-theme stylesheets alone the column stays as it is.
-
-#### Repository Size
-
-With the templates, a repository's home page has GitHub's toolbar in place of Forgejo's commits, branches and tags bar,
-which also showed the repository's size. The size can be listed in the About sidebar instead, under the activity, stars,
-watchers and forks, with the split between Git and LFS on hover. It is off by default; to turn it on for everyone, add
-this to `<forgejo-data>/templates/custom/header.tmpl` (create the file if it does not exist; the templates archive never
-contains it, so updates keep it) and restart Forgejo:
-
-```html
-<style>
-  :root {
     --custom-repo-size: flex;
-  }
-</style>
-```
-
-A user can turn it on for themselves with the same `:root` rule in a user stylesheet. With the theme stylesheets alone,
-Forgejo's bar and the size in it stay as they are.
-
-#### File Icons
-
-With the templates, a repository's file list and the file tree beside a file can show an icon for each file's type, as
-Gitea does: the [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) icons in their
-own colours, matched by the file's exact name and then by its longest extension, with the set's light variants on a
-light theme. Folders and files the set does not know keep their usual icon. It is off by default, and until it is on a
-page loads less than 1 KB for it; to turn it on for everyone, add this to `<forgejo-data>/templates/custom/header.tmpl`
-and restart Forgejo:
-
-```html
-<style>
-  :root {
     --custom-file-icons: 1;
-  }
-</style>
-```
-
-A user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates; with the
-theme stylesheets alone the file list stays as it is.
-
-#### Own Issues and Pull Requests
-
-With the templates, issue and pull request lists can highlight the signed-in user's own items, like the
-[Refined GitHub](https://github.com/refined-github/refined-github) extension's `conversation-authors`: the author's name
-is shown in the colours GitHub gives a mention of you, the theme's highlight colours. Imported issues and pull requests,
-which keep their original author's name, are never highlighted, nor is anything for a reader who is signed out. It is
-off by default; to turn it on for everyone, add this line to `<forgejo-data>/templates/custom/header.tmpl` and restart
-Forgejo:
-
-```html
-<style>
-  :root {
     --custom-own-highlight: 1;
-  }
-</style>
-```
-
-A user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates; with the
-theme stylesheets alone no list knows who is signed in, and the rows stay as they are.
-
-#### Author Avatars in Lists
-
-With the templates, issue and pull request lists can show the author's avatar before the name, like the
-[Refined GitHub](https://github.com/refined-github/refined-github) extension's `small-user-avatars`: a round 14px
-avatar, 4px from the name. Imported issues and pull requests, which keep their original author's name, have none. It is
-off by default and its avatars are not downloaded; to turn it on for everyone, add this line to
-`<forgejo-data>/templates/custom/header.tmpl` and restart Forgejo:
-
-```html
-<style>
-  :root {
     --custom-list-avatars: inline-block;
   }
 </style>
 ```
 
-The variable takes the avatar's display value: `inline-block` shows it, and `none`, or leaving it unset, hides it. A
-user can turn it on for themselves with the same `:root` rule in a user stylesheet. It needs the templates, and the
-author's name shows its avatar only with the [GitHub wording](#githubs-wording-optional) add-on; without it, the rows
-keep Forgejo's own sentence, "opened 3 days ago by user". [Compact lists](#compact-lists) show no avatar, as GitHub's.
+<details>
+<summary><b>File age colors</b>: <code>--custom-file-age-color: 1;</code></summary>
 
-#### Compact Lists
+With the templates, the age column of a repository's file list can show how recent each entry is, like the
+[Refined GitHub](https://github.com/refined-github/refined-github) extension's `file-age-color`: an entry changed in the
+last 23 days is orange, fading in ten steps to the column's grey, and an entry older than four months is dimmed, more so
+after a year. Each theme's orange and grey are used.
+
+It needs the templates; with the theme stylesheets alone the column stays as it is.
+
+</details>
+
+<details>
+<summary><b>Repository size</b>: <code>--custom-repo-size: flex;</code></summary>
+
+With the templates, a repository's home page has GitHub's toolbar in place of Forgejo's commits, branches and tags bar,
+which also showed the repository's size. The size can be listed in the About sidebar instead, under the activity, stars,
+watchers and forks, with the split between Git and LFS on hover.
+
+With the theme stylesheets alone, Forgejo's bar and the size in it stay as they are.
+
+</details>
+
+<details>
+<summary><b>File icons</b>: <code>--custom-file-icons: 1;</code></summary>
+
+With the templates, a repository's file list and the file tree beside a file can show an icon for each file's type, as
+Gitea does: the [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) icons in their
+own colours, matched by the file's exact name and then by its longest extension, with the set's light variants on a
+light theme. Folders and files the set does not know keep their usual icon. Until it is on, a page loads less than 1 KB
+for it.
+
+It needs the templates; with the theme stylesheets alone the file list stays as it is.
+
+</details>
+
+<details>
+<summary><b>Own issues and pull requests</b>: <code>--custom-own-highlight: 1;</code></summary>
+
+With the templates, issue and pull request lists can highlight the signed-in user's own items, like the
+[Refined GitHub](https://github.com/refined-github/refined-github) extension's `conversation-authors`: the author's name
+is shown in the colours GitHub gives a mention of you, the theme's highlight colours. Imported issues and pull requests,
+which keep their original author's name, are never highlighted, nor is anything for a reader who is signed out.
+
+It needs the templates; with the theme stylesheets alone no list knows who is signed in, and the rows stay as they are.
+
+</details>
+
+<details>
+<summary><b>Author avatars in lists</b>: <code>--custom-list-avatars: inline-block;</code></summary>
+
+With the templates, issue and pull request lists can show the author's avatar before the name, like the
+[Refined GitHub](https://github.com/refined-github/refined-github) extension's `small-user-avatars`: a round 14px
+avatar, 4px from the name. Imported issues and pull requests, which keep their original author's name, have none. Until
+it is on, its avatars are not downloaded.
+
+The variable takes the avatar's display value: `inline-block` shows it, and `none`, or leaving it unset, hides it. It
+needs the templates, and the author's name shows its avatar only with the [GitHub wording](#githubs-wording-optional)
+add-on; without it, the rows keep Forgejo's own sentence, "opened 3 days ago by user". Compact lists, below, show no
+avatar, as GitHub's.
+
+</details>
+
+<details>
+<summary><b>Compact lists</b>: a toggle in the filter bar, no line needed</summary>
 
 With the templates, issue and pull request lists have GitHub's display density toggle at the end of the filter bar,
 after Sort. Compact shows each issue or pull request on one line: the title, the number or repository and the author,
@@ -213,6 +196,8 @@ Forgejo has no setting for it, so each browser remembers its own choice in local
 repository's issues and pull requests, a milestone, and the Issues and Pull requests dashboards. Phones keep the
 comfortable layout and do not show the toggle. It needs the templates, which run the toggle; with the theme stylesheets
 alone the lists stay comfortable.
+
+</details>
 
 ### GitHub's Wording (Optional)
 
@@ -372,15 +357,13 @@ Add the following code at the beginning or end of the theme's CSS file
 | --custom-user-menu-width          | User menu width                                          | 192px   | 200px  |           | Gitea | 320px |
 | --custom-owner-switcher           | Owner switcher in the navbar; `none` hides it            | flex    | flex   |           |       |       |
 | --custom-footer-credit            | Theme name and version in the footer; `none` hides it    | inline  | inline |           |       |       |
-| --custom-file-age-color           | File list ages colored by recency; `1` turns it on       | 0       | 0      |           | 0     | 1     |
-| --custom-repo-size                | Repository size in the About sidebar; `flex` shows it    | none    | none   |           |       |       |
-| --custom-own-highlight            | Own issues/pull requests highlighted; `1` turns it on    | 0       | 0      |           | 0     | 1     |
-| --custom-list-avatars             | List rows' author avatars; `inline-block` shows them     | none    | none   |           |       |       |
 | --custom-explore-repolist-columns | Number of repository list columns on explore page        | 2       | 2      | 2         |       |       |
 | --custom-explore-userlist-columns | Number of user/organization list columns on explore page | 3       | 1      | 2/3       |       |       |
 | --custom-user-repolist-columns    | Number of repository list columns on user page           | 2       | 2      | 1/2       |       |       |
 | --custom-org-repolist-columns     | Number of repository list columns on organization page   | 1       | 1      | 1/2       |       |       |
 | --custom-org-userlist-columns     | Number of user list columns on organization page         | 2       | 1      | 1/2       |       |       |
+
+The optional features' switches are listed in [Optional Features](#optional-features).
 
 ## Using the Development Version of the Theme
 

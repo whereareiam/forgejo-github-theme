@@ -3319,3 +3319,47 @@ describe("CSS 文件大小限制", () => {
     ).toBeLessThan(SIZE_LIMITS.TOTAL_MAX);
   });
 });
+
+describe("README documents the custom variables", () => {
+  /** Reads one `###`/`####` section of README.md, up to the next heading of the same or a higher level. */
+  const readmeSection = (heading: string) => {
+    const readme = fs.readFileSync(path.join(ROOT_DIR, "README.md"), "utf-8");
+    const level = heading.match(/^#+/)![0].length;
+    const start = readme.indexOf(`\n${heading}\n`);
+    expect(start, `README.md has no "${heading}" section`).toBeGreaterThanOrEqual(0);
+    const rest = readme.slice(start + heading.length + 2);
+    const end = rest.search(new RegExp(`^#{1,${level}} `, "m"));
+    return end === -1 ? rest : rest.slice(0, end);
+  };
+
+  it("documents every --custom-* variable the theme and the templates pack read exactly once", () => {
+    const assets = path.join(DIST_DIR, "forgejo", "public", "assets");
+    const sources = [
+      ...fs
+        .readdirSync(DIST_DIR)
+        .filter(name => name.endsWith(".css"))
+        .map(name => path.join(DIST_DIR, name)),
+      ...fs
+        .readdirSync(assets, { recursive: true, encoding: "utf-8" })
+        .filter(name => /\.(css|js)$/.test(name))
+        .map(name => path.join(assets, name)),
+    ];
+    const read = new Set(sources.flatMap(file => fs.readFileSync(file, "utf-8").match(/--custom-[a-z0-9-]+/g) ?? []));
+    expect(read.size).toBeGreaterThan(0);
+
+    const table = [...readmeSection("### CSS Variables").matchAll(/^\| (--custom-[a-z0-9-]+) /gm)].map(
+      match => match[1]
+    );
+    const switchBlock = readmeSection("#### Optional Features").match(/```html\n([\s\S]*?)```/);
+    expect(switchBlock, "Optional Features has no html code block").not.toBeNull();
+    const switches = [...switchBlock![1].matchAll(/^\s*(--custom-[a-z0-9-]+):/gm)].map(match => match[1]);
+
+    const documented = [...table, ...switches];
+    const wrong = [...read]
+      .sort()
+      .map(name => [name, documented.filter(entry => entry === name).length] as const)
+      .filter(([, count]) => count !== 1)
+      .map(([name, count]) => `${name}: documented ${count} times`);
+    expect(wrong, "each variable belongs once in the CSS Variables table or the Optional Features block").toEqual([]);
+  });
+});
