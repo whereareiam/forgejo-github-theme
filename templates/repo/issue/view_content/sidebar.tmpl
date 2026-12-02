@@ -47,9 +47,6 @@
 	<div class="divider"></div>
 	{{template "repo/issue/view_content/sidebar/due_deadline" .}}
 
-	<div class="divider"></div>
-	{{template "repo/issue/view_content/sidebar/reference" .}}
-
 	{{if and .IsRepoAdmin (not .Repository.IsArchived)}}
 		<div class="divider"></div>
 

@@ -72,6 +72,7 @@
   "issues.header.opened": "{author} oprettede {time}",
   "issues.title.edit": "Rediger sagens titel",
   "pulls.title.edit": "Rediger titel",
+  "issues.title.copy_reference": "Kopiér reference",
   "issues.comment.heading": "Tilføj en kommentar",
   "issues.event.change_title": "ændrede titlen {old} {new} {time}",
   "actions.sidebar.workflows": "Arbejdsgange",

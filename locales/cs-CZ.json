@@ -81,6 +81,7 @@
   "issues.header.opened": "{author} otevřel(a) {time}",
   "issues.title.edit": "Upravit název úkolu",
   "pulls.title.edit": "Upravit název",
+  "issues.title.copy_reference": "Kopírovat referenci",
   "issues.comment.heading": "Přidat komentář",
   "issues.event.change_title": "změnil(a) název {old} {new} {time}",
   "actions.sidebar.workflows": "Pracovní postupy",

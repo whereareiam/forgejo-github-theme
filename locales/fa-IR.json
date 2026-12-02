@@ -72,6 +72,7 @@
   "issues.header.opened": "{author} {time} باز کرد",
   "issues.title.edit": "ویرایش عنوان مسئله",
   "pulls.title.edit": "ویرایش عنوان",
+  "issues.title.copy_reference": "رونوشت ارجاع",
   "issues.comment.heading": "افزودن نظر",
   "issues.event.change_title": "عنوان را تغییر داد {old} {new} {time}",
   "actions.sidebar.workflows": "گردش‌کارها",
