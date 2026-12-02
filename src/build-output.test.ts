@@ -2117,6 +2117,23 @@ describe("Forgejo 15 native integration", () => {
     }
   });
 
+  it("draws GitHub's keyboard focus ring on buttons with one !important, against Forgejo's in-page shadow reset", () => {
+    const source = fs.readFileSync(path.join(ROOT_DIR, "styles", "public", "button.ts"), "utf-8");
+    const declarations = source.replace(/\/\*[\s\S]*?\*\//g, "").match(/[^;{}]*!important[^;{}]*/g) ?? [];
+    // Forgejo's .page-content .ui.button { box-shadow: none !important } can only be beaten by !important, so in-page
+    // primary buttons get their resting shadow and focus inner ring through this one declaration and nothing else.
+    expect(declarations.map(declaration => declaration.trim())).toEqual([
+      "box-shadow: var(--theme-primary-button-shadow, none) !important",
+    ]);
+    const css = fs.readFileSync(path.join(DIST_DIR, "theme-github-light.css"), "utf-8");
+    expect(css).toContain(
+      ":is(.button,.theme-control):focus-visible{outline:2px solid var(--github-borderColor-accent-emphasis);outline-offset:-2px;box-shadow:none}"
+    );
+    expect(css).toContain(
+      ".page-content :is(.ui.primary.button:not(.basic),.ui.primary.buttons .button){box-shadow:var(--theme-primary-button-shadow,none)!important}"
+    );
+  });
+
   it("edits a title from GitHub's pen after its number and gives a pull request's title row the green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");
