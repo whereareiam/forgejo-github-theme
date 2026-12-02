@@ -156,6 +156,9 @@
     "other": "작업 {count}개 완료"
   },
   "issues.list.updated": "{when} 업데이트됨",
+  "issues.list.selected": {
+    "other": "{count}개 선택됨"
+  },
   "issues.density.issues": "이슈 표시 밀도",
   "issues.density.pulls": "pull 요청 표시 밀도",
   "issues.density.comfortable": "편안한 표시 밀도",

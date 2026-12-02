@@ -170,6 +170,10 @@
     "other": "{count} attività completate"
   },
   "issues.list.updated": "Aggiornato {when|il}",
+  "issues.list.selected": {
+    "one": "{count} selezionato",
+    "other": "{count} selezionati"
+  },
   "issues.density.issues": "Densità di visualizzazione delle segnalazioni",
   "issues.density.pulls": "Densità di visualizzazione delle richieste di modifica",
   "issues.density.comfortable": "Densità di visualizzazione comoda",

@@ -198,6 +198,12 @@
     "other": "{count} nalog opravljenih"
   },
   "issues.list.updated": "Posodobljeno {when}",
+  "issues.list.selected": {
+    "one": "{count} izbran",
+    "two": "{count} izbrana",
+    "few": "{count} izbrani",
+    "other": "{count} izbranih"
+  },
   "issues.density.issues": "Gostota prikaza težav",
   "issues.density.pulls": "Gostota prikaza zahtev za spajanje",
   "issues.density.comfortable": "Udobna gostota prikaza",

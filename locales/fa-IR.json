@@ -170,6 +170,10 @@
     "other": "{count} کار انجام شد"
   },
   "issues.list.updated": "به‌روزرسانی {when}",
+  "issues.list.selected": {
+    "one": "{count} انتخاب شده",
+    "other": "{count} انتخاب شده"
+  },
   "issues.density.issues": "تراکم نمایش مسائل",
   "issues.density.pulls": "تراکم نمایش تقاضاهای واکشی",
   "issues.density.comfortable": "تراکم نمایش راحت",

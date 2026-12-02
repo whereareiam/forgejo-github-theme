@@ -170,6 +170,10 @@
     "other": "{count} taken voltooid"
   },
   "issues.list.updated": "Bijgewerkt {when|op}",
+  "issues.list.selected": {
+    "one": "{count} geselecteerd",
+    "other": "{count} geselecteerd"
+  },
   "issues.density.issues": "Weergavedichtheid van issues",
   "issues.density.pulls": "Weergavedichtheid van pull requests",
   "issues.density.comfortable": "Comfortabele weergavedichtheid",

@@ -184,6 +184,11 @@
     "many": "{count} завдань виконано"
   },
   "issues.list.updated": "Оновлено {when}",
+  "issues.list.selected": {
+    "one": "Вибрано {count}",
+    "few": "Вибрано {count}",
+    "many": "Вибрано {count}"
+  },
   "issues.density.issues": "Щільність відображення задач",
   "issues.density.pulls": "Щільність відображення запитів на злиття",
   "issues.density.comfortable": "Вільна щільність відображення",

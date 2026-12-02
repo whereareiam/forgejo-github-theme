@@ -170,6 +170,10 @@
     "other": "{count} tehtävää valmiina"
   },
   "issues.list.updated": "Päivitetty {when}",
+  "issues.list.selected": {
+    "one": "{count} valittu",
+    "other": "{count} valittu"
+  },
   "issues.density.issues": "Ongelmien näyttötiheys",
   "issues.density.pulls": "Vetopyyntöjen näyttötiheys",
   "issues.density.comfortable": "Väljä näyttötiheys",

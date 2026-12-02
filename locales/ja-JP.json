@@ -156,6 +156,9 @@
     "other": "{count} 件のタスクが完了"
   },
   "issues.list.updated": "{when} に更新",
+  "issues.list.selected": {
+    "other": "{count} 件選択中"
+  },
   "issues.density.issues": "イシューの表示密度",
   "issues.density.pulls": "プルリクエストの表示密度",
   "issues.density.comfortable": "標準の表示密度",

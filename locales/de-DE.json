@@ -170,6 +170,10 @@
     "other": "{count} Aufgaben erledigt"
   },
   "issues.list.updated": "Aktualisiert {when|am}",
+  "issues.list.selected": {
+    "one": "{count} ausgewählt",
+    "other": "{count} ausgewählt"
+  },
   "issues.density.issues": "Anzeigedichte der Issues",
   "issues.density.pulls": "Anzeigedichte der Pull-Requests",
   "issues.density.comfortable": "Komfortable Anzeigedichte",

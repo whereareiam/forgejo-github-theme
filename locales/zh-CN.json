@@ -156,6 +156,9 @@
     "other": "{count} 个任务已完成"
   },
   "issues.list.updated": "更新于 {when}",
+  "issues.list.selected": {
+    "other": "已选择 {count} 项"
+  },
   "issues.density.issues": "议题显示密度",
   "issues.density.pulls": "合并请求显示密度",
   "issues.density.comfortable": "宽松显示密度",

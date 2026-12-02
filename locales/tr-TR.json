@@ -170,6 +170,10 @@
     "other": "{count} görev tamamlandı"
   },
   "issues.list.updated": "{when} güncellendi",
+  "issues.list.selected": {
+    "one": "{count} seçili",
+    "other": "{count} seçili"
+  },
   "issues.density.issues": "Konuların görüntüleme yoğunluğu",
   "issues.density.pulls": "Değişiklik isteklerinin görüntüleme yoğunluğu",
   "issues.density.comfortable": "Rahat görüntüleme yoğunluğu",

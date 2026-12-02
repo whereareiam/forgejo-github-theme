@@ -170,6 +170,10 @@
     "other": "{count} tasks done"
   },
   "issues.list.updated": "Updated {when|on}",
+  "issues.list.selected": {
+    "one": "{count} selected",
+    "other": "{count} selected"
+  },
   "issues.density.issues": "Issues display density",
   "issues.density.pulls": "Pull requests display density",
   "issues.density.comfortable": "Comfortable display density",

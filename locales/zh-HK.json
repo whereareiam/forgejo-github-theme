@@ -156,6 +156,9 @@
     "other": "{count} 個任務已完成"
   },
   "issues.list.updated": "更新於 {when}",
+  "issues.list.selected": {
+    "other": "已選擇 {count} 項"
+  },
   "issues.density.issues": "問題顯示密度",
   "issues.density.pulls": "合併請求顯示密度",
   "issues.density.comfortable": "寬鬆顯示密度",

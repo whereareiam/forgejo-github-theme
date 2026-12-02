@@ -170,6 +170,10 @@
     "other": "{count} taskoj faritaj"
   },
   "issues.list.updated": "Ĝisdatigita {when}",
+  "issues.list.selected": {
+    "one": "{count} elektita",
+    "other": "{count} elektitaj"
+  },
   "issues.density.issues": "Montra denseco de eraroj",
   "issues.density.pulls": "Montra denseco de tirpetoj",
   "issues.density.comfortable": "Komforta montra denseco",

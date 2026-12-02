@@ -184,6 +184,11 @@
     "many": "{count} zadań ukończonych"
   },
   "issues.list.updated": "Zaktualizowano {when}",
+  "issues.list.selected": {
+    "one": "{count} zaznaczony",
+    "few": "{count} zaznaczone",
+    "many": "{count} zaznaczonych"
+  },
   "issues.density.issues": "Gęstość wyświetlania zgłoszeń",
   "issues.density.pulls": "Gęstość wyświetlania pull requestów",
   "issues.density.comfortable": "Wygodna gęstość wyświetlania",
