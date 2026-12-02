@@ -207,7 +207,8 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
       invisible: { iconColor: { rest: flavor.colors.overlay2.hex } },
     },
     control: {
-      bgColor: { rest: themeVars.color.timeline },
+      bgColor: { rest: themeVars.color.timeline, disabled: flavor.colors.surface0.hex },
+      borderColor: { disabled: rgba(flavor.colors.overlay0.hex, 0.1) },
       transparent: {
         bgColor: { hover: rgba(flavor.colors.surface2.hex, 0.2), active: rgba(flavor.colors.overlay0.hex, 0.5) },
         borderColor: { active: "#0000" },

@@ -249,7 +249,8 @@ export function github2ThemeColor(githubColor: GitHubColor): ThemeColor {
       invisible: { iconColor: { rest: githubColor.button.invisible.iconColor.rest } },
     },
     control: {
-      bgColor: { rest: githubColor.control.bgColor.rest },
+      bgColor: { rest: githubColor.control.bgColor.rest, disabled: githubColor.control.bgColor.disabled },
+      borderColor: { disabled: githubColor.control.borderColor.disabled },
       transparent: {
         bgColor: {
           hover: githubColor.control.transparent.bgColor.hover,

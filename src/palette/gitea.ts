@@ -105,7 +105,8 @@ export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
       invisible: { iconColor: { rest: giteaColor.other.text.self } },
     },
     control: {
-      bgColor: { rest: giteaColor.other.timeline },
+      bgColor: { rest: giteaColor.other.timeline, disabled: giteaColor.other.hover.self },
+      borderColor: { disabled: giteaColor.secondary.alpha.num10 },
       transparent: {
         bgColor: { hover: giteaColor.other.hover.self, active: giteaColor.other.active },
         borderColor: { active: "#0000" },

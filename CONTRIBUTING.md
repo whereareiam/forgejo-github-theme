@@ -372,6 +372,10 @@ page stylesheet and pass the page's existing routes, permissions, and form value
   page-specific pill.
 - **Select:** wrap a native `<select class="theme-select">` in `<span class="theme-select-wrap">`. The options stay in
   the page template. See `templates/user/profile_package_versions.tmpl`.
+- **Radio choices:** call `components/common/form/choice` for each of GitHub's radio choices with `Name`, `Value`,
+  `Checked`, `Disabled` and `Title`; `Icon` adds a 24px octicon, `Note` a muted line under the title and `NoteKey` a
+  theme phrase for it with `Note` as the fallback. Group them in an element with `role="radiogroup"`. See
+  `components/repository/create/visibility.tmpl` and `templates/repo/diff/new_review.tmpl`.
 
 For repository filtering, add `data-theme-repository-search` to the form and render
 `components/repository/results/results` after it. Its `results.js` updates that result fragment through the same

@@ -1,11 +1,12 @@
-{{/* GitHub's radio choice with an icon, as the visibility choices of a new repository: the radio, a 24px muted
-	octicon, a semibold title and a muted note beneath it. Name, Value, Checked and Disabled describe the input and
-	Class adds the classes Forgejo's scripts look for; Icon is an octicon name, Title and Note are text. */}}
+{{/* GitHub's radio choice, as the visibility choices of a new repository and the review types of a pull request: the
+	radio, an optional 24px muted octicon, a semibold title and a muted note beneath it. Name, Value, Checked and
+	Disabled describe the input and Class adds the classes Forgejo's scripts look for; Icon is an octicon name, Title
+	and Note are text, and NoteKey is a theme phrase that replaces Note with the wording add-on. */}}
 <label class="theme-form-choice">
 	<input type="radio"{{if .Class}} class="{{.Class}}"{{end}}{{if .Name}} name="{{.Name}}"{{end}} value="{{.Value}}"{{if .Checked}} checked{{end}}{{if .Disabled}} disabled{{end}}>
-	{{svg .Icon 24 "theme-form-choice-icon"}}
+	{{if .Icon}}{{svg .Icon 24 "theme-form-choice-icon"}}{{end}}
 	<span class="theme-form-choice-text">
 		<span class="theme-form-choice-title">{{.Title}}</span>
-		{{if .Note}}<span class="theme-form-choice-note">{{.Note}}</span>{{end}}
+		{{if .NoteKey}}<span class="theme-form-choice-note">{{template "theme/phrase" dict "Key" .NoteKey "Fallback" .Note}}</span>{{else if .Note}}<span class="theme-form-choice-note">{{.Note}}</span>{{end}}
 	</span>
 </label>

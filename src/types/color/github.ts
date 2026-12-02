@@ -57,6 +57,7 @@ export const github = {
     onEmphasis: null,
     /** Disabled text
      * @issue `issueList` a filter or bulk action of the issue list's bar that has nothing to choose
+     * @pages `pull-review` the label of a review type the author cannot choose
      */
     disabled: null,
   },
@@ -279,6 +280,16 @@ export const github = {
        * @issue `timeline` 时间线标签背景色
        */
       rest: null,
+      /** Disabled control
+       * @pages `pull-review` the radio of a review type the author cannot choose
+       */
+      disabled: null,
+    },
+    borderColor: {
+      /** Disabled control border
+       * @pages `pull-review` the radio of a review type the author cannot choose
+       */
+      disabled: null,
     },
     transparent: {
       bgColor: {

@@ -119,7 +119,6 @@ details > summary.button.theme-control-small {
  * 32px control size here. To size another native button, add it to the list.
  */
 :is(
-  .review-box-panel form > .ui.ui.ui.button,
   .comment-code-cloud .field.footer .ui.ui.ui.button,
   .comment-code-cloud :is(.button-row, .button-sequence):has(.comment-form-reply) .ui.ui.ui.button,
   .theme-issue-form-actions > .ui.ui.ui.button,

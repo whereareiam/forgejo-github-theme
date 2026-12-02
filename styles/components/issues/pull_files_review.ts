@@ -71,14 +71,30 @@ export default css`
       background: transparent;
       box-shadow: none;
     }
-    & form {
+    /*
+     * Forgejo's form, which the templates pack replaces with GitHub's (templates/repo/diff/new_review.tmpl): its
+     * fields, a divider, and a submit button per review type, which wrap onto one row at the end. On their own pull
+     * request Forgejo wraps Approve and Request changes in an element for the tooltip, so each button and each wrapper
+     * is one item of that row, and the row's last item ends 16px from the edge.
+     */
+    & form:has(> .divider) {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: flex-end;
       gap: 0 8px;
-      & > :is(.field, .divider) {
+      &.ui.form > :is(.field, .divider) {
         flex: 0 0 100%;
         min-width: 0;
+        margin: 0;
+      }
+      & > :is(.ui.ui.ui.button, span:has(> .ui.button)) {
+        margin: 16px 0;
+        &:last-child {
+          margin-right: 16px;
+        }
+      }
+      & > span > .ui.ui.ui.button {
         margin: 0;
       }
     }
@@ -109,13 +125,6 @@ export default css`
     }
     & form > .divider {
       border-color: ${themeVars.color.light.border};
-    }
-    & form > .ui.ui.ui.button {
-      /* Sized by the native control list in the button component. */
-      margin: 16px 0;
-    }
-    & form > .ui.ui.ui.button:last-of-type {
-      margin-right: 16px;
     }
     & .combo-markdown-editor {
       /* Forgejo fixes this editor at 730px; it fills the dialog instead. */
