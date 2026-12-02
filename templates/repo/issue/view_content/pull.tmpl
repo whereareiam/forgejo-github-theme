@@ -228,6 +228,16 @@ knows checking (it is still testing the merge), ancestor, an empty pull request 
 					window.config.pageData.pullRequestMergeForm = mergeForm;
 				</script>
 				<div id="pull-request-merge-form" class="github-pull-overview-merge"></div>
+				{{/* GitHub describes each merge method under its name in the caret's menu; pull-review.js adds these to
+				Forgejo's menu by the method's name. Forgejo has no such text, so there is none without the wording add-on. */}}
+				<template id="pull-merge-style-descriptions">
+					<span data-merge-style="merge">{{template "theme/phrase" dict "Key" "pulls.merge_style.merge_description" "Fallback" ""}}</span>
+					<span data-merge-style="rebase">{{template "theme/phrase" dict "Key" "pulls.merge_style.rebase_description" "Fallback" ""}}</span>
+					<span data-merge-style="rebase-merge">{{template "theme/phrase" dict "Key" "pulls.merge_style.rebase_merge_description" "Fallback" ""}}</span>
+					<span data-merge-style="squash">{{template "theme/phrase" dict "Key" "pulls.merge_style.squash_description" "Fallback" ""}}</span>
+					<span data-merge-style="fast-forward-only">{{template "theme/phrase" dict "Key" "pulls.merge_style.fast_forward_only_description" "Fallback" ""}}</span>
+					<span data-merge-style="manually-merged">{{template "theme/phrase" dict "Key" "pulls.merge_style.manually_merged_description" "Fallback" ""}}</span>
+				</template>
 			{{else if $showDisabledMerge}}
 				<div class="ui buttons merge-button">
 					<button class="ui button" disabled>{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}</button>
