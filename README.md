@@ -334,7 +334,7 @@ Add the following code at the beginning or end of the theme's CSS file
 
 ```css
 :root {
-  --custom-clone-menu-width: 150px;
+  --custom-branch-menu-width: 400px;
   ...
 }
 ```
@@ -353,7 +353,6 @@ Add the following code at the beginning or end of the theme's CSS file
 | Variable Name                     | Description                                              | Default | Github | Recommend | Min   | Max   |
 | :-------------------------------- | :------------------------------------------------------- | :------ | :----- | :-------- | :---- | :---- |
 | --custom-branch-menu-width        | Branch menu width                                        | 320px   | 320px  | 320px     | Gitea | 640px |
-| --custom-clone-menu-width         | Clone button menu width                                  | Gitea   | 332px  | 200px     | 150px | 400px |
 | --custom-user-menu-width          | User menu width                                          | 192px   | 200px  |           | Gitea | 320px |
 | --custom-owner-switcher           | Owner switcher in the navbar; `none` hides it            | flex    | flex   |           |       |       |
 | --custom-footer-credit            | Theme name and version in the footer; `none` hides it    | inline  | inline |           |       |       |

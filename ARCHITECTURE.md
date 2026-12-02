@@ -103,7 +103,7 @@ variable names Forgejo expects: it joins the path, drops `self` and strips the `
 | `themeVars.color.primary.dark.num1`            | `--color-primary-dark-1`               |
 | `themeVars.github.button.primary.bgColor.rest` | `--github-button-primary-bgColor-rest` |
 | `syntaxVars.keyword`                           | `--color-syntax-keyword`               |
-| `customThemeVars.cloneMenuWidth`               | `--custom-clone-menu-width`            |
+| `customThemeVars.branchMenuWidth`              | `--custom-branch-menu-width`           |
 
 ### Capturing vanilla-extract output
 

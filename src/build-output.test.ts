@@ -3334,6 +3334,8 @@ describe("README documents the custom variables", () => {
 
   it("documents every --custom-* variable the theme and the templates pack read exactly once", () => {
     const assets = path.join(DIST_DIR, "forgejo", "public", "assets");
+    // The pack's templates count too: an inline script, such as Home's heatmap switch, reads its variable there.
+    const templates = path.join(DIST_DIR, "forgejo", "templates");
     const sources = [
       ...fs
         .readdirSync(DIST_DIR)
@@ -3343,6 +3345,10 @@ describe("README documents the custom variables", () => {
         .readdirSync(assets, { recursive: true, encoding: "utf-8" })
         .filter(name => /\.(css|js)$/.test(name))
         .map(name => path.join(assets, name)),
+      ...fs
+        .readdirSync(templates, { recursive: true, encoding: "utf-8" })
+        .filter(name => name.endsWith(".tmpl"))
+        .map(name => path.join(templates, name)),
     ];
     const read = new Set(sources.flatMap(file => fs.readFileSync(file, "utf-8").match(/--custom-[a-z0-9-]+/g) ?? []));
     expect(read.size).toBeGreaterThan(0);
@@ -3361,5 +3367,8 @@ describe("README documents the custom variables", () => {
       .filter(([, count]) => count !== 1)
       .map(([name, count]) => `${name}: documented ${count} times`);
     expect(wrong, "each variable belongs once in the CSS Variables table or the Optional Features block").toEqual([]);
+
+    const unread = [...new Set(documented)].filter(name => !read.has(name)).sort();
+    expect(unread, "README documents variables that no theme file or templates pack file reads").toEqual([]);
   });
 });
