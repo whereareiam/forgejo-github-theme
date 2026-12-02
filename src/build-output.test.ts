@@ -2161,6 +2161,10 @@ describe("Forgejo 15 native integration", () => {
     const panel = read("styles", "components", "issues", "select_panel.ts");
     expect(panel).toContain('const filter = ".issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu";');
     expect(panel).toContain("const panel = `:is(${picker} > .menu, ${filter})`;");
+    // A hovered or highlighted choice hides the lines beside it. LightningCSS drops the border-image shorthand's
+    // "none", so the built theme must keep the longhand.
+    const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
+    expect(theme).toContain("item:is(:hover,.selected)+.item{border-image-source:none}");
     expect(fs.existsSync(path.join(ROOT_DIR, "styles", "components", "issues", "issue_picker.ts"))).toBe(false);
     // A choice may have a second line: no shared rule pins menu items to 32px, nor makes a secondary menu's dropdown
     // choices its own 32px items.
