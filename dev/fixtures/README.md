@@ -85,7 +85,8 @@ Commit hashes differ between seeds because the dates do. Refer to commits by `id
   request deletes its branch with the merge, which adds a branch deletion.
 - A pull request's `head` is a branch from `history.json`. Its `state` is `open`, `closed` or `merged`; a title starting
   with `WIP:` makes it a draft. A branch that starts before a later commit on the default branch is behind it, and one
-  that changes the same lines as that commit conflicts with it.
+  that changes the same lines as that commit conflicts with it. One that makes the same change as that commit adds
+  nothing, so Forgejo would merge it as an empty commit, as `acme-webapp`'s `chore/version-bump` does.
 - A pull request's `reviews` come from users other than its author. A `state` of `approved`, `changes_requested` or
   `commented` submits a review with its `body`, which only an approval may leave empty, and each of its `comments` opens
   an unresolved conversation on a `line` of the new file at `path`. `requested` asks the user for a review that has not

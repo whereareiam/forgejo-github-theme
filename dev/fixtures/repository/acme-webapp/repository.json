@@ -289,6 +289,20 @@
         }
       ],
       "mergeScheduledBy": null
+    },
+    {
+      "title": "Bump the version to 2.0.0-rc.1",
+      "body": "Sets the version for the release candidate. `main` has made the same change since, so merging adds nothing.",
+      "author": "sam",
+      "head": "chore/version-bump",
+      "labels": [],
+      "milestone": "2.0",
+      "state": "open",
+      "daysAgo": 3,
+      "reactions": [],
+      "comments": [],
+      "reviews": [{ "author": "alex", "state": "approved", "daysAgo": 1, "body": "", "comments": [] }],
+      "mergeScheduledBy": null
     }
   ],
   "branchProtections": [

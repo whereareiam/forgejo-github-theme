@@ -6,9 +6,8 @@
  * choice carries a check mark and every row is indented to make room for it).
  */
 
-/* Action menus */
+/* Single-choice menus: the merge method menu and the "Update branch" menu */
 .page-content.repository.view.issue.github-pull-review .github-pull-overview-actions .merge-button .ui.dropdown .menu,
-/* Single-choice menus */
 .github-pull-review .github-pull-overview .update-button .ui.ui.ui.dropdown > .menu {
   padding: 8px;
 }
@@ -28,7 +27,9 @@
   line-height: 20px;
 }
 
-/* Action menu rows: the merge method menu */
+/* The merge method menu's rows: the method, then Forgejo's clock that schedules it. The method pull-review.js marks
+   as the one the button runs carries the check mark. A label longer than GitHub's 320px menu, such as one that
+   schedules the merge, ends in an ellipsis. */
 .page-content.repository.view.issue.github-pull-review .github-pull-overview-actions .merge-button .ui.dropdown .menu {
   min-width: 280px;
 }
@@ -39,10 +40,11 @@
   .ui.dropdown
   .menu
   > .item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px !important;
+  padding: 6px 8px 6px 32px !important;
 }
 
 .page-content.repository.view.issue.github-pull-review
@@ -52,7 +54,10 @@
   .menu
   .action-text {
   flex: 1;
+  min-width: 0;
   padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .page-content.repository.view.issue.github-pull-review
@@ -60,6 +65,8 @@
   .ui.dropdown
   .menu
   .auto-merge-small {
+  /* Forgejo's 40px column for the clock, narrowed to a 32px icon button's, so its longest method still fits. */
+  width: 32px;
   color: var(--color-text-light-1);
 }
 
@@ -80,6 +87,13 @@
   background: var(--github-control-transparent-bgColor-hover) !important;
 }
 
+/* The check mark of the current choice, in either single-choice menu. */
+.page-content.repository.view.issue.github-pull-review
+  .github-pull-overview-actions
+  .merge-button
+  .ui.dropdown
+  .menu
+  > .item[data-merge-style-selected]::before,
 .github-pull-review .github-pull-overview .update-button .ui.ui.ui.dropdown > .menu > .item.active::before {
   content: "";
   position: absolute;

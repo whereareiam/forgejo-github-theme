@@ -89,7 +89,7 @@ knows checking (it is still testing the merge), ancestor, an empty pull request 
 {{if .HasPendingPullRequestMerge}}
 	{{$hasPendingPullRequestMergeTip = ctx.Locale.Tr "repo.pulls.auto_merge_has_pending_schedule" .PendingPullRequestMerge.Doer.Name (DateUtils.TimeSince .PendingPullRequestMerge.CreatedUnix)}}
 {{end}}
-<section id="pull-overview" class="github-pull-overview" data-merge-state="{{$state}}" aria-labelledby="pull-overview-title">
+<section id="pull-overview" class="github-pull-overview" data-merge-state="{{$state}}" data-merge-tone="{{$tone}}" aria-labelledby="pull-overview-title">
 	<div class="github-pull-overview-header">
 		{{template "components/common/status-icon/status-icon" dict "Class" "github-pull-overview-icon" "Tone" $tone "Icon" $icon "Size" $iconSize}}
 		<div class="github-pull-overview-summary">

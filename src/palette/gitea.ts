@@ -73,7 +73,11 @@ export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
       emphasis: giteaColor.other.light.border,
     },
     button: {
-      default: { bgColor: { active: giteaColor.other.active } },
+      default: {
+        bgColor: { active: giteaColor.other.active, disabled: giteaColor.other.button },
+        fgColor: { disabled: giteaColor.other.text.light.num3 },
+        borderColor: { disabled: rgba(giteaColor.other.text.light.num3, 0.1) },
+      },
       primary: {
         fgColor: {
           rest: giteaColor.named.white,
@@ -90,6 +94,7 @@ export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
               active: giteaColor.primary.dark.num2,
             },
         borderColor: { rest: giteaColor.secondary.alpha.num20, hover: giteaColor.secondary.alpha.num20 },
+        shadow: { selected: `inset 0 1px 0 0 ${giteaColor.other.shadow.self}` },
       },
       danger: {
         fgColor: { rest: giteaColor.named.red.light, hover: giteaColor.named.white },

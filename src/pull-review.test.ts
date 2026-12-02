@@ -4,18 +4,28 @@ import { describe, expect, it } from "vitest";
 
 const script = readFileSync(new URL("../public/assets/js/pull-review.js", import.meta.url), "utf8");
 
-function fixture(label: string) {
+function fixture(label: string, tone = "attention") {
   const button = { textContent: label };
-  const classes = new Set<string>();
-  const form = { querySelector: () => button };
-  const actions = {
-    querySelector: () => form,
-    classList: { toggle: (name: string, value: boolean) => (value ? classes.add(name) : classes.delete(name)) },
+  const item = (text: string) => {
+    const attributes = new Set<string>();
+    return {
+      text,
+      attributes,
+      querySelector: () => ({ textContent: `\n  ${text}\n  ` }),
+      toggleAttribute: (name: string, value: boolean) => (value ? attributes.add(name) : attributes.delete(name)),
+    };
   };
+  const items = [item("Create merge commit"), item("Create squash commit")];
+  const form = {
+    querySelector: () => button,
+    querySelectorAll: (selector: string) => (selector === ".merge-button .menu > .item" ? items : []),
+  };
+  const actions = { dataset: {} as Record<string, string>, querySelector: () => form };
+  const overview = { dataset: { mergeTone: tone }, querySelector: () => actions };
   let sync = () => {};
   runInNewContext(script, {
     document: {
-      querySelector: (selector: string) => (selector === ".github-pull-overview-actions" ? actions : null),
+      querySelector: (selector: string) => (selector === ".github-pull-overview" ? overview : null),
       querySelectorAll: () => [],
     },
     window: {
@@ -23,7 +33,7 @@ function fixture(label: string) {
         pageData: {
           pullRequestMergeForm: {
             textAutoMergeButtonWhenSucceed: "(When checks succeed)",
-            mergeStyles: [{ textDoMerge: "Create merge commit" }, { textDoMerge: "Squash and merge" }],
+            mergeStyles: [{ textDoMerge: "Create merge commit" }, { textDoMerge: "Create squash commit" }],
           },
         },
       },
@@ -39,21 +49,33 @@ function fixture(label: string) {
     button.textContent = text;
     sync();
   };
-  return { classes, relabel };
+  const variant = () => actions.dataset.mergeButton;
+  const selected = () =>
+    items.filter(entry => entry.attributes.has("data-merge-style-selected")).map(entry => entry.text);
+  return { variant, selected, relabel };
 }
 
 describe("pull request merge button", () => {
-  it("marks a merge scheduled for when checks succeed, by Forgejo's auto-merge label", () => {
-    const f = fixture("\n  Create merge commit\n  ");
-    expect(f.classes.has("merge-scheduled")).toBe(false);
-    f.relabel("\n  Squash and merge\n  (When checks succeed)\n");
-    expect(f.classes.has("merge-scheduled")).toBe(true);
-    f.relabel("Squash and merge");
-    expect(f.classes.has("merge-scheduled")).toBe(false);
+  it("is primary only while the pull request is ready to merge", () => {
+    expect(fixture("\n  Create merge commit\n  ", "success").variant()).toBe("primary");
+    for (const tone of ["attention", "danger", "neutral"])
+      expect(fixture("Create merge commit", tone).variant()).toBe("default");
   });
 
-  it("does not mistake a merge style missing from the page data for a scheduled merge", () => {
-    expect(fixture("Rebase and merge").classes.has("merge-scheduled")).toBe(false);
+  it("is a default button while it schedules the merge for when checks succeed, as GitHub's Enable auto-merge", () => {
+    const f = fixture("Create merge commit");
+    f.relabel("\n  Create squash commit\n  (When checks succeed)\n");
+    expect(f.variant()).toBe("default");
+    expect(fixture("Create merge commit (When checks succeed)", "success").variant()).toBe("default");
+  });
+
+  it("marks the merge style the button runs in the caret's menu, also when it schedules the merge", () => {
+    const f = fixture("Create merge commit");
+    expect(f.selected()).toEqual(["Create merge commit"]);
+    f.relabel("Create squash commit (When checks succeed)");
+    expect(f.selected()).toEqual(["Create squash commit"]);
+    f.relabel("");
+    expect(f.selected()).toEqual([]);
   });
 });
 
