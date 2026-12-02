@@ -59,6 +59,10 @@
 			{{/* GitHub's toolbar spans the tree and the files, in the first row of the #diff-container grid. */}}
 			<div class="diff-detail-box diff-box diff-content-controls">
 				<div class="diff-content-controls-left">
+					{{if .PageIsPullFiles}}
+						{{/* GitHub's sticky header joins the toolbar on Files changed, which sticks to the top already. */}}
+						{{template "components/repository/issue-sticky/issue-sticky" dict "Data" . "Inline" true}}
+					{{end}}
 					{{if $showFileTree}}
 						<button class="diff-toggle-file-tree-button theme-icon-button not-mobile" data-show-text="{{ctx.Locale.Tr "repo.diff.show_file_tree"}}" data-hide-text="{{ctx.Locale.Tr "repo.diff.hide_file_tree"}}">
 							{{/* the icon meaning is reversed here, "octicon-sidebar-collapse" means show the file tree */}}

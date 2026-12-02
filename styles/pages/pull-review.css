@@ -62,7 +62,7 @@
     min-height: 32px;
     margin-top: 8px;
   }
-  & .issue-title-meta .issue-state-label {
+  & .issue-state-label {
     height: 32px;
     display: inline-flex;
     align-items: center;
@@ -71,7 +71,7 @@
     font-weight: 600;
   }
   /* A closed pull request is red on GitHub (purple is for merged, and for closed issues). */
-  & .issue-title-meta .ui.label.issue-state-label.red {
+  & .ui.label.issue-state-label.red {
     background-color: var(--github-bgColor-danger-emphasis) !important;
     border-color: var(--github-bgColor-danger-emphasis) !important;
     box-shadow: none;
@@ -81,7 +81,7 @@
     background-color: var(--github-bgColor-danger-emphasis) !important;
   }
   /* A draft is a solid grey label. */
-  & .issue-title-meta .ui.label.issue-state-label.grey {
+  & .ui.label.issue-state-label.grey {
     color: var(--github-fgColor-onEmphasis) !important;
     background-color: var(--github-bgColor-neutral-emphasis) !important;
     border-color: var(--github-bgColor-neutral-emphasis) !important;
@@ -90,6 +90,12 @@
     font-size: 14px;
     line-height: 24px;
     color: var(--color-text-light-1);
+  }
+  /* The head branch's copy button, GitHub's small IconButton, sits in the sentence's line after the branch. */
+  & .pull-desc .theme-icon-button {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-left: 4px;
   }
   & .ui.pull.tabs.container {
     overflow: visible;
@@ -176,7 +182,7 @@
   & .comment-header-left a:has(relative-time) {
     text-decoration: underline !important;
   }
-  & .issue-title-meta .pull-desc a:not(code a) {
+  & .pull-desc a:not(code a) {
     color: var(--color-text-light-1);
     font-weight: 600;
   }

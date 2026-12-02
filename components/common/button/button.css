@@ -98,6 +98,11 @@ details > summary.button.theme-control-small {
 .theme-menu[open] > .theme-icon-button {
   background: var(--github-control-transparent-bgColor-active);
 }
+/* GitHub's small IconButton, 28px, such as the copy button after a pull request's head branch. */
+.theme-icon-button-small {
+  width: 28px;
+  height: 28px;
+}
 .theme-icon-button-outlined {
   border-color: var(--color-light-border);
   background: var(--color-button);

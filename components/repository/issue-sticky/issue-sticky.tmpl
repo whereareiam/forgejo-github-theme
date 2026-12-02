@@ -1,0 +1,32 @@
+{{/*
+	GitHub's sticky header of an issue or pull request: once the page's header has scrolled away, a bar at the top of the
+	window repeats its state, its title, which leads back to the top, and its number. A pull request's bar adds the
+	sentence with its branches; an issue's adds GitHub's Copy link button.
+
+	"Data" is the page's data. On the Files changed tab, where the diff toolbar already sticks to the top, "Inline"
+	shows the state and title inside that toolbar instead, as GitHub does; files.tmpl then places the anchor itself.
+
+	The bar is hidden until issue-sticky.js shows it, so without the script the page is as before.
+*/}}
+{{if not .Inline}}{{template "components/repository/issue-sticky/anchor"}}{{end}}
+<div class="theme-issue-sticky {{if .Inline}}theme-issue-sticky-inline{{else}}theme-issue-sticky-bar{{end}}" data-theme-issue-sticky hidden>
+	<div class="theme-issue-sticky-content">
+		{{template "repo/issue/view_title_state" .Data}}
+		<div class="theme-issue-sticky-text">
+			<div class="theme-issue-sticky-title">
+				<a class="theme-issue-sticky-link" href="#top">{{RenderRefIssueTitle ctx .Data.Issue.Title}}</a>
+				<span class="theme-issue-sticky-index">#{{.Data.Issue.Index}}</span>
+				{{/* GitHub's pill of the pull request linked to an issue (#277) goes here, after the number, once Forgejo
+					exposes an issue's linked pull requests. */}}
+			</div>
+			{{if and .Data.Issue.IsPull (not .Inline)}}
+				<div class="theme-issue-sticky-meta">
+					{{template "repo/issue/view_title_pull" dict "Data" .Data "Sticky" true}}
+				</div>
+			{{end}}
+		</div>
+		{{if not .Data.Issue.IsPull}}
+			<button type="button" class="theme-icon-button theme-issue-sticky-copy" data-clipboard-text-type="url" data-clipboard-text="{{.Data.Issue.Link}}" aria-label="{{ctx.Locale.Tr "repo.issues.context.copy_link"}}" data-tooltip-content="{{ctx.Locale.Tr "repo.issues.context.copy_link"}}" data-tooltip-placement="bottom">{{svg "octicon-copy" 16}}</button>
+		{{end}}
+	</div>
+</div>

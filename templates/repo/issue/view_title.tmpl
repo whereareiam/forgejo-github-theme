@@ -1,5 +1,7 @@
 {{/* Forgejo 17 view_title.tmpl; GitHub's pen after the number edits the title, a pull request's title row has
-	GitHub's Code menu, and the row ends with the button that copies the reference. */}}
+	GitHub's Code menu, and the row ends with the button that copies the reference. The state label (view_title_state)
+	and a pull request's branches (view_title_pull) are partials, because the sticky header
+	(components/repository/issue-sticky) shows them again. */}}
 {{if .Flash}}
 	<div class="sixteen wide column tw-mb-2">
 		{{template "base/alert" .}}
@@ -51,19 +53,7 @@
 	</div>
 	{{end}}
 	<div class="issue-title-meta">
-		{{if .HasMerged}}
-			<div class="ui purple label issue-state-label">{{svg "octicon-git-merge" 16 "tw-mr-1"}} {{if eq .Issue.PullRequest.Status 3}}{{ctx.Locale.Tr "repo.pulls.manually_merged"}}{{else}}{{ctx.Locale.Tr "repo.pulls.merged"}}{{end}}</div>
-		{{else if .Issue.IsClosed}}
-			<div class="ui red label issue-state-label">{{if .Issue.IsPull}}{{svg "octicon-git-pull-request-closed"}}{{else}}{{svg "octicon-issue-closed"}}{{end}} {{ctx.Locale.Tr "repo.issues.closed_title"}}</div>
-		{{else if .Issue.IsPull}}
-			{{if .IsPullWorkInProgress}}
-				<div class="ui grey label issue-state-label">{{svg "octicon-git-pull-request-draft"}} {{ctx.Locale.Tr "repo.issues.draft_title"}}</div>
-			{{else}}
-				<div class="ui green label issue-state-label">{{svg "octicon-git-pull-request"}} {{ctx.Locale.Tr "repo.issues.open_title"}}</div>
-			{{end}}
-		{{else}}
-			<div class="ui green label issue-state-label">{{svg "octicon-issue-opened"}} {{ctx.Locale.Tr "repo.issues.open_title"}}</div>
-		{{end}}
+		{{template "repo/issue/view_title_state" .}}
 		{{/* Shown in the side panel of organization and user projects, whose issues come from several repositories. */}}
 		<a class="github-issue-repository" href="{{.Repository.Link}}" target="_top">
 			{{svg "octicon-repo" 16}}
@@ -72,59 +62,17 @@
 		</a>
 		<div class="tw-ml-2 tw-flex-1 tw-break-anywhere">
 			{{if .Issue.IsPull}}
-				{{$headHref := .HeadTarget}}
-				{{if .HeadBranchLink}}
-					{{$headHref = HTMLFormat `<a href="%s">%s</a>` .HeadBranchLink $headHref}}
-				{{end}}
-				{{/* GitHub's sentence reads "into <base> from <head>" with the copy button after the head branch, from the theme's
-					phrases. Forgejo's translated sentence, the fallback, needs the button inside the head argument. */}}
-				{{$copyBranch := ""}}
-				{{$headWithCopy := $headHref}}
-				{{if not .MadeUsingAGit}}
-					{{$copyBranch = HTMLFormat `<button class="btn interact-fg" data-tooltip-content="%s" data-clipboard-text="%s">%s</button>` (ctx.Locale.Tr "copy_branch") .HeadTarget (svg "octicon-copy" 14)}}
-					{{$headWithCopy = HTMLFormat `%s %s` $headHref $copyBranch}}
-				{{end}}
-				{{$baseHref := .BaseTarget}}
-				{{if .BaseBranchLink}}
-					{{$baseHref = HTMLFormat `<a href="%s">%s</a>` .BaseBranchLink $baseHref}}
-				{{end}}
-				{{$headCode := HTMLFormat `<code>%s</code>` $headHref}}
-				{{if .Issue.PullRequest.HasMerged}}
-					{{$mergedStr:= DateUtils.TimeSince .Issue.PullRequest.MergedUnix}}
-					{{if .Issue.OriginalAuthor}}
-						{{.Issue.OriginalAuthor}}
-						<span class="pull-desc">{{template "theme/phrase" dict "Key" "pulls.title.merged" "Count" .NumCommits "Base" (HTMLFormat `<code>%s</code>` $baseHref) "Head" $headCode "Copy" $copyBranch "Time" $mergedStr "Fallback" (ctx.Locale.TrPluralString .NumCommits "repo.pulls.merged_title_desc" .NumCommits $headWithCopy $baseHref $mergedStr)}}</span>
-					{{else}}
-						<a {{if gt .Issue.PullRequest.Merger.ID 0}}href="{{.Issue.PullRequest.Merger.HomeLink}}"{{end}}>{{.Issue.PullRequest.Merger.GetDisplayName}}</a>
-						<span class="pull-desc">{{template "theme/phrase" dict "Key" "pulls.title.merged" "Count" .NumCommits "Base" (HTMLFormat `<code>%s</code>` $baseHref) "Head" $headCode "Copy" $copyBranch "Time" $mergedStr "Fallback" (ctx.Locale.TrPluralString .NumCommits "repo.pulls.merged_title_desc" .NumCommits $headWithCopy $baseHref $mergedStr)}}</span>
-					{{end}}
-					{{if .MadeUsingAGit}}
-						{{/* TODO: Move documentation link to the instructions at the bottom of the PR, show instructions when clicking label */}}
-						{{/* Note: #agit-label is necessary for testing whether the label appears when it should in tests/integration/git_test.go */}}
-						<a target="_blank" rel="noopener" href="{{AppDocsURL "user/git-cli/agit-support/"}}">
-							<span id="agit-label" data-tooltip-content="{{ctx.Locale.Tr "repo.pulls.agit_explanation"}}" class="ui small label">
-								{{ctx.Locale.Tr "repo.pulls.made_using_agit"}}
-							</span>
-						</a>
-					{{end}}
-				{{else}}
-					{{if .Issue.OriginalAuthor}}
-						<span id="pull-desc-display" class="pull-desc">{{.Issue.OriginalAuthor}} {{template "theme/phrase" dict "Key" "pulls.title.wants_to_merge" "Count" .NumCommits "Base" (HTMLFormat `<code id="branch_target">%s</code>` $baseHref) "Head" $headCode "Copy" $copyBranch "Fallback" (ctx.Locale.TrPluralString .NumCommits "repo.pulls.title_desc" .NumCommits $headWithCopy $baseHref "branch_target")}}</span>
-					{{else}}
-						<span id="pull-desc-display" class="pull-desc">
-							<a {{if gt .Issue.Poster.ID 0}}href="{{.Issue.Poster.HomeLink}}"{{end}}>{{.Issue.Poster.GetDisplayName}}</a>
-							{{template "theme/phrase" dict "Key" "pulls.title.wants_to_merge" "Count" .NumCommits "Base" (HTMLFormat `<code id="branch_target">%s</code>` $baseHref) "Head" $headCode "Copy" $copyBranch "Fallback" (ctx.Locale.TrPluralString .NumCommits "repo.pulls.title_desc" .NumCommits $headWithCopy $baseHref "branch_target")}}
+				{{template "repo/issue/view_title_pull" dict "Data" .}}
+				{{if .MadeUsingAGit}}
+					{{/* TODO: Move documentation link to the instructions at the bottom of the PR, show instructions when clicking label */}}
+					{{/* Note: #agit-label is necessary for testing whether the label appears when it should in tests/integration/git_test.go */}}
+					<a target="_blank" rel="noopener" href="{{AppDocsURL "user/git-cli/agit-support/"}}">
+						<span id="agit-label" data-tooltip-content="{{ctx.Locale.Tr "repo.pulls.agit_explanation"}}" class="ui small label">
+							{{ctx.Locale.Tr "repo.pulls.made_using_agit"}}
 						</span>
-					{{end}}
-					{{if .MadeUsingAGit}}
-						{{/* TODO: Move documentation link to the instructions at the bottom of the PR, show instructions when clicking label */}}
-						{{/* Note: #agit-label is necessary for testing whether the label appears when it should in tests/integration/git_test.go */}}
-						<a target="_blank" rel="noopener" href="{{AppDocsURL "user/git-cli/agit-support/"}}">
-							<span id="agit-label" data-tooltip-content="{{ctx.Locale.Tr "repo.pulls.agit_explanation"}}" class="ui small label">
-								{{ctx.Locale.Tr "repo.pulls.made_using_agit"}}
-							</span>
-						</a>
-					{{end}}
+					</a>
+				{{end}}
+				{{if not .Issue.PullRequest.HasMerged}}
 					{{if and .Issue.PullRequest.AllowMaintainerEdit .CanWriteCode}}
 						<span id="editable-label" data-tooltip-content="{{ctx.Locale.Tr "repo.pulls.editable_explanation"}}" class="ui small label">
 							{{ctx.Locale.Tr "repo.pulls.editable"}}

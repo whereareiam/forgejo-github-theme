@@ -1,0 +1,47 @@
+{{/* Who opened or merged a pull request and its branches: "<author> wants to merge 2 commits into <base> from <head>",
+	with the head branch's copy button. The title row shows it with the ids Forgejo's target branch editor looks for;
+	the sticky header (components/repository/issue-sticky) shows it again with "Sticky", under ids of its own. */}}
+{{$descID := "pull-desc-display"}}
+{{$targetID := "branch_target"}}
+{{if .Sticky}}
+	{{$descID = "theme-issue-sticky-pull-desc"}}
+	{{$targetID = "theme-issue-sticky-branch-target"}}
+{{end}}
+{{with .Data}}
+	{{$headHref := .HeadTarget}}
+	{{if .HeadBranchLink}}
+		{{$headHref = HTMLFormat `<a href="%s">%s</a>` .HeadBranchLink $headHref}}
+	{{end}}
+	{{/* GitHub's sentence reads "into <base> from <head>" with the copy button after the head branch, from the theme's
+		phrases. Forgejo's translated sentence, the fallback, needs the button inside the head argument. The button is
+		GitHub's small invisible IconButton, named for screen readers. */}}
+	{{$copyBranch := ""}}
+	{{$headWithCopy := $headHref}}
+	{{if not .MadeUsingAGit}}
+		{{$copyBranch = HTMLFormat `<button type="button" class="theme-icon-button theme-icon-button-small" aria-label="%s" data-tooltip-content="%s" data-clipboard-text="%s">%s</button>` (ctx.Locale.Tr "copy_branch") (ctx.Locale.Tr "copy_branch") .HeadTarget (svg "octicon-copy" 16)}}
+		{{$headWithCopy = HTMLFormat `%s %s` $headHref $copyBranch}}
+	{{end}}
+	{{$baseHref := .BaseTarget}}
+	{{if .BaseBranchLink}}
+		{{$baseHref = HTMLFormat `<a href="%s">%s</a>` .BaseBranchLink $baseHref}}
+	{{end}}
+	{{$headCode := HTMLFormat `<code>%s</code>` $headHref}}
+	{{if .Issue.PullRequest.HasMerged}}
+		{{$mergedStr:= DateUtils.TimeSince .Issue.PullRequest.MergedUnix}}
+		{{if .Issue.OriginalAuthor}}
+			{{.Issue.OriginalAuthor}}
+		{{else}}
+			<a {{if gt .Issue.PullRequest.Merger.ID 0}}href="{{.Issue.PullRequest.Merger.HomeLink}}"{{end}}>{{.Issue.PullRequest.Merger.GetDisplayName}}</a>
+		{{end}}
+		<span class="pull-desc">{{template "theme/phrase" dict "Key" "pulls.title.merged" "Count" .NumCommits "Base" (HTMLFormat `<code>%s</code>` $baseHref) "Head" $headCode "Copy" $copyBranch "Time" $mergedStr "Fallback" (ctx.Locale.TrPluralString .NumCommits "repo.pulls.merged_title_desc" .NumCommits $headWithCopy $baseHref $mergedStr)}}</span>
+	{{else}}
+		<span id="{{$descID}}" class="pull-desc">
+			{{if .Issue.OriginalAuthor}}
+				{{.Issue.OriginalAuthor}}
+			{{else}}
+				<a {{if gt .Issue.Poster.ID 0}}href="{{.Issue.Poster.HomeLink}}"{{end}}>{{.Issue.Poster.GetDisplayName}}</a>
+			{{end}}
+			{{template "theme/phrase" dict "Key" "pulls.title.wants_to_merge" "Count" .NumCommits "Base" (HTMLFormat `<code id="%s">%s</code>` $targetID $baseHref) "Head" $headCode "Copy" $copyBranch "Fallback" (ctx.Locale.TrPluralString .NumCommits "repo.pulls.title_desc" .NumCommits $headWithCopy $baseHref $targetID)}}
+		</span>
+	{{end}}
+{{end}}
