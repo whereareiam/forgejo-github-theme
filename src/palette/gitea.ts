@@ -17,7 +17,7 @@
  * limitations under the License.
  */
 
-import { opacify, saturate } from "color2k";
+import { mix, opacify, saturate } from "color2k";
 import type { ThemeVars } from "../core";
 import { rgba, scaleColorLight } from "../functions";
 import type { Ansi, Console, Diff, GitHub, Message, Named, Other, Primary, Secondary, Series16 } from "../types";
@@ -44,6 +44,8 @@ export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
   const attentionEmphasis = giteaColor.isDarkTheme ? giteaColor.named.yellow.dark.num1 : giteaColor.named.yellow.self;
   const dangerEmphasis = giteaColor.named.red.light;
   const doneEmphasis = giteaColor.isDarkTheme ? giteaColor.named.purple.dark.num1 : giteaColor.named.purple.self;
+  // GitHub's disabled primary button is its colour halfway to the page background, at full opacity.
+  const primaryDisabled = mix(giteaColor.primary.self, giteaColor.other.body, 0.5);
   const github: GitHub = {
     avatar: { bgColor: giteaColor.other.body, borderColor: giteaColor.other.light.border },
     fgColor: {
@@ -82,29 +84,42 @@ export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
       primary: {
         fgColor: {
           rest: giteaColor.named.white,
+          disabled: rgba(giteaColor.named.white, giteaColor.isDarkTheme ? 0.4 : 0.8),
         },
         bgColor: giteaColor.isDarkTheme
           ? {
               rest: giteaColor.primary.self,
               hover: giteaColor.primary.light.num1,
               active: giteaColor.primary.light.num2,
+              disabled: primaryDisabled,
             }
           : {
               rest: giteaColor.primary.self,
               hover: giteaColor.primary.dark.num1,
               active: giteaColor.primary.dark.num2,
+              disabled: primaryDisabled,
             },
-        borderColor: { rest: giteaColor.secondary.alpha.num20, hover: giteaColor.secondary.alpha.num20 },
+        borderColor: {
+          rest: giteaColor.secondary.alpha.num20,
+          hover: giteaColor.secondary.alpha.num20,
+          disabled: primaryDisabled,
+        },
         shadow: { selected: `inset 0 1px 0 0 ${giteaColor.other.shadow.self}` },
       },
       danger: {
-        fgColor: { rest: giteaColor.named.red.light, hover: giteaColor.named.white },
+        fgColor: {
+          rest: giteaColor.named.red.light,
+          hover: giteaColor.named.white,
+          disabled: rgba(giteaColor.named.red.light, 0.5),
+        },
         bgColor: {
           rest: giteaColor.other.button,
           hover: giteaColor.named.red.self,
           active: giteaColor.named.red.dark.num1,
+          disabled: giteaColor.other.button,
         },
         borderColor: { hover: giteaColor.secondary.alpha.num20 },
+        shadow: { selected: `inset 0 1px 0 0 ${giteaColor.other.shadow.self}` },
       },
       star: { iconColor: giteaColor.named.yellow.self },
       invisible: { iconColor: { rest: giteaColor.other.text.self } },

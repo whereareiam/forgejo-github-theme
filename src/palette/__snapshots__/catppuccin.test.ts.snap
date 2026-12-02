@@ -472,6 +472,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
       "danger": {
         "bgColor": {
           "active": "hsla(343, 81%, 70%, 1)",
+          "disabled": "rgba(38, 38, 55, 1)",
           "hover": "#f38ba8",
           "rest": "rgba(38, 38, 55, 1)",
         },
@@ -479,8 +480,12 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
           "hover": "#f38ba8",
         },
         "fgColor": {
+          "disabled": "rgba(243, 139, 168, 0.5)",
           "hover": "#1e1e2e",
           "rest": "#f38ba8",
+        },
+        "shadow": {
+          "selected": "inset 0 1px 0 0 rgba(17, 17, 27, 0.3)",
         },
       },
       "default": {
@@ -503,14 +508,17 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
       "primary": {
         "bgColor": {
           "active": "hsla(115, 59%, 76%, 1)",
+          "disabled": "rgba(98, 129, 104, 1)",
           "hover": "hsla(115, 54%, 81%, 1)",
           "rest": "#a6e3a1",
         },
         "borderColor": {
+          "disabled": "rgba(98, 129, 104, 1)",
           "hover": "#a6e3a1",
           "rest": "#a6e3a1",
         },
         "fgColor": {
+          "disabled": "rgba(30, 30, 46, 0.4)",
           "rest": "#1e1e2e",
         },
         "shadow": {
@@ -1114,6 +1122,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
       "danger": {
         "bgColor": {
           "active": "hsla(347, 87%, 39%, 1)",
+          "disabled": "rgba(225, 228, 234, 1)",
           "hover": "#d20f39",
           "rest": "rgba(225, 228, 234, 1)",
         },
@@ -1121,8 +1130,12 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
           "hover": "#d20f39",
         },
         "fgColor": {
+          "disabled": "rgba(210, 15, 57, 0.5)",
           "hover": "#eff1f5",
           "rest": "#d20f39",
+        },
+        "shadow": {
+          "selected": "inset 0 1px 0 0 rgba(220, 224, 232, 0.3)",
         },
       },
       "default": {
@@ -1145,14 +1158,17 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
       "primary": {
         "bgColor": {
           "active": "hsla(109, 63%, 40%, 1)",
+          "disabled": "rgba(152, 201, 144, 1)",
           "hover": "hsla(109, 58%, 45%, 1)",
           "rest": "#40a02b",
         },
         "borderColor": {
+          "disabled": "rgba(152, 201, 144, 1)",
           "hover": "#40a02b",
           "rest": "#40a02b",
         },
         "fgColor": {
+          "disabled": "rgba(239, 241, 245, 0.8)",
           "rest": "#eff1f5",
         },
         "shadow": {
@@ -1756,6 +1772,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
       "danger": {
         "bgColor": {
           "active": "hsla(359, 68%, 66%, 1)",
+          "disabled": "rgba(55, 59, 78, 1)",
           "hover": "#e78284",
           "rest": "rgba(55, 59, 78, 1)",
         },
@@ -1763,8 +1780,12 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
           "hover": "#e78284",
         },
         "fgColor": {
+          "disabled": "rgba(231, 130, 132, 0.5)",
           "hover": "#303446",
           "rest": "#e78284",
+        },
+        "shadow": {
+          "selected": "inset 0 1px 0 0 rgba(35, 38, 52, 0.3)",
         },
       },
       "default": {
@@ -1787,14 +1808,17 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
       "primary": {
         "bgColor": {
           "active": "hsla(96, 49%, 68%, 1)",
+          "disabled": "rgba(107, 131, 104, 1)",
           "hover": "hsla(96, 44%, 73%, 1)",
           "rest": "#a6d189",
         },
         "borderColor": {
+          "disabled": "rgba(107, 131, 104, 1)",
           "hover": "#a6d189",
           "rest": "#a6d189",
         },
         "fgColor": {
+          "disabled": "rgba(48, 52, 70, 0.4)",
           "rest": "#303446",
         },
         "shadow": {
@@ -2398,6 +2422,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
       "danger": {
         "bgColor": {
           "active": "hsla(351, 74%, 68%, 1)",
+          "disabled": "rgba(43, 47, 66, 1)",
           "hover": "#ed8796",
           "rest": "rgba(43, 47, 66, 1)",
         },
@@ -2405,8 +2430,12 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
           "hover": "#ed8796",
         },
         "fgColor": {
+          "disabled": "rgba(237, 135, 150, 0.5)",
           "hover": "#24273a",
           "rest": "#ed8796",
+        },
+        "shadow": {
+          "selected": "inset 0 1px 0 0 rgba(24, 25, 38, 0.3)",
         },
       },
       "default": {
@@ -2429,14 +2458,17 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
       "primary": {
         "bgColor": {
           "active": "hsla(105, 53%, 72%, 1)",
+          "disabled": "rgba(101, 129, 104, 1)",
           "hover": "hsla(105, 48%, 77%, 1)",
           "rest": "#a6da95",
         },
         "borderColor": {
+          "disabled": "rgba(101, 129, 104, 1)",
           "hover": "#a6da95",
           "rest": "#a6da95",
         },
         "fgColor": {
+          "disabled": "rgba(36, 39, 58, 0.4)",
           "rest": "#24273a",
         },
         "shadow": {

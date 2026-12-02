@@ -53,10 +53,28 @@
 .theme-control:hover {
   background: var(--color-hover);
 }
+/* Pressed and disabled as GitHub's default button. The theme stylesheets own every Forgejo button's states; a control
+   sets its rest colours here, after them, so it repeats the two states that differ from rest. Forgejo's dropdown
+   summaries take their hover colour with a longer selector, hence .button.theme-control. */
+.theme-control:active,
+.button.theme-control:active {
+  background: var(--github-button-default-bgColor-active);
+}
+.theme-control:is(:disabled, .disabled),
+.button.theme-control:is(:disabled, .disabled) {
+  --opacity-disabled: 1;
+  border-color: var(--github-button-default-borderColor-disabled);
+  background: var(--github-button-default-bgColor-disabled);
+  color: var(--github-button-default-fgColor-disabled);
+  cursor: not-allowed;
+}
 
 /* GitHub draws a default button's icons muted; a filled star keeps its own colour. */
 .theme-control:not(.primary) > svg:not(.octicon-star-fill) {
   color: var(--color-text-light-1);
+}
+.theme-control:is(:disabled, .disabled) > svg:not(.octicon-star-fill) {
+  color: inherit;
 }
 
 /* Forgejo sizes buttons in dropdown summaries through --button-min-height on more specific rules. */
