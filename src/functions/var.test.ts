@@ -43,8 +43,8 @@ describe("extractVarName", () => {
   });
 
   it("提取 custom 自定义变量", () => {
-    const input = "var(--custom-clone-menu-width)" as CSSVarFunction;
-    expect(extractVarName(input)).toBe("--custom-clone-menu-width");
+    const input = "var(--custom-branch-menu-width)" as CSSVarFunction;
+    expect(extractVarName(input)).toBe("--custom-branch-menu-width");
   });
 
   it("提取有数字后缀的变量", () => {
