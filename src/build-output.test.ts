@@ -2500,6 +2500,53 @@ describe("Forgejo 15 native integration", () => {
       );
   });
 
+  it("shows the contribution heatmap over Home's feed only while --custom-home-heatmap is 1", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    const home = read("templates", "user", "dashboard", "dashboard.tmpl");
+    const feed = home.indexOf('<section class="github-home-feed"');
+    const graph = home.indexOf('{{template "components/dashboard/heatmap/heatmap" .}}');
+    // First in the feed column, over the Activities box; Forgejo's handler already loads its data.
+    expect(graph).toBeGreaterThan(feed);
+    expect(graph).toBeLessThan(home.indexOf("{{if .Feeds}}", feed));
+    expect(
+      fs.readFileSync(
+        path.join(DIST_DIR, "forgejo", "templates", "components", "dashboard", "heatmap", "heatmap.tmpl"),
+        "utf-8"
+      )
+    ).toContain('{{template "user/heatmap" .}}');
+    // The profile and Home share one look for the graph, which only the templates' heatmap carries.
+    expect(read("templates", "user", "heatmap.tmpl")).toContain(
+      '<div id="user-heatmap" class="is-loading theme-heatmap"'
+    );
+    expect(read("templates", "base", "component_assets.tmpl")).toContain(
+      '<link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/common/heatmap/heatmap.css">'
+    );
+    const graphCss = fs
+      .readFileSync(
+        path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "common", "heatmap", "heatmap.css"),
+        "utf-8"
+      )
+      .replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(graphCss).toContain("#user-heatmap.theme-heatmap > .vch__container {");
+    expect(graphCss).not.toContain("!important");
+    for (const page of fs.readdirSync(path.join(ROOT_DIR, "styles", "pages")))
+      expect(read("styles", "pages", page), page).not.toMatch(/#user-heatmap|vch__/);
+    // No default anywhere in the pack: loaded after custom/header.tmpl, it would override the admin's :root.
+    const packCss = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+        const file = path.join(dir, entry.name);
+        if (entry.isDirectory()) return packCss(file);
+        return entry.name.endsWith(".css") ? [file] : [];
+      });
+    for (const file of packCss(path.join(DIST_DIR, "forgejo", "public", "assets", "css")))
+      expect(fs.readFileSync(file, "utf-8"), file).not.toMatch(/--custom-home-heatmap\s*:/);
+    // The size-limited theme files stay as they were: stylesheets-only installs keep Forgejo's own dashboard heatmap.
+    for (const theme of fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name)))
+      expect(fs.readFileSync(path.join(DIST_DIR, theme), "utf-8"), theme).not.toMatch(
+        /theme-heatmap|--custom-home-heatmap/
+      );
+  });
+
   it("ships the file icons the generated mapping names, versioned, in their own folder of the template pack", async () => {
     const { buildFileIcons, fileIconModule, fileIconPackageDirectory } = await import("../scripts/fileIcons.ts");
     const assets = path.join(DIST_DIR, "forgejo", "public", "assets");
