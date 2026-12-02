@@ -16,6 +16,7 @@ label's colour dot, name and description, as in the label filter. */ -}}
 		{{end}}
 	<!-- Labels -->
 		<div class="ui {{if not .Labels}}disabled{{end}} dropdown jump item">
+			{{svg "octicon-tag" 16 "theme-overflow-icon"}}
 			<span class="text">
 				{{ctx.Locale.Tr "repo.issues.action_label"}}
 			</span>
@@ -41,6 +42,7 @@ label's colour dot, name and description, as in the label filter. */ -}}
 
 		<!-- Milestone -->
 		<div class="ui {{if not (or .OpenMilestones .ClosedMilestones)}}disabled{{end}} dropdown jump item">
+			{{svg "octicon-milestone" 16 "theme-overflow-icon"}}
 			<span class="text">
 				{{ctx.Locale.Tr "repo.issues.action_milestone"}}
 			</span>
@@ -72,6 +74,7 @@ label's colour dot, name and description, as in the label filter. */ -}}
 
 		<!-- Projects -->
 		<div class="ui{{if not (or .OpenProjects .ClosedProjects)}} disabled{{end}} dropdown jump item">
+			{{svg "octicon-table" 16 "theme-overflow-icon"}}
 			<span class="text">
 				{{ctx.Locale.Tr "repo.projects"}}
 			</span>
@@ -107,6 +110,7 @@ label's colour dot, name and description, as in the label filter. */ -}}
 
 		<!-- Assignees -->
 		<div class="ui {{if not .Assignees}}disabled{{end}} dropdown jump item">
+			{{svg "octicon-mention" 16 "theme-overflow-icon"}}
 			<span class="text">
 				{{ctx.Locale.Tr "repo.issues.action_assignee"}}
 			</span>

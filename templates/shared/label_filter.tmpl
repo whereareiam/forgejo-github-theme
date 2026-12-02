@@ -4,6 +4,7 @@ under "Labels"; each row a checkbox, the label's colour dot, name and descriptio
 chosen label's link removes it from the filter. */ -}}
 <!-- Label -->
 <div class="ui {{if not .Labels}}disabled{{end}} dropdown jump item label-filter">
+	{{svg "octicon-tag" 16 "theme-overflow-icon"}}
 	<span class="text">
 		{{ctx.Locale.Tr "repo.issues.filter_label"}}
 	</span>
