@@ -340,6 +340,11 @@ page stylesheet and pass the page's existing routes, permissions, and form value
 - **List density:** call `components/common/density/density` with `List` (`issues` or `pulls`) last in a list's filter
   bar, after the row of filters that overflows. Its inline script applies the browser's stored choice to the root
   element as `data-theme-list-density` before the list is parsed; `styles/pages/issue-list.css` owns the compact rows.
+- **Status icon:** call `components/common/status-icon/status-icon` with `Tone` (`success`, `attention`, `danger`,
+  `neutral` or `done`), `Icon` and `Size` for GitHub's round state icon: a 42px ring of the tone's muted colour around a
+  28px glyph of its emphasis colour. `Icon` is an octicon, one of GitHub's own glyphs the component draws (`theme-*`),
+  or `theme-checks-spinner` for pending checks; `Class` adds a page layout hook. See the pull request overview in
+  `templates/repo/issue/view_content/pull.tmpl`.
 - **Counter:** add `theme-counter` to a count pill next to a tab, heading, or filter, including ones a script creates.
   Add `theme-counter-tab` inside a tab, where GitHub's counter is 18px tall and semibold. Keep only layout (`margin`,
   `flex`) under the page's own class.

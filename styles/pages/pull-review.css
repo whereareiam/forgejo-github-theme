@@ -228,9 +228,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 8px;
-    min-height: calc(var(--merge-section-icon) + 2 * var(--merge-section-padding));
-    padding: var(--merge-section-padding);
-    padding-left: calc(2 * var(--merge-section-padding) + var(--merge-section-icon));
+    /* GitHub's row: 12px above and below, 16px at the sides, and the text 8px right of the 42px status icon. */
+    --pull-overview-header-padding-block: 12px;
+    min-height: calc(42px + 2 * var(--pull-overview-header-padding-block));
+    padding: var(--pull-overview-header-padding-block) var(--merge-section-padding);
+    padding-left: calc(var(--merge-section-padding) + 42px + 8px);
   }
   /* The controls, kept together at their own width: the next step, Forgejo's own control, and the merge button. */
   & .github-pull-overview-actions {
@@ -251,31 +253,12 @@
   & .github-pull-overview-actions:has(.ui.info.message, form.ui.form) {
     display: contents;
   }
+  /* GitHub's status icon (components/common/status-icon), at the top of the header's left column, 1px left of the
+     padding, as GitHub's row places it. */
   & .github-pull-overview-icon {
-    --state-colour: var(--github-bgColor-danger-emphasis);
     position: absolute;
-    top: var(--merge-section-padding);
-    left: var(--merge-section-padding);
-    display: grid;
-    place-items: center;
-    width: var(--merge-section-icon);
-    height: var(--merge-section-icon);
-    border-radius: 50%;
-    background: var(--state-colour);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--state-colour) 25%, transparent);
-    color: var(--github-fgColor-onEmphasis);
-    &.green {
-      --state-colour: var(--github-bgColor-success-emphasis);
-    }
-    &.yellow {
-      --state-colour: var(--github-bgColor-attention-emphasis);
-    }
-    &.purple {
-      --state-colour: var(--github-bgColor-done-emphasis);
-    }
-    &.grey {
-      --state-colour: var(--github-bgColor-neutral-emphasis);
-    }
+    top: var(--pull-overview-header-padding-block);
+    left: calc(var(--merge-section-padding) - 1px);
   }
   /* The text's track: it grows into the room the controls leave and shrinks to 200px before they wrap. */
   & .github-pull-overview-summary {
@@ -357,7 +340,7 @@
     display: none;
   }
   &
-    .github-pull-overview-header:not(:has(> .github-pull-overview-icon.green))
+    .github-pull-overview-header:not(:has(> .github-pull-overview-icon.theme-status-icon-success))
     .github-pull-overview-actions:not(.merge-scheduled)
     .ui.primary.buttons
     .ui.button {

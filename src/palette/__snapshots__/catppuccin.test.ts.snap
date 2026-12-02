@@ -434,12 +434,15 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
       },
       "attention": {
         "emphasis": "#f9e2af",
+        "muted": "rgba(249, 226, 175, 0.15)",
       },
       "danger": {
         "emphasis": "#f38ba8",
+        "muted": "rgba(243, 139, 168, 0.1)",
       },
       "done": {
         "emphasis": "#cba6f7",
+        "muted": "rgba(203, 166, 247, 0.15)",
       },
       "neutral": {
         "emphasis": "#a6adc8",
@@ -447,6 +450,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
       },
       "success": {
         "emphasis": "#a6e3a1",
+        "muted": "rgba(166, 227, 161, 0.15)",
       },
     },
     "borderColor": {
@@ -569,6 +573,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
     },
     "fgColor": {
       "accent": "#cba6f7",
+      "attention": "#f9e2af",
       "done": "#cba6f7",
       "onEmphasis": "#1e1e2e",
       "success": "#a6e3a1",
@@ -1056,12 +1061,15 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
       },
       "attention": {
         "emphasis": "#df8e1d",
+        "muted": "rgba(223, 142, 29, 0.15)",
       },
       "danger": {
         "emphasis": "#d20f39",
+        "muted": "rgba(210, 15, 57, 0.1)",
       },
       "done": {
         "emphasis": "#8839ef",
+        "muted": "rgba(136, 57, 239, 0.15)",
       },
       "neutral": {
         "emphasis": "#6c6f85",
@@ -1069,6 +1077,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
       },
       "success": {
         "emphasis": "#40a02b",
+        "muted": "rgba(64, 160, 43, 0.15)",
       },
     },
     "borderColor": {
@@ -1191,6 +1200,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
     },
     "fgColor": {
       "accent": "#8839ef",
+      "attention": "#df8e1d",
       "done": "#8839ef",
       "onEmphasis": "#eff1f5",
       "success": "#40a02b",
@@ -1678,12 +1688,15 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
       },
       "attention": {
         "emphasis": "#e5c890",
+        "muted": "rgba(229, 200, 144, 0.15)",
       },
       "danger": {
         "emphasis": "#e78284",
+        "muted": "rgba(231, 130, 132, 0.1)",
       },
       "done": {
         "emphasis": "#ca9ee6",
+        "muted": "rgba(202, 158, 230, 0.15)",
       },
       "neutral": {
         "emphasis": "#a5adce",
@@ -1691,6 +1704,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
       },
       "success": {
         "emphasis": "#a6d189",
+        "muted": "rgba(166, 209, 137, 0.15)",
       },
     },
     "borderColor": {
@@ -1813,6 +1827,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
     },
     "fgColor": {
       "accent": "#ca9ee6",
+      "attention": "#e5c890",
       "done": "#ca9ee6",
       "onEmphasis": "#303446",
       "success": "#a6d189",
@@ -2300,12 +2315,15 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
       },
       "attention": {
         "emphasis": "#eed49f",
+        "muted": "rgba(238, 212, 159, 0.15)",
       },
       "danger": {
         "emphasis": "#ed8796",
+        "muted": "rgba(237, 135, 150, 0.1)",
       },
       "done": {
         "emphasis": "#c6a0f6",
+        "muted": "rgba(198, 160, 246, 0.15)",
       },
       "neutral": {
         "emphasis": "#a5adcb",
@@ -2313,6 +2331,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
       },
       "success": {
         "emphasis": "#a6da95",
+        "muted": "rgba(166, 218, 149, 0.15)",
       },
     },
     "borderColor": {
@@ -2435,6 +2454,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
     },
     "fgColor": {
       "accent": "#c6a0f6",
+      "attention": "#eed49f",
       "done": "#c6a0f6",
       "onEmphasis": "#24273a",
       "success": "#a6da95",

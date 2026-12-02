@@ -1,0 +1,93 @@
+/* GitHub's status icon (status-icon.tmpl), as its pull request overview draws a state: a 42px ring of the tone's muted
+   colour around a 28px glyph of its emphasis colour, the icon white and centred. */
+.theme-status-icon {
+  --status-icon-ring: var(--github-bgColor-neutral-muted);
+  --status-icon-glyph: var(--github-bgColor-neutral-emphasis);
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--status-icon-ring);
+  &.theme-status-icon-success {
+    --status-icon-ring: var(--github-bgColor-success-muted);
+    --status-icon-glyph: var(--github-bgColor-success-emphasis);
+  }
+  &.theme-status-icon-attention {
+    --status-icon-ring: var(--github-bgColor-attention-muted);
+    --status-icon-glyph: var(--github-bgColor-attention-emphasis);
+  }
+  &.theme-status-icon-danger {
+    --status-icon-ring: var(--github-bgColor-danger-muted);
+    --status-icon-glyph: var(--github-bgColor-danger-emphasis);
+  }
+  &.theme-status-icon-done {
+    --status-icon-ring: var(--github-bgColor-done-muted);
+    --status-icon-glyph: var(--github-bgColor-done-emphasis);
+  }
+}
+
+.theme-status-icon-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--status-icon-glyph);
+  color: var(--github-fgColor-onEmphasis);
+  & > svg {
+    overflow: visible;
+  }
+}
+
+/* GitHub's checks spinner in place of the glyph: its 16px spinner, a quarter arc turning once a second over a faint
+   track, with an 8px dot in the middle, scaled to 24px as a whole, strokes included. Visitors who ask for less motion
+   get the still octicon circle at a quarter of its strength instead of the turning arc, as on GitHub. */
+.theme-status-icon-spinner {
+  position: relative;
+  display: flex;
+  width: 16px;
+  height: 16px;
+  color: var(--github-fgColor-attention);
+  transform: scale(1.5);
+  & > svg {
+    display: block;
+  }
+  & > .theme-status-icon-spinner-arc {
+    animation: theme-status-icon-spin 1s linear infinite;
+  }
+  & > .theme-status-icon-spinner-still {
+    display: none;
+    opacity: 0.25;
+  }
+}
+
+.theme-status-icon-spinner-dot {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--github-fgColor-attention);
+}
+
+@keyframes theme-status-icon-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-status-icon-spinner {
+    & > .theme-status-icon-spinner-arc {
+      display: none;
+    }
+    & > .theme-status-icon-spinner-still {
+      display: block;
+    }
+  }
+}

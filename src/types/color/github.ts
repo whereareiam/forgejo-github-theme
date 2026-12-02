@@ -46,6 +46,10 @@ export const github = {
      * @svg `issueClosed` 工单已关闭图标颜色
      */
     done: null,
+    /** Attention text
+     * @components `common/status-icon` the checks spinner of a pending state
+     */
+    attention: null,
     /** 特别强调的文本颜色
      * @input `checkBoxAndRadio` 复选框和单选框的文本颜色
      */
@@ -78,18 +82,30 @@ export const github = {
        * @components `common/progress` GitHub 进度条的填充色
        */
       emphasis: null,
+      /** Muted success background
+       * @components `common/status-icon` ring around the glyph of a success state
+       */
+      muted: null,
     },
     attention: {
       /** 注意的背景颜色
        * @issue `prMerge` 头像颜色
        */
       emphasis: null,
+      /** Muted attention background
+       * @components `common/status-icon` ring around the glyph of a attention state
+       */
+      muted: null,
     },
     danger: {
       /** 危险的背景颜色
        * @issue `prMerge` 头像颜色
        */
       emphasis: null,
+      /** Muted danger background
+       * @components `common/status-icon` ring around the glyph of a danger state
+       */
+      muted: null,
     },
     done: {
       /** 完成的背景颜色
@@ -98,6 +114,10 @@ export const github = {
        * @components `common/progress` GitHub 进度环的颜色
        */
       emphasis: null,
+      /** Muted done background
+       * @components `common/status-icon` ring around the glyph of a done state
+       */
+      muted: null,
     },
     neutral: {
       /** 中性的背景颜色
@@ -106,6 +126,7 @@ export const github = {
       emphasis: null,
       /** Muted neutral background
        * @pages `pull-review.css` fill of an unavailable bar in the pull request overview
+       * @components `common/status-icon` ring around the glyph of a neutral state
        */
       muted: null,
     },

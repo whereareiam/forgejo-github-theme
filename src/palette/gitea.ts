@@ -40,12 +40,17 @@ export type GiteaColor = {
 };
 
 export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
+  const successEmphasis = giteaColor.isDarkTheme ? giteaColor.named.green.dark.num1 : giteaColor.named.green.light;
+  const attentionEmphasis = giteaColor.isDarkTheme ? giteaColor.named.yellow.dark.num1 : giteaColor.named.yellow.self;
+  const dangerEmphasis = giteaColor.named.red.light;
+  const doneEmphasis = giteaColor.isDarkTheme ? giteaColor.named.purple.dark.num1 : giteaColor.named.purple.self;
   const github: GitHub = {
     avatar: { bgColor: giteaColor.other.body, borderColor: giteaColor.other.light.border },
     fgColor: {
       accent: giteaColor.isDarkTheme ? giteaColor.primary.dark.num2 : giteaColor.primary.self,
       success: giteaColor.named.green.self,
       done: giteaColor.named.purple.self,
+      attention: giteaColor.named.yellow.self,
       onEmphasis: giteaColor.named.white,
     },
     bgColor: {
@@ -53,21 +58,18 @@ export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
         emphasis: giteaColor.primary.self,
         muted: giteaColor.isDarkTheme ? giteaColor.primary.light.num5 : giteaColor.primary.light.num6,
       },
-      success: { emphasis: giteaColor.isDarkTheme ? giteaColor.named.green.dark.num1 : giteaColor.named.green.light },
-      attention: {
-        emphasis: giteaColor.isDarkTheme ? giteaColor.named.yellow.dark.num1 : giteaColor.named.yellow.self,
-      },
-      danger: { emphasis: giteaColor.named.red.light },
-      done: { emphasis: giteaColor.isDarkTheme ? giteaColor.named.purple.dark.num1 : giteaColor.named.purple.self },
+      // GitHub's muted backgrounds are their colour at these opacities.
+      success: { emphasis: successEmphasis, muted: rgba(successEmphasis, 0.15) },
+      attention: { emphasis: attentionEmphasis, muted: rgba(attentionEmphasis, 0.15) },
+      danger: { emphasis: dangerEmphasis, muted: rgba(dangerEmphasis, 0.1) },
+      done: { emphasis: doneEmphasis, muted: rgba(doneEmphasis, 0.15) },
       neutral: { emphasis: giteaColor.secondary.self, muted: rgba(giteaColor.secondary.self, 0.2) },
     },
     borderColor: {
       accent: { emphasis: giteaColor.isDarkTheme ? giteaColor.primary.light.num1 : giteaColor.primary.dark.num1 },
-      attention: {
-        emphasis: giteaColor.isDarkTheme ? giteaColor.named.yellow.dark.num1 : giteaColor.named.yellow.self,
-      },
-      success: { emphasis: giteaColor.isDarkTheme ? giteaColor.named.green.dark.num1 : giteaColor.named.green.light },
-      done: { emphasis: giteaColor.isDarkTheme ? giteaColor.named.purple.dark.num1 : giteaColor.named.purple.self },
+      attention: { emphasis: attentionEmphasis },
+      success: { emphasis: successEmphasis },
+      done: { emphasis: doneEmphasis },
       emphasis: giteaColor.other.light.border,
     },
     button: {

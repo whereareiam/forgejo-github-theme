@@ -47,26 +47,6 @@ protected_files, checks_failed, checks_pending or signing.
 {{$showMergeInstructions := and .Issue.PullRequest.HeadRepo (ne $state "merged") (ne $state "closed")}}
 {{/* GitHub keeps the merge button in place, disabled, until the draft or the conflict is resolved. */}}
 {{$showDisabledMerge := and $showMergeInstructions .AllowMerge (or (eq $state "draft") (eq $state "conflict"))}}
-{{/* GitHub draws the state green only when every check passed, required or not. */}}
-{{$colour := "red"}}
-{{if eq $state "merged"}}{{$colour = "purple"}}
-{{else if or (eq $state "closed") (eq $state "draft")}}{{$colour = "grey"}}
-{{else if eq $state "broken"}}{{$colour = "red"}}
-{{else if eq $blocker "checks_pending"}}{{$colour = "yellow"}}
-{{else if $blocker}}{{$colour = "red"}}
-{{else if not $checksPassed}}{{$colour = "grey"}}
-{{else if eq $state "checking"}}{{$colour = "yellow"}}
-{{else if .Issue.PullRequest.IsEmpty}}{{$colour = "grey"}}
-{{else if eq $state "mergeable"}}{{$colour = "green"}}
-{{end}}
-{{$icon := "octicon-x"}}
-{{if eq $state "merged"}}{{$icon = "octicon-git-merge"}}
-{{else if eq $state "closed"}}{{$icon = "octicon-git-pull-request-closed"}}
-{{else if eq $state "draft"}}{{$icon = "octicon-git-pull-request-draft"}}
-{{else if eq $colour "green"}}{{$icon = "octicon-check"}}
-{{else if eq $colour "yellow"}}{{$icon = "octicon-dot-fill"}}
-{{else if eq $colour "grey"}}{{$icon = "octicon-git-merge"}}
-{{end}}
 {{/*
 The next step GitHub offers beside the merge button, one at most: delete the branch of a merged or closed pull
 request, see how to resolve conflicts on the command line (Forgejo has no conflict editor), mark a draft ready, or
@@ -80,13 +60,38 @@ the merge box.
 {{else if and (eq $state "draft") (or .HasIssuesOrPullsWritePermission .IsIssuePoster)}}{{$next = "ready"}}
 {{else if and (gt .Issue.PullRequest.CommitsBehind 0) .UpdateAllowed (not .HasPendingPullRequestMerge) (or (eq $state "mergeable") (eq $state "unmergeable") (eq $state "ancestor"))}}{{$next = "update"}}
 {{end}}
+{{/*
+The header's status icon, GitHub's for the same state, in the order the title is chosen: its tone, its icon and the
+icon's size, decided together (components/common/status-icon). A closed pull request whose branch is still there is
+danger, as GitHub draws it while it offers to delete the branch. GitHub draws a mergeable state success only when
+every check passed, required or not, and neutral while one that is not required failed or is pending. Forgejo alone
+knows checking (it is still testing the merge), ancestor, an empty pull request and a broken one.
+*/}}
+{{$tone := "danger"}}
+{{$icon := "theme-mergeability-failure"}}
+{{$iconSize := 12}}
+{{if eq $state "merged"}}{{$tone = "done"}}{{$icon = "octicon-git-merge"}}
+{{else if eq $state "closed"}}{{$tone = "neutral"}}{{if eq $next "delete_branch"}}{{$tone = "danger"}}{{end}}{{$icon = "octicon-git-pull-request-closed"}}
+{{else if or (eq $state "conflict") (eq $state "broken")}}
+{{else if eq $state "draft"}}{{$tone = "neutral"}}{{$icon = "octicon-git-pull-request-draft"}}
+{{else if eq $state "checking"}}{{$tone = "attention"}}{{$icon = "theme-checks-spinner"}}
+{{else if eq $state "ancestor"}}{{$tone = "neutral"}}{{$icon = "octicon-git-merge"}}
+{{else if or (eq $blocker "approvals") (eq $blocker "review_requests")}}{{$tone = "attention"}}{{$icon = "theme-clock-hands"}}{{$iconSize = 24}}
+{{else if eq $blocker "rejection"}}{{$icon = "theme-changes-requested"}}{{$iconSize = 16}}
+{{else if eq $blocker "checks_pending"}}{{$tone = "attention"}}{{$icon = "theme-checks-spinner"}}
+{{else if $blocker}}
+{{else if ne $state "mergeable"}}
+{{else if .Issue.PullRequest.IsEmpty}}{{$tone = "neutral"}}{{$icon = "octicon-git-merge"}}
+{{else if not $checksPassed}}{{$tone = "neutral"}}{{$icon = "theme-review-approved"}}
+{{else}}{{$tone = "success"}}{{$icon = "theme-review-approved"}}{{$iconSize = 16}}
+{{end}}
 {{$hasPendingPullRequestMergeTip := ""}}
 {{if .HasPendingPullRequestMerge}}
 	{{$hasPendingPullRequestMergeTip = ctx.Locale.Tr "repo.pulls.auto_merge_has_pending_schedule" .PendingPullRequestMerge.Doer.Name (DateUtils.TimeSince .PendingPullRequestMerge.CreatedUnix)}}
 {{end}}
 <section id="pull-overview" class="github-pull-overview" data-merge-state="{{$state}}" aria-labelledby="pull-overview-title">
 	<div class="github-pull-overview-header">
-		<span class="github-pull-overview-icon {{$colour}}">{{svg $icon 16}}</span>
+		{{template "components/common/status-icon/status-icon" dict "Class" "github-pull-overview-icon" "Tone" $tone "Icon" $icon "Size" $iconSize}}
 		<div class="github-pull-overview-summary">
 			<h2 id="pull-overview-title">
 				{{- if eq $state "merged"}}{{ctx.Locale.Tr "repo.pulls.merged_success"}}
