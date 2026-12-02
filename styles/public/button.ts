@@ -126,10 +126,21 @@ const baseButton = css`
     outline-offset: -2px;
     box-shadow: none;
   }
+  /* Forgejo removes the shadow of every Fomantic button inside a page with .page-content .ui.button { box-shadow: none
+     !important }. Only an !important declaration can beat an !important one, so this is the theme's one !important on
+     buttons: it gives an in-page primary button GitHub's resting shadow, and the inner ring below while focused, through
+     --theme-primary-button-shadow. A button in a primary group has no shadow of its own, only the ring. */
+  .page-content .ui.primary.button:not(.basic) {
+    --theme-primary-button-shadow: ${themeVars.github.shadow.resting.small};
+  }
+  .page-content :is(.ui.primary.button:not(.basic), .ui.primary.buttons .button) {
+    box-shadow: var(--theme-primary-button-shadow, none) !important;
+  }
   .ui.primary.button:not(.basic):focus-visible,
   .ui.primary.buttons .button:focus-visible,
   .button.primary:not(.ui):focus-visible {
-    box-shadow: inset 0 0 0 3px ${themeVars.github.fgColor.onEmphasis};
+    --theme-primary-button-shadow: inset 0 0 0 3px ${themeVars.github.fgColor.onEmphasis};
+    box-shadow: var(--theme-primary-button-shadow);
   }
 `;
 // 绿色按钮
