@@ -4,36 +4,69 @@ import { describe, expect, it } from "vitest";
 
 const script = readFileSync(new URL("../public/assets/js/pull-review.js", import.meta.url), "utf8");
 
-function fixture(label: string, tone = "attention") {
+type Line = { className: string; textContent: string; removed?: boolean; remove: () => void };
+
+function fixture(label: string, tone = "attention", itemTexts = ["Create merge commit", "Create squash commit"]) {
   const button = { textContent: label };
   const item = (text: string) => {
     const attributes = new Set<string>();
+    let line: Line | null = null;
+    const action = {
+      childNodes: [{ nodeType: 3, textContent: `\n  ${text}\n  ` }],
+      querySelector: () => line,
+      append: (node: Line) => {
+        line = node;
+        node.remove = () => (line = null);
+      },
+    };
     return {
       text,
       attributes,
-      querySelector: () => ({ textContent: `\n  ${text}\n  ` }),
+      line: () => line?.textContent,
+      querySelector: () => action,
       toggleAttribute: (name: string, value: boolean) => (value ? attributes.add(name) : attributes.delete(name)),
     };
   };
-  const items = [item("Create merge commit"), item("Create squash commit")];
+  const items = itemTexts.map(item);
+  const menu = { left: 100, style: { translate: "" }, getBoundingClientRect: () => ({ left: menu.left }) };
+  let open = false;
   const form = {
-    querySelector: () => button,
+    querySelector: (selector: string) => (selector.endsWith(".menu.show") ? (open ? menu : null) : button),
     querySelectorAll: (selector: string) => (selector === ".merge-button .menu > .item" ? items : []),
   };
-  const actions = { dataset: {} as Record<string, string>, querySelector: () => form };
+  const descriptions: Record<string, string> = {
+    merge: "\n  All commits will be added via a merge commit.\n",
+    squash: "",
+  };
+  const template = {
+    content: {
+      querySelector: (selector: string) => {
+        const name = /data-merge-style="([^"]*)"/.exec(selector)?.[1] ?? "";
+        return name in descriptions ? { textContent: descriptions[name] } : null;
+      },
+    },
+  };
+  const actions = {
+    dataset: {} as Record<string, string>,
+    querySelector: (selector: string) => (selector.includes("descriptions") ? template : form),
+  };
   const overview = { dataset: { mergeTone: tone }, querySelector: () => actions };
   let sync = () => {};
   runInNewContext(script, {
     document: {
       querySelector: (selector: string) => (selector === ".github-pull-overview" ? overview : null),
       querySelectorAll: () => [],
+      createElement: () => ({ className: "", textContent: "", remove() {} }),
     },
     window: {
       config: {
         pageData: {
           pullRequestMergeForm: {
             textAutoMergeButtonWhenSucceed: "(When checks succeed)",
-            mergeStyles: [{ textDoMerge: "Create merge commit" }, { textDoMerge: "Create squash commit" }],
+            mergeStyles: [
+              { name: "merge", textDoMerge: "Create merge commit" },
+              { name: "squash", textDoMerge: "Create squash commit" },
+            ],
           },
         },
       },
@@ -52,7 +85,12 @@ function fixture(label: string, tone = "attention") {
   const variant = () => actions.dataset.mergeButton;
   const selected = () =>
     items.filter(entry => entry.attributes.has("data-merge-style-selected")).map(entry => entry.text);
-  return { variant, selected, relabel };
+  const show = (left: number) => {
+    menu.left = left;
+    open = true;
+    sync();
+  };
+  return { variant, selected, relabel, items, sync, menu, show };
 }
 
 describe("pull request merge button", () => {
@@ -76,6 +114,31 @@ describe("pull request merge button", () => {
     expect(f.selected()).toEqual(["Create squash commit"]);
     f.relabel("");
     expect(f.selected()).toEqual([]);
+  });
+
+  it("describes each merge style in the caret's menu by its name, once, and not one without a description", () => {
+    const f = fixture("Create merge commit");
+    const [merge, squash] = f.items;
+    expect(merge.line()).toBe("All commits will be added via a merge commit.");
+    expect(merge.attributes.has("data-merge-style-described")).toBe(true);
+    expect(squash.line()).toBeUndefined();
+    expect(squash.attributes.has("data-merge-style-described")).toBe(false);
+    f.sync();
+    expect(merge.line()).toBe("All commits will be added via a merge commit.");
+    // An item that only schedules the merge carries Forgejo's suffix, and its style's description all the same.
+    const scheduled = fixture("Create merge commit (When checks succeed)", "attention", [
+      "Create merge commit (When checks succeed)",
+    ]);
+    expect(scheduled.items[0].line()).toBe("All commits will be added via a merge commit.");
+    expect(scheduled.selected()).toEqual(["Create merge commit (When checks succeed)"]);
+  });
+
+  it("keeps the open menu on the screen, 16px from its left edge, where the caret is too far left for it", () => {
+    const f = fixture("Create merge commit");
+    f.show(-46);
+    expect(f.menu.style.translate).toBe("62px 0");
+    f.show(200);
+    expect(f.menu.style.translate).toBe("");
   });
 });
 

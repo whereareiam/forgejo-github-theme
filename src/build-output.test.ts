@@ -390,11 +390,12 @@ it("keeps pressed buttons and the merge menu where GitHub has them", () => {
     const buttonTransition = css.match(/\.ui\.button\{transition:([^;}]*)/)?.[1];
     expect(buttonTransition, theme).toContain("background-color");
     expect(buttonTransition, theme).not.toContain("transform");
-    // The merge method menu hangs from the caret's outer edge, 320px wide, as on GitHub. On a phone it stays
-    // under the button group, where a 320px menu fits.
+    // The merge method menu hangs from the caret, its right edge on the caret's, 320px wide, as on GitHub, so it
+    // stays on screen on a phone too. A method's name wraps, never cut off (#276).
     expect(css, theme).toContain(
-      ".merge-button>.ui.dropdown.icon.button{@media (width>=768px){position:relative;" +
-        "&>.menu{inset:calc(100% + 1px) auto auto -1px}}&>.menu{width:min(320px,100vw - 32px)}}"
+      ".merge-button>.ui.dropdown.icon.button{position:relative;" +
+        "&>.menu{width:min(320px,100vw - 32px);inset:calc(100% + 1px) -1px auto auto}" +
+        "&>.menu>.item>.action-text{white-space:normal;overflow-wrap:anywhere}}"
     );
   }
 });
@@ -1795,7 +1796,7 @@ describe("Forgejo 15 native integration", () => {
     expect(css).toMatch(/& \.github-pull-overview-merge form\.ui\.form \{\s*order: 2;\s*flex: 0 0 100%;/);
     // The merge menu hangs from its caret wherever Forgejo's merge form is, in the overview or its own merge box.
     const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
-    expect(theme).toContain(".repository.view.issue .merge-button>.ui.dropdown.icon.button{@media (width>=768px)");
+    expect(theme).toContain(".repository.view.issue .merge-button>.ui.dropdown.icon.button{position:relative;");
     const content = read("templates", "repo", "issue", "view_content.tmpl");
     // The overview comes first and replaces the merge box at the end of the timeline.
     expect(content.match(/\{\{template "repo\/issue\/view_content\/pull" \.\}\}/g)).toHaveLength(1);
@@ -1865,6 +1866,13 @@ describe("Forgejo 15 native integration", () => {
     // the check mark.
     expect(script).toContain('item.toggleAttribute("data-merge-style-selected"');
     expect(read("components", "common", "menu", "menu.css")).toContain("> .item[data-merge-style-selected]::before,");
+    // Each merge style GitHub describes in that menu has the theme's phrase for its line, by the style's name, and
+    // Forgejo has no text to fall back to (#276).
+    for (const style of ["merge", "rebase", "rebase-merge", "squash", "fast-forward-only", "manually-merged"])
+      expect(pull).toContain(
+        `<span data-merge-style="${style}">{{template "theme/phrase" dict "Key" "pulls.merge_style.${style.replaceAll("-", "_")}_description" "Fallback" ""}}</span>`
+      );
+    expect(script).toContain('querySelector(":scope > #pull-merge-style-descriptions")');
   });
 
   it("draws Forgejo's grey buttons, such as the merge of a pull request that adds no changes, as default buttons", () => {

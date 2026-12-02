@@ -42,24 +42,68 @@
   // unmet, primary otherwise) and keeps the chosen action inside the component. Its button appends
   // textAutoMergeButtonWhenSucceed from the page data to the merge style's label, so a label ending in it schedules
   // the merge; such a label is never primary, since Forgejo offers no auto-merge to a pull request that is ready.
-  // The caret menu marks the merge style the button runs, as GitHub's single-select menu does.
+  // The caret's menu is GitHub's single-select menu: it marks the merge style the button runs, and gives each style
+  // the description the template holds for it under its name, as GitHub lists each method with a line about it. A
+  // menu item names its style by Forgejo's label, with the auto-merge suffix where it only schedules the merge.
   const overview = document.querySelector(".github-pull-overview");
   const actions = overview?.querySelector(".github-pull-overview-actions");
   const form = actions?.querySelector(":scope > #pull-request-merge-form");
   if (!form) return;
+  const data = window.config?.pageData?.pullRequestMergeForm;
+  const descriptions = actions.querySelector(":scope > #pull-merge-style-descriptions")?.content;
   const text = value => value?.replace(/\s+/g, " ").trim() ?? "";
+  // Forgejo's own text of an item, without the description added to it.
+  const ownText = element =>
+    text(
+      [...(element?.childNodes ?? [])]
+        .filter(node => node.nodeType === 3)
+        .map(node => node.textContent)
+        .join("")
+    );
+  const describe = (item, name, suffix) => {
+    const action = item.querySelector(".action-text");
+    const style = data?.mergeStyles?.find(entry =>
+      [entry.textDoMerge, `${entry.textDoMerge} ${suffix}`].includes(name)
+    );
+    const description = text(descriptions?.querySelector(`[data-merge-style="${style?.name}"]`)?.textContent);
+    let line = action?.querySelector(":scope > .merge-style-description");
+    item.toggleAttribute("data-merge-style-described", Boolean(description));
+    if (!description) return line?.remove();
+    if (!line) {
+      line = document.createElement("span");
+      line.className = "merge-style-description";
+      action.append(line);
+    }
+    if (line.textContent !== description) line.textContent = description;
+  };
   const sync = () => {
     const label = text(form.querySelector(".merge-button .button-text")?.textContent);
-    const suffix = text(window.config?.pageData?.pullRequestMergeForm?.textAutoMergeButtonWhenSucceed);
+    const suffix = text(data?.textAutoMergeButtonWhenSucceed);
     const scheduling = Boolean(suffix) && label.endsWith(suffix);
     const variant = overview.dataset.mergeTone === "success" && !scheduling ? "primary" : "default";
     if (actions.dataset.mergeButton !== variant) actions.dataset.mergeButton = variant;
     const style = scheduling ? text(label.slice(0, -suffix.length)) : label;
     for (const item of form.querySelectorAll(".merge-button .menu > .item")) {
-      const name = text(item.querySelector(".action-text")?.textContent);
+      const name = ownText(item.querySelector(".action-text"));
       item.toggleAttribute("data-merge-style-selected", Boolean(label) && (name === label || name === style));
+      describe(item, name, suffix);
     }
+    place(form.querySelector(".merge-button .menu.show"));
+  };
+  // GitHub keeps an open menu on the screen. Hung from the caret's right edge, the 320px menu of a narrow button on a
+  // phone would start off the screen's left edge, so it moves right until it starts 16px from it.
+  const place = menu => {
+    if (!menu) return;
+    menu.style.translate = "";
+    const left = menu.getBoundingClientRect().left;
+    if (left < 16) menu.style.translate = `${16 - left}px 0`;
   };
   sync();
-  new MutationObserver(sync).observe(form, { childList: true, subtree: true, characterData: true });
+  // The menu opens by Forgejo's class "show" on it.
+  new MutationObserver(sync).observe(form, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributeFilter: ["class"],
+  });
 })();
