@@ -236,13 +236,24 @@
     color: var(--color-text-light-1) !important;
     background: transparent;
     border: 0;
+    border-radius: var(--border-radius);
     box-shadow: none;
+    /* GitHub's invisible button. */
+    &:hover {
+      background: var(--github-control-transparent-bgColor-hover);
+    }
+    &:active {
+      background: var(--github-control-transparent-bgColor-active);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--github-fgColor-accent);
+      outline-offset: -2px;
+    }
   }
 }
 
-/* GitHub's attach control leads with a paperclip; Dropzone renders the button, so draw it in CSS. */
-.page-content.repository.view.issue.github-conversation .comment.form .ui.dropzone .dz-button::before,
-.ui.form.theme-issue-form .ui.dropzone .dz-button::before {
+/* GitHub's attach line inside the editor leads with a paperclip; Dropzone renders the button, so draw it in CSS. */
+.combo-markdown-editor [data-tab-panel="markdown-writer"] > .ui.dropzone .dz-button::before {
   content: "";
   flex-shrink: 0;
   width: 16px;

@@ -446,8 +446,8 @@
   }
 }
 
-/* GitHub's radio choices with an icon (choice.tmpl): one per line, 16px apart; Primer's radio, a muted 24px icon,
-   then the semibold title over a muted note. A locked choice is dimmed. */
+/* GitHub's radio choices (choice.tmpl): one per line, 16px apart; Primer's radio, a muted 24px icon if there is one,
+   then the semibold title over a muted note. A locked choice is Primer's disabled radio with a disabled title. */
 .theme-form-choices {
   display: flex;
   flex-direction: column;
@@ -483,6 +483,15 @@
       border: 4px solid var(--github-bgColor-accent-emphasis);
       background: var(--github-fgColor-onEmphasis);
     }
+    &:disabled {
+      border-color: var(--github-control-borderColor-disabled);
+      background: var(--github-control-bgColor-disabled);
+    }
+    /* Primer's checked radio that cannot change: its ring in the disabled text colour. */
+    &:checked:disabled {
+      border-color: var(--github-fgColor-disabled);
+      background: var(--github-fgColor-onEmphasis);
+    }
     &:focus-visible {
       outline: 2px solid var(--github-borderColor-accent-emphasis);
       outline-offset: 2px;
@@ -494,8 +503,8 @@
   }
   &:has(> input:disabled) {
     cursor: not-allowed;
-    & > :is(input, .theme-form-choice-icon, .theme-form-choice-text) {
-      opacity: 0.6;
+    & :is(.theme-form-choice-icon, .theme-form-choice-title) {
+      color: var(--github-fgColor-disabled);
     }
   }
 }

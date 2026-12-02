@@ -231,7 +231,7 @@ it("links every page stylesheet from the component assets", () => {
  */
 const TEMPLATE_ONLY_SCOPES: Record<string, string[]> = {
   "issue-conversation.css": ["github-conversation", "github-issue-conversation", "own-conversation"],
-  "pull-review.css": ["github-pull-review"],
+  "pull-review.css": ["github-pull-review", "theme-review-form"],
   "commit.css": [
     "commit-page",
     "commit-sign-badge",
@@ -2519,6 +2519,66 @@ describe("Forgejo 15 native integration", () => {
       path.join(ROOT_DIR, "styles", "pages", "releases.css"),
     ])
       expect(fs.readFileSync(page, "utf-8"), page).not.toContain(".combo-markdown-editor textarea");
+  });
+
+  it("finishes a review in GitHub's dialog: the review type as radios, one Submit review, the attach line inside", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    const review = read("templates", "repo", "diff", "new_review.tmpl");
+    // Forgejo's form, action and fields; the type is a radio of the same name and values Forgejo's buttons sent.
+    expect(review).toContain(
+      '<form class="ui form form-fetch-action theme-review-form" action="{{.Link}}/reviews/submit" method="post">'
+    );
+    expect(review).toContain('<input type="hidden" name="commit_id" value="{{.AfterCommitID}}">');
+    expect(review).toContain('data-pending-comment-number="{{.PendingCodeCommentNumber}}"');
+    for (const type of ["comment", "approve", "reject"]) expect(review).toContain(`"Name" "type" "Value" "${type}"`);
+    expect(review).not.toMatch(/<button[^>]*name="type"/);
+    // The author cannot approve or request changes on their own pull request, and Forgejo's reason is the caption.
+    const self = review.slice(
+      review.indexOf("{{if $self}}"),
+      review.indexOf("{{else}}", review.indexOf("{{if $self}}"))
+    );
+    expect(self.match(/"Disabled" true/g)).toHaveLength(2);
+    expect(self).toContain('"Note" (ctx.Locale.Tr "repo.diff.review.self_approve")');
+    expect(self).toContain('"Note" (ctx.Locale.Tr "repo.diff.review.self_reject")');
+    // One submit button; Forgejo's script closes the panel from each .close, Cancel and the X.
+    expect(review.match(/type="submit"/g)).toHaveLength(1);
+    expect(review.match(/class="[^"]*\bclose\b[^"]*"/g)).toHaveLength(2);
+    // The attach line is the editor's, as in the comment boxes, not a field of its own.
+    expect(review).toContain('"Upload" $upload');
+    expect(review).not.toContain('{{template "repo/upload"');
+    // The choices are the shared radio choice, whose icon is optional and whose note can be a theme phrase.
+    const choice = read("components", "common", "form", "choice.tmpl");
+    expect(choice).toContain('{{if .Icon}}{{svg .Icon 24 "theme-form-choice-icon"}}{{end}}');
+    expect(choice).toContain('{{template "theme/phrase" dict "Key" .NoteKey "Fallback" .Note}}');
+    // Primer's disabled radio and disabled title, from the theme's tokens, not a dimmed choice.
+    const form = read("components", "common", "form", "form.css");
+    const choiceRules = form.slice(form.indexOf(".theme-form-choice {"), form.indexOf(".theme-form-choice-text {"));
+    expect(choiceRules).toContain("background: var(--github-control-bgColor-disabled);");
+    expect(choiceRules).toContain("color: var(--github-fgColor-disabled);");
+    expect(choiceRules).not.toContain("opacity");
+    for (const theme of [
+      "theme-github-dark.css",
+      "theme-github-light.css",
+      "theme-github-gitea-dark.css",
+      "theme-github-catppuccin-mocha.css",
+    ]) {
+      const css = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");
+      for (const token of [
+        "--github-fgColor-disabled:",
+        "--github-control-bgColor-disabled:",
+        "--github-control-borderColor-disabled:",
+      ])
+        expect(css, `${theme} ${token}`).toContain(token);
+    }
+    // Forgejo's own form, on installs without the templates: each button, and each wrapper Forgejo puts around a
+    // disabled one for its tooltip, is one item of the button row, and the row's last item ends 16px from the edge.
+    const theme = read("styles", "components", "issues", "pull_files_review.ts");
+    expect(theme).toContain("& form:has(> .divider) {");
+    expect(theme).toMatch(
+      /& > :is\(\.ui\.ui\.ui\.button, span:has\(> \.ui\.button\)\) \{\s*margin: 16px 0;\s*&:last-child \{\s*margin-right: 16px;/
+    );
+    expect(theme).not.toContain(":last-of-type");
+    expect(read("components", "common", "button", "button.css")).not.toContain(".review-box-panel");
   });
 
   it("joins the file editor's tabs and find button to the editor as GitHub's box header", () => {

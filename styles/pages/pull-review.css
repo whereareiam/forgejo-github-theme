@@ -943,3 +943,46 @@
     }
   }
 }
+
+/*
+ * GitHub's "Finish your review" dialog over Forgejo's review form (templates/repo/diff/new_review.tmpl): a 49px title
+ * row, the editor and the review types in a body padded 16px, and Cancel and Submit review at the end of the footer.
+ */
+.review-box-panel .theme-review-form {
+  & .theme-review-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 49px;
+    padding: 8px 8px 8px 16px;
+    border-bottom: 1px solid var(--color-light-border);
+    & > h2 {
+      flex: 1;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 21px;
+    }
+  }
+  & .theme-review-body {
+    padding: 16px;
+  }
+  /* The review types are the shared radio choices (components/common/form/choice), 8px apart. GitHub keeps 36px
+     under its editor for a hint, then 16px to them. */
+  & .theme-review-types {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 52px 0 0;
+  }
+  & .theme-review-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px;
+    border-top: 1px solid var(--color-light-border);
+    & > .ui.button {
+      margin: 0;
+    }
+  }
+}

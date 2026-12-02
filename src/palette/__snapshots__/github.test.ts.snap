@@ -531,7 +531,11 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
     },
     "control": {
       "bgColor": {
+        "disabled": "#212830",
         "rest": "#212830",
+      },
+      "borderColor": {
+        "disabled": "#656c761a",
       },
       "danger": {
         "bgColor": {
@@ -1159,7 +1163,11 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
     },
     "control": {
       "bgColor": {
+        "disabled": "#eff2f5",
         "rest": "#f6f8fa",
+      },
+      "borderColor": {
+        "disabled": "#818b981a",
       },
       "danger": {
         "bgColor": {

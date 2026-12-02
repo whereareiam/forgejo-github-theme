@@ -531,7 +531,11 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
     },
     "control": {
       "bgColor": {
+        "disabled": "#313244",
         "rest": "var(--color-timeline)",
+      },
+      "borderColor": {
+        "disabled": "rgba(108, 112, 134, 0.1)",
       },
       "danger": {
         "bgColor": {
@@ -1159,7 +1163,11 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
     },
     "control": {
       "bgColor": {
+        "disabled": "#ccd0da",
         "rest": "var(--color-timeline)",
+      },
+      "borderColor": {
+        "disabled": "rgba(156, 160, 176, 0.1)",
       },
       "danger": {
         "bgColor": {
@@ -1787,7 +1795,11 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
     },
     "control": {
       "bgColor": {
+        "disabled": "#414559",
         "rest": "var(--color-timeline)",
+      },
+      "borderColor": {
+        "disabled": "rgba(115, 121, 148, 0.1)",
       },
       "danger": {
         "bgColor": {
@@ -2415,7 +2427,11 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
     },
     "control": {
       "bgColor": {
+        "disabled": "#363a4f",
         "rest": "var(--color-timeline)",
+      },
+      "borderColor": {
+        "disabled": "rgba(110, 115, 141, 0.1)",
       },
       "danger": {
         "bgColor": {

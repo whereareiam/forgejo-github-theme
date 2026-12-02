@@ -1,0 +1,57 @@
+{{/* GitHub's "Finish your review" dialog over Forgejo's review form. The review type is a choice of radios with a
+caption each (components/common/form/choice) and one Submit review button sends it, where Forgejo has a submit button
+per type that sends its own name and value: the radios carry that name and those values, so the form posts what
+Forgejo's buttons did, and Ctrl+Enter in the editor posts the chosen type too. On their own pull request the author
+cannot approve or request changes, as in Forgejo, and the caption is Forgejo's reason. The attach line sits inside the
+editor (repo/upload). Forgejo's script closes the panel from every element with the close class, Cancel included, and
+keeps the pending comments counter on the button. */}}
+{{$self := and $.IsSigned ($.Issue.IsPoster $.SignedUser.ID)}}
+{{$upload := false}}
+{{if .IsAttachmentEnabled}}{{$upload = .}}{{end}}
+<div id="review-box">
+	<div
+		{{if .Repository.IsArchived}}
+			data-tooltip-content="{{ctx.Locale.Tr "repo.archive.pull.noreview"}}"
+		{{end}}>
+		<button class="ui tiny primary button tw-pr-1 tw-flex js-btn-review {{if .Repository.IsArchived}}disabled{{end}}">
+			{{ctx.Locale.Tr "repo.diff.review"}}
+			<span class="ui small label review-comments-counter" data-pending-comment-number="{{.PendingCodeCommentNumber}}">{{.PendingCodeCommentNumber}}</span>
+			{{svg "octicon-triangle-down" 14 "dropdown icon"}}
+		</button>
+	</div>
+	<div class="review-box-panel tippy-target">
+		<div class="ui segment">
+			<form class="ui form form-fetch-action theme-review-form" action="{{.Link}}/reviews/submit" method="post">
+				<input type="hidden" name="commit_id" value="{{.AfterCommitID}}">
+				<div class="theme-review-header">
+					<h2>{{template "theme/phrase" dict "Key" "pulls.review.finish" "Fallback" (ctx.Locale.Tr "repo.diff.review.header")}}</h2>
+					<button type="button" class="theme-icon-button close" aria-label="{{ctx.Locale.Tr "modal.close"}}">{{svg "octicon-x" 16}}</button>
+				</div>
+				<div class="theme-review-body">
+					{{template "shared/combomarkdowneditor" (dict
+						"MarkdownPreviewUrl" (print .Repository.Link "/markup")
+						"MarkdownPreviewContext" .RepoLink
+						"TextareaName" "content"
+						"TextareaPlaceholder" (ctx.Locale.Tr "repo.diff.review.placeholder")
+						"DropzoneParentContainer" "form"
+						"Upload" $upload
+					)}}
+					<div class="theme-review-types" role="radiogroup" aria-label="{{ctx.Locale.Tr "repo.diff.review"}}">
+						{{template "components/common/form/choice" dict "Name" "type" "Value" "comment" "Checked" true "Title" (ctx.Locale.Tr "repo.diff.review.comment") "NoteKey" "pulls.review.comment_caption"}}
+						{{if $self}}
+							{{template "components/common/form/choice" dict "Name" "type" "Value" "approve" "Disabled" true "Title" (ctx.Locale.Tr "repo.diff.review.approve") "Note" (ctx.Locale.Tr "repo.diff.review.self_approve")}}
+							{{template "components/common/form/choice" dict "Name" "type" "Value" "reject" "Disabled" true "Title" (ctx.Locale.Tr "repo.diff.review.reject") "Note" (ctx.Locale.Tr "repo.diff.review.self_reject")}}
+						{{else}}
+							{{template "components/common/form/choice" dict "Name" "type" "Value" "approve" "Title" (ctx.Locale.Tr "repo.diff.review.approve") "NoteKey" "pulls.review.approve_caption"}}
+							{{template "components/common/form/choice" dict "Name" "type" "Value" "reject" "Title" (ctx.Locale.Tr "repo.diff.review.reject") "NoteKey" "pulls.review.reject_caption"}}
+						{{end}}
+					</div>
+				</div>
+				<div class="theme-review-footer">
+					<button type="button" class="ui button theme-control close">{{ctx.Locale.Tr "cancel"}}</button>
+					<button type="submit" class="ui primary button theme-control">{{ctx.Locale.Tr "repo.diff.review.header"}}</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
