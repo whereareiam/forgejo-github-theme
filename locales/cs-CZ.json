@@ -186,6 +186,11 @@
     "other": "{count} úkolů hotovo"
   },
   "issues.list.updated": "Aktualizováno {when}",
+  "issues.list.selected": {
+    "one": "{count} vybrán",
+    "few": "{count} vybrány",
+    "other": "{count} vybráno"
+  },
   "issues.density.issues": "Hustota zobrazení problémů",
   "issues.density.pulls": "Hustota zobrazení žádostí o sloučení",
   "issues.density.comfortable": "Pohodlná hustota zobrazení",

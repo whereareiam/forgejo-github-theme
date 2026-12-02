@@ -172,6 +172,10 @@
     "other": "{count} tarefas concluídas"
   },
   "issues.list.updated": "Atualizado {when|em}",
+  "issues.list.selected": {
+    "one": "{count} selecionado",
+    "other": "{count} selecionados"
+  },
   "issues.density.issues": "Densidade de apresentação das questões",
   "issues.density.pulls": "Densidade de apresentação dos pedidos de integração",
   "issues.density.comfortable": "Densidade de apresentação confortável",

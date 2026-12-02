@@ -172,6 +172,10 @@
     "other": "{count} opgaver udført"
   },
   "issues.list.updated": "Opdateret {when|den}",
+  "issues.list.selected": {
+    "one": "{count} valgt",
+    "other": "{count} valgt"
+  },
   "issues.density.issues": "Visningstæthed for problemer",
   "issues.density.pulls": "Visningstæthed for pull-anmodninger",
   "issues.density.comfortable": "Komfortabel visningstæthed",

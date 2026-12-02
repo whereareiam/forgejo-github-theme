@@ -172,6 +172,10 @@
     "other": "{count} tareas completadas"
   },
   "issues.list.updated": "Actualizado {when|el}",
+  "issues.list.selected": {
+    "one": "{count} seleccionado",
+    "other": "{count} seleccionados"
+  },
   "issues.density.issues": "Densidad de visualización de incidencias",
   "issues.density.pulls": "Densidad de visualización de solicitudes de extracción",
   "issues.density.comfortable": "Densidad de visualización cómoda",

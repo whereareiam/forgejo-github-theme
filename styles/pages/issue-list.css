@@ -178,6 +178,16 @@
   flex: none;
 }
 
+/* GitHub's "N selected" in the bulk bar, in place of Open and Closed (list.tmpl, issue-list-selection.js): the active
+   tab's 14px semibold text in the default colour, where the tab's text starts. */
+#issue-actions .issue-list-selected {
+  padding-inline: 4px;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
 /* 32px: the "⋯" button. The display density toggle follows the filters, 4px after Sort or the "⋯" button, outside
    the overflowing row, which overflow.js sizes to the room the toggle leaves. */
 :is(#issue-filters, #issue-actions) > .issue-list-toolbar-right {

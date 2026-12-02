@@ -172,6 +172,10 @@
     "other": "{count} tâches terminées"
   },
   "issues.list.updated": "Mis à jour {when|le}",
+  "issues.list.selected": {
+    "one": "{count} sélectionné",
+    "other": "{count} sélectionnés"
+  },
   "issues.density.issues": "Densité d’affichage des tickets",
   "issues.density.pulls": "Densité d’affichage des demandes d’ajout",
   "issues.density.comfortable": "Densité d’affichage confortable",

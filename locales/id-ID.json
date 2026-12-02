@@ -158,6 +158,9 @@
     "other": "{count} tugas selesai"
   },
   "issues.list.updated": "Diperbarui {when}",
+  "issues.list.selected": {
+    "other": "{count} dipilih"
+  },
   "issues.density.issues": "Kepadatan tampilan masalah",
   "issues.density.pulls": "Kepadatan tampilan permintaan tarik",
   "issues.density.comfortable": "Kepadatan tampilan nyaman",

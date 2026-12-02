@@ -37,6 +37,16 @@
 		<div id="issue-actions" class="issue-list-toolbar tw-hidden">
 			<div class="issue-list-toolbar-left">
 				{{template "repo/issue/openclose" dict "." . "themeList" $themeList}}
+				{{- /* GitHub's "N selected" in place of Open and Closed while issues are ticked: the wording add-on's phrase
+				for every count up to the page's rows, so each has its language's plural form;
+				public/assets/js/issue-list-selection.js shows the one for the ticked rows. Without the add-on the phrases
+				are empty and Open and Closed stay. */}}
+				<strong class="issue-list-selected tw-hidden" data-theme-issue-selection>
+					{{- range $index, $issue := .Issues -}}
+						{{- $count := Eval $index "+" 1 -}}
+						<span data-count="{{$count}}" hidden>{{template "theme/phrase" dict "Key" "issues.list.selected" "Count" $count "Fallback" ""}}</span>
+					{{- end -}}
+				</strong>
 				<!-- Total Tracked Time -->
 				{{if .TotalTrackedTime}}
 					<div class="ui compact tiny secondary menu">
@@ -54,4 +64,5 @@
 		{{template "shared/issuelist" dict "." . "listType" "repo" "themeList" $themeList}}
 	</div>
 </div>
+<script src="{{AssetUrlPrefix}}/js/issue-list-selection.js" defer></script>
 {{template "base/footer" .}}

@@ -172,6 +172,10 @@
     "other": "{count} задачи изпълнени"
   },
   "issues.list.updated": "Обновено {when}",
+  "issues.list.selected": {
+    "one": "{count} избран",
+    "other": "{count} избрани"
+  },
   "issues.density.issues": "Плътност на показване на задачите",
   "issues.density.pulls": "Плътност на показване на заявките за сливане",
   "issues.density.comfortable": "Удобна плътност на показване",

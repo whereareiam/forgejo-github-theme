@@ -186,6 +186,11 @@
     "many": "{count} задач выполнено"
   },
   "issues.list.updated": "Обновлено {when}",
+  "issues.list.selected": {
+    "one": "Выбран {count}",
+    "few": "Выбрано {count}",
+    "many": "Выбрано {count}"
+  },
   "issues.density.issues": "Плотность отображения задач",
   "issues.density.pulls": "Плотность отображения слияний",
   "issues.density.comfortable": "Свободная плотность отображения",

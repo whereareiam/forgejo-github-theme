@@ -172,6 +172,10 @@
     "other": "{count} Upgaven daan"
   },
   "issues.list.updated": "Aktualiseert {when}",
+  "issues.list.selected": {
+    "one": "{count} utwählt",
+    "other": "{count} utwählt"
+  },
   "issues.density.issues": "Wiesdicht vun Gefallens",
   "issues.density.pulls": "Wiesdicht vun Haalvörslagen",
   "issues.density.comfortable": "Gemütlike Wiesdicht",

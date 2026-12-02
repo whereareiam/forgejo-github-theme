@@ -186,6 +186,11 @@
     "other": "{count} uzdevumi izpildīti"
   },
   "issues.list.updated": "Atjaunināts {when}",
+  "issues.list.selected": {
+    "zero": "{count} atlasīti",
+    "one": "{count} atlasīts",
+    "other": "{count} atlasīti"
+  },
   "issues.density.issues": "Pieteikumu attēlojuma blīvums",
   "issues.density.pulls": "Izmaiņu pieprasījumu attēlojuma blīvums",
   "issues.density.comfortable": "Ērts attēlojuma blīvums",
