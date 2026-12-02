@@ -37,30 +37,73 @@ const navbarRight = css`
     }
     /* GitHub marks unread notifications and a running stopwatch with a blue dot, not a count. The header renders its
        icons twice, in .navbar-right for desktop and in .navbar-mobile-right for phones, so the dot belongs to the
-       navbar's items, not to either group. */
+       navbar's items, not to either group. As on GitHub, a shadow in the header's colour rings the 8px dot in every
+       state of its button; Forgejo rings it with a border that it recolours on hover. */
     a.item {
       .notification_count,
       .header-stopwatch-dot {
         content-visibility: hidden;
         background-color: ${themeVars.github.fgColor.accent};
+        border: 0;
         border-radius: 50%;
-        border-color: ${themeVars.color.nav.bg};
-        bottom: calc(100% - 1px);
-        left: calc(100% - 1px);
-        height: 12px;
-        width: 12px;
-        min-height: 12px;
-        min-width: 12px;
+        box-shadow: 0 0 0 2px ${themeVars.color.nav.bg};
+        top: -7px;
+        left: calc(100% + 1px);
+        height: 8px;
+        width: 8px;
+        min-height: 8px;
+        min-width: 8px;
         display: block;
         padding: 0;
       }
     }
-    /* GitHub: the menu button, 12px, the logo, 8px, the page's name. Header controls are transparent with a border. */
-    #navbar-drawer-toggle {
+    /* GitHub's header icon buttons, one look for all of them: the menu button, the signed-in buttons on the right
+       except the avatar, and the phone's group. A 32px square with the default button's border and a muted icon, the
+       transparent control's fill on hover and while pressed, and a focus ring without a fill, where Forgejo fills a
+       focused item like a hovered one. */
+    #navbar-drawer-toggle,
+    .navbar-right:has(.user-menu) > .item:not(:last-child),
+    .navbar-mobile-right > .item {
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-sizing: border-box;
+      border: 1px solid ${themeVars.color.light.border};
+      border-radius: ${otherThemeVars.border.radius};
+      margin: 0;
+      padding: 0;
+      height: 32px;
+      min-width: 32px;
+      min-height: 32px;
       background: transparent;
+      color: ${themeVars.color.text.light.num1};
+      cursor: pointer;
+      &:focus {
+        background: transparent;
+      }
       &:hover {
         background: ${themeVars.github.control.transparent.bgColor.hover};
       }
+      &:active {
+        background: ${themeVars.github.control.transparent.bgColor.active};
+      }
+      /* Primer's focus outline colour is its emphasised accent border. */
+      &:focus-visible {
+        outline: 2px solid ${themeVars.github.borderColor.accent.emphasis};
+        outline-offset: -2px;
+      }
+      /* The icon's box is the icon itself, so the icon sits in the centre and the dot at its corner. */
+      .tw-relative {
+        height: 16px;
+        width: 16px;
+      }
+      .svg {
+        margin: 0;
+      }
+    }
+    /* Forgejo lays out its .item links as flex boxes; the menu button is a <button> and needs it said. */
+    #navbar-drawer-toggle {
+      display: flex;
     }
     /* GitHub names the current context after the logo: the owner, or the page (Dashboard, Issues, Notifications). Like
        the repository breadcrumb, the name starts 6px into its link. */
@@ -102,8 +145,11 @@ const navbarRight = css`
       }
     }
     /* On mobile GitHub keeps only search and the inbox on the right; the drawer has the dashboard links. */
-    .navbar-mobile-right > .navbar-dashboard-link {
-      display: none !important;
+    .navbar-mobile-right {
+      gap: 8px;
+      > .navbar-dashboard-link {
+        display: none !important;
+      }
     }
     /* GitHub drops the logo below 600px. */
     @media (max-width: 599.98px) {
@@ -147,42 +193,19 @@ const navbarRight = css`
     /* 进入用户页面后, 避免注册, 登录和首页等意外覆盖 */
     .navbar-right:has(.user-menu) {
       gap: 8px;
-      /* 右侧按钮, 但不包括头像 */
-      > .item:not(:last-child) {
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        border: 1px solid ${themeVars.color.light.border};
-        border-radius: ${otherThemeVars.border.radius};
-        padding: 0;
-        height: 32px;
-        min-width: 32px;
-        min-height: 32px;
-        /* 纠正内容保证居中 */
-        .tw-relative {
-          height: 16px;
-          width: 16px;
-        }
-        .svg {
-          color: ${themeVars.color.text.light.num1};
-        }
-        /* 带下拉菜单的按钮 */
-        &.ui.dropdown {
-          padding: 0 8px;
-          .text {
-            display: grid;
-            grid-auto-flow: column;
-            align-items: center;
-            > svg {
-              margin-right: 4px;
-            }
-            /* 三角号纠正高度保持居中 */
-            .not-mobile {
-              height: 16px;
-            }
+      /* 带下拉菜单的按钮 */
+      > .item.ui.dropdown:not(:last-child) {
+        padding: 0 8px;
+        .text {
+          display: grid;
+          grid-auto-flow: column;
+          align-items: center;
+          > svg {
+            margin-right: 4px;
           }
-          &:hover {
-            background-color: ${themeVars.color.nav.hoverBg};
+          /* 三角号纠正高度保持居中 */
+          .not-mobile {
+            height: 16px;
           }
         }
       }
@@ -276,32 +299,6 @@ const navbarRight = css`
     .navbar-right .ui.dropdown > .menu > .item {
       height: 32px !important;
       min-height: 32px !important;
-    }
-  }
-  /* 手机下的导航栏 */
-  @media (max-width: 767.98px) {
-    #navbar {
-      .navbar-mobile-right {
-        gap: 8px;
-        > .item {
-          align-items: center;
-          justify-content: center;
-          border: 1px solid ${themeVars.color.light.border};
-          border-radius: ${otherThemeVars.border.radius};
-          padding: 0;
-          height: 32px;
-          min-width: 32px;
-          min-height: 32px;
-          /* 纠正内容保证居中 */
-          .tw-relative {
-            height: 16px;
-            width: 16px;
-          }
-          .svg {
-            margin: 0;
-          }
-        }
-      }
     }
   }
 `;
