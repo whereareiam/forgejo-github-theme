@@ -54,6 +54,7 @@ const baseButton = css`
         color: ${themeVars.github.button.primary.fgColor.rest};
         background-color: ${themeVars.github.button.primary.bgColor.active};
         border-color: ${themeVars.github.button.primary.borderColor.hover};
+        box-shadow: ${themeVars.github.button.primary.shadow.selected};
       }
       svg {
         color: inherit;
@@ -81,6 +82,7 @@ const baseButton = css`
       color: ${themeVars.github.button.primary.fgColor.rest};
       background-color: ${themeVars.github.button.primary.bgColor.active};
       border-color: ${themeVars.github.button.primary.borderColor.hover};
+      box-shadow: ${themeVars.github.button.primary.shadow.selected};
     }
     svg {
       color: inherit;
@@ -128,10 +130,13 @@ const baseButton = css`
   }
   /* Forgejo removes the shadow of every Fomantic button inside a page with .page-content .ui.button { box-shadow: none
      !important }. Only an !important declaration can beat an !important one, so this is the theme's one !important on
-     buttons: it gives an in-page primary button GitHub's resting shadow, and the inner ring below while focused, through
+     buttons: it gives an in-page primary button GitHub's resting and pressed shadows, and the inner ring below while focused, through
      --theme-primary-button-shadow. A button in a primary group has no shadow of its own, only the ring. */
   .page-content .ui.primary.button:not(.basic) {
     --theme-primary-button-shadow: ${themeVars.github.shadow.resting.small};
+    &:active {
+      --theme-primary-button-shadow: ${themeVars.github.button.primary.shadow.selected};
+    }
   }
   .page-content :is(.ui.primary.button:not(.basic), .ui.primary.buttons .button) {
     box-shadow: var(--theme-primary-button-shadow, none) !important;
@@ -172,7 +177,7 @@ const redButton = css`
       color: ${themeVars.github.button.danger.fgColor.hover};
       background-color: ${themeVars.github.button.danger.bgColor.active};
       border-color: ${themeVars.github.button.danger.borderColor.hover};
-      box-shadow: ${themeVars.github.shadow.resting.small};
+      box-shadow: ${themeVars.github.button.danger.shadow.selected};
     }
     /* Forgejo paints a focused red button dark red; GitHub keeps its rest colours. */
     &:focus:not(:hover) {
@@ -189,6 +194,51 @@ const greyButton = css`
   .ui.grey.button,
   .ui.grey.buttons .button {
     ${basicButtonStyle}
+  }
+`;
+
+// Forgejo's newer default button (.secondary.button) keeps its rest colour on hover and press; GitHub's darkens.
+const secondaryButton = css`
+  .button.secondary:not(.ui) {
+    &:hover {
+      background: ${themeVars.color.hover.self};
+    }
+    &:active {
+      background: ${themeVars.github.button.default.bgColor.active};
+    }
+  }
+`;
+/* Disabled buttons as GitHub draws them: in colours of their own at full opacity, without a shadow. Forgejo fades the
+   rest colours with opacity: var(--opacity-disabled) !important; setting that variable on the button itself undoes the
+   fading without an !important of the theme's. */
+const disabledButton = css`
+  .button:is(:disabled, .disabled),
+  .ui.buttons .button.disabled,
+  /* Basic and icon buttons set their colours with longer selectors. */
+  :is(.ui.basic.button, .ui.basic.buttons .button, .ui.icon.button):is(:disabled, .disabled) {
+    --opacity-disabled: 1;
+    cursor: not-allowed;
+    color: ${themeVars.github.button.default.fgColor.disabled};
+    background: ${themeVars.github.button.default.bgColor.disabled};
+    border-color: ${themeVars.github.button.default.borderColor.disabled};
+    box-shadow: none;
+    svg {
+      color: inherit;
+    }
+  }
+  .ui.primary.button:not(.basic):is(:disabled, .disabled),
+  .ui.primary.buttons .button:is(:disabled, .disabled),
+  .button.primary:not(.ui):is(:disabled, .disabled) {
+    --theme-primary-button-shadow: none;
+    box-shadow: none;
+    color: ${themeVars.github.button.primary.fgColor.disabled};
+    background: ${themeVars.github.button.primary.bgColor.disabled};
+    border-color: ${themeVars.github.button.primary.borderColor.disabled};
+  }
+  :is(.ui.red.button, .ui.red.buttons .button, .ui.basic.red.button, .button.danger:not(.ui)):is(:disabled, .disabled) {
+    color: ${themeVars.github.button.danger.fgColor.disabled};
+    background: ${themeVars.github.button.danger.bgColor.disabled};
+    border-color: ${themeVars.github.button.default.borderColor.disabled};
   }
 `;
 
@@ -269,4 +319,14 @@ const commitBodyToggle = css`
   }
 `;
 
-export default cssCombine(baseButton, greenButton, redButton, greyButton, fixButtonHeight, fixButton, commitBodyToggle);
+export default cssCombine(
+  baseButton,
+  greenButton,
+  redButton,
+  greyButton,
+  secondaryButton,
+  disabledButton,
+  fixButtonHeight,
+  fixButton,
+  commitBodyToggle
+);

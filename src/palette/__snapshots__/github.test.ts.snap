@@ -472,6 +472,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
       "danger": {
         "bgColor": {
           "active": "#da3633",
+          "disabled": "#212830",
           "hover": "#b62324",
           "rest": "#212830",
         },
@@ -479,8 +480,12 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
           "hover": "#ffffff26",
         },
         "fgColor": {
+          "disabled": "#f8514980",
           "hover": "#ffffff",
           "rest": "#fa5e55",
+        },
+        "shadow": {
+          "selected": "0 0 0 0 #00000000",
         },
       },
       "default": {
@@ -503,14 +508,17 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
       "primary": {
         "bgColor": {
           "active": "#2e9a40",
+          "disabled": "#105823",
           "hover": "#29903b",
           "rest": "#238636",
         },
         "borderColor": {
+          "disabled": "#105823",
           "hover": "#ffffff26",
           "rest": "#ffffff26",
         },
         "fgColor": {
+          "disabled": "#ffffff66",
           "rest": "#ffffff",
         },
         "shadow": {
@@ -1114,6 +1122,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
       "danger": {
         "bgColor": {
           "active": "#a40e26",
+          "disabled": "#eff2f5",
           "hover": "#cf222e",
           "rest": "#f6f8fa",
         },
@@ -1121,8 +1130,12 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
           "hover": "#1f232826",
         },
         "fgColor": {
+          "disabled": "#d1242f80",
           "hover": "#ffffff",
           "rest": "#d1242f",
+        },
+        "shadow": {
+          "selected": "inset 0 1px 0 0 #4c001433",
         },
       },
       "default": {
@@ -1145,14 +1158,17 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
       "primary": {
         "bgColor": {
           "active": "#197935",
+          "disabled": "#95d8a6",
           "hover": "#1c8139",
           "rest": "#1f883d",
         },
         "borderColor": {
+          "disabled": "#95d8a6",
           "hover": "#1f232826",
           "rest": "#1f232826",
         },
         "fgColor": {
+          "disabled": "#ffffffcc",
           "rest": "#ffffff",
         },
         "shadow": {

@@ -31,6 +31,8 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
   const accentColor = flavor.colors.mauve.hex;
   // 颜色偏向 base, 避免 latte 下与背景色相同
   const buttonColor = mix(flavor.colors.base.hex, flavor.colors.surface0.hex, 0.4);
+  // GitHub's disabled primary button is its colour halfway to the page background, at full opacity.
+  const primaryDisabled = mix(flavor.colors.green.hex, flavor.colors.base.hex, 0.5);
 
   const ansi: Ansi = {
     black: flavor.ansiColors.black.normal.hex,
@@ -190,23 +192,30 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
         borderColor: { disabled: rgba(flavor.colors.overlay0.hex, 0.1) },
       },
       primary: {
-        fgColor: { rest: flavor.colors.base.hex },
+        fgColor: { rest: flavor.colors.base.hex, disabled: rgba(flavor.colors.base.hex, flavor.dark ? 0.4 : 0.8) },
         bgColor: {
           rest: flavor.colors.green.hex,
           hover: lighten(flavor.colors.green.hex, 0.05),
           active: saturate(flavor.colors.green.hex, 0.05),
+          disabled: primaryDisabled,
         },
-        borderColor: { rest: flavor.colors.green.hex, hover: flavor.colors.green.hex },
+        borderColor: { rest: flavor.colors.green.hex, hover: flavor.colors.green.hex, disabled: primaryDisabled },
         shadow: { selected: `inset 0 1px 0 0 ${rgba(flavor.colors.crust.hex, 0.3)}` },
       },
       danger: {
-        fgColor: { rest: flavor.colors.red.hex, hover: flavor.colors.base.hex },
+        fgColor: {
+          rest: flavor.colors.red.hex,
+          hover: flavor.colors.base.hex,
+          disabled: rgba(flavor.colors.red.hex, 0.5),
+        },
         bgColor: {
           rest: buttonColor,
           hover: flavor.colors.red.hex,
           active: darken(flavor.colors.red.hex, 0.05),
+          disabled: buttonColor,
         },
         borderColor: { hover: flavor.colors.red.hex },
+        shadow: { selected: `inset 0 1px 0 0 ${rgba(flavor.colors.crust.hex, 0.3)}` },
       },
       star: { iconColor: flavor.colors.yellow.hex },
       invisible: { iconColor: { rest: flavor.colors.overlay2.hex } },

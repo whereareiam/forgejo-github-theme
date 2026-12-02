@@ -2230,6 +2230,22 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("gives every button GitHub's disabled colours at full opacity, and its pressed colours", () => {
+    const css = fs.readFileSync(path.join(DIST_DIR, "theme-github-light.css"), "utf-8");
+    // Forgejo fades disabled buttons with opacity: var(--opacity-disabled) !important; the variable undoes it.
+    for (const kind of ["default", "primary", "danger"])
+      expect(css, kind).toContain(`var(--github-button-${kind}-fgColor-disabled)`);
+    expect(css).toContain(".button:is(:disabled,.disabled),.ui.buttons .button.disabled,");
+    expect(css).toContain("{--opacity-disabled:1;cursor:not-allowed;");
+    expect(css).toContain("var(--github-button-danger-shadow-selected)");
+    expect(css).toContain(".button.secondary:not(.ui){&:hover{background:var(--color-hover)}&:active{");
+    const control = fs.readFileSync(path.join(ROOT_DIR, "components", "common", "button", "button.css"), "utf-8");
+    expect(control).toContain(
+      ".theme-control:active,\n.button.theme-control:active {\n  background: var(--github-button-default-bgColor-active);"
+    );
+    expect(control).toContain(".button.theme-control:is(:disabled, .disabled) {\n  --opacity-disabled: 1;");
+  });
+
   it("edits a title from GitHub's pen after its number and gives a pull request's title row the green Code menu", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const title = read("templates", "repo", "issue", "view_title.tmpl");

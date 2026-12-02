@@ -193,18 +193,21 @@ export const github = {
         active: null,
         /** Disabled background
          * @pages `pull-review.css` the overview's disabled merge button
+         * @button `disabledButton` a disabled default, basic, icon or danger button
          */
         disabled: null,
       },
       fgColor: {
         /** Disabled text
          * @pages `pull-review.css` the overview's disabled merge button
+         * @button `disabledButton` a disabled default, basic or icon button
          */
         disabled: null,
       },
       borderColor: {
         /** Disabled border
          * @pages `pull-review.css` the overview's disabled merge button
+         * @button `disabledButton` a disabled default, basic, icon or danger button
          */
         disabled: null,
       },
@@ -217,6 +220,10 @@ export const github = {
          * @setting `tinyHoverStyle` 按钮的悬停文本颜色
          */
         rest: null,
+        /** Disabled text
+         * @button `disabledButton` a disabled primary button
+         */
+        disabled: null,
       },
       bgColor: {
         /** 静止色
@@ -232,6 +239,10 @@ export const github = {
          * @button `baseButton` primary button 点击时的颜色
          */
         active: null,
+        /** Disabled background
+         * @button `disabledButton` a disabled primary button
+         */
+        disabled: null,
       },
       borderColor: {
         /** 静止色
@@ -243,6 +254,10 @@ export const github = {
          * @setting `tinyHoverStyle` 按钮的悬停边框颜色
          */
         hover: null,
+        /** Disabled border
+         * @button `disabledButton` a disabled primary button
+         */
+        disabled: null,
       },
       shadow: {
         /** Inset shadow while pressed or while its menu is open
@@ -261,6 +276,10 @@ export const github = {
          * @button `redButton` 红色按钮悬停文本颜色
          */
         hover: null,
+        /** Disabled text
+         * @button `disabledButton` a disabled danger button
+         */
+        disabled: null,
       },
       bgColor: {
         /** 静止色
@@ -275,12 +294,22 @@ export const github = {
          * @button `redButton` 红色按钮点击时的颜色
          */
         active: null,
+        /** Disabled background
+         * @button `disabledButton` a disabled danger button
+         */
+        disabled: null,
       },
       borderColor: {
         /** 悬停色
          * @button `redButton` 红色按钮悬停边框颜色
          */
         hover: null,
+      },
+      shadow: {
+        /** Inset shadow while pressed
+         * @button `redButton` a pressed danger button
+         */
+        selected: null,
       },
     },
     star: {

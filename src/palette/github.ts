@@ -232,26 +232,35 @@ export function github2ThemeColor(githubColor: GitHubColor): ThemeColor {
       primary: {
         fgColor: {
           rest: githubColor.button.primary.fgColor.rest,
+          disabled: githubColor.button.primary.fgColor.disabled,
         },
         bgColor: {
           rest: githubColor.button.primary.bgColor.rest,
           hover: githubColor.button.primary.bgColor.hover,
           active: githubColor.button.primary.bgColor.active,
+          disabled: githubColor.button.primary.bgColor.disabled,
         },
         borderColor: {
           rest: githubColor.button.primary.borderColor.rest,
           hover: githubColor.button.primary.borderColor.hover,
+          disabled: githubColor.button.primary.borderColor.disabled,
         },
         shadow: { selected: githubColor.button.primary.shadow.selected },
       },
       danger: {
-        fgColor: { rest: githubColor.button.danger.fgColor.rest, hover: githubColor.button.danger.fgColor.hover },
+        fgColor: {
+          rest: githubColor.button.danger.fgColor.rest,
+          hover: githubColor.button.danger.fgColor.hover,
+          disabled: githubColor.button.danger.fgColor.disabled,
+        },
         bgColor: {
           rest: githubColor.button.danger.bgColor.rest,
           hover: githubColor.button.danger.bgColor.hover,
           active: githubColor.button.danger.bgColor.active,
+          disabled: githubColor.button.danger.bgColor.disabled,
         },
         borderColor: { hover: githubColor.button.danger.borderColor.hover },
+        shadow: { selected: githubColor.button.danger.shadow.selected },
       },
       star: { iconColor: githubColor.button.star.iconColor },
       invisible: { iconColor: { rest: githubColor.button.invisible.iconColor.rest } },
