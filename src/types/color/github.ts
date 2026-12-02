@@ -54,6 +54,10 @@ export const github = {
      * @input `checkBoxAndRadio` 复选框和单选框的文本颜色
      */
     onEmphasis: null,
+    /** Disabled text
+     * @issue `issueList` a filter or bulk action of the issue list's bar that has nothing to choose
+     */
+    disabled: null,
   },
   /** 用于 background 属性的颜色 */
   bgColor: {
@@ -143,6 +147,8 @@ export const github = {
        * @notification `notification` 通知列表悬停时的左边框颜色
        * @pages `releases.css` 发行版目录当前项左侧的指示条颜色
        * @issue `reactions` 自己的表情回应的边框颜色
+       * @issue `issueList` focus ring of the filter bar's controls
+       * @components `common/overflow` focus ring of a row in the "⋯" menu
        */
       emphasis: null,
     },
@@ -284,7 +290,7 @@ export const github = {
          * @filelist `repoFiles` README 栏的按钮的悬停背景颜色
          * @issue_sidebar `issueSidebar` 操作按钮的悬停背景颜色
          * @issue_comment `issueComment` 操作按钮的悬停背景颜色
-         * @issue `issueList` 头部菜单左侧开启关闭菜单的悬停背景颜色
+         * @issue `issueList` 头部菜单左侧开启关闭菜单的悬停背景颜色, hover background of a bulk action
          * @dashboard `dashboard` 仓库列表项目的悬停背景颜色
          * @notification `notification` 通知列表的按钮悬停背景颜色
          * @actions `actions` 列表页运行信息的三点操作按钮悬停背景颜色
@@ -298,6 +304,7 @@ export const github = {
          * @issue_sidebar `issueSidebar` 操作按钮的激活背景颜色
          * @issue_comment `issueComment` 操作按钮的激活背景颜色
          * @button `commitBodyToggle` background of the commit message toggle while pressed or open
+         * @issue `issueList` background of a bulk action while pressed
          */
         active: null,
       },
@@ -317,13 +324,20 @@ export const github = {
     },
     danger: {
       fgColor: {
+        /** Hover text
+         * @pages `issue-list.css` the bulk delete action in the "⋯" menu, hovered or pressed
+         */
         hover: null,
       },
       bgColor: {
+        /** Hover background
+         * @pages `issue-list.css` the bulk delete action in the "⋯" menu, hovered
+         */
         hover: null,
         /** 激活色
          * @repo_file_view `repoFileView` 菜单删除操作项激活颜色
          * @issue_comment `comment` 菜单删除操作项激活颜色
+         * @pages `issue-list.css` the bulk delete action in the "⋯" menu, pressed
          */
         active: null,
       },

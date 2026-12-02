@@ -52,6 +52,7 @@ export function gitea2ThemeVars(giteaColor: GiteaColor): ThemeVars {
       done: giteaColor.named.purple.self,
       attention: giteaColor.named.yellow.self,
       onEmphasis: giteaColor.named.white,
+      disabled: giteaColor.other.text.light.num3,
     },
     bgColor: {
       accent: {

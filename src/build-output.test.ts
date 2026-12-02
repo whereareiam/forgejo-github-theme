@@ -2925,7 +2925,7 @@ describe("Forgejo 15 native integration", () => {
     expect(commitPageStyle).toContain("flex-direction: column;");
   });
 
-  it("keeps the issue list filters on one row with GitHub's overflow menu, and grows the bar when it wraps", () => {
+  it("keeps the issue list filters and bulk actions on one row with GitHub's overflow menu, and grows the bar when it wraps", () => {
     // Forgejo wraps the bar when its contents do not fit, at any width: no install may fix its height.
     for (const file of ["issue_list.ts", "issue_overview.ts"]) {
       const style = fs.readFileSync(path.join(ROOT_DIR, "styles", "components", "issues", file), "utf-8");
@@ -2934,14 +2934,29 @@ describe("Forgejo 15 native integration", () => {
       expect(style).not.toMatch(/\.issue-list-toolbar \{[^}]*height: auto;/);
     }
     const page = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "issue-list.css"), "utf-8");
-    expect(page).toMatch(/#issue-filters > \.issue-list-toolbar-right \{[^}]*flex: 1 1 32px;[^}]*min-width: 0;/);
-    expect(page).toMatch(/#issue-filters > \.issue-list-toolbar-right > \.filter\.menu \{[^}]*flex-wrap: nowrap;/);
-    for (const template of ["repo/issue/filters.tmpl", "user/dashboard/issues.tmpl"]) {
+    // The bulk actions (#issue-actions) replace the filters while issues are ticked and keep their row.
+    const bars = String.raw`:is\(#issue-filters, #issue-actions\)`;
+    expect(page).toMatch(
+      new RegExp(String.raw`${bars} > \.issue-list-toolbar-right \{[^}]*flex: 1 1 32px;[^}]*min-width: 0;`)
+    );
+    expect(page).toMatch(
+      new RegExp(String.raw`${bars} > \.issue-list-toolbar-right > \.filter\.menu \{[^}]*flex-wrap: nowrap;`)
+    );
+    for (const template of [
+      "repo/issue/filters.tmpl",
+      "repo/issue/filter_actions.tmpl",
+      "user/dashboard/issues.tmpl",
+    ]) {
       const markup = fs.readFileSync(path.join(ROOT_DIR, "templates", template), "utf-8");
       const row = markup.slice(markup.indexOf('<div class="ui secondary filter menu" data-theme-overflow>'));
       expect(row.length, template).toBeLessThan(markup.length);
       expect(row).toContain('{{template "components/common/overflow/overflow" .}}');
     }
+    // Both bars show Open and Closed the same way, as GitHub's tabs with their counters.
+    const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "issue", "list.tmpl"), "utf-8");
+    const actions = list.slice(list.indexOf('<div id="issue-actions"'));
+    expect(actions.length).toBeLessThan(list.length);
+    expect(actions).toContain('{{template "repo/issue/openclose" dict "." . "themeList" $themeList}}');
     // The overflow menu takes the filters from the end of the row, so the template holds them in GitHub's order.
     const filters = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "issue", "filter_list.tmpl"), "utf-8");
     expect(filters.indexOf("<!-- Author -->")).toBeLessThan(filters.indexOf("<!-- Label -->"));

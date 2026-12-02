@@ -574,6 +574,7 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 1`] = `
     "fgColor": {
       "accent": "#679cd0",
       "attention": "#cc9903",
+      "disabled": "#80858f",
       "done": "#b259d0",
       "onEmphasis": "#ffffff",
       "success": "#87ab63",
@@ -1201,6 +1202,7 @@ exports[`gitea2ThemeVars > dark 输出含 color 和 github 顶层键 2`] = `
     "fgColor": {
       "accent": "#4183c4",
       "attention": "#fbbd08",
+      "disabled": "#747c84",
       "done": "#a333c8",
       "onEmphasis": "#ffffff",
       "success": "#21ba45",

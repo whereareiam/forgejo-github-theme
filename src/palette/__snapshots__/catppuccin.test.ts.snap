@@ -574,6 +574,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
     "fgColor": {
       "accent": "#cba6f7",
       "attention": "#f9e2af",
+      "disabled": "#6c7086",
       "done": "#cba6f7",
       "onEmphasis": "#1e1e2e",
       "success": "#a6e3a1",
@@ -1201,6 +1202,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
     "fgColor": {
       "accent": "#8839ef",
       "attention": "#df8e1d",
+      "disabled": "#9ca0b0",
       "done": "#8839ef",
       "onEmphasis": "#eff1f5",
       "success": "#40a02b",
@@ -1828,6 +1830,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
     "fgColor": {
       "accent": "#ca9ee6",
       "attention": "#e5c890",
+      "disabled": "#737994",
       "done": "#ca9ee6",
       "onEmphasis": "#303446",
       "success": "#a6d189",
@@ -2455,6 +2458,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
     "fgColor": {
       "accent": "#c6a0f6",
       "attention": "#eed49f",
+      "disabled": "#6e738d",
       "done": "#c6a0f6",
       "onEmphasis": "#24273a",
       "success": "#a6da95",

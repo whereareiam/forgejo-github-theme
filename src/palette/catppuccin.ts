@@ -162,6 +162,7 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
       done: flavor.colors.mauve.hex,
       attention: flavor.colors.yellow.hex,
       onEmphasis: flavor.colors.base.hex,
+      disabled: flavor.colors.overlay0.hex,
     },
     bgColor: {
       accent: {

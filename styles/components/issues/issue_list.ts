@@ -66,28 +66,51 @@ const issueList = css`
       }
       .issue-list-toolbar-right > .ui.menu {
         align-items: center;
-        > .item {
+        /* The bar's controls: the filters and, while issues are ticked, the bulk actions (#issue-actions) in their
+           place. GitHub draws both as the same invisible buttons (Primer's ListFilterButton): muted 14px text of normal
+           weight on a 21px line; the hover background, the pressed one also while the menu is open, where the text takes the
+           default colour; the focus ring inside the button; and the disabled colour, at full opacity, when there is
+           nothing to choose. */
+        > :is(.item, .ui.button.issue-action) {
+          background: transparent;
           color: ${themeVars.color.text.light.num1};
+          font-weight: 400;
+          line-height: 21px;
+          &:hover {
+            background: ${themeVars.github.control.transparent.bgColor.hover};
+          }
+          &:active,
+          &.active {
+            background: ${themeVars.github.control.transparent.bgColor.active};
+          }
+          &.active {
+            color: ${themeVars.color.text.self};
+          }
+          &:focus-visible {
+            outline: 2px solid ${themeVars.github.borderColor.accent.emphasis};
+            outline-offset: -2px;
+          }
+          &:is(.disabled, :disabled) {
+            background: transparent;
+            color: ${themeVars.github.fgColor.disabled};
+            opacity: 1;
+          }
         }
-        > .ui.button {
-          padding: 0 12px;
+        /* Forgejo's close, reopen and delete actions are outlined buttons; they lose the outline and its shadow to look
+           like the filters beside them. Delete keeps the danger colour, GitHub's for a destructive action. */
+        > .ui.button.issue-action {
+          min-height: 0;
           height: 32px;
+          padding: 0 12px;
+          border-color: transparent;
+          box-shadow: none;
+          &[data-action="delete"] {
+            color: ${themeVars.color.red.self};
+          }
         }
       }
       img.ui.avatar {
         border-radius: 9999px;
-      }
-      &#issue-actions {
-        .issue-list-toolbar-right > .ui.menu > .item {
-          padding: 0 12px;
-          height: 32px;
-          background: ${themeVars.color.button};
-          border: 1px solid ${themeVars.color.light.border};
-          color: ${themeVars.color.text.self};
-          &:hover {
-            background: ${themeVars.color.hover.self};
-          }
-        }
       }
     }
   }
