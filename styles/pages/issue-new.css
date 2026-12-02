@@ -62,7 +62,7 @@
 
 .ui.form.theme-issue-form.issue-content {
   display: grid;
-  /* The sections' content is 280px; their triggers reach 8px past it on each side (the theme's issue_picker), 24px
+  /* The sections' content is 280px; their triggers reach 8px past it on each side (the theme's select_panel), 24px
      from the form, so the sidebar is GitHub's 296px. */
   grid-template-columns: minmax(0, 1fr) 280px;
 }
@@ -134,7 +134,7 @@
     }
   }
   /* The sidebar as on GitHub: muted headings with the gear at the right edge, the value 4px below, 15px to a divider
-     and 8px from it to the next heading, whose trigger rises 4px (issue_picker). Loaded after the theme's
+     and 8px from it to the next heading, whose trigger rises 4px (select_panel). Loaded after the theme's
      issue_sidebar, whose padded rows it replaces here. */
   & > .issue-content-right.ui.segment {
     width: auto;

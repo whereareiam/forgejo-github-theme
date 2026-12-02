@@ -1,4 +1,6 @@
-{{- /* Forgejo's label filter, with the labels as components/repository/label/label. */ -}}
+{{- /* Forgejo's label filter as GitHub's: a label is a checkbox, its colour dot, name and description
+(components/repository/label/dot); "All labels" and "No label", which replace the choice, show GitHub's check instead,
+and "No label" an empty dot. The checkbox only shows the state: the row stays the link Forgejo's script handles. */ -}}
 <!-- Label -->
 <div class="ui {{if not .Labels}}disabled{{end}} dropdown jump item label-filter">
 	<span class="text">
@@ -6,6 +8,7 @@
 	</span>
 	{{svg "octicon-triangle-down" 14 "dropdown icon"}}
 	<div class="menu">
+		<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.by_label" "Fallback" (ctx.Locale.Tr "repo.issues.filter_label")}}</div>
 		<div class="ui icon search input">
 			<i class="icon">{{svg "octicon-search" 16}}</i>
 			<input type="text" placeholder="{{ctx.Locale.Tr "repo.issues.filter_label"}}">
@@ -23,8 +26,8 @@
 			</label>
 		</div>
 		<div class="divider"></div>
-		<a rel="nofollow" class="{{if .AllLabels}}active selected {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels=&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{ctx.Locale.Tr "repo.issues.filter_label_no_select"}}</a>
-		<a rel="nofollow" class="{{if .NoLabel}}active selected {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels=0&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{ctx.Locale.Tr "repo.issues.filter_label_select_no_label"}}</a>
+		<a rel="nofollow" class="{{if .AllLabels}}theme-select-panel-chosen {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels=&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.Locale.Tr "repo.issues.filter_label_no_select"}}</a>
+		<a rel="nofollow" class="{{if .NoLabel}}theme-select-panel-chosen {{end}}item" href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&state={{$.State}}&labels=0&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}<span class="repository-label-dot repository-label-dot-none"></span>{{ctx.Locale.Tr "repo.issues.filter_label_select_no_label"}}</a>
 		{{$previousExclusiveScope := "_no_scope"}}
 		{{range .Labels}}
 			{{$exclusiveScope := .ExclusiveScope}}
@@ -32,16 +35,10 @@
 				<div class="divider"></div>
 			{{end}}
 			{{$previousExclusiveScope = $exclusiveScope}}
-			<div class="item tw-flex tw-items-center" {{if and .IsSelected (not .IsExcluded)}}data-selected{{end}}>
-				{{if and .IsSelected  (not .IsExcluded)}}
-					{{if $exclusiveScope}}
-						{{svg "octicon-dot-fill"}}
-					{{else}}
-						{{svg "octicon-check"}}
-					{{end}}
-				{{end}}
-				<a rel="nofollow" class="label-filter-item tw-flex tw-items-center tw-flex-1" {{if .IsArchived}}data-is-archived{{end}} href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&labels={{.QueryString}}&state={{$.State}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}" data-label-id="{{.ID}}">
-					{{template "components/repository/label/label" .}}
+			<div class="item" {{if and .IsSelected (not .IsExcluded)}}data-selected{{end}}>
+				<input type="checkbox" class="theme-select-panel-checkbox" tabindex="-1" aria-hidden="true"{{if and .IsSelected (not .IsExcluded)}} checked{{end}}>
+				<a rel="nofollow" class="label-filter-item tw-flex tw-flex-1" {{if .IsArchived}}data-is-archived{{end}} href="?q={{$.Keyword}}&type={{$.ViewType}}&sort={{$.SortType}}&labels={{.QueryString}}&state={{$.State}}&milestone={{$.MilestoneID}}&project={{$.ProjectID}}&assignee={{$.AssigneeID}}&poster={{$.PosterID}}{{if $.ShowArchivedLabels}}&archived=true{{end}}" data-label-id="{{.ID}}">
+					{{template "components/repository/label/dot" .}}
 				</a>
 				{{template "repo/issue/labels/label_archived" .}}
 

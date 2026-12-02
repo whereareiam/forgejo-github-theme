@@ -63,3 +63,45 @@
 .repository-label-scoped > .repository-label {
   min-width: 0;
 }
+
+/* A label in a choice menu (components/repository/label/dot), as GitHub's: a 14px dot of the label's colour on the
+   first line, the name beside it, and the description below the name in 12px muted text, 4px apart. "No label" is an
+   empty dot in the muted border colour. */
+.repository-label-dot {
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border: 1px solid var(--repository-label-color);
+  border-radius: 6px;
+  background-color: var(--repository-label-color);
+}
+
+.repository-label-dot-none {
+  border: 1px solid var(--color-secondary-alpha-70);
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.repository-label-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.repository-label-name {
+  overflow: hidden;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repository-label-description {
+  color: var(--color-text-light-1);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

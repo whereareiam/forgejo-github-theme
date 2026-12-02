@@ -2161,7 +2161,7 @@ describe("Forgejo 15 native integration", () => {
   it("styles every issue sidebar picker once, as GitHub's SelectPanel, with its choices in a list of their own", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     // One owner in the theme stylesheets, so installs without the templates get the pickers too.
-    const picker = read("styles", "components", "issues", "issue_picker.ts");
+    const picker = read("styles", "components", "issues", "select_panel.ts");
     for (const name of [
       ".select-reviewers-modify",
       ".select-assignees",
@@ -2172,7 +2172,7 @@ describe("Forgejo 15 native integration", () => {
       ".theme-issue-development",
     ])
       expect(picker).toContain(name);
-    expect(picker).toMatch(/\$\{picker\} > \.menu \{\s*left: auto;\s*right: 0;\s*width: 320px;/);
+    expect(picker).toMatch(/\$\{panel\} \{\s*left: auto;\s*right: 0;\s*width: 320px;/);
     expect(picker).toMatch(/\$\{picker\} > \.text \{[^}]*height: 28px;[^}]*padding: 0 12px 0 8px;/);
     expect(picker).toContain("${checkboxStyle};");
     expect(picker).toContain("&.checked::before {\n        ${checkboxCheckedStyle};");
@@ -2210,6 +2210,42 @@ describe("Forgejo 15 native integration", () => {
     // A team sits in a person's column, and the Development picker is as wide as the others.
     expect(templates("view_content", "sidebar", "pull_review.tmpl")).not.toContain("tw-ml-4");
     expect(templates("view_content", "sidebar", "branch_selector_field.tmpl")).not.toContain("tw-max-w-full");
+  });
+
+  it("draws the issue list's filter and bulk action menus as GitHub's SelectPanel, with the sidebar pickers' owner", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    const panel = read("styles", "components", "issues", "select_panel.ts");
+    expect(panel).toContain('const filter = ".issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu";');
+    expect(panel).toContain("const panel = `:is(${picker} > .menu, ${filter})`;");
+    expect(fs.existsSync(path.join(ROOT_DIR, "styles", "components", "issues", "issue_picker.ts"))).toBe(false);
+    // A choice may have a second line: no shared rule pins menu items to 32px, nor makes a secondary menu's dropdown
+    // choices its own 32px items.
+    expect(read("styles", "public", "dropdown", "dropdown.ts")).not.toMatch(/[^-]height: 32px !important/);
+    expect(read("styles", "public", "menu", "secondary_menu.ts")).toContain(
+      ".item:where(:not(.ui.dropdown > .menu .item))"
+    );
+    // Every filter menu opens with GitHub's title, a theme phrase with Forgejo's word as the fallback.
+    const filters = read("templates", "repo", "issue", "filter_list.tmpl");
+    const labels = read("templates", "shared", "label_filter.tmpl");
+    const dashboard = read("templates", "user", "dashboard", "issues.tmpl");
+    for (const key of ["by_author", "by_milestone", "by_project", "by_assignees", "by_type", "sort_by"])
+      expect(filters).toContain(
+        `<div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "issues.filter.${key}"`
+      );
+    expect(labels).toContain('"Key" "issues.filter.by_label"');
+    for (const key of ["by_project", "sort_by"]) expect(dashboard).toContain(`"Key" "issues.filter.${key}"`);
+    // The templates mark a chosen choice for GitHub's check, not with Fomantic's bold .active.
+    for (const template of [filters.slice(filters.indexOf("<!-- Milestone -->")), labels])
+      expect(template).not.toMatch(/active selected|\}\}active \{\{end\}\}item/);
+    expect(filters).toContain('{{svg "octicon-check" 16 "theme-select-panel-check"}}');
+    // A label is a checkbox and GitHub's colour dot, name and description, in the filter and the bulk action alike.
+    const actions = read("templates", "repo", "issue", "filter_actions.tmpl");
+    for (const template of [labels, actions]) {
+      expect(template).toContain('{{template "components/repository/label/dot" .}}');
+      expect(template).toContain(
+        '<input type="checkbox" class="theme-select-panel-checkbox" tabindex="-1" aria-hidden="true"'
+      );
+    }
   });
 
   it("puts the author's avatar beside the new issue heading and form, as GitHub's Create new issue does", () => {

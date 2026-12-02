@@ -22,7 +22,7 @@ import issue from "./issue";
 import issueComment from "./issue_comment";
 import issueList from "./issue_list";
 import issueOverview from "./issue_overview";
-import issuePicker from "./issue_picker";
+import selectPanel from "./select_panel";
 import issueSidebar from "./issue_sidebar";
 import issueTimeline from "./issue_timeline";
 import pullFilesReview from "./pull_files_review";
@@ -34,7 +34,7 @@ export default cssCombine(
   issueOverview,
   pullFilesReview,
   issueSidebar,
-  // After the sidebars: the pickers are one component on every issue page.
-  issuePicker,
+  // After the sidebars and the list: GitHub's SelectPanel, the one look of their pickers and filter menus.
+  selectPanel,
   issueTimeline
 );

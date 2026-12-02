@@ -128,11 +128,9 @@ export default css`
     left: 0 !important;
     right: auto !important;
   }
-  /* The shared dropdown style pins items to 32px with !important; commit entries have a summary and an
-     author line. */
+  /* Commit entries have a summary and an author line, with 8px above and below; the shared dropdown style sets every
+     item's padding with !important. */
   #diff-commit-selector-menu > .vertical.item {
-    height: auto !important;
-    min-height: 32px !important;
     padding-top: 8px !important;
     padding-bottom: 8px !important;
   }

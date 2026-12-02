@@ -1,5 +1,6 @@
 {{- /* The bulk actions take the filters' place when issues are ticked, so they keep the filter bar's row: the actions
-that do not fit go behind the same "⋯" menu at its end (components/common/overflow). */ -}}
+that do not fit go behind the same "⋯" menu at its end (components/common/overflow). A label is a checkbox and the
+label's colour dot, name and description, as in the label filter. */ -}}
 <div class="ui secondary filter menu" data-theme-overflow>
 	{{if not .Repository.IsArchived}}
 		<!-- Action Button -->
@@ -30,8 +31,8 @@ that do not fit go behind the same "⋯" menu at its end (components/common/over
 						<div class="divider"></div>
 					{{end}}
 					{{$previousExclusiveScope = $exclusiveScope}}
-					<div class="item issue-action tw-flex tw-justify-between" data-action="toggle" data-element-id="{{.ID}}" data-url="{{$.RepoLink}}/issues/labels">
-						{{if SliceUtils.Contains $.SelLabelIDs .ID}}{{if $exclusiveScope}}{{svg "octicon-dot-fill"}}{{else}}{{svg "octicon-check"}}{{end}}{{end}} {{template "components/repository/label/label" .}}
+					<div class="item issue-action" data-action="toggle" data-element-id="{{.ID}}" data-url="{{$.RepoLink}}/issues/labels">
+						<input type="checkbox" class="theme-select-panel-checkbox" tabindex="-1" aria-hidden="true"{{if SliceUtils.Contains $.SelLabelIDs .ID}} checked{{end}}>{{template "components/repository/label/dot" .}}
 						{{template "repo/issue/labels/label_archived" .}}
 					</div>
 				{{end}}

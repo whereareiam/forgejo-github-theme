@@ -44,7 +44,7 @@ const dropdown = css`
         align-content: center;
         padding: 6px 8px !important;
         line-height: 20px;
-        height: 32px !important;
+        /* At least GitHub's 32px, and taller for a choice with a second line, such as a label's description. */
         min-height: 32px !important;
         border-radius: ${otherThemeVars.border.radius} !important;
         gap: 8px;

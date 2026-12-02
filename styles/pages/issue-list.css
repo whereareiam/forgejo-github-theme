@@ -224,6 +224,65 @@
   color: var(--github-control-danger-fgColor-hover);
 }
 
+/* GitHub's title at the top of a filter menu's panel (styles/components/issues/select_panel): 14px semibold, 8px from
+   the panel's edges. In the row it stays with the filter field below it while the choices scroll; a menu moved into
+   the "⋯" menu scrolls with it. */
+.issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu > .theme-select-panel-title {
+  padding: 8px 8px 0;
+  background: var(--color-menu);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+.issue-list-toolbar-right .filter.menu > .ui.dropdown.item > .menu > .theme-select-panel-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.issue-list-toolbar-right .filter.menu > .ui.dropdown.item > .menu > .theme-select-panel-title + .ui.input {
+  top: 29px;
+}
+
+/* The template pack's markers before a filter menu's choices, 8px before the rest: GitHub's check before a single
+   choice, in the muted colour and only on the chosen one, and a checkbox before a label, which only shows the state
+   (the row is the link). The templates mark the chosen choice .theme-select-panel-chosen rather than Fomantic's
+   .active, which sets it in bold with !important and starts the keyboard there; GitHub starts at the first choice.
+   Each marker moves the line between choices on by its 16px and 8px; a label's colour dot moves it by 14px and 8px. */
+.issue-list-toolbar-right
+  .filter.menu
+  .ui.dropdown.item
+  > .menu
+  > .item:has(> :is(.theme-select-panel-check, .theme-select-panel-checkbox)) {
+  --theme-select-panel-marker: 24px;
+}
+
+.issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu > .item:has(.repository-label-dot) {
+  --theme-select-panel-visual: 22px;
+}
+
+.issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu > .item > .theme-select-panel-check {
+  flex: none;
+  color: var(--color-text-light-1);
+  visibility: hidden;
+}
+
+.issue-list-toolbar-right
+  .filter.menu
+  .ui.dropdown
+  > .menu
+  > .item.theme-select-panel-chosen
+  > .theme-select-panel-check {
+  visibility: visible;
+}
+
+.issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu > .item > .theme-select-panel-checkbox {
+  margin: 2px 0 0;
+  pointer-events: none;
+}
+
 /* GitHub's compact display density (components/common/density), from 768px; phones keep the rows above, as GitHub's
    compact rows are no phone layout. Each row is one 37px line with a 1px border:
 
