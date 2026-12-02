@@ -395,7 +395,7 @@ export default css`
     /* As GitHub's, a hovered or highlighted choice shows no line above or below it. */
     & > .item + .item:is(:hover, .selected),
     & > .item:is(:hover, .selected) + .item {
-      border-image: none;
+      border-image-source: none;
     }
     /* A label row takes the panel's width, its link the row; Forgejo narrows the row and indents an unchosen label
        for the check it draws, where the template pack draws a checkbox. Forgejo's exclude button stays over the
