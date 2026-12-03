@@ -169,9 +169,11 @@
   &.commits .commit-list .message {
     min-width: 0;
   }
+  /* GitHub's pull request comment header is 44px: 8px above and below the 28px "…" button and 16px at the sides, with
+     the 1px line under it. Issues keep the 38px of GitHub's issue page. */
   &.github-conversation .comment .comment-header {
-    min-height: 38px;
-    padding: 4px 16px;
+    min-height: 45px;
+    padding: 8px 16px;
   }
   & .comment-header-left a:has(relative-time) {
     text-decoration: underline !important;
