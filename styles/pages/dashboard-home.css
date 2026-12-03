@@ -65,8 +65,8 @@
   border-radius: 4px;
 }
 
-.page-content.theme-sidebar-layout[data-theme-sidebar] > .ui.container.theme-sidebar-main.github-home-main {
-  max-width: 1280px !important;
+.page-content.theme-sidebar-layout.github-home {
+  --theme-sidebar-main-max-width: 1280px;
 }
 
 /* Two tracks always, so the rail's column can open and close smoothly: the feed grows into it when the rail is empty. */
