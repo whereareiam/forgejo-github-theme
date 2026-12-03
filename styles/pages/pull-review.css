@@ -389,6 +389,16 @@
       }
     }
   }
+  /* The merge method menu hangs from the caret, as from 768px (issue_comment.ts), also on a phone: the controls sit at
+     the right of the header, so a menu hanging from the group's left edge would run off the screen's right. */
+  @media (max-width: 767.98px) {
+    & .github-pull-overview-header .merge-button > .ui.dropdown.icon.button {
+      position: relative;
+      & > .menu {
+        inset: calc(100% + 1px) -1px auto auto;
+      }
+    }
+  }
   & .github-pull-overview-actions[data-merge-button="primary"] .merge-button {
     box-shadow: var(--github-shadow-resting-small);
     & > .ui.button {
