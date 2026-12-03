@@ -22,6 +22,7 @@ import attached from "./attached"; // 附加样式
 import base from "./base"; // 基础样式
 import button from "./button"; // 按钮
 import dropdown from "./dropdown"; // 下拉框
+import hovercard from "./hovercard"; // Hovercards
 import input from "./input"; // 输入框
 import label from "./label"; // 标签
 import menu from "./menu"; // 菜单
@@ -39,6 +40,7 @@ export default cssCombine(
   table,
   button,
   dropdown,
+  hovercard,
   input,
   label,
   menu,

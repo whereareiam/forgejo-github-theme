@@ -183,6 +183,11 @@ it, reads the issue again from the same `/info` address and replaces the card's 
 `styles/components/issues/issue_hovercard.ts` apply to Forgejo's card with or without the script. Where the data or the
 request fails the card stays as Forgejo drew it.
 
+`components/user/user-hovercard/user-hovercard.js` draws a card Forgejo does not have: GitHub's user hovercard, for the
+links that name a user in a timeline, a list or a text. It reads the profile from Forgejo's API (`/api/v1/users/{name}`,
+public without a token) and shows it in a `.theme-hovercard`, the box that `styles/public/hovercard.ts` owns for every
+card, which Forgejo's issue card shares.
+
 ### File icons
 
 The optional file icons come from the `material-icon-theme` package, pinned in `package.json`. The assembly generates
