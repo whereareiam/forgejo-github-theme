@@ -456,11 +456,14 @@
       border-top: 1px solid var(--color-light-border);
       padding-top: 16px;
     }
-    & .comment-header {
-      flex-wrap: wrap;
-      gap: 4px;
+    /* GitHub keeps a comment header on one row on a phone: the sentence and the "edited" menu next to it are both 12px,
+       and Forgejo's own flex-wrap on the header and its left side would only break the row when it is a pixel short. */
+    & .comment-header,
+    & .comment-header-left {
+      flex-wrap: nowrap;
     }
-    & .comment-header-left > .text {
+    & .comment-header-left > .text,
+    & .comment-header-left .content-history-menu {
       font-size: 12px;
     }
     & .comment .comment-body {
