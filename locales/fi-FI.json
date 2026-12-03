@@ -188,6 +188,7 @@
     "other": "{count} tehtävää valmiina"
   },
   "issues.list.updated": "Päivitetty {when}",
+  "issues.hovercard.repository_on_date": "{repository} {date}",
   "issues.list.selected": {
     "one": "{count} valittu",
     "other": "{count} valittu"

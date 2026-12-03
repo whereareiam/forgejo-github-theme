@@ -216,6 +216,7 @@
     "other": "{count} nalog opravljenih"
   },
   "issues.list.updated": "Posodobljeno {when}",
+  "issues.hovercard.repository_on_date": "{repository} dne {date}",
   "issues.list.selected": {
     "one": "{count} izbran",
     "two": "{count} izbrana",

@@ -188,6 +188,7 @@
     "other": "{count} taskoj faritaj"
   },
   "issues.list.updated": "Ĝisdatigita {when}",
+  "issues.hovercard.repository_on_date": "{repository} je {date}",
   "issues.list.selected": {
     "one": "{count} elektita",
     "other": "{count} elektitaj"

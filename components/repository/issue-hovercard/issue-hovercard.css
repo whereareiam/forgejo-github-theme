@@ -1,0 +1,42 @@
+/* What the theme's script (issue-hovercard.js) adds to Forgejo's issue card. The card's own look, the state label and
+   the divider are in the theme stylesheet (styles/components/issues/issue_hovercard.ts). */
+
+/* The repository as GitHub's secondary link: muted and underlined, blue under the pointer. */
+.theme-hovercard-repository {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.theme-hovercard-repository:hover {
+  color: var(--github-fgColor-accent);
+}
+
+/* The description, rendered by Forgejo's markup endpoint and cut to three lines. Its blocks sit directly under each
+   other, as GitHub's short markdown does, and headings, lists and code keep to the text's size. */
+.theme-hovercard-body.markdown {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  color: var(--color-text-light-1);
+  font-size: 14px;
+  line-height: 17.5px;
+}
+
+.theme-hovercard-body.markdown > * {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+.theme-hovercard-body.markdown :is(ul, ol) {
+  padding-left: 16px;
+}
+
+.theme-hovercard-body.markdown :is(img, video, table, pre) {
+  display: none;
+}

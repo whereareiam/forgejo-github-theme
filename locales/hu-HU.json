@@ -188,6 +188,7 @@
     "other": "{count} feladat kész"
   },
   "issues.list.updated": "Frissítve {when}",
+  "issues.hovercard.repository_on_date": "{repository}, {date}",
   "issues.list.selected": {
     "one": "{count} kijelölve",
     "other": "{count} kijelölve"

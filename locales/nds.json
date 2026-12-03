@@ -188,6 +188,7 @@
     "other": "{count} Upgaven daan"
   },
   "issues.list.updated": "Aktualiseert {when}",
+  "issues.hovercard.repository_on_date": "{repository} an'n {date}",
   "issues.list.selected": {
     "one": "{count} utwählt",
     "other": "{count} utwählt"

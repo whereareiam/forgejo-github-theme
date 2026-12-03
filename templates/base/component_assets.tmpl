@@ -54,6 +54,8 @@
 <link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/repository/file-icon/file-icon.css">
 <script src="{{AssetUrlPrefix}}/js/components/repository/file-icon/loader.js" data-module="{{AssetUrlPrefix}}/js/components/repository/file-icon/file-icon.js" data-mapping="{{AssetUrlPrefix}}/js/components/repository/file-icon/mapping.js" data-icons="{{AssetUrlPrefix}}/img/file-icons" defer></script>
 <script src="{{AssetUrlPrefix}}/js/components/repository/editor/editor.js" defer></script>
+<link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/repository/issue-hovercard/issue-hovercard.css">
+<script src="{{AssetUrlPrefix}}/js/components/repository/issue-hovercard/issue-hovercard.js" data-state-open="{{ctx.Locale.Tr "repo.issues.open_title"}}" data-state-closed="{{ctx.Locale.Tr "repo.issues.closed_title"}}" data-state-merged="{{ctx.Locale.Tr "repo.pulls.merged"}}" data-state-draft="{{ctx.Locale.Tr "repo.issues.draft_title"}}" data-repository-on-date="{{template "theme/phrase" dict "Key" "issues.hovercard.repository_on_date" "Repository" "{repository}" "Date" "{date}" "Fallback" "{repository} on {date}"}}" defer></script>
 <link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/repository/label/label.css">
 <link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/repository/label/list.css">
 <link rel="stylesheet" href="{{AssetUrlPrefix}}/css/components/repository/milestone/milestone.css">

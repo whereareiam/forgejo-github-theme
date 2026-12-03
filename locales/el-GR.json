@@ -188,6 +188,7 @@
     "other": "{count} εργασίες ολοκληρώθηκαν"
   },
   "issues.list.updated": "Ενημερώθηκε {when}",
+  "issues.hovercard.repository_on_date": "{repository} στις {date}",
   "issues.list.selected": {
     "one": "{count} επιλεγμένο",
     "other": "{count} επιλεγμένα"

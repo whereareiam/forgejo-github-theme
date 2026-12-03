@@ -188,6 +188,7 @@
     "other": "{count} gawain ang tapos"
   },
   "issues.list.updated": "Na-update {when}",
+  "issues.hovercard.repository_on_date": "{repository} noong {date}",
   "issues.list.selected": {
     "one": "{count} ang napili",
     "other": "{count} ang napili"

@@ -188,6 +188,7 @@
     "other": "{count} کار انجام شد"
   },
   "issues.list.updated": "به‌روزرسانی {when}",
+  "issues.hovercard.repository_on_date": "{repository} در {date}",
   "issues.list.selected": {
     "one": "{count} انتخاب شده",
     "other": "{count} انتخاب شده"

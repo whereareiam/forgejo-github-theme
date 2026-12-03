@@ -188,6 +188,7 @@
     "other": "{count} Aufgaben erledigt"
   },
   "issues.list.updated": "Aktualisiert {when|am}",
+  "issues.hovercard.repository_on_date": "{repository} am {date}",
   "issues.list.selected": {
     "one": "{count} ausgewählt",
     "other": "{count} ausgewählt"

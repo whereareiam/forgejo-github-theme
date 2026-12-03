@@ -188,6 +188,7 @@
     "other": "{count} görev tamamlandı"
   },
   "issues.list.updated": "{when} güncellendi",
+  "issues.hovercard.repository_on_date": "{repository}, {date}",
   "issues.list.selected": {
     "one": "{count} seçili",
     "other": "{count} seçili"
