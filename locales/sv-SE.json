@@ -226,5 +226,6 @@
   "issues.sidebar.no_assignees": "Ingen",
   "issues.sidebar.assign_yourself": "Tilldela dig själv",
   "issues.sidebar.no_projects": "Inga projekt",
-  "editor.attach_files": "Klistra in, släpp eller klicka för att lägga till filer"
+  "editor.attach_files": "Klistra in, släpp eller klicka för att lägga till filer",
+  "search.type_shortcut": "Tryck på {shortcut} för att söka"
 }

@@ -47,7 +47,7 @@ const navbarRight = css`
         border: 0;
         border-radius: 50%;
         box-shadow: 0 0 0 2px ${themeVars.color.nav.bg};
-        top: -7px;
+        top: -9px;
         left: calc(100% + 1px);
         height: 8px;
         width: 8px;
@@ -107,9 +107,29 @@ const navbarRight = css`
       .svg {
         margin: 0;
       }
-      /* The create menu's button holds the plus and a caret, 8px in from each side. */
+      /* The create menu's button holds the plus and a caret, 8px in from the left and 4px from the right, as GitHub's
+         50px button does. */
       &:is(.dropdown.item, summary) {
-        padding: 0 8px;
+        padding: 0 4px 0 8px;
+      }
+    }
+    /* GitHub sets the create button, the first of the buttons that are about you and not about searching, apart with a
+       20px divider 12px from each neighbour. The button's 17px margin adds to the group's 8px gap, and the divider hangs
+       13px left of the button. Forgejo's own header holds the create menu as a <details>, the template pack's as a dropdown. */
+    &:not(.navbar-menu-open)
+      > .navbar-right:has(.user-menu, #logout-user-action)
+      > :is(.ui.dropdown.item:not(:last-child), details.dropdown:not(:last-child)) {
+      position: relative;
+      margin-left: 17px;
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: -13px;
+        width: 1px;
+        height: 20px;
+        transform: translateY(-50%);
+        background: ${themeVars.color.light.border};
       }
     }
     /* Forgejo lays out its .item links as flex boxes; the menu button is a <button> and needs it said. */
@@ -175,12 +195,13 @@ const navbarRight = css`
     .navbar-left > .navbar-context-title + .navbar-owner-switcher {
       margin-left: -6px;
     }
-    /* GitHub's header search: a 197px field first on the right from 1012px, a search button below that. */
+    /* GitHub's header search: a 228px field, the width of its 197px field and the command palette button after it, first
+       on the right from 1012px, a search button below that. */
     .navbar-search {
-      width: 197px;
+      width: 228px;
     }
     .navbar-search-field {
-      padding-left: 12px;
+      --theme-search-inset: 12px;
       background: transparent;
     }
     .navbar-search-button {

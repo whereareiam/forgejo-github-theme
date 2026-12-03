@@ -226,5 +226,6 @@
   "issues.sidebar.no_assignees": "Nadie",
   "issues.sidebar.assign_yourself": "Asignártela",
   "issues.sidebar.no_projects": "Sin proyectos",
-  "editor.attach_files": "Pega, suelta o haz clic para añadir archivos"
+  "editor.attach_files": "Pega, suelta o haz clic para añadir archivos",
+  "search.type_shortcut": "Pulsa {shortcut} para buscar"
 }

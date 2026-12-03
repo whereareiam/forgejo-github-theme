@@ -244,5 +244,6 @@
   "issues.sidebar.no_assignees": "Ніхто",
   "issues.sidebar.assign_yourself": "Призначити себе",
   "issues.sidebar.no_projects": "Немає проєктів",
-  "editor.attach_files": "Вставте, перетягніть або натисніть, щоб додати файли"
+  "editor.attach_files": "Вставте, перетягніть або натисніть, щоб додати файли",
+  "search.type_shortcut": "Натисніть {shortcut} для пошуку"
 }

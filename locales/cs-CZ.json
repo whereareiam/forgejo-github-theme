@@ -244,5 +244,6 @@
   "issues.sidebar.no_assignees": "Nikdo",
   "issues.sidebar.assign_yourself": "Přiřadit sobě",
   "issues.sidebar.no_projects": "Žádné projekty",
-  "editor.attach_files": "Vložte, přetáhněte nebo klikněte pro přidání souborů"
+  "editor.attach_files": "Vložte, přetáhněte nebo klikněte pro přidání souborů",
+  "search.type_shortcut": "Hledejte stisknutím {shortcut}"
 }

@@ -226,5 +226,6 @@
   "issues.sidebar.no_assignees": "Niemand",
   "issues.sidebar.assign_yourself": "Dir selbst zuweisen",
   "issues.sidebar.no_projects": "Keine Projekte",
-  "editor.attach_files": "Dateien einfügen, ablegen oder zum Hinzufügen klicken"
+  "editor.attach_files": "Dateien einfügen, ablegen oder zum Hinzufügen klicken",
+  "search.type_shortcut": "Mit {shortcut} suchen"
 }

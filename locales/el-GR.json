@@ -226,5 +226,6 @@
   "issues.sidebar.no_assignees": "Κανείς",
   "issues.sidebar.assign_yourself": "Ανάθεση στον εαυτό σας",
   "issues.sidebar.no_projects": "Κανένα έργο",
-  "editor.attach_files": "Επικολλήστε, αποθέστε ή κάντε κλικ για να προσθέσετε αρχεία"
+  "editor.attach_files": "Επικολλήστε, αποθέστε ή κάντε κλικ για να προσθέσετε αρχεία",
+  "search.type_shortcut": "Πατήστε {shortcut} για αναζήτηση"
 }

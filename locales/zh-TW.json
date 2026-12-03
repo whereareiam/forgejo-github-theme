@@ -208,5 +208,6 @@
   "issues.sidebar.no_assignees": "沒有人",
   "issues.sidebar.assign_yourself": "指派給自己",
   "issues.sidebar.no_projects": "沒有專案",
-  "editor.attach_files": "貼上、拖放或點擊以新增檔案"
+  "editor.attach_files": "貼上、拖放或點擊以新增檔案",
+  "search.type_shortcut": "輸入 {shortcut} 進行搜尋"
 }

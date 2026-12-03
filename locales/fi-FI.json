@@ -226,5 +226,6 @@
   "issues.sidebar.no_assignees": "Ei kukaan",
   "issues.sidebar.assign_yourself": "Osoita itsellesi",
   "issues.sidebar.no_projects": "Ei projekteja",
-  "editor.attach_files": "Liitä, pudota tai napsauta lisätäksesi tiedostoja"
+  "editor.attach_files": "Liitä, pudota tai napsauta lisätäksesi tiedostoja",
+  "search.type_shortcut": "Hae painamalla {shortcut}"
 }

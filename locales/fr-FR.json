@@ -226,5 +226,6 @@
   "issues.sidebar.no_assignees": "Personne",
   "issues.sidebar.assign_yourself": "Vous l’assigner",
   "issues.sidebar.no_projects": "Aucun projet",
-  "editor.attach_files": "Collez, déposez ou cliquez pour ajouter des fichiers"
+  "editor.attach_files": "Collez, déposez ou cliquez pour ajouter des fichiers",
+  "search.type_shortcut": "Tapez {shortcut} pour rechercher"
 }
