@@ -20,6 +20,7 @@
 import { cssCombine } from "@lutinglt/gitea-github-theme/core";
 import issue from "./issue";
 import issueComment from "./issue_comment";
+import issueHovercard from "./issue_hovercard";
 import issueList from "./issue_list";
 import issueOverview from "./issue_overview";
 import selectPanel from "./select_panel";
@@ -30,6 +31,7 @@ import pullFilesReview from "./pull_files_review";
 export default cssCombine(
   issue,
   issueComment,
+  issueHovercard,
   issueList,
   issueOverview,
   pullFilesReview,
