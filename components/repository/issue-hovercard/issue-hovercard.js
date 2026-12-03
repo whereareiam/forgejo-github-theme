@@ -12,14 +12,10 @@
   const words = document.currentScript.dataset;
   const popup = "#issue-info-popup";
   const address = /^(.+)\/(?:issues|pulls)\/(\d+)/;
-  let source = null;
 
-  // The card does not say which link opened it; the link the pointer or the focus reached last did.
-  const remember = event => {
-    source = event.target.closest?.("a.ref-issue") ?? source;
-  };
-  document.addEventListener("pointerover", remember, true);
-  document.addEventListener("focusin", remember, true);
+  // Forgejo opens the card with tippy on the link, so the link carries the instance whose popper holds the card.
+  const referenceOf = card =>
+    [...document.querySelectorAll("a.ref-issue")].find(link => link._tippy?.popper.contains(card));
 
   const state = issue => {
     if (issue.pull_request?.merged) return words.stateMerged;
@@ -84,6 +80,7 @@
   };
 
   const enhance = async card => {
+    const source = referenceOf(card);
     const match = address.exec(source?.pathname ?? "");
     if (!match || "themeEnhanced" in card.dataset) return;
     card.dataset.themeEnhanced = "";
@@ -103,7 +100,7 @@
         description.replaceWith(rendered);
       }
       pills(labels);
-      source?._tippy?.popperInstance?.update();
+      source._tippy.popperInstance?.update();
     } catch {
       /* The card stays as Forgejo wrote it. */
     }

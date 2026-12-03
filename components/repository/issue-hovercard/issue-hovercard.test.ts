@@ -88,7 +88,6 @@ function card(icon: string, labels: { background: string; color: string; html: s
 type Issue = Record<string, unknown>;
 
 function fixture(options: { issue?: Issue; html?: string; ok?: boolean; markupOk?: boolean } = {}) {
-  const listeners = new Map<string, (event: unknown) => void>();
   let observer: (records: { addedNodes: unknown[] }[]) => void = () => {};
   const issue = options.issue ?? {
     state: "open",
@@ -109,10 +108,14 @@ function fixture(options: { issue?: Issue; html?: string; ok?: boolean; markupOk
     return { ok: options.ok ?? true, json: async () => issue };
   });
   const popper = { update: vi.fn() };
-  const link = Object.assign(new Node_("a"), {
-    pathname: "/acme/webapp/issues/6#c1",
-    _tippy: { popperInstance: popper },
-  });
+  let owned: unknown = null;
+  const reference = (pathname: string, contains: (node: unknown) => boolean) =>
+    Object.assign(new Node_("a"), { pathname, _tippy: { popper: { contains }, popperInstance: popper } });
+  // Two links with a tippy instance each; only the one whose popper holds the card is its reference.
+  const links = [
+    reference("/acme/webapp/issues/1", () => false),
+    reference("/acme/webapp/issues/6#c1", node => node === owned),
+  ];
   const document = {
     currentScript: {
       dataset: {
@@ -125,7 +128,7 @@ function fixture(options: { issue?: Issue; html?: string; ok?: boolean; markupOk
     },
     documentElement: { lang: "en-US" },
     body: {},
-    addEventListener: (name: string, listener: (event: unknown) => void) => listeners.set(name, listener),
+    querySelectorAll: (selector: string) => (selector === "a.ref-issue" ? links : []),
     createElement: (tag: string) => new Node_(tag),
   };
   class FormData_ extends Map<string, string> {}
@@ -143,12 +146,14 @@ function fixture(options: { issue?: Issue; html?: string; ok?: boolean; markupOk
     MutationObserver: MutationObserver_,
     Date,
   });
-  const hover = () => listeners.get("pointerover")!({ target: { closest: () => link } });
+  const open = (root: Node_) => {
+    owned = root;
+  };
   const add = (root: Node_) => {
     observer([{ addedNodes: [root] }]);
     return new Promise(resolve => setTimeout(resolve, 0));
   };
-  return { requests, hover, add, popper };
+  return { requests, open, add, popper };
 }
 
 describe("issue hovercard", () => {
@@ -157,7 +162,7 @@ describe("issue hovercard", () => {
     const c = card("octicon-issue-opened", [
       { background: "rgb(215, 58, 74)", color: "rgb(255, 255, 255)", html: "bug" },
     ]);
-    f.hover();
+    f.open(c.root);
     await f.add(c.root);
 
     expect(f.requests.map(request => request.url)).toEqual(["/acme/webapp/issues/6/info", "/acme/webapp/markup"]);
@@ -194,7 +199,7 @@ describe("issue hovercard", () => {
       issue: { body: "", created_at: "2020-03-05T10:00:00Z", repository: { full_name: "a/b" }, ...extra },
     });
     const c = card("octicon-git-merge");
-    f.hover();
+    f.open(c.root);
     await f.add(c.root);
     expect(c.title.children[0].children[1].textContent).toBe(word);
     // No description leaves Forgejo's empty paragraph for the stylesheet to hide, and asks for no markup.
@@ -206,7 +211,7 @@ describe("issue hovercard", () => {
     for (const options of [{ ok: false }, { markupOk: false }]) {
       const f = fixture(options);
       const c = card("octicon-issue-opened");
-      f.hover();
+      f.open(c.root);
       await f.add(c.root);
       expect(c.small.children).toEqual([]);
       expect(c.title.children[0]).toBe(c.svg);
@@ -219,7 +224,7 @@ describe("issue hovercard", () => {
     const c = card("octicon-issue-opened");
     await f.add(c.root);
     expect(f.requests).toEqual([]);
-    f.hover();
+    f.open(c.root);
     await f.add(c.root);
     await f.add(c.root);
     expect(f.requests).toHaveLength(2);
