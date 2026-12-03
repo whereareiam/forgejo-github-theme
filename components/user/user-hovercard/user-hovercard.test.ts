@@ -57,6 +57,17 @@ class Node_ {
 type Listener = (event: Record<string, unknown>) => void;
 type Profile = Record<string, unknown>;
 
+// What Forgejo's template renders for each sample number: the language's own plural form of "N followers", here the
+// name of the form after the number.
+function wording(language: string) {
+  const rules = new Intl.PluralRules(language);
+  const dataset: Record<string, string> = {};
+  for (const key of ["followers", "following"])
+    for (const sample of [0, 1, 2, 3, 5, 11, 100, 1000000])
+      dataset[`${key}-${sample}`] = `${sample} ${key}:${rules.select(sample)}`;
+  return dataset;
+}
+
 function fixture(profiles: Record<string, Profile | number> = {}, language = "en-US") {
   const listeners = new Map<string, Listener>();
   const timers = new Map<number, { callback: () => void; delay: number }>();
@@ -70,18 +81,7 @@ function fixture(profiles: Record<string, Profile | number> = {}, language = "en
     return { ok: true, json: async () => profile };
   });
   const document = {
-    currentScript: {
-      dataset: {
-        "followers-0": "0 followers",
-        "followers-1": "1 follower",
-        "followers-2": "2 followers",
-        "followers-5": "5 followers",
-        "following-0": "0 following",
-        "following-1": "1 following",
-        "following-2": "2 following",
-        "following-5": "5 following",
-      },
-    },
+    currentScript: { dataset: wording(language) },
     documentElement: { lang: language, clientWidth: 1000 },
     body,
     addEventListener: (name: string, listener: Listener) => listeners.set(name, listener),
@@ -141,7 +141,7 @@ describe("user hovercard", () => {
     expect(f.requests).toEqual(["/api/v1/users/sam"]);
     expect(card.className).toBe("theme-hovercard theme-user-hovercard");
     expect(card.attributes.get("role")).toBe("dialog");
-    expect(card.text).toBe("samSam Chen· he/himBackend engineerNuremberg3 followers1 following");
+    expect(card.text).toBe("samSam Chen· he/himBackend engineerNuremberg3 followers:other1 following:one");
     expect(card.find("theme-user-hovercard-login")?.href).toBe("/sam");
     expect(card.find("theme-user-hovercard-avatar")?.src).toBe("http://x/avatar");
     // Above the link (top 400, card 200 tall, 8px apart), in the page's coordinates (scrolled 100).
@@ -188,6 +188,29 @@ describe("user hovercard", () => {
     expect(f.body.children).toHaveLength(0);
   });
 
+  it("moves the card between the avatar and the name of one user, and replaces it for another", async () => {
+    const f = fixture({ sam, alex: { ...sam, login: "alex", full_name: "Alex" } });
+    const avatar = f.link("sam");
+    const name = f.link("sam", { top: 600, bottom: 620, left: 120, width: 40, height: 20 });
+    f.over(avatar);
+    f.run(400);
+    await f.settle();
+    const card = f.body.children[0] as Node_;
+    f.over(name);
+    // At once, without a second card or a second request.
+    expect(f.timers.size).toBe(0);
+    expect(f.body.children).toEqual([card]);
+    expect(card.style.top).toBe("492px");
+    expect(card.style.left).toBe("120px");
+    expect(f.requests).toEqual(["/api/v1/users/sam"]);
+    f.over(f.link("alex"));
+    f.run(400);
+    await f.settle();
+    expect(f.body.children).toHaveLength(1);
+    expect(f.body.children[0]).not.toBe(card);
+    expect((f.body.children[0] as Node_).text).toContain("Alex");
+  });
+
   it("shows no card for a profile that cannot be read, and asks once", async () => {
     const f = fixture({ ghost: 404 });
     const link = f.link("ghost");
@@ -208,7 +231,7 @@ describe("user hovercard", () => {
     f.fire("focusin", { target: link });
     await f.settle();
     const card = f.body.children[0] as Node_;
-    expect(card.text).toBe("casey0 followers0 following");
+    expect(card.text).toBe("casey0 followers:other0 following:other");
     expect(card.find("theme-user-hovercard-location")).toBeUndefined();
     expect(card.find("theme-user-hovercard-bio")).toBeUndefined();
   });
@@ -222,10 +245,19 @@ describe("user hovercard", () => {
     expect(f.requests).toEqual([]);
   });
 
-  it("words the counts with the form the language gives the number", async () => {
-    const f = fixture({ sam: { ...sam, followers_count: 1, following_count: 5 } });
-    f.fire("focusin", { target: f.link("sam") });
-    await f.settle();
-    expect((f.body.children[0] as Node_).text).toContain("1 follower5 following");
+  it("words the counts with the plural form of every category of the page's language", async () => {
+    for (const language of ["en", "fr", "ja", "ru", "pl", "cs", "sk", "ar", "lv", "sl"]) {
+      const rules = new Intl.PluralRules(language);
+      const format = new Intl.NumberFormat(language);
+      for (const count of [0, 1, 2, 3, 4, 5, 10, 11, 12, 21, 22, 25, 99, 100, 101, 102, 1000, 1000000, 2000000]) {
+        const f = fixture({ sam: { ...sam, followers_count: count, following_count: count } }, language);
+        f.fire("focusin", { target: f.link("sam") });
+        await f.settle();
+        const form = rules.select(count);
+        expect((f.body.children[0] as Node_).text, `${language} ${count}`).toContain(
+          `${format.format(count)} followers:${form}${format.format(count)} following:${form}`
+        );
+      }
+    }
   });
 });
