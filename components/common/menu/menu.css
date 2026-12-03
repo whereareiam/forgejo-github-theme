@@ -57,7 +57,6 @@
   .action-text {
   flex: 1;
   min-width: 0;
-  padding: 0;
 }
 
 /* The room for the clock beside the name's first line: the clock's 32px and GitHub's 8px gap. */
