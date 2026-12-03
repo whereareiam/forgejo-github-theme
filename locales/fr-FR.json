@@ -240,5 +240,6 @@
   "issues.sidebar.assign_yourself": "Vous l’assigner",
   "issues.sidebar.no_projects": "Aucun projet",
   "editor.attach_files": "Collez, déposez ou cliquez pour ajouter des fichiers",
-  "search.type_shortcut": "Tapez {shortcut} pour rechercher"
+  "search.type_shortcut": "Tapez {shortcut} pour rechercher",
+  "navbar.all_repositories": "Tous les dépôts"
 }

@@ -240,5 +240,6 @@
   "issues.sidebar.assign_yourself": "Italaga sa sarili",
   "issues.sidebar.no_projects": "Walang mga proyekto",
   "editor.attach_files": "I-paste, i-drop, o i-click para magdagdag ng mga file",
-  "search.type_shortcut": "Pindutin ang {shortcut} para maghanap"
+  "search.type_shortcut": "Pindutin ang {shortcut} para maghanap",
+  "navbar.all_repositories": "Lahat ng repository"
 }

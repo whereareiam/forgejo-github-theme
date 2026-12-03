@@ -222,5 +222,6 @@
   "issues.sidebar.assign_yourself": "나에게 할당",
   "issues.sidebar.no_projects": "프로젝트 없음",
   "editor.attach_files": "붙여넣기, 끌어다 놓기 또는 클릭하여 파일 추가",
-  "search.type_shortcut": "{shortcut} 를 눌러 검색"
+  "search.type_shortcut": "{shortcut} 를 눌러 검색",
+  "navbar.all_repositories": "모든 저장소"
 }

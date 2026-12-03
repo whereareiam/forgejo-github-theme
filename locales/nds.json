@@ -240,5 +240,6 @@
   "issues.sidebar.assign_yourself": "Di sülvst towiesen",
   "issues.sidebar.no_projects": "Keene Projekten",
   "editor.attach_files": "Inföögen, hentrecken oder klicken, um Dateien hentotofögen",
-  "search.type_shortcut": "Mit {shortcut} söken"
+  "search.type_shortcut": "Mit {shortcut} söken",
+  "navbar.all_repositories": "All Repositories"
 }

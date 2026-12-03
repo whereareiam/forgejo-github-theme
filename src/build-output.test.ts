@@ -666,7 +666,7 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
-  it("lays the header's create button out as GitHub does: a 50px button after a 20px divider, a 228px search", () => {
+  it("lays the header's create button out as GitHub does: a 50px button after a 20px divider, a 227px search", () => {
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
     // The plus and the caret sit 8px and 4px in from the sides, and the divider hangs 13px left of the button, in both
     // the template pack's header and Forgejo's own.
@@ -674,9 +674,25 @@ describe("Forgejo 15 native integration", () => {
     expect(css).toContain(
       '>:is(.ui.dropdown.item:not(:last-child),details.dropdown:not(:last-child)){margin-left:17px;position:relative;&:after{content:"";background:var(--color-light-border);width:1px;height:20px;position:absolute;top:50%;left:-13px;'
     );
-    expect(css).toContain(".navbar-search{width:228px}");
+    expect(css).toContain(".navbar-search{width:227px}");
     // GitHub's dot sits 3px below the top edge of its button, 9px above the icon's top edge.
     expect(css).toContain("top:-9px;left:calc(100% + 1px)");
+  });
+
+  it("lists all repositories after pull requests in the header, as GitHub does", () => {
+    const icons = fs.readFileSync(path.join(ROOT_DIR, "templates", "base", "head_navbar_icons.tmpl"), "utf-8");
+    // A dashboard link like issues and pull requests, so phones, which keep them in the drawer, hide it the same way.
+    expect(icons).toContain(
+      'class="item navbar-dashboard-link {{$itemExtraClass}}" href="{{AppSubUrl}}/explore/repos"'
+    );
+    expect(icons).toContain('{{svg "octicon-repo"}}');
+    expect(icons.indexOf('href="{{AppSubUrl}}/pulls"')).toBeLessThan(
+      icons.lastIndexOf('href="{{AppSubUrl}}/explore/repos"')
+    );
+    expect(icons.lastIndexOf('href="{{AppSubUrl}}/explore/repos"')).toBeLessThan(
+      icons.indexOf('href="{{AppSubUrl}}/milestones"')
+    );
+    expect(icons).toContain('"Key" "navbar.all_repositories" "Fallback" (ctx.Locale.Tr "explore")');
   });
 
   it("keeps code in rendered titles small and tight to the text, as GitHub does", () => {

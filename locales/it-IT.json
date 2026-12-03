@@ -240,5 +240,6 @@
   "issues.sidebar.assign_yourself": "Assegnala a te",
   "issues.sidebar.no_projects": "Nessun progetto",
   "editor.attach_files": "Incolla, trascina o fai clic per aggiungere file",
-  "search.type_shortcut": "Digita {shortcut} per cercare"
+  "search.type_shortcut": "Digita {shortcut} per cercare",
+  "navbar.all_repositories": "Tutti i repository"
 }

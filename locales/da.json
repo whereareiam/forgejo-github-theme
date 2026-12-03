@@ -240,5 +240,6 @@
   "issues.sidebar.assign_yourself": "Tildel dig selv",
   "issues.sidebar.no_projects": "Ingen projekter",
   "editor.attach_files": "Indsæt, slip eller klik for at tilføje filer",
-  "search.type_shortcut": "Tryk på {shortcut} for at søge"
+  "search.type_shortcut": "Tryk på {shortcut} for at søge",
+  "navbar.all_repositories": "Alle repositories"
 }
