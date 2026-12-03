@@ -184,6 +184,7 @@
   "settings.keys.new_ssh": "Nov ključ SSH",
   "settings.profile_picture": "Profilna slika",
   "home.feed.load_older": "Naloži starejšo dejavnost",
+  "issues.list.title": "Težave",
   "issues.filter.all_states": "Vsa stanja",
   "issues.filter.by_author": "Filtriraj po avtorju",
   "issues.filter.by_label": "Filtriraj po oznaki",

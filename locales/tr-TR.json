@@ -160,6 +160,7 @@
   "settings.keys.new_ssh": "Yeni SSH anahtarı",
   "settings.profile_picture": "Profil resmi",
   "home.feed.load_older": "Daha eski etkinlikleri yükle",
+  "issues.list.title": "Konular",
   "issues.filter.all_states": "Tüm durumlar",
   "issues.filter.by_author": "Yazara göre filtrele",
   "issues.filter.by_label": "Etikete göre filtrele",

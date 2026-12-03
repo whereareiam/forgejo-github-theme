@@ -160,6 +160,7 @@
   "settings.keys.new_ssh": "Nova chave SSH",
   "settings.profile_picture": "Foto de perfil",
   "home.feed.load_older": "Carregar atividades anteriores",
+  "issues.list.title": "Issues",
   "issues.filter.all_states": "Todos os estados",
   "issues.filter.by_author": "Filtrar por autor",
   "issues.filter.by_label": "Filtrar por etiqueta",

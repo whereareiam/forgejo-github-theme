@@ -160,6 +160,7 @@
   "settings.keys.new_ssh": "Nieuwe SSH-sleutel",
   "settings.profile_picture": "Profielfoto",
   "home.feed.load_older": "Oudere activiteit laden",
+  "issues.list.title": "Issues",
   "issues.filter.all_states": "Alle statussen",
   "issues.filter.by_author": "Filteren op auteur",
   "issues.filter.by_label": "Filteren op label",

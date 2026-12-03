@@ -160,6 +160,7 @@
   "settings.keys.new_ssh": "کلید SSH جدید",
   "settings.profile_picture": "عکس نمایه",
   "home.feed.load_older": "بارگذاری فعالیت‌های قدیمی‌تر",
+  "issues.list.title": "مسائل",
   "issues.filter.all_states": "همه وضعیت‌ها",
   "issues.filter.by_author": "فیلتر بر اساس نویسنده",
   "issues.filter.by_label": "فیلتر بر اساس برچسب",

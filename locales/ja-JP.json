@@ -148,6 +148,7 @@
   "settings.keys.new_ssh": "新しい SSH キー",
   "settings.profile_picture": "プロフィール画像",
   "home.feed.load_older": "以前のアクティビティを読み込む",
+  "issues.list.title": "イシュー",
   "issues.filter.all_states": "すべての状態",
   "issues.filter.by_author": "作成者で絞り込み",
   "issues.filter.by_label": "ラベルで絞り込み",

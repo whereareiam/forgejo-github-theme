@@ -172,6 +172,7 @@
   "settings.keys.new_ssh": "Jauna SSH atslēga",
   "settings.profile_picture": "Profila attēls",
   "home.feed.load_older": "Ielādēt senākas darbības",
+  "issues.list.title": "Pieteikumi",
   "issues.filter.all_states": "Visi stāvokļi",
   "issues.filter.by_author": "Filtrēt pēc autora",
   "issues.filter.by_label": "Filtrēt pēc iezīmes",

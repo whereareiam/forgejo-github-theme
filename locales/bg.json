@@ -160,6 +160,7 @@
   "settings.keys.new_ssh": "Нов SSH ключ",
   "settings.profile_picture": "Профилна снимка",
   "home.feed.load_older": "Зареждане на по-стара активност",
+  "issues.list.title": "Задачи",
   "issues.filter.all_states": "Всички състояния",
   "issues.filter.by_author": "Филтриране по автор",
   "issues.filter.by_label": "Филтриране по етикет",
