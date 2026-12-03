@@ -1883,6 +1883,13 @@ describe("Forgejo 15 native integration", () => {
       expect(script).toContain(attribute);
     for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Tab"]) expect(script).toContain(key);
     expect(read("components", "common", "menu", "menu.css")).toContain("> .item:has(> .action-text:focus-visible),");
+    // GitHub's rows have no clock: Forgejo's takes no column, so the line under the name keeps GitHub's width and
+    // a row GitHub's height. The clock sits over the room the name's first line leaves for it.
+    const menu = read("components", "common", "menu", "menu.css");
+    expect(menu).toMatch(/\.auto-merge-small \{\s*\/\*[^*]*\*\/\s*position: absolute;\s*top: 6px;\s*right: 8px;/);
+    expect(menu).toMatch(
+      /> \.item:has\(> \.auto-merge-small\)\s*> \.action-text::before \{\s*content: "";\s*float: right;/
+    );
   });
 
   it("draws Forgejo's grey buttons, such as the merge of a pull request that adds no changes, as default buttons", () => {
