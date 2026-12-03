@@ -259,5 +259,7 @@
   "issues.sidebar.no_projects": "Нет проектов",
   "editor.attach_files": "Вставьте, перетащите или нажмите, чтобы добавить файлы",
   "search.type_shortcut": "Нажмите {shortcut} для поиска",
-  "navbar.all_repositories": "Все репозитории"
+  "navbar.all_repositories": "Все репозитории",
+  "navbar.all_issues": "Все задачи",
+  "navbar.all_pull_requests": "Все запросы на слияние"
 }

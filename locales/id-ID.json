@@ -223,5 +223,7 @@
   "issues.sidebar.no_projects": "Tidak ada proyek",
   "editor.attach_files": "Tempel, letakkan, atau klik untuk menambahkan berkas",
   "search.type_shortcut": "Ketik {shortcut} untuk mencari",
-  "navbar.all_repositories": "Semua repositori"
+  "navbar.all_repositories": "Semua repositori",
+  "navbar.all_issues": "Semua isu",
+  "navbar.all_pull_requests": "Semua pull request"
 }

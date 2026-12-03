@@ -277,5 +277,7 @@
   "issues.sidebar.no_projects": "Ni projektov",
   "editor.attach_files": "Prilepite, spustite ali kliknite, da dodate datoteke",
   "search.type_shortcut": "Pritisnite {shortcut} za iskanje",
-  "navbar.all_repositories": "Vsi repozitoriji"
+  "navbar.all_repositories": "Vsi repozitoriji",
+  "navbar.all_issues": "Vse težave",
+  "navbar.all_pull_requests": "Vse zahteve za združitev"
 }

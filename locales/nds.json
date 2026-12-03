@@ -241,5 +241,7 @@
   "issues.sidebar.no_projects": "Keene Projekten",
   "editor.attach_files": "Inföögen, hentrecken oder klicken, um Dateien hentotofögen",
   "search.type_shortcut": "Mit {shortcut} söken",
-  "navbar.all_repositories": "All Repositories"
+  "navbar.all_repositories": "All Repositories",
+  "navbar.all_issues": "All Gefohren",
+  "navbar.all_pull_requests": "All Haalverlangen"
 }

@@ -683,7 +683,7 @@ describe("Forgejo 15 native integration", () => {
     const icons = fs.readFileSync(path.join(ROOT_DIR, "templates", "base", "head_navbar_icons.tmpl"), "utf-8");
     // A dashboard link like issues and pull requests, so phones, which keep them in the drawer, hide it the same way.
     expect(icons).toContain(
-      'class="item navbar-dashboard-link {{$itemExtraClass}}" href="{{AppSubUrl}}/explore/repos"'
+      'class="item navbar-dashboard-link navbar-segment {{$itemExtraClass}}" href="{{AppSubUrl}}/explore/repos"'
     );
     expect(icons).toContain('{{svg "octicon-repo"}}');
     expect(icons.indexOf('href="{{AppSubUrl}}/pulls"')).toBeLessThan(
@@ -693,6 +693,19 @@ describe("Forgejo 15 native integration", () => {
       icons.indexOf('href="{{AppSubUrl}}/milestones"')
     );
     expect(icons).toContain('"Key" "navbar.all_repositories" "Fallback" (ctx.Locale.Tr "explore")');
+    // GitHub's tooltips say "All issues" and "All pull requests", with Forgejo's words as the fallback.
+    expect(icons).toContain('"Key" "navbar.all_issues" "Fallback" (ctx.Locale.Tr "issues")');
+    expect(icons).toContain('"Key" "navbar.all_pull_requests" "Fallback" (ctx.Locale.Tr "pull_requests")');
+    // The three are one segmented button, so the stylesheet needs each to say it is a segment.
+    expect(icons.match(/navbar-dashboard-link navbar-segment/g)).toHaveLength(3);
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    expect(css).toContain("&.navbar-segment{width:29.4px;min-width:0}");
+    expect(css).toContain(
+      "&:is(.navbar-segment+.navbar-segment){border-left-width:0;border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-8px}"
+    );
+    expect(css).toContain(
+      "&.navbar-segment:has(+.navbar-segment){border-top-right-radius:0;border-bottom-right-radius:0}"
+    );
   });
 
   it("keeps code in rendered titles small and tight to the text, as GitHub does", () => {

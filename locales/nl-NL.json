@@ -241,5 +241,7 @@
   "issues.sidebar.no_projects": "Geen projecten",
   "editor.attach_files": "Plak, sleep of klik om bestanden toe te voegen",
   "search.type_shortcut": "Typ {shortcut} om te zoeken",
-  "navbar.all_repositories": "Alle repository's"
+  "navbar.all_repositories": "Alle repository's",
+  "navbar.all_issues": "Alle issues",
+  "navbar.all_pull_requests": "Alle pull requests"
 }

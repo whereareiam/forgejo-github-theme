@@ -259,5 +259,7 @@
   "issues.sidebar.no_projects": "Brak projektów",
   "editor.attach_files": "Wklej, upuść lub kliknij, aby dodać pliki",
   "search.type_shortcut": "Wpisz {shortcut}, aby wyszukać",
-  "navbar.all_repositories": "Wszystkie repozytoria"
+  "navbar.all_repositories": "Wszystkie repozytoria",
+  "navbar.all_issues": "Wszystkie zgłoszenia",
+  "navbar.all_pull_requests": "Wszystkie pull requesty"
 }

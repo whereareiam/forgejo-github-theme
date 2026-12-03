@@ -259,5 +259,7 @@
   "issues.sidebar.no_projects": "Nav projektu",
   "editor.attach_files": "Ielīmējiet, nometiet vai noklikšķiniet, lai pievienotu datnes",
   "search.type_shortcut": "Nospiediet {shortcut}, lai meklētu",
-  "navbar.all_repositories": "Visas repozitorijas"
+  "navbar.all_repositories": "Visas repozitorijas",
+  "navbar.all_issues": "Visas problēmas",
+  "navbar.all_pull_requests": "Visi izmaiņu pieprasījumi"
 }

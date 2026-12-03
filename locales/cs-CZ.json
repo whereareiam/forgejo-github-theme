@@ -259,5 +259,7 @@
   "issues.sidebar.no_projects": "Žádné projekty",
   "editor.attach_files": "Vložte, přetáhněte nebo klikněte pro přidání souborů",
   "search.type_shortcut": "Hledejte stisknutím {shortcut}",
-  "navbar.all_repositories": "Všechny repozitáře"
+  "navbar.all_repositories": "Všechny repozitáře",
+  "navbar.all_issues": "Všechny úkoly",
+  "navbar.all_pull_requests": "Všechny pull requesty"
 }
