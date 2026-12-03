@@ -210,6 +210,7 @@
     "many": "{count} завдань виконано"
   },
   "issues.list.updated": "Оновлено {when}",
+  "issues.hovercard.repository_on_date": "{repository} від {date}",
   "issues.list.selected": {
     "one": "Вибрано {count}",
     "few": "Вибрано {count}",

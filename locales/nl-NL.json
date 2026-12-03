@@ -196,6 +196,7 @@
     "other": "{count} taken voltooid"
   },
   "issues.list.updated": "Bijgewerkt {when|op}",
+  "issues.hovercard.repository_on_date": "{repository} op {date}",
   "issues.list.selected": {
     "one": "{count} geselecteerd",
     "other": "{count} geselecteerd"

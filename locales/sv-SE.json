@@ -196,6 +196,7 @@
     "other": "{count} uppgifter klara"
   },
   "issues.list.updated": "Uppdaterad {when|den}",
+  "issues.hovercard.repository_on_date": "{repository} den {date}",
   "issues.list.selected": {
     "one": "{count} markerad",
     "other": "{count} markerade"

@@ -182,6 +182,7 @@
     "other": "작업 {count}개 완료"
   },
   "issues.list.updated": "{when} 업데이트됨",
+  "issues.hovercard.repository_on_date": "{repository}, {date}",
   "issues.list.selected": {
     "other": "{count}개 선택됨"
   },

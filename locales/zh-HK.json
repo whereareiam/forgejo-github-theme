@@ -182,6 +182,7 @@
     "other": "{count} 個任務已完成"
   },
   "issues.list.updated": "更新於 {when}",
+  "issues.hovercard.repository_on_date": "{repository} 於 {date}",
   "issues.list.selected": {
     "other": "已選擇 {count} 項"
   },

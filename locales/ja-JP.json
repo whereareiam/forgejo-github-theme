@@ -182,6 +182,7 @@
     "other": "{count} 件のタスクが完了"
   },
   "issues.list.updated": "{when} に更新",
+  "issues.hovercard.repository_on_date": "{repository}（{date}）",
   "issues.list.selected": {
     "other": "{count} 件選択中"
   },

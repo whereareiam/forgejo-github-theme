@@ -67,19 +67,15 @@ const hovercard = css`
         color: ${themeVars.color.text.self};
         font-weight: 600;
       }
-      /* The state, as GitHub's small State label (a pill of 12px icon, 6px and 10px inside, 26px tall). Forgejo's
-         text for the state is not part of the card, so the pill shows the icon only. */
-      > svg {
+      /* The state, as GitHub's small State label: a 26px pill, the icon 12px with 10px either side. Forgejo's card has
+         the icon alone; the theme's script (components/repository/issue-hovercard) puts the icon and the word of the
+         state in .theme-hovercard-state, which keeps the icon's colour classes. */
+      > :is(svg, .theme-hovercard-state) {
         --hovercard-state: ${themeVars.github.bgColor.neutral.emphasis};
         position: absolute;
         bottom: 0;
         left: 0;
         box-sizing: content-box;
-        width: 12px;
-        height: 12px;
-        min-width: 12px;
-        min-height: 12px;
-        padding: 6px 10px;
         border: 1px solid transparent;
         border-radius: 2em;
         background-color: var(--hovercard-state);
@@ -96,9 +92,31 @@ const hovercard = css`
           --hovercard-state: ${themeVars.github.bgColor.danger.emphasis};
         }
       }
+      > svg {
+        width: 12px;
+        height: 12px;
+        min-width: 12px;
+        min-height: 12px;
+        padding: 6px 10px;
+      }
+      > .theme-hovercard-state {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0 10px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 24px;
+        > svg {
+          width: 12px;
+          height: 12px;
+          min-width: 12px;
+          min-height: 12px;
+        }
+      }
     }
     /* The description, under a divider that runs edge to edge. */
-    > p:nth-child(3) {
+    > :nth-child(3) {
       margin: 16px -16px 0;
       padding: 16px 16px 0;
       border-top: 1px solid ${themeVars.color.light.border};

@@ -196,6 +196,7 @@
     "other": "{count} задачи изпълнени"
   },
   "issues.list.updated": "Обновено {when}",
+  "issues.hovercard.repository_on_date": "{repository} на {date}",
   "issues.list.selected": {
     "one": "{count} избран",
     "other": "{count} избрани"

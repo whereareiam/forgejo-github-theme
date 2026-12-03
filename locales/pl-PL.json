@@ -210,6 +210,7 @@
     "many": "{count} zadań ukończonych"
   },
   "issues.list.updated": "Zaktualizowano {when}",
+  "issues.hovercard.repository_on_date": "{repository} dnia {date}",
   "issues.list.selected": {
     "one": "{count} zaznaczony",
     "few": "{count} zaznaczone",

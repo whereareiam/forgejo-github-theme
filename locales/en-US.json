@@ -196,6 +196,7 @@
     "other": "{count} tasks done"
   },
   "issues.list.updated": "Updated {when|on}",
+  "issues.hovercard.repository_on_date": "{repository} on {date}",
   "issues.list.selected": {
     "one": "{count} selected",
     "other": "{count} selected"
