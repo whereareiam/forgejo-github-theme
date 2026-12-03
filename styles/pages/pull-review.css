@@ -180,25 +180,6 @@
     color: var(--color-text-light-1);
     font-weight: 600;
   }
-  & .comment.first .comment-container::before,
-  & .comment.first .comment-container::after {
-    content: "";
-    position: absolute;
-    left: -8px;
-    top: 12px;
-    width: 0;
-    height: 0;
-    border-top: 8px solid transparent;
-    border-bottom: 8px solid transparent;
-    border-right: 8px solid var(--conversation-border, var(--color-light-border));
-  }
-  & .comment.first .comment-container::after {
-    left: -7px;
-    border-right-color: var(--color-box-header);
-  }
-  &.own-conversation .comment.first .comment-container::after {
-    border-right-color: color-mix(in srgb, var(--color-body), var(--github-bgColor-accent-emphasis) 10%);
-  }
   /*
    * The pull request overview (repo/issue/view_content/pull.tmpl): GitHub's box at the top of the conversation. A
    * header row with the state, the next step and the merge button; the Checks, Comments and Approvals segments; and
@@ -877,11 +858,6 @@
   @media (max-width: 767.98px) {
     & .github-pull-overview {
       margin-left: 0;
-    }
-
-    & .comment.first .comment-container::before,
-    & .comment.first .comment-container::after {
-      display: none;
     }
     &.github-conversation .issue-content {
       grid-template-columns: minmax(0, 1fr);
