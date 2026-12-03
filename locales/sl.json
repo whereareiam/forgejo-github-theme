@@ -141,6 +141,7 @@
   "actions.filter.find_workflow": "Poišči potek dela",
   "actions.filter.by_actor": "Filtriraj po akterju",
   "actions.filter.by_status": "Filtriraj po stanju",
+  "actions.filter.find_items": "Filtriraj elemente",
   "actions.filter.no_runs": "Noben zagon na tej strani ne ustreza filtru.",
   "actions.run.summary": "Povzetek",
   "actions.run.workflow_file": "Datoteka poteka dela",

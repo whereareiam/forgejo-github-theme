@@ -117,6 +117,7 @@
   "actions.filter.find_workflow": "Hitta ett arbetsflöde",
   "actions.filter.by_actor": "Filtrera efter aktör",
   "actions.filter.by_status": "Filtrera efter status",
+  "actions.filter.find_items": "Filtrera objekt",
   "actions.filter.no_runs": "Inga körningar på den här sidan matchar filtret.",
   "actions.run.summary": "Sammanfattning",
   "actions.run.workflow_file": "Arbetsflödesfil",

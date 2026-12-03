@@ -53,69 +53,17 @@
     line-height: 21px;
     white-space: nowrap;
   }
-  .actions-filters > .item {
-    padding: 4px 8px;
-    min-height: 32px;
-    font-size: 14px;
-    color: var(--color-text-light-1);
-  }
   .actions-filters #status_dropdown {
     order: 1;
   }
   .actions-filters #actor_dropdown {
     order: 2;
   }
-  .actions-filters > .ui.dropdown {
-    border-radius: var(--border-radius);
-    &:hover,
-    &.active {
-      background: var(--github-control-transparent-bgColor-hover);
-    }
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: -2px;
-    }
-    & > .menu {
-      width: 320px;
-      max-width: calc(100vw - 32px);
-      left: auto;
-      right: 0;
-      margin-top: 4px;
-      & > .header {
-        margin: 0;
-        padding: 12px 16px 4px;
-        font-size: 14px;
-        line-height: 21px;
-        text-transform: none;
-      }
-      & > .search.input {
-        width: calc(100% - 16px);
-        margin: 8px;
-      }
-      & > .search.input > input {
-        background: var(--color-body);
-        box-shadow: none;
-        font-size: 14px;
-      }
-      & > .search.input > .icon {
-        left: 0;
-        right: auto;
-      }
-      & > .item {
-        text-decoration: none;
-        font-weight: 400;
-      }
-      & > .item.active {
-        font-weight: 600;
-        background: var(--github-control-transparent-bgColor-hover);
-      }
-    }
-    & .actions-filter-check {
-      flex: 0 0 16px;
-    }
-    & .item:not(.active) > .actions-filter-check {
-      visibility: hidden;
-    }
+  /* The filters and their menus are GitHub's ListFilterButton and SelectPanel, as in the issue lists
+     (styles/components/issues/select_panel.ts, components/common/select-panel); GitHub's panels here are 238px wide. */
+  .actions-filters > .ui.dropdown.item > .menu {
+    width: 238px;
+    max-width: min(238px, calc(100vw - 32px));
   }
   .actions-run-options:focus-visible {
     outline: 2px solid var(--color-primary);

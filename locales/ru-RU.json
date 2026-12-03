@@ -129,6 +129,7 @@
   "actions.filter.find_workflow": "Найти рабочий процесс",
   "actions.filter.by_actor": "Фильтр по инициатору",
   "actions.filter.by_status": "Фильтр по статусу",
+  "actions.filter.find_items": "Фильтр элементов",
   "actions.filter.no_runs": "Ни один запуск на этой странице не подходит под фильтр.",
   "actions.run.summary": "Сводка",
   "actions.run.workflow_file": "Файл рабочего процесса",

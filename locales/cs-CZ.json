@@ -129,6 +129,7 @@
   "actions.filter.find_workflow": "Najít pracovní postup",
   "actions.filter.by_actor": "Filtrovat podle aktéra",
   "actions.filter.by_status": "Filtrovat podle stavu",
+  "actions.filter.find_items": "Filtrovat položky",
   "actions.filter.no_runs": "Filtru neodpovídá žádný běh na této stránce.",
   "actions.run.summary": "Shrnutí",
   "actions.run.workflow_file": "Soubor pracovního postupu",

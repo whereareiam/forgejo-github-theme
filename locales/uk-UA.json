@@ -129,6 +129,7 @@
   "actions.filter.find_workflow": "Знайти робочий процес",
   "actions.filter.by_actor": "Фільтр за ініціатором",
   "actions.filter.by_status": "Фільтр за статусом",
+  "actions.filter.find_items": "Фільтр елементів",
   "actions.filter.no_runs": "Жоден запуск на цій сторінці не відповідає фільтру.",
   "actions.run.summary": "Підсумок",
   "actions.run.workflow_file": "Файл робочого процесу",

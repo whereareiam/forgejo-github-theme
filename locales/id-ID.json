@@ -105,6 +105,7 @@
   "actions.filter.find_workflow": "Cari alur kerja",
   "actions.filter.by_actor": "Saring menurut pelaku",
   "actions.filter.by_status": "Saring menurut status",
+  "actions.filter.find_items": "Saring item",
   "actions.filter.no_runs": "Tidak ada eksekusi di halaman ini yang cocok dengan saringan Anda.",
   "actions.run.summary": "Ringkasan",
   "actions.run.workflow_file": "Berkas alur kerja",

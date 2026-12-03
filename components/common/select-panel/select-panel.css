@@ -1,0 +1,49 @@
+/* The template pack's parts of GitHub's SelectPanel in a list's filter bar: the issue and pull request lists' filters
+   and bulk actions, and the Actions run list's filters. The panel itself is the theme stylesheets'
+   (styles/components/issues/select_panel.ts), which installs without the templates get too.
+
+   The title at the top of the panel: 14px semibold, 8px from the panel's edges. It stays with the filter field below
+   it while the choices scroll, from the row and from the "⋯" menu (components/common/overflow) alike. */
+.filter.menu .ui.dropdown.item > .menu > .theme-select-panel-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 8px 0;
+  background: var(--color-menu);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+.filter.menu .ui.dropdown.item > .menu > .theme-select-panel-title + .ui.input {
+  top: 29px;
+}
+
+/* The markers before the choices, 8px before the rest: GitHub's check before a single choice, in the muted colour and
+   only on the chosen one, and a checkbox before a label, which only shows the state (the row is the link). Templates
+   mark the chosen choice .theme-select-panel-chosen rather than Fomantic's .active, which sets it in bold with
+   !important. A marker moves the line between choices on by its 16px and 8px. */
+.filter.menu .ui.dropdown.item > .menu > .item:has(> :is(.theme-select-panel-check, .theme-select-panel-checkbox)) {
+  --theme-select-panel-marker: 24px;
+}
+
+.filter.menu .ui.dropdown.item > .menu > .item > .theme-select-panel-check {
+  flex: none;
+  color: var(--color-text-light-1);
+  visibility: hidden;
+}
+
+.filter.menu .ui.dropdown.item > .menu > .item.theme-select-panel-chosen > .theme-select-panel-check {
+  visibility: visible;
+}
+
+/* The authors Forgejo's script adds to the issue lists' author filter have no check of their own: their avatar keeps
+   its room, as GitHub's rows do, and the line between them starts at their text. */
+.filter.menu .ui.dropdown.item.user-remote-search > .menu > .item.dynamic-item {
+  --theme-select-panel-marker: 24px;
+}
+
+.filter.menu .ui.dropdown.item.user-remote-search > .menu > .item.dynamic-item > img.ui.avatar {
+  margin-inline-start: 24px;
+}

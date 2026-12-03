@@ -129,6 +129,7 @@
   "actions.filter.find_workflow": "Atrast darbplūsmu",
   "actions.filter.by_actor": "Atlasīt pēc dalībnieka",
   "actions.filter.by_status": "Atlasīt pēc statusa",
+  "actions.filter.find_items": "Filtrēt vienumus",
   "actions.filter.no_runs": "Neviena šīs lapas izpilde neatbilst atlasei.",
   "actions.run.summary": "Kopsavilkums",
   "actions.run.workflow_file": "Darbplūsmas datne",

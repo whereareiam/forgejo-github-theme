@@ -333,13 +333,14 @@ page stylesheet and pass the page's existing routes, permissions, and form value
   menu at a time. See `components/repository/filter/filter`, `components/repository/sort/sort`, and
   `org/action_menu_items`.
 - **Choice menus:** Forgejo's choice dropdowns that GitHub draws as a SelectPanel, the issue sidebar's pickers and the
-  issue list's filter and bulk action menus, have one owner, `styles/components/issues/select_panel.ts`, so installs
-  without the templates get the panel too. A template adds GitHub's title as the menu's first child,
-  `<div class="theme-select-panel-title">` with a theme phrase; marks a single choice with
-  `{{svg "octicon-check" 16 "theme-select-panel-check"}}` and the chosen one with `theme-select-panel-chosen` instead of
-  Fomantic's `active`; and draws a label as `<span class="theme-select-panel-checkbox">` (`checked` when chosen) and
-  `components/repository/label/dot`, as `shared/label_filter.tmpl` does. A page with the list's filter bar links
-  `public/assets/js/issue-list-filters.js`, which makes the arrow keys highlight a choice without selecting it.
+  filter bars' menus (the issue lists' filters and bulk actions and the Actions run list's filters), have one owner,
+  `styles/components/issues/select_panel.ts`, so installs without the templates get the panel too; it also draws the
+  filter bars' triggers as GitHub's ListFilterButton. `components/common/select-panel` holds what only the templates
+  render: a template adds GitHub's title as the menu's first child, `<div class="theme-select-panel-title">` with a
+  theme phrase; marks a single choice with `{{svg "octicon-check" 16 "theme-select-panel-check"}}` and the chosen one
+  with `theme-select-panel-chosen` instead of Fomantic's `active`; and draws a label as
+  `<span class="theme-select-panel-checkbox">` (`checked` when chosen) and `components/repository/label/dot`, as
+  `shared/label_filter.tmpl` does. Its script makes the arrow keys highlight a choice without selecting it.
 - **Buttons:** keep Forgejo's native `ui button` classes on buttons Forgejo already renders; the theme styles those
   globally. For a button the theme adds, use `button theme-control` (32px, 12px inline padding) instead of sizing it in
   a page stylesheet, with `theme-control-wide` for the 16px padding GitHub uses on profile pages or
