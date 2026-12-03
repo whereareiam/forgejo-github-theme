@@ -55,6 +55,15 @@
     min-width: 0;
     width: auto;
   }
+  /* GitHub keeps an issue's sidebar in view: it sticks 16px below the sticky header (components/repository/issue-sticky),
+     which takes the window's top once the header has scrolled away. A sidebar taller than the window keeps its top
+     there too, so its end shows when the end of the conversation comes up, as on GitHub. Phones, where the sidebar
+     follows the conversation, and pull requests, whose sidebar scrolls with the page on GitHub, keep it in the flow. */
+  &.github-issue-conversation .issue-content-right {
+    position: sticky;
+    top: calc(var(--issue-sticky-height) + 16px);
+    align-self: start;
+  }
   & .issue-content-right {
     &.ui.segment {
       width: auto;
@@ -455,6 +464,9 @@
     & .issue-content-right.ui.segment {
       border-top: 1px solid var(--color-light-border);
       padding-top: 16px;
+    }
+    &.github-issue-conversation .issue-content-right {
+      position: static;
     }
     /* GitHub keeps a comment header on one row on a phone: the sentence and the "edited" menu next to it are both 12px,
        and Forgejo's own flex-wrap on the header and its left side would only break the row when it is a pixel short. */

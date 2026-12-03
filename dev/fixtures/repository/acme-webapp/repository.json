@@ -106,6 +106,60 @@
           "daysAgo": 8,
           "body": "Not according to the access logs of the last month.",
           "reactions": []
+        },
+        {
+          "author": "jordan",
+          "daysAgo": 7,
+          "body": "The mobile app pinned `/v0/settings` until 1.4. Do we know how many people are still on older builds?",
+          "reactions": []
+        },
+        {
+          "author": "riley",
+          "daysAgo": 7,
+          "body": "About 3% of last week's sessions came from builds older than 1.4.\n\n| Version | Sessions |\n| --- | --- |\n| 1.3 | 2.1% |\n| 1.2 | 0.7% |\n| older | 0.2% |",
+          "reactions": []
+        },
+        {
+          "author": "alex",
+          "daysAgo": 6,
+          "body": "That is low enough. Those builds already show the update banner, so their users get one more reason to update.",
+          "reactions": []
+        },
+        {
+          "author": "sam",
+          "daysAgo": 6,
+          "body": "Should `/v0` answer `410 Gone` for a release before the handlers are deleted? A clear status is easier to debug than a `404`.",
+          "reactions": []
+        },
+        {
+          "author": "alex",
+          "daysAgo": 5,
+          "body": "Good idea. One release of `410 Gone` with a link to the migration notes, then the handlers go.",
+          "reactions": []
+        },
+        {
+          "author": "jordan",
+          "daysAgo": 4,
+          "body": "I can write the migration notes. They mostly map each `/v0` route to its `/v1` replacement:\n\n```text\nGET /v0/settings    -> GET /v1/settings\nPOST /v0/settings   -> PATCH /v1/settings\nGET /v0/user        -> GET /v1/me\n```",
+          "reactions": []
+        },
+        {
+          "author": "riley",
+          "daysAgo": 3,
+          "body": "The access log alert for `/v0` is set up, so we will see it if anything still calls them after the release.",
+          "reactions": []
+        },
+        {
+          "author": "sam",
+          "daysAgo": 2,
+          "body": "The `410` responses are in `main`. Ticking the first box once the notes are linked.",
+          "reactions": []
+        },
+        {
+          "author": "alex",
+          "daysAgo": 1,
+          "body": "Notes are linked from the changelog. Deleting the handlers next.",
+          "reactions": []
         }
       ]
     },
