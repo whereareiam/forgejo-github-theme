@@ -391,11 +391,12 @@ it("keeps pressed buttons and the merge menu where GitHub has them", () => {
     expect(buttonTransition, theme).toContain("background-color");
     expect(buttonTransition, theme).not.toContain("transform");
     // The merge method menu hangs from the caret, its right edge on the caret's, 320px wide, as on GitHub, so it
-    // stays on screen on a phone too. A method's name wraps, never cut off (#276).
+    // stays on screen on a phone too. A method's name wraps, never cut off (#276), and takes none of Forgejo's padding
+    // beside the row's own, so a one-line row is GitHub's 32px with or without the theme's templates.
     expect(css, theme).toContain(
       ".merge-button>.ui.dropdown.icon.button{position:relative;" +
         "&>.menu{width:min(320px,100vw - 32px);inset:calc(100% + 1px) -1px auto auto}" +
-        "&>.menu>.item>.action-text{white-space:normal;overflow-wrap:anywhere}}"
+        "&>.menu>.item>.action-text{white-space:normal;overflow-wrap:anywhere;padding:0}}"
     );
   }
 });

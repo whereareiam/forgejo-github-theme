@@ -127,8 +127,11 @@ const prMerge = css`
       inset: calc(100% + 1px) -1px auto auto;
       width: min(320px, calc(100vw - 32px));
     }
-    /* A method's name wraps instead of running out of the 320px menu, as GitHub's do. */
+    /* A method's name wraps instead of running out of the 320px menu, as GitHub's do. Forgejo pads the name by
+       0.8rem and not its row, but the theme's menus pad every row by GitHub's 6px 8px, so the name takes no padding
+       of its own and a one-line row is GitHub's 32px, not both paddings' 54px. */
     > .menu > .item > .action-text {
+      padding: 0;
       white-space: normal;
       overflow-wrap: anywhere;
     }
