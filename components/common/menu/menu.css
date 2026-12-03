@@ -28,9 +28,11 @@
 }
 
 /* The merge method menu's rows, as GitHub's: the method's name, the line about it that pull-review.js adds from the
-   theme's phrases, and Forgejo's clock that schedules the method, at the name's height. The method the button runs
-   carries the check mark. A described method's name is semibold, and a line runs between described methods over the
-   text, hidden beside a hovered one. Names and lines wrap, so none is cut off at any width. */
+   theme's phrases, and Forgejo's clock that schedules the method. The method the button runs carries the check mark.
+   A described method's name is semibold, and a line runs between described methods over the text, hidden beside a
+   hovered one. Names and lines wrap, so none is cut off at any width. GitHub's rows have no clock, so it takes no
+   column of its own: it sits at the end of the name's first line, and the line under the name keeps GitHub's full
+   264px, the width its two-line descriptions are written for. */
 .page-content.repository.view.issue.github-pull-review .github-pull-overview-actions .merge-button .ui.dropdown .menu {
   min-width: 280px;
 }
@@ -44,7 +46,6 @@
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 8px;
   padding: 6px 8px 6px 32px !important;
 }
 
@@ -54,12 +55,23 @@
   .ui.dropdown
   .menu
   .action-text {
-  display: flex;
   flex: 1;
-  flex-direction: column;
-  gap: 4px;
   min-width: 0;
   padding: 0;
+}
+
+/* The room for the clock beside the name's first line: the clock's 32px and GitHub's 8px gap. */
+.page-content.repository.view.issue.github-pull-review
+  .github-pull-overview-actions
+  .merge-button
+  .ui.dropdown
+  .menu
+  > .item:has(> .auto-merge-small)
+  > .action-text::before {
+  content: "";
+  float: right;
+  width: 40px;
+  height: 20px;
 }
 
 .page-content.repository.view.issue.github-pull-review
@@ -78,6 +90,8 @@
   .ui.dropdown
   .menu
   .merge-style-description {
+  display: block;
+  margin-top: 4px;
   color: var(--color-text-light-1);
   font-size: 12px;
   font-weight: 400;
@@ -164,7 +178,10 @@
   .ui.dropdown
   .menu
   .auto-merge-small {
-  /* Forgejo's 40px column for the clock, narrowed to a 32px icon button's, beside the name's first line. */
+  /* Forgejo's 40px column for the clock, narrowed to a 32px icon button's, at the end of the name's first line. */
+  position: absolute;
+  top: 6px;
+  right: 8px;
   width: 32px;
   height: 20px;
   color: var(--color-text-light-1);
