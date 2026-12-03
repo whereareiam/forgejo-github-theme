@@ -257,5 +257,6 @@
   "issues.sidebar.no_assignees": "Никто",
   "issues.sidebar.assign_yourself": "Назначить себя",
   "issues.sidebar.no_projects": "Нет проектов",
-  "editor.attach_files": "Вставьте, перетащите или нажмите, чтобы добавить файлы"
+  "editor.attach_files": "Вставьте, перетащите или нажмите, чтобы добавить файлы",
+  "search.type_shortcut": "Нажмите {shortcut} для поиска"
 }

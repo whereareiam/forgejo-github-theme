@@ -666,6 +666,19 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("lays the header's create button out as GitHub does: a 50px button after a 20px divider, a 228px search", () => {
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    // The plus and the caret sit 8px and 4px in from the sides, and the divider hangs 13px left of the button, in both
+    // the template pack's header and Forgejo's own.
+    expect(css).toContain("&:is(.dropdown.item,summary){padding:0 4px 0 8px}");
+    expect(css).toContain(
+      '>:is(.ui.dropdown.item:not(:last-child),details.dropdown:not(:last-child)){margin-left:17px;position:relative;&:after{content:"";background:var(--color-light-border);width:1px;height:20px;position:absolute;top:50%;left:-13px;'
+    );
+    expect(css).toContain(".navbar-search{width:228px}");
+    // GitHub's dot sits 3px below the top edge of its button, 9px above the icon's top edge.
+    expect(css).toContain("top:-9px;left:calc(100% + 1px)");
+  });
+
   it("keeps code in rendered titles small and tight to the text, as GitHub does", () => {
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
     expect(css).toContain("code.inline-code-block{border-radius:6px;padding:2px 4px;font-size:.9em;line-height:1}");

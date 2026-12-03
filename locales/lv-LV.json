@@ -257,5 +257,6 @@
   "issues.sidebar.no_assignees": "Neviens",
   "issues.sidebar.assign_yourself": "Piešķirt sev",
   "issues.sidebar.no_projects": "Nav projektu",
-  "editor.attach_files": "Ielīmējiet, nometiet vai noklikšķiniet, lai pievienotu datnes"
+  "editor.attach_files": "Ielīmējiet, nometiet vai noklikšķiniet, lai pievienotu datnes",
+  "search.type_shortcut": "Nospiediet {shortcut}, lai meklētu"
 }

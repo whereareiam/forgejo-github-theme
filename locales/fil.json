@@ -239,5 +239,6 @@
   "issues.sidebar.no_assignees": "Walang tao",
   "issues.sidebar.assign_yourself": "Italaga sa sarili",
   "issues.sidebar.no_projects": "Walang mga proyekto",
-  "editor.attach_files": "I-paste, i-drop, o i-click para magdagdag ng mga file"
+  "editor.attach_files": "I-paste, i-drop, o i-click para magdagdag ng mga file",
+  "search.type_shortcut": "Pindutin ang {shortcut} para maghanap"
 }

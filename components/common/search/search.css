@@ -45,9 +45,11 @@
   opacity: 1;
 }
 
+/* --theme-search-inset is the space before the leading icon; the hint of a field with a shortcut starts after the icon. */
 .theme-search-field-icon {
+  --theme-search-inset: 7px;
   align-items: center;
-  padding-left: 7px;
+  padding-left: var(--theme-search-inset);
   color: var(--color-text-light-1);
   cursor: text;
 }
@@ -105,15 +107,38 @@
   display: none;
 }
 
-/* A shortcut hint, like the "/" in GitHub's header search; it gives way to the clear button once there is text. */
-.theme-search-field > .theme-search-shortcut {
+/* A field with a shortcut shows GitHub's hint over its empty input, "Type / to search": the key as a chip between the
+   words. The input's placeholder is a blank, which keeps :placeholder-shown true while it is empty; the hint gives way
+   to the typed text and the clear button. */
+.theme-search-field:has(> .theme-search-hint) {
+  position: relative;
+}
+
+.theme-search-field > .theme-search-hint {
+  position: absolute;
+  inset: 0;
+  padding-left: calc(var(--theme-search-inset) + 16px + 9px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  color: var(--color-text-light-1);
+  font: 14px/20px var(--fonts-proportional);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.theme-search-field:not(:has(> input:placeholder-shown)) > .theme-search-hint {
+  display: none;
+}
+
+.theme-search-shortcut {
   flex: none;
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
   min-width: 16px;
   height: 16px;
-  margin-right: 8px;
   padding: 0 3px;
   border: 1px solid var(--color-text-light-1);
   border-radius: 3px;
@@ -121,10 +146,6 @@
   background: transparent;
   color: var(--color-text-light-1);
   font: 12px/1 var(--fonts-monospace);
-}
-
-.theme-search-field:not(:has(> input:placeholder-shown)) > .theme-search-shortcut {
-  display: none;
 }
 
 /* Syntax fields: a mirror behind the transparent input text colours qualifier values (author:<value>). */

@@ -221,5 +221,6 @@
   "issues.sidebar.no_assignees": "无人",
   "issues.sidebar.assign_yourself": "指派给自己",
   "issues.sidebar.no_projects": "无项目",
-  "editor.attach_files": "粘贴、拖放或点击以添加文件"
+  "editor.attach_files": "粘贴、拖放或点击以添加文件",
+  "search.type_shortcut": "输入 {shortcut} 进行搜索"
 }

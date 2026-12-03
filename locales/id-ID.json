@@ -221,5 +221,6 @@
   "issues.sidebar.no_assignees": "Tidak ada",
   "issues.sidebar.assign_yourself": "Tugaskan ke diri sendiri",
   "issues.sidebar.no_projects": "Tidak ada proyek",
-  "editor.attach_files": "Tempel, letakkan, atau klik untuk menambahkan berkas"
+  "editor.attach_files": "Tempel, letakkan, atau klik untuk menambahkan berkas",
+  "search.type_shortcut": "Ketik {shortcut} untuk mencari"
 }

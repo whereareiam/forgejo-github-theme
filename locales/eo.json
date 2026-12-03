@@ -239,5 +239,6 @@
   "issues.sidebar.no_assignees": "Neniu",
   "issues.sidebar.assign_yourself": "Atribui al vi mem",
   "issues.sidebar.no_projects": "Neniuj projektoj",
-  "editor.attach_files": "Algluu, demetu aŭ alklaku por aldoni dosierojn"
+  "editor.attach_files": "Algluu, demetu aŭ alklaku por aldoni dosierojn",
+  "search.type_shortcut": "Premu {shortcut} por serĉi"
 }

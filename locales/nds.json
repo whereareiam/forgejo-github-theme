@@ -239,5 +239,6 @@
   "issues.sidebar.no_assignees": "Nüms",
   "issues.sidebar.assign_yourself": "Di sülvst towiesen",
   "issues.sidebar.no_projects": "Keene Projekten",
-  "editor.attach_files": "Inföögen, hentrecken oder klicken, um Dateien hentotofögen"
+  "editor.attach_files": "Inföögen, hentrecken oder klicken, um Dateien hentotofögen",
+  "search.type_shortcut": "Mit {shortcut} söken"
 }

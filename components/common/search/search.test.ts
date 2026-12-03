@@ -31,4 +31,14 @@ describe("shared search field", () => {
     expect(source).toContain('eq .Kind "plain"');
     expect(source).toContain("theme-search-submit");
   });
+
+  it("shows a shortcut as GitHub's hint over the empty field, with Forgejo's own text as the fallback", () => {
+    const source = readFileSync(join(root, component), "utf8");
+    // The placeholder stays blank so :placeholder-shown tells whether the field is empty; the hint carries the words.
+    expect(source).toContain('placeholder="{{if .Shortcut}} {{else}}{{.Placeholder}}{{end}}"');
+    expect(source).toContain('"Key" "search.type_shortcut" "Shortcut" $key');
+    expect(source).toContain('"Fallback" (HTMLFormat "%s %s" .Placeholder $key)');
+    const css = readFileSync(join(root, "components/common/search/search.css"), "utf-8");
+    expect(css).toContain(".theme-search-field:not(:has(> input:placeholder-shown)) > .theme-search-hint {");
+  });
 });
