@@ -1,0 +1,179 @@
+/*
+ * GitHub's user hovercard. Forgejo shows no card for a user, so the theme draws one for the links that name a user in
+ * a timeline, a list or a text: the name and the avatar of an author, a mention. The pointer opens it after 400ms over
+ * the link, keyboard focus on the link at once, and it closes when the pointer or the focus leaves, or on Escape. It
+ * is read from Forgejo's API, which answers without a token for a public profile; a user that cannot be read, such as
+ * a private one, gets no card.
+ */
+(() => {
+  const words = document.currentScript.dataset;
+  const selector = "a.author, a.author-wrapper, a.mention, a.avatar, a.timeline-avatar, a.inline-timeline-avatar";
+  const prefix = window.config?.appSubUrl ?? "";
+  const profiles = new Map();
+  let card = null;
+  let trigger = null;
+  let showTimer = 0;
+  let hideTimer = 0;
+
+  // A link to /{name}, which is what names a user (Forgejo's API says whether there is one).
+  const username = link => {
+    const path = link.pathname;
+    const name = path.startsWith(`${prefix}/`) ? path.slice(prefix.length + 1) : "";
+    return name && !name.includes("/") ? decodeURIComponent(name) : null;
+  };
+
+  // A profile that does not exist or is not visible stays cached as null; a failed request is tried again later.
+  const profile = name => {
+    if (!profiles.has(name)) {
+      profiles.set(
+        name,
+        fetch(`${prefix}/api/v1/users/${encodeURIComponent(name)}`, { headers: { Accept: "application/json" } })
+          .then(response => (response.ok ? response.json() : null))
+          .catch(() => {
+            profiles.delete(name);
+            return null;
+          })
+      );
+    }
+    return profiles.get(name);
+  };
+
+  const element = (tag, className, ...children) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.append(...children.filter(Boolean));
+    return node;
+  };
+
+  const text = (tag, className, value) => value && element(tag, className, value);
+
+  const pin = () => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("width", "16");
+    svg.setAttribute("height", "16");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute(
+      "d",
+      "m12.596 11.596-3.535 3.536a1.5 1.5 0 0 1-2.122 0l-3.535-3.536a6.5 6.5 0 1 1 9.192-9.193 6.5 6.5 0 0 1 0 9.193Zm-1.06-8.132v-.001a5 5 0 1 0-7.072 7.072L8 14.07l3.536-3.534a5 5 0 0 0 0-7.072ZM8 9a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 9Z"
+    );
+    svg.append(path);
+    return svg;
+  };
+
+  // Forgejo words a count by plural forms only through its templates, so the page carries the wording for 0, 1, 2 and 5
+  // ("5 followers"), which between them take every form of the languages Forgejo ships. The count is worded as the one
+  // of them that the language gives the same form, with its number put in.
+  const counted = (value, key) => {
+    const lang = document.documentElement.lang || undefined;
+    const rules = new Intl.PluralRules(lang);
+    const sample = [1, 2, 5, 0].find(number => rules.select(number) === rules.select(value)) ?? 1;
+    const wording = words[`${key}-${sample}`] ?? "";
+    const number = new Intl.NumberFormat(lang).format(value);
+    const index = wording.indexOf(String(sample));
+    const label = element("span", "theme-user-hovercard-count");
+    if (index < 0) label.append(wording);
+    else
+      label.append(
+        wording.slice(0, index),
+        element("strong", "", number),
+        wording.slice(index + String(sample).length)
+      );
+    return label;
+  };
+
+  const build = user => {
+    const avatar = element("img", "theme-user-hovercard-avatar");
+    avatar.src = user.avatar_url;
+    avatar.alt = "";
+    avatar.width = 64;
+    avatar.height = 64;
+    const name = element("a", "theme-user-hovercard-login", user.login);
+    name.href = `${prefix}/${encodeURIComponent(user.login)}`;
+    const heading = element(
+      "div",
+      "theme-user-hovercard-name",
+      name,
+      ...[user.full_name, user.pronouns && `· ${user.pronouns}`]
+        .filter(Boolean)
+        .map(value => element("span", "theme-user-hovercard-muted", value))
+    );
+    const location = user.location && element("div", "theme-user-hovercard-location", pin(), user.location);
+    const card = element(
+      "div",
+      "theme-hovercard theme-user-hovercard",
+      avatar,
+      heading,
+      text("div", "theme-user-hovercard-bio", user.description),
+      location,
+      element(
+        "div",
+        "theme-user-hovercard-counts",
+        counted(user.followers_count ?? 0, "followers"),
+        counted(user.following_count ?? 0, "following")
+      )
+    );
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-label", user.full_name || user.login);
+    return card;
+  };
+
+  // Above the link when it fits, below otherwise, from the link's start, inside the window.
+  const place = () => {
+    const link = trigger.getBoundingClientRect();
+    const size = card.getBoundingClientRect();
+    const root = document.documentElement;
+    const top = link.top >= size.height + 8 ? link.top - size.height - 8 : link.bottom + 8;
+    const left = Math.max(8, Math.min(link.left, root.clientWidth - size.width - 8));
+    card.style.top = `${top + window.scrollY}px`;
+    card.style.left = `${left + window.scrollX}px`;
+  };
+
+  const hide = () => {
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    card?.remove();
+    card = null;
+    trigger = null;
+  };
+
+  const show = async link => {
+    const name = username(link);
+    if (!name || link === trigger) return;
+    hide();
+    trigger = link;
+    const user = await profile(name);
+    if (trigger !== link || !user) return;
+    card = build(user);
+    document.body.append(card);
+    place();
+  };
+
+  const leave = () => {
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hide, 200);
+  };
+
+  document.addEventListener("pointerover", event => {
+    if (event.pointerType === "touch") return;
+    const link = event.target.closest?.(selector);
+    if (card?.contains(event.target) || (link && link === trigger)) return clearTimeout(hideTimer);
+    if (!link) return leave();
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    showTimer = setTimeout(() => show(link), 400);
+  });
+  document.addEventListener("pointerout", event => {
+    if (!event.relatedTarget) leave();
+  });
+  document.addEventListener("focusin", event => {
+    const link = event.target.closest?.(selector);
+    if (link) show(link);
+    else hide();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && card) hide();
+  });
+})();

@@ -1,0 +1,66 @@
+/* The user hovercard of the theme's script (user-hovercard.js). The box is the theme stylesheet's (styles/public/
+   hovercard.ts); this is where it sits and what it holds: the avatar, the names, the bio, the place and the counts. */
+.theme-user-hovercard {
+  position: absolute;
+  z-index: 2000;
+  box-sizing: border-box;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.theme-user-hovercard-avatar {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+
+.theme-user-hovercard-name {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.theme-user-hovercard-login {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.theme-user-hovercard-login:hover {
+  color: var(--github-fgColor-accent);
+}
+
+.theme-user-hovercard-muted {
+  margin-left: 4px;
+  color: var(--color-text-light-1);
+}
+
+.theme-user-hovercard-bio {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.theme-user-hovercard-location,
+.theme-user-hovercard-counts {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  color: var(--color-text-light-1);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.theme-user-hovercard-location > svg {
+  flex: none;
+  margin-right: 4px;
+  fill: currentcolor;
+}
+
+.theme-user-hovercard-count + .theme-user-hovercard-count {
+  margin-left: 12px;
+}
+
+.theme-user-hovercard-count > strong {
+  color: var(--color-text);
+  font-weight: 600;
+}

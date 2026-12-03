@@ -21,25 +21,14 @@ import { css, cssCombine, themeVars } from "@lutinglt/gitea-github-theme/core";
 
 /*
  * The card that Forgejo shows when a link to an issue or pull request is hovered (ContextPopup.vue, mounted into a
- * tippy box), drawn as GitHub's hovercard: 360px wide and 16px inside, the repository and date, the title and number,
- * the state, a divider, the description, the labels.
+ * tippy box), drawn as GitHub's hovercard: the box is styles/public/hovercard.ts's, and inside it the repository and
+ * date, the title and number, the state, a divider, the description, the labels.
  *
  * Forgejo writes the card as four paragraphs in #issue-info-popup: "repository on date" as one text node, the state
  * icon beside the title, the description as the raw, cut-off markdown that /issues/N/info returns, and the labels. The
  * card has no other markup, so the state sits where GitHub's pill sits through its position and not through its order.
  */
 const hovercard = css`
-  .tippy-box:has(#issue-info-popup) {
-    width: 360px;
-    max-width: calc(100vw - 16px) !important;
-    border: 1px solid ${themeVars.color.light.border};
-    border-radius: 6px;
-    background-color: ${themeVars.color.menu};
-    box-shadow: ${themeVars.github.shadow.floating.small};
-    > .tippy-content {
-      padding: 16px;
-    }
-  }
   #issue-info-popup {
     color: ${themeVars.color.text.light.num1};
     font-size: 14px;
