@@ -177,6 +177,12 @@ server-rendered markup that works without them: `components/repository/results/r
 the same GET route's response, and the form still submits without it. Script tests load the script into a `node:vm`
 context with a stubbed document.
 
+`components/repository/issue-hovercard/issue-hovercard.js` is the one that enhances markup of Forgejo's own scripts: the
+card Forgejo's `ContextPopup.vue` shows for a link to an issue or pull request. It watches for the card as Forgejo adds
+it, reads the issue again from the same `/info` address and replaces the card's parts in place, so the rules in
+`styles/components/issues/issue_hovercard.ts` apply to Forgejo's card with or without the script. Where the data or the
+request fails the card stays as Forgejo drew it.
+
 ### File icons
 
 The optional file icons come from the `material-icon-theme` package, pinned in `package.json`. The assembly generates
