@@ -227,5 +227,6 @@
   "issues.sidebar.assign_yourself": "Atribui al vi mem",
   "issues.sidebar.no_projects": "Neniuj projektoj",
   "editor.attach_files": "Algluu, demetu aŭ alklaku por aldoni dosierojn",
-  "search.type_shortcut": "Premu {shortcut} por serĉi"
+  "search.type_shortcut": "Premu {shortcut} por serĉi",
+  "navbar.all_repositories": "Ĉiuj deponejoj"
 }

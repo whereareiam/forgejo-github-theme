@@ -227,5 +227,6 @@
   "issues.sidebar.assign_yourself": "به خودتان واگذار کنید",
   "issues.sidebar.no_projects": "بدون پروژه",
   "editor.attach_files": "برای افزودن پرونده‌ها، جای‌گذاری کنید، رها کنید یا کلیک کنید",
-  "search.type_shortcut": "برای جستجو {shortcut} را بزنید"
+  "search.type_shortcut": "برای جستجو {shortcut} را بزنید",
+  "navbar.all_repositories": "همه مخازن"
 }

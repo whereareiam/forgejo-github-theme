@@ -32,6 +32,10 @@
 		{{svg "octicon-git-pull-request"}}
 	</a>
 	{{end}}
+	{{/* GitHub's header lists all repositories after pull requests; Forgejo's page for them is Explore. */}}
+	<a class="item navbar-dashboard-link {{$itemExtraClass}}" href="{{AppSubUrl}}/explore/repos" data-tooltip-content="{{template "theme/phrase" dict "Key" "navbar.all_repositories" "Fallback" (ctx.Locale.Tr "explore")}}" aria-label="{{template "theme/phrase" dict "Key" "navbar.all_repositories" "Fallback" (ctx.Locale.Tr "explore")}}">
+		{{svg "octicon-repo"}}
+	</a>
 	{{if and (not (and $data.UnitIssuesGlobalDisabled $data.UnitPullsGlobalDisabled)) $data.ShowMilestonesDashboardPage}}
 	<a class="item navbar-dashboard-link {{$itemExtraClass}}" href="{{AppSubUrl}}/milestones" data-tooltip-content="{{ctx.Locale.Tr "milestones"}}" aria-label="{{ctx.Locale.Tr "milestones"}}">
 		{{svg "octicon-milestone"}}

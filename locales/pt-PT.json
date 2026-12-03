@@ -227,5 +227,6 @@
   "issues.sidebar.assign_yourself": "Atribuir a si",
   "issues.sidebar.no_projects": "Sem projetos",
   "editor.attach_files": "Cole, largue ou clique para adicionar ficheiros",
-  "search.type_shortcut": "Escreva {shortcut} para pesquisar"
+  "search.type_shortcut": "Escreva {shortcut} para pesquisar",
+  "navbar.all_repositories": "Todos os repositórios"
 }

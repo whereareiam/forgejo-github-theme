@@ -227,5 +227,6 @@
   "issues.sidebar.assign_yourself": "Assign yourself",
   "issues.sidebar.no_projects": "No projects",
   "editor.attach_files": "Paste, drop, or click to add files",
-  "search.type_shortcut": "Type {shortcut} to search"
+  "search.type_shortcut": "Type {shortcut} to search",
+  "navbar.all_repositories": "All repositories"
 }

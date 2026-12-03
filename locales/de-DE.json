@@ -227,5 +227,6 @@
   "issues.sidebar.assign_yourself": "Dir selbst zuweisen",
   "issues.sidebar.no_projects": "Keine Projekte",
   "editor.attach_files": "Dateien einfügen, ablegen oder zum Hinzufügen klicken",
-  "search.type_shortcut": "Mit {shortcut} suchen"
+  "search.type_shortcut": "Mit {shortcut} suchen",
+  "navbar.all_repositories": "Alle Repositories"
 }

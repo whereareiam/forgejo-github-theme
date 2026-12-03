@@ -227,5 +227,6 @@
   "issues.sidebar.assign_yourself": "Tilldela dig själv",
   "issues.sidebar.no_projects": "Inga projekt",
   "editor.attach_files": "Klistra in, släpp eller klicka för att lägga till filer",
-  "search.type_shortcut": "Tryck på {shortcut} för att söka"
+  "search.type_shortcut": "Tryck på {shortcut} för att söka",
+  "navbar.all_repositories": "Alla repositories"
 }

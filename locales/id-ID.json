@@ -209,5 +209,6 @@
   "issues.sidebar.assign_yourself": "Tugaskan ke diri sendiri",
   "issues.sidebar.no_projects": "Tidak ada proyek",
   "editor.attach_files": "Tempel, letakkan, atau klik untuk menambahkan berkas",
-  "search.type_shortcut": "Ketik {shortcut} untuk mencari"
+  "search.type_shortcut": "Ketik {shortcut} untuk mencari",
+  "navbar.all_repositories": "Semua repositori"
 }

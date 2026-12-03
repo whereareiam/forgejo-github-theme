@@ -209,5 +209,6 @@
   "issues.sidebar.assign_yourself": "自分を割り当て",
   "issues.sidebar.no_projects": "プロジェクトなし",
   "editor.attach_files": "貼り付け、ドロップ、またはクリックしてファイルを追加",
-  "search.type_shortcut": "{shortcut} を入力して検索"
+  "search.type_shortcut": "{shortcut} を入力して検索",
+  "navbar.all_repositories": "すべてのリポジトリ"
 }

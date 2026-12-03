@@ -195,10 +195,10 @@ const navbarRight = css`
     .navbar-left > .navbar-context-title + .navbar-owner-switcher {
       margin-left: -6px;
     }
-    /* GitHub's header search: a 228px field, the width of its 197px field and the command palette button after it, first
+    /* GitHub's header search: a 227px field, the width of its 197px field and the command palette button after it, first
        on the right from 1012px, a search button below that. */
     .navbar-search {
-      width: 228px;
+      width: 227px;
     }
     .navbar-search-field {
       --theme-search-inset: 12px;

@@ -245,5 +245,6 @@
   "issues.sidebar.assign_yourself": "Призначити себе",
   "issues.sidebar.no_projects": "Немає проєктів",
   "editor.attach_files": "Вставте, перетягніть або натисніть, щоб додати файли",
-  "search.type_shortcut": "Натисніть {shortcut} для пошуку"
+  "search.type_shortcut": "Натисніть {shortcut} для пошуку",
+  "navbar.all_repositories": "Усі репозиторії"
 }
