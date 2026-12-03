@@ -12,6 +12,7 @@
   const profiles = new Map();
   let card = null;
   let trigger = null;
+  let shown = null;
   let showTimer = 0;
   let hideTimer = 0;
 
@@ -62,13 +63,17 @@
     return svg;
   };
 
-  // Forgejo words a count by plural forms only through its templates, so the page carries the wording for 0, 1, 2 and 5
-  // ("5 followers"), which between them take every form of the languages Forgejo ships. The count is worded as the one
-  // of them that the language gives the same form, with its number put in.
+  // Forgejo words a count by plural forms only through its templates, so the page carries the wording for these numbers
+  // ("5 followers"). Between them they take every plural form that a language Forgejo ships has for a whole number
+  // (Arabic's zero, one, two, few 3 to 10, many 11 to 99 and other from 100; French's many for millions; the Slavic
+  // few and many), so a count is worded as the first of them that Intl.PluralRules gives the same form, with its
+  // number put in.
+  const samples = [0, 1, 2, 3, 5, 11, 100, 1000000];
+
   const counted = (value, key) => {
     const lang = document.documentElement.lang || undefined;
     const rules = new Intl.PluralRules(lang);
-    const sample = [1, 2, 5, 0].find(number => rules.select(number) === rules.select(value)) ?? 1;
+    const sample = samples.find(number => rules.select(number) === rules.select(value)) ?? 1;
     const wording = words[`${key}-${sample}`] ?? "";
     const number = new Intl.NumberFormat(lang).format(value);
     const index = wording.indexOf(String(sample));
@@ -136,16 +141,24 @@
     card?.remove();
     card = null;
     trigger = null;
+    shown = null;
   };
 
   const show = async link => {
     const name = username(link);
     if (!name || link === trigger) return;
+    // The avatar and the name of one user sit side by side: the card they share moves to the link that is reached.
+    if (card && name === shown) {
+      clearTimeout(hideTimer);
+      trigger = link;
+      return place();
+    }
     hide();
     trigger = link;
     const user = await profile(name);
     if (trigger !== link || !user) return;
     card = build(user);
+    shown = name;
     document.body.append(card);
     place();
   };
@@ -161,6 +174,7 @@
     const link = event.target.closest?.(selector);
     if (card?.contains(event.target) || (link && link === trigger)) return clearTimeout(hideTimer);
     if (!link) return leave();
+    if (card && username(link) === shown) return show(link);
     clearTimeout(showTimer);
     clearTimeout(hideTimer);
     showTimer = setTimeout(() => show(link), 400);
