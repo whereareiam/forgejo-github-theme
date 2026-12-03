@@ -117,6 +117,7 @@
   "actions.filter.find_workflow": "یافتن گردش‌کار",
   "actions.filter.by_actor": "پالایش بر اساس عامل",
   "actions.filter.by_status": "پالایش بر اساس وضعیت",
+  "actions.filter.find_items": "فیلتر موارد",
   "actions.filter.no_runs": "هیچ اجرایی در این صفحه با پالایه شما مطابقت ندارد.",
   "actions.run.summary": "خلاصه",
   "actions.run.workflow_file": "فایل گردش‌کار",

@@ -13,10 +13,10 @@
             <div id="workflow_dropdown" class="ui dropdown jump item actions-workflow-filter">
               <span class="text">{{ctx.Locale.Tr "actions.runs.workflow"}}</span>{{svg "octicon-triangle-down" 14 "dropdown icon"}}
               <div class="menu">
-                <div class="header">{{template "theme/phrase" dict "Key" "actions.filter.by_workflow" "Fallback" (ctx.Locale.Tr "actions.runs.workflow")}}</div>
+                <div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "actions.filter.by_workflow" "Fallback" (ctx.Locale.Tr "actions.runs.workflow")}}</div>
                 <div class="ui left icon search input"><i class="icon">{{svg "octicon-search" 16}}</i><input type="text" placeholder="{{template "theme/phrase" dict "Key" "actions.filter.find_workflow" "Fallback" (ctx.Locale.Tr "actions.runs.workflow")}}" aria-label="{{template "theme/phrase" dict "Key" "actions.filter.find_workflow" "Fallback" (ctx.Locale.Tr "actions.runs.workflow")}}"></div>
-                <a class="item{{if not .CurWorkflow}} active{{end}}" href="?actor={{.CurActor}}&amp;status={{.CurStatus}}">{{svg "octicon-check" 16 "actions-filter-check"}}{{ctx.Locale.Tr "actions.runs.all_workflows"}}</a>
-                {{range .workflows}}<a class="item{{if eq .Entry.Name $.CurWorkflow}} active{{end}}" href="?workflow={{.Entry.Name}}&amp;actor={{$.CurActor}}&amp;status={{$.CurStatus}}">{{svg "octicon-check" 16 "actions-filter-check"}}{{.Entry.Name}}</a>{{end}}
+                {{- /* As GitHub's panels: no "All ..." row; the chosen choice's link clears its filter. */}}
+                {{range .workflows}}<a class="item{{if eq .Entry.Name $.CurWorkflow}} theme-select-panel-chosen{{end}}" href="?{{if ne .Entry.Name $.CurWorkflow}}workflow={{.Entry.Name}}&amp;{{end}}actor={{$.CurActor}}&amp;status={{$.CurStatus}}">{{svg "octicon-check" 16 "theme-select-panel-check"}}{{.Entry.Name}}</a>{{end}}
               </div>
             </div>
 			<!-- Actor -->
@@ -24,17 +24,14 @@
 				<span class="text">{{ctx.Locale.Tr "actions.runs.actor"}}</span>
 				{{svg "octicon-triangle-down" 14 "dropdown icon"}}
 				<div class="menu">
-                    <div class="header">{{template "theme/phrase" dict "Key" "actions.filter.by_actor" "Fallback" (ctx.Locale.Tr "actions.runs.actor")}}</div>
+                    <div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "actions.filter.by_actor" "Fallback" (ctx.Locale.Tr "actions.runs.actor")}}</div>
 					<div class="ui left icon search input">
 						<i class="icon">{{svg "octicon-search"}}</i>
-						<input type="text" placeholder="{{ctx.Locale.Tr "actions.runs.actor"}}">
+						<input type="text" placeholder="{{template "theme/phrase" dict "Key" "actions.filter.find_items" "Fallback" (ctx.Locale.Tr "actions.runs.actor")}}">
 					</div>
-					<a class="item{{if not $.CurActor}} active{{end}}" href="?workflow={{$.CurWorkflow}}&status={{$.CurStatus}}&actor=0">
-						{{ctx.Locale.Tr "actions.runs.actors_no_select"}}
-					</a>
 					{{range .Actors}}
-						<a class="item{{if eq .ID $.CurActor}} active{{end}}" href="?workflow={{$.CurWorkflow}}&actor={{.ID}}&status={{$.CurStatus}}">
-							{{ctx.AvatarUtils.Avatar . 20}} {{.GetDisplayName}}
+						<a class="item{{if eq .ID $.CurActor}} theme-select-panel-chosen{{end}}" href="?workflow={{$.CurWorkflow}}&actor={{if eq .ID $.CurActor}}0{{else}}{{.ID}}{{end}}&status={{$.CurStatus}}">
+							{{svg "octicon-check" 16 "theme-select-panel-check"}}{{ctx.AvatarUtils.Avatar . 20}} {{.GetDisplayName}}
 						</a>
 					{{end}}
 				</div>
@@ -44,17 +41,14 @@
 				<span class="text">{{ctx.Locale.Tr "actions.runs.status"}}</span>
 				{{svg "octicon-triangle-down" 14 "dropdown icon"}}
 				<div class="menu">
-                    <div class="header">{{template "theme/phrase" dict "Key" "actions.filter.by_status" "Fallback" (ctx.Locale.Tr "actions.runs.status")}}</div>
+                    <div class="theme-select-panel-title">{{template "theme/phrase" dict "Key" "actions.filter.by_status" "Fallback" (ctx.Locale.Tr "actions.runs.status")}}</div>
 					<div class="ui left icon search input">
 						<i class="icon">{{svg "octicon-search"}}</i>
-						<input type="text" placeholder="{{ctx.Locale.Tr "actions.runs.status"}}">
+						<input type="text" placeholder="{{template "theme/phrase" dict "Key" "actions.filter.find_items" "Fallback" (ctx.Locale.Tr "actions.runs.status")}}">
 					</div>
-					<a class="item{{if not $.CurStatus}} active{{end}}" href="?workflow={{$.CurWorkflow}}&actor={{$.CurActor}}&status=0">
-						{{ctx.Locale.Tr "actions.runs.status_no_select"}}
-					</a>
 					{{range .StatusInfoList}}
-						<a class="item{{if eq .Status $.CurStatus}} active{{end}}" href="?workflow={{$.CurWorkflow}}&actor={{$.CurActor}}&status={{.Status}}">
-							{{.DisplayedStatus}}
+						<a class="item{{if eq .Status $.CurStatus}} theme-select-panel-chosen{{end}}" href="?workflow={{$.CurWorkflow}}&actor={{$.CurActor}}&status={{if eq .Status $.CurStatus}}0{{else}}{{.Status}}{{end}}">
+							{{svg "octicon-check" 16 "theme-select-panel-check"}}{{.DisplayedStatus}}
 						</a>
 					{{end}}
 				</div>

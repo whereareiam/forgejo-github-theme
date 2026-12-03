@@ -117,6 +117,7 @@
   "actions.filter.find_workflow": "Trovi laborfluon",
   "actions.filter.by_actor": "Filtri laŭ aganto",
   "actions.filter.by_status": "Filtri laŭ stato",
+  "actions.filter.find_items": "Filtri erojn",
   "actions.filter.no_runs": "Neniu plenumo en ĉi tiu paĝo kongruas kun via filtrilo.",
   "actions.run.summary": "Resumo",
   "actions.run.workflow_file": "Laborflua dosiero",

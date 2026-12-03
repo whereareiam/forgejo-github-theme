@@ -117,6 +117,7 @@
   "actions.filter.find_workflow": "İş akışı bul",
   "actions.filter.by_actor": "Tetikleyene göre süz",
   "actions.filter.by_status": "Duruma göre süz",
+  "actions.filter.find_items": "Öğeleri filtrele",
   "actions.filter.no_runs": "Bu sayfadaki hiçbir çalıştırma süzgecinizle eşleşmiyor.",
   "actions.run.summary": "Özet",
   "actions.run.workflow_file": "İş akışı dosyası",

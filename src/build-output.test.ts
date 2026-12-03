@@ -2232,7 +2232,23 @@ describe("Forgejo 15 native integration", () => {
   it("draws the issue list's filter and bulk action menus as GitHub's SelectPanel, with the sidebar pickers' owner", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const panel = read("styles", "components", "issues", "select_panel.ts");
-    expect(panel).toContain('const filter = ".issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu";');
+    expect(panel).toContain(
+      'const filter = ":is(.issue-list-toolbar-right, .actions-main) .filter.menu .ui.dropdown.item > .menu";'
+    );
+    // The Actions run list's filters are the same panel and trigger; no second copy of either.
+    const actionsList = read("public", "actions-list.css");
+    expect(actionsList).not.toMatch(/& > \.header|& > \.search\.input|& > \.item\.active/);
+    expect(actionsList).not.toContain("actions-filter-check");
+    const runs = read("templates", "repo", "actions", "list_inner.tmpl");
+    expect(runs.match(/<div class="theme-select-panel-title">/g)).toHaveLength(3);
+    expect(runs).not.toMatch(/ active\{\{end\}\}"/);
+    // As GitHub's panels, no "All ..." row: the chosen choice's link clears its filter.
+    for (const key of [
+      'actions.runs.all_workflows"}}</a>',
+      "actions.runs.actors_no_select",
+      "actions.runs.status_no_select",
+    ])
+      expect(runs).not.toContain(key);
     expect(panel).toContain("const panel = `:is(${picker} > .menu, ${filter})`;");
     // A hovered or highlighted choice hides the lines beside it. LightningCSS drops the border-image shorthand's
     // "none", so the built theme must keep the longhand.

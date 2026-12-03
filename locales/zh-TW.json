@@ -105,6 +105,7 @@
   "actions.filter.find_workflow": "尋找工作流程",
   "actions.filter.by_actor": "依觸發者篩選",
   "actions.filter.by_status": "依狀態篩選",
+  "actions.filter.find_items": "篩選項目",
   "actions.filter.no_runs": "此頁面沒有符合篩選條件的執行。",
   "actions.run.summary": "摘要",
   "actions.run.workflow_file": "工作流程檔案",

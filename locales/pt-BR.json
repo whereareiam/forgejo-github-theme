@@ -117,6 +117,7 @@
   "actions.filter.find_workflow": "Encontrar um workflow",
   "actions.filter.by_actor": "Filtrar por ator",
   "actions.filter.by_status": "Filtrar por status",
+  "actions.filter.find_items": "Filtrar itens",
   "actions.filter.no_runs": "Nenhuma execução desta página corresponde ao seu filtro.",
   "actions.run.summary": "Resumo",
   "actions.run.workflow_file": "Arquivo do workflow",

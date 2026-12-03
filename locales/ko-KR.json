@@ -105,6 +105,7 @@
   "actions.filter.find_workflow": "워크플로 찾기",
   "actions.filter.by_actor": "실행자로 필터링",
   "actions.filter.by_status": "상태로 필터링",
+  "actions.filter.find_items": "항목 필터",
   "actions.filter.no_runs": "이 페이지에 필터와 일치하는 실행이 없습니다.",
   "actions.run.summary": "요약",
   "actions.run.workflow_file": "워크플로 파일",

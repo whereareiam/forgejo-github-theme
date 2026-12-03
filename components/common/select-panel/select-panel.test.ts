@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 
-const script = readFileSync(new URL("../public/assets/js/issue-list-filters.js", import.meta.url), "utf8");
+const script = readFileSync(new URL("./select-panel.js", import.meta.url), "utf8");
 
 type Choice = { offsetParent: unknown; classList: Set<string> & { contains: (name: string) => boolean } };
 
@@ -29,7 +29,7 @@ function fixture(started: boolean, choices: Choice[] = []) {
   return { focus: (target: unknown) => listener({ target }), field, elsewhere, calls };
 }
 
-describe("issue list filter menus", () => {
+describe("filter bar menus", () => {
   it("turns off Fomantic's selection on arrow keys when a filter menu takes focus", () => {
     const f = fixture(true);
     f.focus(f.field);

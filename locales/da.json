@@ -117,6 +117,7 @@
   "actions.filter.find_workflow": "Find en arbejdsgang",
   "actions.filter.by_actor": "Filtrer efter aktør",
   "actions.filter.by_status": "Filtrer efter status",
+  "actions.filter.find_items": "Filtrér elementer",
   "actions.filter.no_runs": "Ingen kørsler på denne side matcher dit filter.",
   "actions.run.summary": "Oversigt",
   "actions.run.workflow_file": "Arbejdsgangsfil",

@@ -129,6 +129,7 @@
   "actions.filter.find_workflow": "Znajdź przepływ pracy",
   "actions.filter.by_actor": "Filtruj według wykonawcy",
   "actions.filter.by_status": "Filtruj według statusu",
+  "actions.filter.find_items": "Filtruj elementy",
   "actions.filter.no_runs": "Żadne uruchomienie na tej stronie nie pasuje do filtra.",
   "actions.run.summary": "Podsumowanie",
   "actions.run.workflow_file": "Plik przepływu pracy",

@@ -8,10 +8,12 @@ import { checkboxCheckedStyle, checkboxStyle } from "@lutinglt/gitea-github-them
  *   reviewers, assignees, labels, projects, milestone and Development. Each is Forgejo's dropdown with its heading as
  *   the trigger and a menu holding a filter field, a "Clear ..." row and the choices; the template pack moves the
  *   choices into a list of their own (.scrolling.menu), which scrolls below the filter as GitHub's does;
- * - the menus of the issue and pull request lists' filter bar (author, label, milestone, project, assignee, type and
- *   sort) and, while issues are ticked, of the bulk actions in its place. Each is Forgejo's dropdown with the filter
- *   field, the choices, group headings and dividers in one menu; the template pack adds GitHub's title above them
- *   (styles/pages/issue-list.css) and draws a label as GitHub's colour dot and name.
+ * - the menus of a list's filter bar: the issue and pull request lists' filters (author, label, milestone, project,
+ *   assignee, type and sort) and, while issues are ticked, the bulk actions in their place, and the Actions run list's
+ *   filters (workflow, status and actor). Each is Forgejo's dropdown with the filter field, the choices, group headings
+ *   and dividers in one menu; the template pack adds GitHub's title above them and its check or checkbox before the
+ *   choices (components/common/select-panel) and draws a label as GitHub's colour dot and name. Their triggers are
+ *   GitHub's ListFilterButton, below.
  *
  * Values from Primer: the trigger is a small invisible block Button (28px, 6px radius, the hover background, muted
  * title and gear, 12px right padding) reaching 8px past the section's content on each side; the panel is an Overlay
@@ -26,7 +28,10 @@ const multiple = ":is(.select-reviewers-modify, .select-assignees, .select-assig
 const picker = `.issue-content-right .ui.dropdown${pickers}`;
 /** A menu of the list's filter bar, from the row or from its "⋯" menu (components/common/overflow). The
  * filter menu and the item in the selector outrank the item rules of every dropdown menu (styles/public/dropdown). */
-const filter = ".issue-list-toolbar-right .filter.menu .ui.dropdown.item > .menu";
+const filter = ":is(.issue-list-toolbar-right, .actions-main) .filter.menu .ui.dropdown.item > .menu";
+/** A filter bar's own controls: its dropdowns and, in the issue lists' bulk bar, Forgejo's action buttons. */
+const filterButton =
+  ":is(.issue-list-toolbar-right, .actions-main) > .ui.secondary.filter.menu > :is(.ui.dropdown.item, .ui.button.issue-action)";
 const panel = `:is(${picker} > .menu, ${filter})`;
 
 export default css`
@@ -360,8 +365,13 @@ export default css`
       &:has(> svg:not(.theme-select-panel-check)) {
         --theme-select-panel-visual: 24px;
       }
+      &:has(.repository-label-dot) {
+        --theme-select-panel-visual: 22px;
+      }
+      /* A person's avatar is round, as GitHub's; the issue lists round theirs, the Actions run list does not. */
       & > img.ui.avatar {
         margin: 0;
+        border-radius: 50%;
       }
       & > svg {
         margin: 2px 0 0;
@@ -469,6 +479,35 @@ export default css`
       & > svg {
         margin: 0;
       }
+    }
+  }
+
+  /* The triggers, GitHub's ListFilterButton: invisible buttons with muted 14px text of normal weight on a 21px line;
+     the hover background, the pressed one also while the menu is open, where the text takes the default colour; the
+     focus ring inside the button; and the disabled colour, at full opacity, when there is nothing to choose. */
+  ${filterButton} {
+    background: transparent;
+    color: ${themeVars.color.text.light.num1};
+    font-weight: 400;
+    line-height: 21px;
+    &:hover {
+      background: ${themeVars.github.control.transparent.bgColor.hover};
+    }
+    &:active,
+    &.active {
+      background: ${themeVars.github.control.transparent.bgColor.active};
+    }
+    &.active {
+      color: ${themeVars.color.text.self};
+    }
+    &:focus-visible {
+      outline: 2px solid ${themeVars.github.borderColor.accent.emphasis};
+      outline-offset: -2px;
+    }
+    &:is(.disabled, :disabled) {
+      background: transparent;
+      color: ${themeVars.github.fgColor.disabled};
+      opacity: 1;
     }
   }
 `;
