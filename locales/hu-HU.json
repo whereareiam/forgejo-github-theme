@@ -228,5 +228,7 @@
   "issues.sidebar.no_projects": "Nincsenek projektek",
   "editor.attach_files": "Illessze be, húzza ide, vagy kattintson a fájlok hozzáadásához",
   "search.type_shortcut": "Keresés: {shortcut} gomb",
-  "navbar.all_repositories": "Összes tároló"
+  "navbar.all_repositories": "Összes tároló",
+  "navbar.all_issues": "Összes hibajegy",
+  "navbar.all_pull_requests": "Összes pull request"
 }

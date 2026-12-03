@@ -228,5 +228,7 @@
   "issues.sidebar.no_projects": "Proje yok",
   "editor.attach_files": "Dosya eklemek için yapıştırın, bırakın veya tıklayın",
   "search.type_shortcut": "Aramak için {shortcut} yazın",
-  "navbar.all_repositories": "Tüm depolar"
+  "navbar.all_repositories": "Tüm depolar",
+  "navbar.all_issues": "Tüm sorunlar",
+  "navbar.all_pull_requests": "Tüm çekme istekleri"
 }

@@ -210,5 +210,7 @@
   "issues.sidebar.no_projects": "沒有專案",
   "editor.attach_files": "貼上、拖放或點擊以新增檔案",
   "search.type_shortcut": "輸入 {shortcut} 進行搜尋",
-  "navbar.all_repositories": "所有儲存庫"
+  "navbar.all_repositories": "所有儲存庫",
+  "navbar.all_issues": "所有議題",
+  "navbar.all_pull_requests": "所有合併請求"
 }

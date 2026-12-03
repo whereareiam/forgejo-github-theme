@@ -228,5 +228,7 @@
   "issues.sidebar.no_projects": "Ei projekteja",
   "editor.attach_files": "Liitä, pudota tai napsauta lisätäksesi tiedostoja",
   "search.type_shortcut": "Hae painamalla {shortcut}",
-  "navbar.all_repositories": "Kaikki repositoriot"
+  "navbar.all_repositories": "Kaikki repositoriot",
+  "navbar.all_issues": "Kaikki ongelmat",
+  "navbar.all_pull_requests": "Kaikki vetopyynnöt"
 }

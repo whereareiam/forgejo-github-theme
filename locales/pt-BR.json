@@ -228,5 +228,7 @@
   "issues.sidebar.no_projects": "Sem projetos",
   "editor.attach_files": "Cole, solte ou clique para adicionar arquivos",
   "search.type_shortcut": "Digite {shortcut} para pesquisar",
-  "navbar.all_repositories": "Todos os repositórios"
+  "navbar.all_repositories": "Todos os repositórios",
+  "navbar.all_issues": "Todas as issues",
+  "navbar.all_pull_requests": "Todos os pull requests"
 }

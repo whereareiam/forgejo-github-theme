@@ -228,5 +228,7 @@
   "issues.sidebar.no_projects": "Neniuj projektoj",
   "editor.attach_files": "Algluu, demetu aŭ alklaku por aldoni dosierojn",
   "search.type_shortcut": "Premu {shortcut} por serĉi",
-  "navbar.all_repositories": "Ĉiuj deponejoj"
+  "navbar.all_repositories": "Ĉiuj deponejoj",
+  "navbar.all_issues": "Ĉiuj aferoj",
+  "navbar.all_pull_requests": "Ĉiuj tirpetoj"
 }

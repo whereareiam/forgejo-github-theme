@@ -228,5 +228,7 @@
   "issues.sidebar.no_projects": "Няма проекти",
   "editor.attach_files": "Поставете, пуснете или щракнете, за да добавите файлове",
   "search.type_shortcut": "Натиснете {shortcut} за търсене",
-  "navbar.all_repositories": "Всички хранилища"
+  "navbar.all_repositories": "Всички хранилища",
+  "navbar.all_issues": "Всички задачи",
+  "navbar.all_pull_requests": "Всички заявки за сливане"
 }

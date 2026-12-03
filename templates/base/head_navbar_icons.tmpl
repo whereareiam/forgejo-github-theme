@@ -23,17 +23,18 @@
 	</a>
 	{{end}}
 	{{if not $data.UnitIssuesGlobalDisabled}}
-	<a class="item navbar-dashboard-link {{$itemExtraClass}}" href="{{AppSubUrl}}/issues" data-tooltip-content="{{ctx.Locale.Tr "issues"}}" aria-label="{{ctx.Locale.Tr "issues"}}">
+	<a class="item navbar-dashboard-link navbar-segment {{$itemExtraClass}}" href="{{AppSubUrl}}/issues" data-tooltip-content="{{template "theme/phrase" dict "Key" "navbar.all_issues" "Fallback" (ctx.Locale.Tr "issues")}}" aria-label="{{template "theme/phrase" dict "Key" "navbar.all_issues" "Fallback" (ctx.Locale.Tr "issues")}}">
 		{{svg "octicon-issue-opened"}}
 	</a>
 	{{end}}
 	{{if not $data.UnitPullsGlobalDisabled}}
-	<a class="item navbar-dashboard-link {{$itemExtraClass}}" href="{{AppSubUrl}}/pulls" data-tooltip-content="{{ctx.Locale.Tr "pull_requests"}}" aria-label="{{ctx.Locale.Tr "pull_requests"}}">
+	<a class="item navbar-dashboard-link navbar-segment {{$itemExtraClass}}" href="{{AppSubUrl}}/pulls" data-tooltip-content="{{template "theme/phrase" dict "Key" "navbar.all_pull_requests" "Fallback" (ctx.Locale.Tr "pull_requests")}}" aria-label="{{template "theme/phrase" dict "Key" "navbar.all_pull_requests" "Fallback" (ctx.Locale.Tr "pull_requests")}}">
 		{{svg "octicon-git-pull-request"}}
 	</a>
 	{{end}}
-	{{/* GitHub's header lists all repositories after pull requests; Forgejo's page for them is Explore. */}}
-	<a class="item navbar-dashboard-link {{$itemExtraClass}}" href="{{AppSubUrl}}/explore/repos" data-tooltip-content="{{template "theme/phrase" dict "Key" "navbar.all_repositories" "Fallback" (ctx.Locale.Tr "explore")}}" aria-label="{{template "theme/phrase" dict "Key" "navbar.all_repositories" "Fallback" (ctx.Locale.Tr "explore")}}">
+	{{/* GitHub's header lists all repositories after pull requests; Forgejo's page for them is Explore. Issues, pull requests and
+	     repositories are one segmented button there, which the navbar-segment class lets the stylesheet draw. */}}
+	<a class="item navbar-dashboard-link navbar-segment {{$itemExtraClass}}" href="{{AppSubUrl}}/explore/repos" data-tooltip-content="{{template "theme/phrase" dict "Key" "navbar.all_repositories" "Fallback" (ctx.Locale.Tr "explore")}}" aria-label="{{template "theme/phrase" dict "Key" "navbar.all_repositories" "Fallback" (ctx.Locale.Tr "explore")}}">
 		{{svg "octicon-repo"}}
 	</a>
 	{{if and (not (and $data.UnitIssuesGlobalDisabled $data.UnitPullsGlobalDisabled)) $data.ShowMilestonesDashboardPage}}

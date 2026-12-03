@@ -228,5 +228,7 @@
   "issues.sidebar.no_projects": "Walang mga proyekto",
   "editor.attach_files": "I-paste, i-drop, o i-click para magdagdag ng mga file",
   "search.type_shortcut": "Pindutin ang {shortcut} para maghanap",
-  "navbar.all_repositories": "Lahat ng repository"
+  "navbar.all_repositories": "Lahat ng repository",
+  "navbar.all_issues": "Lahat ng issue",
+  "navbar.all_pull_requests": "Lahat ng pull request"
 }

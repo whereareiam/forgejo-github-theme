@@ -246,5 +246,7 @@
   "issues.sidebar.no_projects": "Немає проєктів",
   "editor.attach_files": "Вставте, перетягніть або натисніть, щоб додати файли",
   "search.type_shortcut": "Натисніть {shortcut} для пошуку",
-  "navbar.all_repositories": "Усі репозиторії"
+  "navbar.all_repositories": "Усі репозиторії",
+  "navbar.all_issues": "Усі задачі",
+  "navbar.all_pull_requests": "Усі запити на злиття"
 }

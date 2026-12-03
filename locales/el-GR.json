@@ -228,5 +228,7 @@
   "issues.sidebar.no_projects": "Κανένα έργο",
   "editor.attach_files": "Επικολλήστε, αποθέστε ή κάντε κλικ για να προσθέσετε αρχεία",
   "search.type_shortcut": "Πατήστε {shortcut} για αναζήτηση",
-  "navbar.all_repositories": "Όλα τα αποθετήρια"
+  "navbar.all_repositories": "Όλα τα αποθετήρια",
+  "navbar.all_issues": "Όλα τα ζητήματα",
+  "navbar.all_pull_requests": "Όλα τα pull requests"
 }

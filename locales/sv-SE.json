@@ -228,5 +228,7 @@
   "issues.sidebar.no_projects": "Inga projekt",
   "editor.attach_files": "Klistra in, släpp eller klicka för att lägga till filer",
   "search.type_shortcut": "Tryck på {shortcut} för att söka",
-  "navbar.all_repositories": "Alla repositories"
+  "navbar.all_repositories": "Alla repositories",
+  "navbar.all_issues": "Alla ärenden",
+  "navbar.all_pull_requests": "Alla pull requests"
 }

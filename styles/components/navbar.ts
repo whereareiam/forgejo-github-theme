@@ -112,6 +112,24 @@ const navbarRight = css`
       &:is(.dropdown.item, summary) {
         padding: 0 4px 0 8px;
       }
+      /* GitHub draws issues, pull requests and repositories as one segmented button: 29.4px segments with the corners
+         rounded only at the ends of the run, one divider between neighbours, and no gap, which cancels the group's 8px.
+         A segment keeps its right border and loses the left of the one after it, and the focus ring stays inside each
+         segment's border, so a neighbour never clips it. */
+      &:is(.navbar-segment) {
+        width: 29.4px;
+        min-width: 0;
+      }
+      &:is(.navbar-segment + .navbar-segment) {
+        margin-left: -8px;
+        border-left-width: 0;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+      &:is(.navbar-segment:has(+ .navbar-segment)) {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
     }
     /* GitHub sets the create button, the first of the buttons that are about you and not about searching, apart with a
        20px divider 12px from each neighbour. The button's 17px margin adds to the group's 8px gap, and the divider hangs
