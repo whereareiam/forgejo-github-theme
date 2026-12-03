@@ -706,6 +706,9 @@ describe("Forgejo 15 native integration", () => {
     expect(css).toContain(
       "&.navbar-segment:has(+.navbar-segment){border-top-right-radius:0;border-bottom-right-radius:0}"
     );
+    // GitHub's dividers: the first segment's right border and the last one's left, and the middle has neither.
+    expect(css).toContain("&:is(.navbar-segment+.navbar-segment:has(+.navbar-segment)){border-right-width:0}");
+    expect(css).toContain("&:is(.navbar-segment+.navbar-segment+.navbar-segment){border-left-width:1px}");
   });
 
   it("keeps code in rendered titles small and tight to the text, as GitHub does", () => {
