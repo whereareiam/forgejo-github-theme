@@ -167,6 +167,7 @@
   "settings.keys.new_ssh": "Ny SSH-nyckel",
   "settings.profile_picture": "Profilbild",
   "home.feed.load_older": "Läs in äldre aktivitet",
+  "issues.list.title": "Ärenden",
   "issues.filter.all_states": "Alla tillstånd",
   "issues.filter.by_author": "Filtrera efter författare",
   "issues.filter.by_label": "Filtrera efter etikett",

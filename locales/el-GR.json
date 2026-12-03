@@ -167,6 +167,7 @@
   "settings.keys.new_ssh": "Νέο κλειδί SSH",
   "settings.profile_picture": "Εικόνα προφίλ",
   "home.feed.load_older": "Φόρτωση παλαιότερης δραστηριότητας",
+  "issues.list.title": "Ζητήματα",
   "issues.filter.all_states": "Όλες οι καταστάσεις",
   "issues.filter.by_author": "Φιλτράρισμα κατά συντάκτη",
   "issues.filter.by_label": "Φιλτράρισμα κατά ετικέτα",

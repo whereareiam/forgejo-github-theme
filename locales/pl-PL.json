@@ -179,6 +179,7 @@
   "settings.keys.new_ssh": "Nowy klucz SSH",
   "settings.profile_picture": "Zdjęcie profilowe",
   "home.feed.load_older": "Wczytaj starszą aktywność",
+  "issues.list.title": "Zgłoszenia",
   "issues.filter.all_states": "Wszystkie stany",
   "issues.filter.by_author": "Filtruj według autora",
   "issues.filter.by_label": "Filtruj według etykiety",

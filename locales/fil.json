@@ -167,6 +167,7 @@
   "settings.keys.new_ssh": "Bagong SSH key",
   "settings.profile_picture": "Larawan ng profile",
   "home.feed.load_older": "I-load ang mas lumang aktibidad",
+  "issues.list.title": "Mga Isyu",
   "issues.filter.all_states": "Lahat ng estado",
   "issues.filter.by_author": "I-filter ayon sa may-akda",
   "issues.filter.by_label": "I-filter ayon sa label",

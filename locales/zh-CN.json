@@ -155,6 +155,7 @@
   "settings.keys.new_ssh": "新建 SSH 密钥",
   "settings.profile_picture": "头像",
   "home.feed.load_older": "加载更早的动态",
+  "issues.list.title": "议题",
   "issues.filter.all_states": "所有状态",
   "issues.filter.by_author": "按作者筛选",
   "issues.filter.by_label": "按标签筛选",

@@ -167,6 +167,7 @@
   "settings.keys.new_ssh": "Új SSH-kulcs",
   "settings.profile_picture": "Profilkép",
   "home.feed.load_older": "Régebbi tevékenység betöltése",
+  "issues.list.title": "Hibajegyek",
   "issues.filter.all_states": "Minden állapot",
   "issues.filter.by_author": "Szűrés szerző szerint",
   "issues.filter.by_label": "Szűrés címke szerint",

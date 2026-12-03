@@ -155,6 +155,7 @@
   "settings.keys.new_ssh": "新增 SSH 金鑰",
   "settings.profile_picture": "個人頭像",
   "home.feed.load_older": "載入較早嘅動態",
+  "issues.list.title": "問題管理",
   "issues.filter.all_states": "所有狀態",
   "issues.filter.by_author": "按作者篩選",
   "issues.filter.by_label": "按標籤篩選",

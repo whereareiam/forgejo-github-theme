@@ -179,6 +179,7 @@
   "settings.keys.new_ssh": "Новий ключ SSH",
   "settings.profile_picture": "Фото профілю",
   "home.feed.load_older": "Завантажити давнішу активність",
+  "issues.list.title": "Задачі",
   "issues.filter.all_states": "Усі стани",
   "issues.filter.by_author": "Фільтр за автором",
   "issues.filter.by_label": "Фільтр за міткою",

@@ -155,6 +155,7 @@
   "settings.keys.new_ssh": "새 SSH 키",
   "settings.profile_picture": "프로필 사진",
   "home.feed.load_older": "이전 활동 불러오기",
+  "issues.list.title": "이슈",
   "issues.filter.all_states": "모든 상태",
   "issues.filter.by_author": "작성자로 필터",
   "issues.filter.by_label": "레이블로 필터",

@@ -369,3 +369,9 @@
     }
   }
 }
+
+/* GitHub's issue list column is 1280px wide beside the sidebar, where the shared sidebar layout stops at 1232px; on wide
+   windows that left the list 24px further from the sidebar. */
+.page-content.issue-list.theme-sidebar-layout {
+  --theme-sidebar-main-max-width: 1280px;
+}

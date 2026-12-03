@@ -179,6 +179,7 @@
   "settings.keys.new_ssh": "Nový klíč SSH",
   "settings.profile_picture": "Profilová fotka",
   "home.feed.load_older": "Načíst starší aktivitu",
+  "issues.list.title": "Problémy",
   "issues.filter.all_states": "Všechny stavy",
   "issues.filter.by_author": "Filtrovat podle autora",
   "issues.filter.by_label": "Filtrovat podle štítku",

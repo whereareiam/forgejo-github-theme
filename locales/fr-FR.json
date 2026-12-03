@@ -167,6 +167,7 @@
   "settings.keys.new_ssh": "Nouvelle clé SSH",
   "settings.profile_picture": "Photo de profil",
   "home.feed.load_older": "Charger l’activité plus ancienne",
+  "issues.list.title": "Tickets",
   "issues.filter.all_states": "Tous les états",
   "issues.filter.by_author": "Filtrer par auteur",
   "issues.filter.by_label": "Filtrer par étiquette",

@@ -97,9 +97,10 @@
   flex-shrink: 0;
 }
 
+/* The main column's widest size; a page sets --theme-sidebar-main-max-width on its layout where GitHub's is wider. */
 .page-content.theme-sidebar-layout[data-theme-sidebar] > .ui.container.theme-sidebar-main {
   width: calc(100% - 48px) !important;
-  max-width: 1232px !important;
+  max-width: var(--theme-sidebar-main-max-width, 1232px) !important;
   margin: 24px auto !important;
   min-width: 0;
 }

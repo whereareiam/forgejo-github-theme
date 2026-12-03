@@ -167,6 +167,7 @@
   "settings.keys.new_ssh": "Nejer SSH-Slötel",
   "settings.profile_picture": "Profilbild",
   "home.feed.load_older": "Ollere Aktivität laden",
+  "issues.list.title": "Gefallens",
   "issues.filter.all_states": "All Standen",
   "issues.filter.by_author": "Na Schriever filtern",
   "issues.filter.by_label": "Na Vermark filtern",

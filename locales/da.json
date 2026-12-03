@@ -167,6 +167,7 @@
   "settings.keys.new_ssh": "Ny SSH-nøgle",
   "settings.profile_picture": "Profilbillede",
   "home.feed.load_older": "Indlæs ældre aktivitet",
+  "issues.list.title": "Problemer",
   "issues.filter.all_states": "Alle tilstande",
   "issues.filter.by_author": "Filtrér efter forfatter",
   "issues.filter.by_label": "Filtrér efter etiket",

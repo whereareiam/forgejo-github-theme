@@ -167,6 +167,7 @@
   "settings.keys.new_ssh": "Uusi SSH-avain",
   "settings.profile_picture": "Profiilikuva",
   "home.feed.load_older": "Lataa vanhempaa toimintaa",
+  "issues.list.title": "Ongelmat",
   "issues.filter.all_states": "Kaikki tilat",
   "issues.filter.by_author": "Suodata tekijän mukaan",
   "issues.filter.by_label": "Suodata tunnisteen mukaan",
