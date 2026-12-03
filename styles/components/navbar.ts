@@ -113,9 +113,10 @@ const navbarRight = css`
         padding: 0 4px 0 8px;
       }
       /* GitHub draws issues, pull requests and repositories as one segmented button: 29.4px segments with the corners
-         rounded only at the ends of the run, one divider between neighbours, and no gap, which cancels the group's 8px.
-         A segment keeps its right border and loses the left of the one after it, and the focus ring stays inside each
-         segment's border, so a neighbour never clips it. */
+         rounded only at the ends of the run, one divider between neighbours and no gap, which cancels the group's 8px.
+         Its dividers are the first segment's right border and the last segment's left one, and the middle segment has
+         neither, so a run of two keeps only the first's. The focus ring stays inside each segment's border, so a
+         neighbour never clips it. */
       &:is(.navbar-segment) {
         width: 29.4px;
         min-width: 0;
@@ -125,6 +126,12 @@ const navbarRight = css`
         border-left-width: 0;
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
+      }
+      &:is(.navbar-segment + .navbar-segment:has(+ .navbar-segment)) {
+        border-right-width: 0;
+      }
+      &:is(.navbar-segment + .navbar-segment + .navbar-segment) {
+        border-left-width: 1px;
       }
       &:is(.navbar-segment:has(+ .navbar-segment)) {
         border-top-right-radius: 0;
