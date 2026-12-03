@@ -138,4 +138,14 @@ describe("issue sticky header", () => {
     );
     expect(css).toMatch(/@media \(max-width: 1011\.98px\) \{\s*\.theme-issue-sticky-inline \{\s*display: none;/);
   });
+
+  it("keeps an issue's sidebar in view 16px below the bar, except on phones and pull requests, as GitHub does", () => {
+    const page = read(`${templates}../styles/pages/issue-conversation.css`);
+    expect(page).toMatch(
+      /&\.github-issue-conversation \.issue-content-right \{\s*position: sticky;\s*top: calc\(var\(--issue-sticky-height\) \+ 16px\);\s*align-self: start;/
+    );
+    const phone = page.slice(page.indexOf("@media (max-width: 767.98px)"));
+    expect(phone).toMatch(/&\.github-issue-conversation \.issue-content-right \{\s*position: static;/);
+    expect(page).not.toMatch(/github-pull-review[^{]*\.issue-content-right \{\s*position: sticky/);
+  });
 });
