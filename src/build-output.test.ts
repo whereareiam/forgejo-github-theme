@@ -390,12 +390,14 @@ it("keeps pressed buttons and the merge menu where GitHub has them", () => {
     const buttonTransition = css.match(/\.ui\.button\{transition:([^;}]*)/)?.[1];
     expect(buttonTransition, theme).toContain("background-color");
     expect(buttonTransition, theme).not.toContain("transform");
-    // The merge method menu hangs from the caret, its right edge on the caret's, 320px wide, as on GitHub, so it
-    // stays on screen on a phone too. A method's name wraps, never cut off (#276), and takes none of Forgejo's padding
-    // beside the row's own, so a one-line row is GitHub's 32px with or without the theme's templates.
+    // The merge method menu is 320px wide and hangs from the caret, its right edge on the caret's, from 768px as on
+    // GitHub; on a phone it stays on the button group's left edge, where Forgejo's merge box puts the group. A method's
+    // name wraps, never cut off (#276), and takes none of Forgejo's padding beside the row's own, so a one-line row is
+    // GitHub's 32px with or without the theme's templates.
     expect(css, theme).toContain(
-      ".merge-button>.ui.dropdown.icon.button{position:relative;" +
-        "&>.menu{width:min(320px,100vw - 32px);inset:calc(100% + 1px) -1px auto auto}" +
+      ".merge-button>.ui.dropdown.icon.button{@media (width>=768px){position:relative;" +
+        "&>.menu{inset:calc(100% + 1px) -1px auto auto}}" +
+        "&>.menu{width:min(320px,100vw - 32px)}" +
         "&>.menu>.item>.action-text{white-space:normal;overflow-wrap:anywhere;padding:0}}"
     );
   }
@@ -1795,9 +1797,16 @@ describe("Forgejo 15 native integration", () => {
     );
     expect(css).toMatch(/& \.github-pull-overview-merge \.ui\.info\.message \{\s*order: 1;\s*flex: 0 0 100%;/);
     expect(css).toMatch(/& \.github-pull-overview-merge form\.ui\.form \{\s*order: 2;\s*flex: 0 0 100%;/);
-    // The merge menu hangs from its caret wherever Forgejo's merge form is, in the overview or its own merge box.
+    // The merge menu hangs from its caret from 768px wherever Forgejo's merge form is (the shared rule). In the
+    // overview, where the caret sits at the right, it does on a phone too; in Forgejo's own merge box it stays on the
+    // group's left edge there.
     const theme = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
-    expect(theme).toContain(".repository.view.issue .merge-button>.ui.dropdown.icon.button{position:relative;");
+    expect(theme).toContain(
+      ".repository.view.issue .merge-button>.ui.dropdown.icon.button{@media (width>=768px){position:relative;"
+    );
+    expect(css).toMatch(
+      /@media \(max-width: 767\.98px\) \{\s*& \.github-pull-overview-header \.merge-button > \.ui\.dropdown\.icon\.button \{\s*position: relative;\s*& > \.menu \{\s*inset: calc\(100% \+ 1px\) -1px auto auto;/
+    );
     const content = read("templates", "repo", "issue", "view_content.tmpl");
     // The overview comes first and replaces the merge box at the end of the timeline.
     expect(content.match(/\{\{template "repo\/issue\/view_content\/pull" \.\}\}/g)).toHaveLength(1);

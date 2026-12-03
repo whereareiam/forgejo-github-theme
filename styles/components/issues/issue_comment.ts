@@ -233,13 +233,19 @@ const commentForm = css`
 // PR 界面的 PR 操作评论
 const prMerge = css`
   /* GitHub hangs the merge method menu from the caret, its right edge on the caret's, with the 4px gap every menu
-     has; Forgejo hangs it from the whole button group's left edge, which runs a 320px menu off a phone's screen. The
-     1px offsets step past the caret's border. Forgejo's merge form, in its merge box or the theme's pull request
+     has; Forgejo hangs it from the whole button group's left edge. The 1px offsets step past the caret's border. From
+     768px the menu hangs from the caret. On a phone it stays on the group's left edge, where Forgejo's merge box
+     puts the group and a 320px menu fits; the theme's pull request overview, with the caret at the right, hangs it
+     from the caret there too (pull-review.css). Forgejo's merge form, in its merge box or the theme's pull request
      overview. */
   .repository.view.issue .merge-button > .ui.dropdown.icon.button {
-    position: relative;
+    @media (min-width: 768px) {
+      position: relative;
+      > .menu {
+        inset: calc(100% + 1px) -1px auto auto;
+      }
+    }
     > .menu {
-      inset: calc(100% + 1px) -1px auto auto;
       width: min(320px, calc(100vw - 32px));
     }
     /* A method's name wraps instead of running out of the 320px menu, as GitHub's do. Forgejo pads the name by
