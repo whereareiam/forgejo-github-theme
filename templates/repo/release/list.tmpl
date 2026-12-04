@@ -12,7 +12,7 @@
 				{{if and $single .Releases}}
 					<nav class="github-release-breadcrumb" aria-label="{{ctx.Locale.Tr "repo.release.releases"}}">
 						<a href="{{.RepoLink}}/{{if .PageIsSingleTag}}tags{{else}}releases{{end}}">{{if .PageIsSingleTag}}{{ctx.Locale.Tr "repo.tags"}}{{else}}{{ctx.Locale.Tr "repo.releases"}}{{end}}</a>
-						<span class="github-release-breadcrumb-separator">/</span>
+						<span class="github-release-breadcrumb-separator" aria-hidden="true"></span>
 						<h1 aria-current="page">{{(index .Releases 0).Release.Title}}</h1>
 					</nav>
 				{{else}}
@@ -52,11 +52,13 @@
 								{{end}}
 							</div>
 						</div>
+						{{/* GitHub's byline: one wrapping row of who released it and when, the tag, the commit, then Forgejo's
+							checks and the commits on the target since this release. */}}
 						<div class="github-release-meta">
-							<p class="github-release-byline">
-								<span class="author">
+							<div class="github-release-byline">
+								<span class="github-release-author">
 									{{if $release.OriginalAuthor}}
-										{{svg (MigrationIcon $release.Repo.GetOriginalURLHostname) 20}}{{$release.OriginalAuthor}}
+										{{svg (MigrationIcon $release.Repo.GetOriginalURLHostname) 20}}<strong>{{$release.OriginalAuthor}}</strong>
 									{{else if $release.Publisher}}
 										{{ctx.AvatarUtils.Avatar $release.Publisher 20}}
 										{{template "shared/user/authorlink" $release.Publisher}}
@@ -64,24 +66,27 @@
 										<!-- Fake the Ghost user -->
 										{{template "shared/user/authorlink" (dict "ID" -1)}}
 									{{end}}
+									<span>{{if $release.IsDraft}}{{template "theme/phrase" dict "Key" "releases.drafted_this" "Fallback" (ctx.Locale.Tr "repo.released_this")}}{{else}}{{ctx.Locale.Tr "repo.released_this"}}{{end}}</span>
+									{{if $release.CreatedUnix}}<span class="time">{{DateUtils.TimeSince $release.CreatedUnix}}</span>{{end}}
 								</span>
-								<span class="released">{{if $release.IsDraft}}{{template "theme/phrase" dict "Key" "releases.drafted_this" "Fallback" (ctx.Locale.Tr "repo.released_this")}}{{else}}{{ctx.Locale.Tr "repo.released_this"}}{{end}}</span>
-								{{if $release.CreatedUnix}}<span class="time">{{DateUtils.TimeSince $release.CreatedUnix}}</span>{{end}}
-							</p>
-							{{$showRefs := and $release.Sha1 $canReadCode}}
-							{{$showAhead := and (not $release.IsDraft) $canReadCode}}
-							{{if or $showRefs $info.CommitStatuses $showAhead}}
-								<div class="github-release-refs">
-									{{if $showRefs}}
-										<a class="github-release-ref" href="{{$.RepoLink}}/src/tag/{{$release.TagName | PathEscapeSegments}}">{{svg "octicon-tag" 16}}<span>{{$release.TagName}}</span></a>
-										<a class="github-release-ref tw-font-mono" href="{{$.RepoLink}}/src/commit/{{$release.Sha1}}">{{svg "octicon-git-commit" 16}}<span>{{ShortSha $release.Sha1}}</span></a>
-									{{end}}
-									{{template "repo/commit_statuses" dict "Status" $info.CommitStatus "Statuses" $info.CommitStatuses "AdditionalClasses" "github-release-status" "StatusLabel" true}}
-									{{if $showAhead}}
-										<a class="github-release-ref github-release-ahead" href="{{$.RepoLink}}/compare/{{$release.TagName | PathEscapeSegments}}...{{$release.TargetBehind | PathEscapeSegments}}" data-tooltip-content="{{ctx.Locale.Tr "repo.release.ahead.commits" $release.NumCommitsBehind}} {{ctx.Locale.Tr "repo.release.ahead.target" $release.TargetBehind}}">{{svg "octicon-diff" 16}}<span>{{ctx.Locale.Tr "repo.release.ahead.commits" $release.NumCommitsBehind}}</span></a>
-									{{end}}
-								</div>
-							{{end}}
+								{{if and $release.Sha1 $canReadCode}}
+									<a class="github-release-ref" href="{{$.RepoLink}}/src/tag/{{$release.TagName | PathEscapeSegments}}">{{svg "octicon-tag" 16}}<span>{{$release.TagName}}</span></a>
+								{{end}}
+								{{$showCommit := and $release.Sha1 $canReadCode}}
+								{{$showAhead := and (not $release.IsDraft) $canReadCode}}
+								{{if or $showCommit $info.CommitStatus $showAhead}}
+									<span class="github-release-commit">
+										{{if $showCommit}}
+											<a class="github-release-ref" href="{{$.RepoLink}}/src/commit/{{$release.Sha1}}">{{svg "octicon-git-commit" 16}}<code class="github-release-sha">{{slice $release.Sha1 0 7}}</code></a>
+										{{end}}
+										{{template "repo/commit_statuses" dict "Status" $info.CommitStatus "Statuses" $info.CommitStatuses "AdditionalClasses" "github-release-status" "StatusLabel" true}}
+										{{if $showAhead}}
+											{{if or $showCommit $info.CommitStatus}}<span class="github-release-commit-separator" aria-hidden="true">·</span>{{end}}
+											<a class="github-release-ref github-release-ahead" href="{{$.RepoLink}}/compare/{{$release.TagName | PathEscapeSegments}}...{{$release.TargetBehind | PathEscapeSegments}}" data-tooltip-content="{{ctx.Locale.Tr "repo.release.ahead.commits" $release.NumCommitsBehind}} {{ctx.Locale.Tr "repo.release.ahead.target" $release.TargetBehind}}">{{ctx.Locale.Tr "repo.release.ahead.commits" $release.NumCommitsBehind}}</a>
+										{{end}}
+									</span>
+								{{end}}
+							</div>
 							{{template "repo/tag/verification_line" (dict "ctxData" $ "release" $release)}}
 						</div>
 						{{if $release.RenderedNote}}
@@ -101,12 +106,11 @@
 									{{range $release.Attachments}}
 										{{if .ExternalURL}}
 											<li class="github-release-asset">
-												<a class="github-release-asset-name" target="_blank" rel="nofollow" href="{{.DownloadURL}}">{{svg "octicon-link-external" 16}}<span>{{.Name}}</span></a>
+												<a class="github-release-asset-name" target="_blank" rel="nofollow" href="{{.DownloadURL}}">{{svg "octicon-link-external" 16}}<span><strong>{{.Name}}</strong></span></a>
 											</li>
 										{{else}}
 											<li class="github-release-asset">
-												<a class="github-release-asset-name" target="_blank" rel="nofollow" href="{{.DownloadURL}}" download>{{svg "octicon-package" 16}}<span>{{.Name}}</span></a>
-												<span class="github-release-asset-downloads" data-tooltip-content="{{ctx.Locale.TrPluralString .DownloadCount "release.n_downloads" (ctx.Locale.PrettyNumber .DownloadCount)}}">{{ctx.Locale.PrettyNumber .DownloadCount}} {{svg "octicon-download" 16}}</span>
+												<a class="github-release-asset-name" target="_blank" rel="nofollow" href="{{.DownloadURL}}" download>{{svg "octicon-package" 16}}<span><strong>{{.Name}}</strong></span></a>
 												<span class="github-release-asset-size">{{.Size | ctx.Locale.TrSize}}</span>
 												<span class="github-release-asset-date">{{DateUtils.TimeSince .CreatedUnix}}</span>
 											</li>
@@ -114,13 +118,11 @@
 									{{end}}
 									{{if $hasArchiveLinks}}
 										<li class="github-release-asset">
-											<a class="archive-link github-release-asset-name" href="{{$.RepoLink}}/archive/{{$release.TagName | PathEscapeSegments}}.zip" rel="nofollow" type="application/zip">{{svg "octicon-file-zip" 16}}<span>{{ctx.Locale.Tr "repo.release.source_code"}} (zip)</span></a>
-											<span class="github-release-asset-downloads" data-tooltip-content="{{ctx.Locale.TrPluralString $release.ArchiveDownloadCount.Zip "release.n_downloads" (ctx.Locale.PrettyNumber $release.ArchiveDownloadCount.Zip)}}">{{ctx.Locale.PrettyNumber $release.ArchiveDownloadCount.Zip}} {{svg "octicon-download" 16}}</span>
+											<a class="archive-link github-release-asset-name" href="{{$.RepoLink}}/archive/{{$release.TagName | PathEscapeSegments}}.zip" rel="nofollow" type="application/zip">{{svg "octicon-file-zip" 16}}<span><strong>{{ctx.Locale.Tr "repo.release.source_code"}}</strong> (zip)</span></a>
 											<span class="github-release-asset-date">{{DateUtils.TimeSince $release.CreatedUnix}}</span>
 										</li>
 										<li class="github-release-asset">
-											<a class="archive-link github-release-asset-name" href="{{$.RepoLink}}/archive/{{$release.TagName | PathEscapeSegments}}.tar.gz" rel="nofollow" type="application/gzip">{{svg "octicon-file-zip" 16}}<span>{{ctx.Locale.Tr "repo.release.source_code"}} (tar.gz)</span></a>
-											<span class="github-release-asset-downloads" data-tooltip-content="{{ctx.Locale.TrPluralString $release.ArchiveDownloadCount.TarGz "release.n_downloads" (ctx.Locale.PrettyNumber $release.ArchiveDownloadCount.TarGz)}}">{{ctx.Locale.PrettyNumber $release.ArchiveDownloadCount.TarGz}} {{svg "octicon-download" 16}}</span>
+											<a class="archive-link github-release-asset-name" href="{{$.RepoLink}}/archive/{{$release.TagName | PathEscapeSegments}}.tar.gz" rel="nofollow" type="application/gzip">{{svg "octicon-file-zip" 16}}<span><strong>{{ctx.Locale.Tr "repo.release.source_code"}}</strong> (tar.gz)</span></a>
 											<span class="github-release-asset-date">{{DateUtils.TimeSince $release.CreatedUnix}}</span>
 										</li>
 									{{end}}

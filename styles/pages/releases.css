@@ -17,25 +17,36 @@
   flex: 0 1 248px;
   min-width: 0;
 }
-/* A single release: "Releases / <title>" in place of the heading. */
+/* A single release: GitHub's breadcrumb "Releases / <title>" in place of the heading, in body text, the current item in
+   the default colour. Its 21px line sits in the 32px heading row; the card starts 32px below the line, as on GitHub. */
+.github-release-single .github-release-heading {
+  margin-bottom: calc(32px - (32px - 21px) / 2);
+}
 .github-release-breadcrumb {
   display: flex;
   align-items: center;
-  gap: 8px;
   min-width: 0;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 14px;
+  line-height: 21px;
 }
 .github-release-breadcrumb > a {
   flex-shrink: 0;
   color: var(--github-fgColor-accent);
 }
+/* GitHub's separator: a thin slanted line, not a slash glyph. */
 .github-release-breadcrumb-separator {
-  color: var(--color-text-light-1);
+  flex-shrink: 0;
+  height: 0.8em;
+  margin: 0 5px 0 7px;
+  border-right: 1px solid var(--github-borderColor-emphasis);
+  transform: rotate(15deg);
 }
 .github-release-breadcrumb > h1 {
   min-width: 0;
   overflow: hidden;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -126,46 +137,45 @@
   color: var(--github-control-danger-fgColor-hover);
 }
 
+/* GitHub's byline is one wrapping row under the title: who released it and when, the tag, and the short commit with
+   Forgejo's checks and commits since beside it; 24px apart and 8px under each item. On wider screens a divider
+   closes it, 24px below the row, and the notes start 16px under that; on a phone the notes follow the row directly. */
 .github-release-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
+  margin-top: 24px;
   color: var(--color-text-light-1);
   font-size: 14px;
   line-height: 20px;
 }
-/* The meta lines close with a divider; the notes or assets start 16px below it. */
-.github-release-meta:not(:last-child) {
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--color-light-border);
-}
-.github-release-meta > p {
-  margin: 0;
+.github-release-meta > .signature-row {
+  margin: 0 !important;
 }
 .github-release-byline {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  column-gap: 24px;
 }
-.github-release-byline > .author {
+.github-release-byline > * {
+  margin-bottom: 8px;
+}
+.github-release-author {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 600;
-}
-.github-release-byline > .author a {
-  color: var(--color-text);
-}
-.github-release-byline > .author img {
-  border-radius: 50%;
-}
-.github-release-refs {
-  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
+  gap: 0 4px;
+  min-width: 0;
+}
+/* GitHub's author is bold and muted, underlined on hover. Forgejo's author link (shared/user/authorlink) carries
+   `text black`, whose colour is !important. */
+.github-release-author > :is(a.author, strong) {
+  color: inherit !important;
+  font-weight: 600;
+}
+.github-release-author > a.author:hover {
+  text-decoration: underline;
+}
+.github-release-author > img {
+  border-radius: 50%;
 }
 .github-release-ref {
   display: inline-flex;
@@ -177,6 +187,29 @@
 }
 .github-release-ref:hover {
   color: var(--github-fgColor-accent);
+  text-decoration: none;
+}
+/* GitHub's 7-character commit in its 14px monospace code, without the padding of inline code (styles/public/base). */
+.github-release-ref > .github-release-sha {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--fonts-monospace);
+  font-size: 14px;
+  line-height: inherit;
+}
+/* The commit item: the SHA, the checks 4px after it, where GitHub puts its green signature badge (`ml-1` beside the
+   SHA), then "N commits" since the release after a middle dot. GitHub's byline has no commits-since item; joined to
+   the commit it reads as a detail of that commit rather than a stray item 24px away. */
+.github-release-commit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  min-width: 0;
+}
+.github-release-commit-separator {
+  margin: 0 2px;
 }
 .github-release-ref > svg,
 .github-release-status svg {
@@ -186,12 +219,9 @@
   width: 16px;
   height: 16px;
 }
-/* "± N commits" in the refs row, as GitHub's commits item; "to main since this release" is its tooltip. */
+/* "N commits" in the commit item; "to main since this release" is its tooltip. */
 .github-release-ahead strong {
   font-weight: inherit;
-}
-.github-release-meta > .signature-row {
-  margin: 0 !important;
 }
 
 .github-release-notes {
@@ -229,17 +259,13 @@
   list-style-type: square;
 }
 
-/* "Assets N": a disclosure over a table of files, each with its icon and name, then its downloads, size and
-   date; the source code archives have no size, so their date keeps the same right edge. */
+/* "Assets N": a disclosure over a table of files, each with its icon and linked name, then its size and date; the
+   source code archives have no size, so their date keeps the same right edge. Forgejo records no digest, which GitHub
+   shows in place of a download count. The divider over it sits 32px under the notes, as GitHub's footer does. */
 .github-release-assets {
-  margin: 16px -16px -16px;
+  margin: 32px -16px -16px;
   padding: 16px;
   border-top: 1px solid var(--color-light-border);
-}
-/* Straight after the meta lines, their divider already separates the assets. */
-.github-release-meta + .github-release-assets {
-  margin-top: 0;
-  border-top: 0;
 }
 .github-release-assets > summary {
   display: flex;
@@ -293,9 +319,11 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: var(--color-text);
-  font-weight: 600;
+  color: var(--github-fgColor-accent);
   overflow-wrap: anywhere;
+}
+.github-release-asset-name strong {
+  font-weight: 600;
 }
 .github-release-asset-name:hover {
   color: var(--github-fgColor-accent);
@@ -304,12 +332,6 @@
 .github-release-asset-name > svg {
   flex-shrink: 0;
   color: var(--color-text-light-1);
-}
-.github-release-asset-downloads {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
 }
 .github-release-asset-size,
 .github-release-asset-date {
@@ -330,6 +352,17 @@
   padding: 64px 24px;
 }
 
+@media (min-width: 768px) {
+  .github-release-meta:not(:last-child) {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-light-border);
+  }
+  /* Straight after the byline, its divider already separates the assets. */
+  .github-release-meta + .github-release-assets {
+    margin-top: 0;
+    border-top: 0;
+  }
+}
 @media (max-width: 767.98px) {
   .github-release-actions {
     flex: 1 1 100%;
