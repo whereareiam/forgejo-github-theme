@@ -179,6 +179,7 @@ export const github = {
     },
     /** 强调边框颜色
      * @input `checkBoxAndRadio` 复选框和单选框的边框颜色
+     * @pages `releases.css` the slanted separator of a single release's breadcrumb
      */
     emphasis: null,
   },

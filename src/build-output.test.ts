@@ -896,9 +896,19 @@ describe("Forgejo 15 native integration", () => {
     const releases = read("templates", "repo", "release", "list.tmpl");
     expect(releases).toContain('ctx.Locale.Tr "repo.release.ahead.commits" $release.NumCommitsBehind');
     expect(releases).toContain('class="github-release-ref github-release-ahead"');
-    expect(releases).toContain('{{svg "octicon-diff" 16}}');
-    expect(releases).toContain("$release.ArchiveDownloadCount.Zip");
-    expect(releases).toContain("$release.ArchiveDownloadCount.TarGz");
+    expect(releases).not.toContain('{{svg "octicon-diff" 16}}');
+    // GitHub's assets show no download count (it shows a digest Forgejo does not record), and its commit is 7 characters.
+    expect(releases).not.toContain("DownloadCount");
+    expect(releases).toContain('<code class="github-release-sha">{{slice $release.Sha1 0 7}}</code>');
+    expect(releases).not.toContain("ShortSha");
+    // The checks sit in the commit item, 4px after the SHA, as GitHub's signature badge does, and "N commits" joins it
+    // after a middle dot.
+    const commit = releases.slice(releases.indexOf('<span class="github-release-commit">'));
+    const commitItem = commit.slice(0, commit.indexOf("\n\t\t\t\t\t\t\t\t\t</span>"));
+    expect(commitItem).toContain('<code class="github-release-sha">');
+    expect(commitItem).toContain('"AdditionalClasses" "github-release-status"');
+    expect(commitItem).toContain('<span class="github-release-commit-separator" aria-hidden="true">·</span>');
+    expect(commitItem).toContain('class="github-release-ref github-release-ahead"');
 
     expect(read("templates", "repo", "actions", "runs_list.tmpl")).toContain(
       "{{RenderCommitMessage ctx .Title ($.Repository.ComposeMetas ctx)}}"
