@@ -1,20 +1,19 @@
 ---
-version: 1.7.0
+version: 1.8.0
 ---
 
-# Forgejo GitHub Theme 1.7.0 - GitHub's pull request overview and list options
+# Forgejo GitHub Theme 1.8.0 - GitHub's hover cards and sticky issue header
 
-Pull requests open with GitHub's overview of the merge state, checks, comments and approvals, issue and pull request
-lists gain GitHub's compact view, and lists, timelines, reactions, labels, the editor and a run's artifacts now match
-GitHub more closely. Five opt-in switches add file age colors, file icons, the repository size, a highlight of your own
-issues and pull requests, and author avatars in lists; see
+Issues and pull requests gain GitHub's sticky header and sidebar and its hover cards for issues, pull requests and
+people, while the navbar, the editor toolbar, the review dialog, filter menus, buttons and releases now match GitHub
+more closely. A new opt-in switch brings the contribution heatmap back to Home; see
 [Templates (Optional)](https://github.com/whereareiam/forgejo-github-theme#templates-optional).
 
 # Thanks
 
-A huge thank you to [@alexanderadam](https://github.com/alexanderadam), who reported more than twenty issues for this
-release, each with clear steps and screenshots. Most of the fixes and several of the new options below started with
-those reports. It was a huge help.
+Thank you again to [@alexanderadam](https://github.com/alexanderadam), who reported fourteen more issues for this
+release with the same clear steps and screenshots; most of the changes below started there. Thanks as well to
+[@ktran-1](https://github.com/ktran-1), whose report brought back the contribution heatmap.
 
 # Compatibility
 
