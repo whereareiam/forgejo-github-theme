@@ -33,7 +33,7 @@
 					<span class="breadcrumb-divider">/</span>
 					{{- if eq $i $treeNameIdxLast -}}
 						<h1 class="active section repo-file-title" title="{{$v}}">{{$v}}</h1>
-						<button class="btn interact-fg tw-p-2" data-clipboard-text="{{$.TreePath}}" data-tooltip-content="{{ctx.Locale.Tr "copy_path"}}">{{svg "octicon-copy" 14}}</button>
+						<button type="button" class="theme-icon-button theme-icon-button-small" data-clipboard-text="{{$.TreePath}}" data-tooltip-content="{{ctx.Locale.Tr "copy_path"}}" aria-label="{{ctx.Locale.Tr "copy_path"}}">{{svg "octicon-copy" 16}}</button>
 					{{- else -}}
 						{{$p := index $.Paths $i}}<span class="section"><a href="{{$.BranchLink}}/{{PathEscapeSegments $p}}" title="{{$v}}">{{$v}}</a></span>
 					{{- end -}}
