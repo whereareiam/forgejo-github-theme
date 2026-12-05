@@ -9,8 +9,11 @@
 			{{if .NumReleases}}<span class="theme-counter theme-counter-tab" data-release-count>{{CountFmt .NumReleases}}</span>{{end}}
 		</div>
 		{{if .NumReleases}}
-			{{/* The latest release excludes pre-releases and drafts; without one, GitHub shows the tag count instead of the card. */}}
-			<a class="repo-latest-release" data-repo-latest-release data-api-url="{{AppSubUrl}}/api/v1/repos/{{.Repository.OwnerName}}/{{.Repository.Name}}/releases/latest" href="{{.RepoLink}}/releases">
+			{{/* The latest release excludes pre-releases and drafts; without one, GitHub shows the tag count instead of the card.
+				The API does not see the signed-in session, so the card asks it only about a public repository of a public owner.
+				Otherwise, or when the API does not answer OK, it asks the web route, which redirects to the release's page (the
+				theme's templates/repo/release/list.tmpl) or answers 404 without a stable release. */}}
+			<a class="repo-latest-release" data-repo-latest-release {{if and (not .Repository.IsPrivate) .Repository.Owner.Visibility.IsPublic}}data-api-url="{{AppSubUrl}}/api/v1/repos/{{.Repository.OwnerName}}/{{.Repository.Name}}/releases/latest" {{end}}data-latest-url="{{.RepoLink}}/releases/latest" href="{{.RepoLink}}/releases">
 				<div class="repo-latest-release-heading">
 					{{svg "octicon-tag" 16}}
 					<span class="repo-latest-release-title" data-release-title>{{ctx.Locale.Tr "loading"}}</span>
@@ -22,18 +25,39 @@
 				(() => {
 					const card = document.querySelector('[data-repo-latest-release]');
 					if (!card) return;
-					fetch(card.dataset.apiUrl, {headers: {Accept: 'application/json'}, credentials: 'same-origin'})
-						.then(response => response.ok ? response.json() : Promise.reject())
-						.then(release => {
-							card.querySelector('[data-release-title]').textContent = release.name || release.tag_name;
-							if (release.published_at) card.querySelector('[data-release-date] relative-time').setAttribute('datetime', release.published_at);
-							card.classList.add('theme-fade-in');
-						})
-						.catch(() => {
-							document.querySelector('[data-release-count]')?.remove();
-							document.querySelector('[data-release-empty]').hidden = false;
-							card.remove();
+					const latestPath = new URL(card.dataset.latestUrl, location.href).pathname;
+					const tagPath = latestPath.replace(/latest$/, 'tag/');
+					// Only a 404 from <repo>/releases/latest itself says there is no stable release.
+					const noRelease = Symbol('no release');
+					const show = (title, published, href) => {
+						card.querySelector('[data-release-title]').textContent = title;
+						if (published) card.querySelector('[data-release-date] relative-time').setAttribute('datetime', published);
+						card.href = href;
+						card.classList.add('theme-fade-in');
+					};
+					const fromReleasePage = () => fetch(card.dataset.latestUrl, {headers: {Accept: 'text/html'}, credentials: 'same-origin'})
+						.then(response => response.ok ? response.text().then(html => ({url: new URL(response.url), html})) : Promise.reject(response.status === 404 && new URL(response.url).pathname === latestPath ? noRelease : undefined))
+						.then(({url, html}) => {
+							if (url.origin !== location.origin || !url.pathname.startsWith(tagPath)) return Promise.reject();
+							const page = new DOMParser().parseFromString(html, 'text/html');
+							const title = page.querySelector('.github-release-title > a:not(.github-release-latest)');
+							// The page renders this marker, hidden, on every release that is not a draft, a pre-release or a bare tag.
+							if (!title || !page.querySelector('.github-release-title > .github-release-latest')) return Promise.reject();
+							show(title.textContent.trim(), page.querySelector('.github-release-byline relative-time')?.getAttribute('datetime'), url.pathname);
 						});
+					const request = card.dataset.apiUrl
+						? fetch(card.dataset.apiUrl, {headers: {Accept: 'application/json'}, credentials: 'same-origin'})
+							.then(response => response.ok
+								? response.json().then(release => show(release.name || release.tag_name, release.published_at, tagPath + release.tag_name.split('/').map(encodeURIComponent).join('/')))
+								: fromReleasePage())
+						: fromReleasePage();
+					request.catch(reason => {
+						card.remove();
+						// Any other failure leaves the release count and its link as they are.
+						if (reason !== noRelease) return;
+						document.querySelector('[data-release-count]')?.remove();
+						document.querySelector('[data-release-empty]').hidden = false;
+					});
 				})();
 			</script>
 		{{end}}
