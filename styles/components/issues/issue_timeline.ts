@@ -28,7 +28,7 @@ const timeline = css`
          entry's start, and the entries touch, so the pieces join into one line from the first entry to the last.
          Badges, avatars and boxes paint over it. The entries are what comes before #insert-timeline, where Forgejo
          adds new comments; the merge box, the comment form and notices after it are not part of the timeline, so the
-         line ends at the last entry, closed by GitHub's 2px rule. Forgejo's own line, a ::before on the timeline,
+         line ends at the last entry. Forgejo's own line, a ::before on the timeline,
          would run on behind them. A layout places the line by two lengths from the timeline's content edge: the
          line's (--timeline-line-start) and each entry's own (--timeline-entry-start), which is also the entry's
          margin, so the two cannot drift apart. */
@@ -58,8 +58,9 @@ const timeline = css`
           background-color: ${themeVars.color.timeline};
           z-index: -1;
         }
-        > [id="insert-timeline"] {
-          border-top: 2px solid ${themeVars.color.light.border};
+        /* Stop the line at the last comment's border, before the space above the editor. */
+        > .timeline-item.comment:has(+ [id="insert-timeline"]) {
+          padding-bottom: 0;
         }
         /* Forgejo puts its timeline and entries on the page's edge on phones. */
         @media (max-width: 767.98px) {

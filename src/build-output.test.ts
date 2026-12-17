@@ -1767,14 +1767,16 @@ describe("Forgejo 15 native integration", () => {
     expect(page).not.toContain(".timeline-item > .text.grey.muted-links");
   });
 
-  it("draws the timeline line once, behind every entry down to GitHub's closing rule, in both installs", () => {
+  it("ends the timeline at the last entry without a divider above the editor in both installs", () => {
     // GitHub's line: each entry draws it down its full height, 2px wide, and the entries touch. Badges, avatars and
-    // boxes paint over it, and it ends at the last entry, before #insert-timeline, with a 2px rule. Forgejo's own line
+    // boxes paint over it, and it ends at the last entry, before #insert-timeline. Forgejo's own line
     // on the timeline would run on behind the merge box and the comment form.
     const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
     expect(css).toContain(
-      '& .timeline{--timeline-line-start:16px;&:before{display:none}&>.timeline-item{--timeline-entry-start:16px;margin-inline-start:var(--timeline-entry-start)}&>.timeline-item-group{--timeline-entry-start:0px;&>.timeline-item{margin-inline-start:var(--timeline-line-start)}}&>:is(.timeline-item,.timeline-item-group):not([id=insert-timeline]~*):before{content:"";inset-inline-start:calc(var(--timeline-line-start) - var(--timeline-entry-start));background-color:var(--color-timeline);z-index:-1;width:2px;position:absolute;top:0;bottom:0}&>[id=insert-timeline]{border-top:2px solid var(--color-light-border)}'
+      '& .timeline{--timeline-line-start:16px;&:before{display:none}&>.timeline-item{--timeline-entry-start:16px;margin-inline-start:var(--timeline-entry-start)}&>.timeline-item-group{--timeline-entry-start:0px;&>.timeline-item{margin-inline-start:var(--timeline-line-start)}}&>:is(.timeline-item,.timeline-item-group):not([id=insert-timeline]~*):before{content:"";inset-inline-start:calc(var(--timeline-line-start) - var(--timeline-entry-start));background-color:var(--color-timeline);z-index:-1;width:2px;position:absolute;top:0;bottom:0}'
     );
+    expect(css).not.toContain("&>[id=insert-timeline]{");
+    expect(css).toContain("&>.timeline-item.comment:has(+[id=insert-timeline]){padding-bottom:0}");
     expect(css).toContain("& .timeline-item-group{position:relative}");
     expect(css).not.toContain("calc(100% - 62px)");
     // Forgejo's commit badge is centred on that line too.
@@ -1788,6 +1790,7 @@ describe("Forgejo 15 native integration", () => {
       expect(css).not.toMatch(/timeline-item[^{]*::?(before|after)/);
       expect(css).not.toContain("--rail");
     }
+    expect(conversation).toMatch(/& \.comment\.form \{[^}]*margin-top: 20px;/);
     expect(conversation).toContain("& .ui.timeline {\n    --timeline-line-start: 16px;\n  }");
     expect(conversation).toContain("& .ui.timeline {\n      --timeline-line-start: 20px;\n    }");
     expect(conversation).toContain("& .ui.timeline > .timeline-item.comment {\n    --timeline-entry-start: 0px;");

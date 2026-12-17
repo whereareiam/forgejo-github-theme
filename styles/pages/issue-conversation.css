@@ -346,10 +346,10 @@
   & .comment.form > .timeline-avatar {
     top: 0 !important;
   }
-  /* 16px below GitHub's 2px rule that closes the timeline. */
+  /* GitHub leaves 20px between the last timeline entry and the comment heading. */
   & .comment.form {
     z-index: 1;
-    margin-top: 16px;
+    margin-top: 20px;
     padding: 0;
     background: var(--color-body);
     & #comment-form {
