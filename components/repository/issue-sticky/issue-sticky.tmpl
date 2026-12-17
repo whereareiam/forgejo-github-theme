@@ -27,6 +27,7 @@
 		</div>
 		{{if not .Data.Issue.IsPull}}
 			<button type="button" class="theme-icon-button theme-issue-sticky-copy" data-clipboard-text-type="url" data-clipboard-text="{{.Data.Issue.Link}}" aria-label="{{ctx.Locale.Tr "repo.issues.context.copy_link"}}" data-tooltip-content="{{ctx.Locale.Tr "repo.issues.context.copy_link"}}" data-tooltip-placement="bottom">{{svg "octicon-copy" 16}}</button>
+			{{template "components/repository/issue-timeline/trigger"}}
 		{{end}}
 	</div>
 </div>

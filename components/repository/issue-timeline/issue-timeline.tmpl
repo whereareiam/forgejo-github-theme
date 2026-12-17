@@ -1,0 +1,59 @@
+{{/* Forgejo renders the complete reader-visible history in creation order. */}}
+{{$comments := ctx.Locale.Tr "repo.settings.event_issue_comment"}}
+<div class="theme-issue-timeline" hidden data-expand="{{ctx.Locale.Tr "repo.diff.show_more"}}" data-collapse="{{template "theme/phrase" dict "Key" "issues.timeline.less" "Fallback" (ctx.Locale.Tr "repo.issues.action_close")}}">
+	{{/* The batch has its own plural sentence. The individual events remain available in Activity. */}}
+	{{$labels := HTMLFormat `<span class="labels-list"></span>`}}
+	{{$time := HTMLFormat `<time></time>`}}
+	<template data-batch="added"><span class="issue-label-batch text grey muted-links">{{ctx.Locale.Tr "repo.issues.add_labels" $labels $time}}</span></template>
+	<template data-batch="removed"><span class="issue-label-batch text grey muted-links">{{ctx.Locale.Tr "repo.issues.remove_labels" $labels $time}}</span></template>
+	<details class="issue-mentions" hidden open>
+		<summary>{{svg "octicon-chevron-right" 16}}{{template "theme/phrase" dict "Key" "issues.timeline.mentioned_in" "Fallback" (ctx.Locale.Tr "settings.comment_type_group_reference")}}<span class="theme-counter"></span></summary>
+		<ul></ul>
+	</details>
+	<div class="issue-timeline-heading">
+		<h2>{{$comments}}</h2>
+		{{template "components/repository/issue-timeline/sort" dict "Context" .Context "Name" "comments-sort" "Label" $comments}}
+	</div>
+</div>
+
+{{define "components/repository/issue-timeline/trigger"}}
+	<button type="button" class="theme-icon-button" data-activity aria-label="{{ctx.Locale.Tr "repo.activity"}}" aria-controls="issue-activity" aria-expanded="false" hidden>{{svg "octicon-history" 16}}</button>
+{{end}}
+
+{{define "components/repository/issue-timeline/activity"}}
+	{{$activity := ctx.Locale.Tr "repo.activity"}}
+	<dialog id="issue-activity" class="issue-activity" aria-labelledby="issue-activity-title">
+		<div class="issue-timeline-heading">
+			<h2 id="issue-activity-title">{{$activity}}</h2>
+			<button type="button" class="theme-icon-button" data-fold aria-label="{{ctx.Locale.Tr "repo.diff.show_more"}} · {{ctx.Locale.Tr "repo.settings.event_issue_comment"}}" aria-pressed="false">{{svg "octicon-unfold" 16}}{{svg "octicon-fold" 16}}</button>
+			{{template "components/common/dropdown/dropdown" dict "Data" . "Items" "components/repository/issue-timeline/filters" "Kind" "multiple" "Quiet" true "Small" true "IconOnly" true "Icon" "octicon-filter" "Label" (ctx.Locale.Tr "filter")}}
+			{{template "components/repository/issue-timeline/sort" dict "Context" .Context "Name" "activity-sort" "Label" $activity}}
+			<button type="button" class="theme-icon-button" data-close aria-label="{{ctx.Locale.Tr "repo.issues.action_close"}} · {{$activity}}">{{svg "octicon-x" 16}}</button>
+		</div>
+		<ol></ol>
+		<p hidden>{{ctx.Locale.Tr "repo.wiki.no_search_results"}}</p>
+	</dialog>
+{{end}}
+
+{{define "components/repository/issue-timeline/sort"}}
+	{{template "components/common/dropdown/dropdown" dict "Data" . "Items" "components/repository/issue-timeline/orders" "Class" "issue-sort" "Kind" "single" "Quiet" true "Small" true "IconOnly" true "Icon" "octicon-sort-asc" "Label" (printf "%s · %s" .Label (ctx.Locale.Tr "repo.issues.filter_sort"))}}
+{{end}}
+
+{{define "components/repository/issue-timeline/orders"}}
+	{{range $order := StringUtils.Make "newest" "oldest"}}
+		<label class="theme-dropdown-option">
+			<input type="radio" name="{{$.Name}}" value="{{$order}}"{{if eq $order "oldest"}} checked{{end}}>
+			{{svg "octicon-check" 16 "theme-dropdown-check"}}
+			{{if eq $order "newest"}}{{svg "octicon-sort-desc" 16}}<span>{{ctx.Locale.Tr "issues.search.sort.latest"}}</span>{{else}}{{svg "octicon-sort-asc" 16}}<span>{{ctx.Locale.Tr "issues.search.sort.oldest"}}</span>{{end}}
+		</label>
+	{{end}}
+{{end}}
+
+{{define "components/repository/issue-timeline/filters"}}
+	{{template "components/common/dropdown/option" dict "Type" "checkbox" "Name" "activity" "Value" "comment" "Label" (ctx.Locale.Tr "repo.settings.event_issue_comment") "Checked" true}}
+	{{range $category := StringUtils.Make "status" "metadata" "relationships" "references" "moderation"}}
+		{{$native := index (dict "status" "repo.issues.filter_type" "metadata" "repo.labels" "relationships" "repo.issues.dependency.title" "references" "settings.comment_type_group_reference" "moderation" "settings.comment_type_group_lock") $category}}
+		{{$label := ExecuteTemplate $.Context "theme/phrase" (dict "Key" (printf "issues.timeline.%s" $category) "Fallback" (ctx.Locale.Tr $native))}}
+		{{template "components/common/dropdown/option" dict "Type" "checkbox" "Name" "activity" "Value" $category "Label" $label "Checked" true}}
+	{{end}}
+{{end}}

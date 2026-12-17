@@ -212,6 +212,22 @@ alone the lists stay comfortable.
 
 </details>
 
+<details>
+<summary><b>Focused issue timeline</b></summary>
+
+With the templates installed, issues show comments oldest first. Choose **Newest** in the Comments sort menu to move the
+latest replies and the comment editor to the top. Without JavaScript, the original conversation stays visible.
+
+**Mentioned in** lists the referring issues and pull requests with their current status. Related mentions and label
+changes appear together. Long comments and long code blocks can each be expanded independently.
+
+Open **Activity** from the issue header to browse the full history Forgejo makes visible to you. It opens beside the
+conversation on desktop and fills the screen on phones. You can combine filters for comments, status, metadata,
+relationships, references and moderation, reverse the order or expand all comments. Select a timestamp to jump to the
+original entry. Forgejo's permissions and your hidden event settings still apply.
+
+</details>
+
 ### GitHub's Wording (Optional)
 
 The wording add-on shows GitHub's text where Forgejo has none of its own, such as "1 failing check" in a pull request's

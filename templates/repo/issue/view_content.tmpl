@@ -83,6 +83,7 @@
 				</div>
 			</div>
 
+			{{if not .Issue.IsPull}}{{template "components/repository/issue-timeline/issue-timeline" .}}{{end}}
 			{{template "repo/issue/view_content/comments" .}}
 			<div id="insert-timeline"></div>
 

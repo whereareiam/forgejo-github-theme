@@ -36,6 +36,7 @@
 			{{$issueReference := printf "%s#%d" .Issue.Repo.FullName .Issue.Index}}
 			{{if .Issue.IsPull}}{{$issueReference = printf "%s!%d" .Issue.Repo.FullName .Issue.Index}}{{end}}
 			<button type="button" class="theme-icon-button" data-clipboard-text="{{$issueReference}}" data-tooltip-placement="bottom" aria-label="{{template "theme/phrase" dict "Key" "issues.title.copy_reference" "Fallback" (ctx.Locale.Tr "copy")}}" data-tooltip-content="{{template "theme/phrase" dict "Key" "issues.title.copy_reference" "Fallback" (ctx.Locale.Tr "copy")}}">{{svg "octicon-copy" 16}}</button>
+			{{if not .Issue.IsPull}}{{template "components/repository/issue-timeline/trigger"}}{{end}}
 		</div>
 	</div>
 	{{if $canEditIssueTitle}}
