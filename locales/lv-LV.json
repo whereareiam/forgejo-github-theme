@@ -50,6 +50,8 @@
   "pulls.closed.description": "Šis izmaiņu pieprasījums ir aizvērts, bet zarā {branch} ir neapvienoti iesūtījumi.",
   "pulls.overview.conflict_title": "Sapludināšanas konflikti",
   "pulls.overview.conflict_description": "Pirms sapludināšanas atrisiniet sapludināšanas konfliktus.",
+  "pulls.overview.resolve_conflicts": "Atrisināt konfliktus",
+  "pulls.overview.protected_files_title": "Izmaiņas aizsargātajos failos",
   "pulls.overview.review_required_title": "Nepieciešama izskatīšana",
   "pulls.overview.review_required_description": {
     "zero": "Nepieciešamas vismaz {count} apstiprinošas izskatīšanas no izskatītājiem ar rakstīšanas tiesībām.",

@@ -45,6 +45,8 @@
   "pulls.closed.description": "Dit pull request is gesloten, maar de branch {branch} heeft commits die niet zijn samengevoegd.",
   "pulls.overview.conflict_title": "Samenvoegconflicten",
   "pulls.overview.conflict_description": "Los de samenvoegconflicten op voordat dit kan worden samengevoegd.",
+  "pulls.overview.resolve_conflicts": "Conflicten oplossen",
+  "pulls.overview.protected_files_title": "Wijzigingen in beveiligde bestanden",
   "pulls.overview.review_required_title": "Review vereist",
   "pulls.overview.review_required_description": {
     "one": "Er is minstens {count} goedkeurende review vereist van reviewers met schrijftoegang.",

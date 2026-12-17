@@ -45,6 +45,8 @@
   "pulls.closed.description": "Este pull request está cerrado, pero la rama {branch} tiene commits sin fusionar.",
   "pulls.overview.conflict_title": "Conflictos de fusión",
   "pulls.overview.conflict_description": "Resuelve los conflictos de fusión antes de poder fusionar.",
+  "pulls.overview.resolve_conflicts": "Resolver conflictos",
+  "pulls.overview.protected_files_title": "Cambios en archivos protegidos",
   "pulls.overview.review_required_title": "Revisión requerida",
   "pulls.overview.review_required_description": {
     "one": "Se requiere al menos {count} revisión de aprobación de revisores con acceso de escritura.",

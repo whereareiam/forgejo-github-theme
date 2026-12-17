@@ -45,6 +45,8 @@
   "pulls.closed.description": "Ĉi tiu tirpeto estas fermita, sed la branĉo {branch} havas nekunfanditajn enmetojn.",
   "pulls.overview.conflict_title": "Kunfandaj konfliktoj",
   "pulls.overview.conflict_description": "Solvu la kunfandajn konfliktojn antaŭ ol tio povas esti kunfandita.",
+  "pulls.overview.resolve_conflicts": "Solvi konfliktojn",
+  "pulls.overview.protected_files_title": "Ŝanĝoj en protektitaj dosieroj",
   "pulls.overview.review_required_title": "Recenzo bezonata",
   "pulls.overview.review_required_description": {
     "one": "Almenaŭ {count} aproba recenzo de recenzantoj kun skribrajto estas bezonata.",

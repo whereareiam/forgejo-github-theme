@@ -50,6 +50,8 @@
   "pulls.closed.description": "Tato žádost o sloučení je uzavřena, ale větev {branch} obsahuje nesloučené revize.",
   "pulls.overview.conflict_title": "Konflikty při sloučení",
   "pulls.overview.conflict_description": "Před sloučením vyřešte konflikty.",
+  "pulls.overview.resolve_conflicts": "Vyřešit konflikty",
+  "pulls.overview.protected_files_title": "Změny chráněných souborů",
   "pulls.overview.review_required_title": "Vyžadována kontrola",
   "pulls.overview.review_required_description": {
     "one": "Je vyžadována alespoň {count} schvalující kontrola od kontrolorů s právem zápisu.",

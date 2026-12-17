@@ -45,6 +45,8 @@
   "pulls.closed.description": "This pull request is closed, but the {branch} branch has unmerged commits.",
   "pulls.overview.conflict_title": "Merge conflicts",
   "pulls.overview.conflict_description": "Resolve the merge conflicts before this can merge.",
+  "pulls.overview.resolve_conflicts": "Resolve conflicts",
+  "pulls.overview.protected_files_title": "Protected file changes",
   "pulls.overview.review_required_title": "Review required",
   "pulls.overview.review_required_description": {
     "one": "At least {count} approving review is required by reviewers with write access.",

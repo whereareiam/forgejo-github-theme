@@ -45,6 +45,8 @@
   "pulls.closed.description": "Denna ändringsförfrågan är stängd, men grenen {branch} har commits som inte slagits samman.",
   "pulls.overview.conflict_title": "Sammanslagningskonflikter",
   "pulls.overview.conflict_description": "Lös sammanslagningskonflikterna innan detta kan slås samman.",
+  "pulls.overview.resolve_conflicts": "Lös konflikter",
+  "pulls.overview.protected_files_title": "Ändringar i skyddade filer",
   "pulls.overview.review_required_title": "Granskning krävs",
   "pulls.overview.review_required_description": {
     "one": "Minst {count} godkännande granskning krävs av granskare med skrivbehörighet.",

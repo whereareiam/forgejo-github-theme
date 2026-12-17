@@ -45,6 +45,8 @@
   "pulls.closed.description": "این تقاضای واکشی بسته شده است، اما شاخه {branch} کامیت‌های ادغام‌نشده دارد.",
   "pulls.overview.conflict_title": "تداخل‌های ادغام",
   "pulls.overview.conflict_description": "پیش از ادغام، تداخل‌های ادغام را حل کنید.",
+  "pulls.overview.resolve_conflicts": "رفع تداخل‌ها",
+  "pulls.overview.protected_files_title": "تغییرات فایل‌های محافظت‌شده",
   "pulls.overview.review_required_title": "بازبینی لازم است",
   "pulls.overview.review_required_description": {
     "one": "دست‌کم {count} بازبینی تأییدکننده از بازبینان دارای دسترسی نوشتن لازم است.",

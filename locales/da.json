@@ -45,6 +45,8 @@
   "pulls.closed.description": "Denne pull-anmodning er lukket, men grenen {branch} har commits, der ikke er flettet.",
   "pulls.overview.conflict_title": "Flettekonflikter",
   "pulls.overview.conflict_description": "Løs flettekonflikterne, før dette kan flettes.",
+  "pulls.overview.resolve_conflicts": "Løs konflikter",
+  "pulls.overview.protected_files_title": "Ændringer i beskyttede filer",
   "pulls.overview.review_required_title": "Gennemgang påkrævet",
   "pulls.overview.review_required_description": {
     "one": "Mindst {count} godkendende gennemgang kræves fra gennemgangere med skriveadgang.",

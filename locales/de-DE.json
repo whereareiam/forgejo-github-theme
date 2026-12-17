@@ -45,6 +45,8 @@
   "pulls.closed.description": "Dieser Pull-Request ist geschlossen, aber der Branch {branch} hat nicht zusammengeführte Commits.",
   "pulls.overview.conflict_title": "Merge-Konflikte",
   "pulls.overview.conflict_description": "Löse die Merge-Konflikte, bevor dies gemergt werden kann.",
+  "pulls.overview.resolve_conflicts": "Konflikte lösen",
+  "pulls.overview.protected_files_title": "Änderungen an geschützten Dateien",
   "pulls.overview.review_required_title": "Review erforderlich",
   "pulls.overview.review_required_description": {
     "one": "Mindestens {count} zustimmendes Review von Reviewern mit Schreibzugriff ist erforderlich.",

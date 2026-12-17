@@ -45,6 +45,8 @@
   "pulls.closed.description": "Αυτό το pull request έχει κλείσει, αλλά ο κλάδος {branch} έχει μη συγχωνευμένες υποβολές.",
   "pulls.overview.conflict_title": "Συγκρούσεις συγχώνευσης",
   "pulls.overview.conflict_description": "Επιλύστε τις συγκρούσεις συγχώνευσης πριν από τη συγχώνευση.",
+  "pulls.overview.resolve_conflicts": "Επίλυση συγκρούσεων",
+  "pulls.overview.protected_files_title": "Αλλαγές σε προστατευμένα αρχεία",
   "pulls.overview.review_required_title": "Απαιτείται αξιολόγηση",
   "pulls.overview.review_required_description": {
     "one": "Απαιτείται τουλάχιστον {count} εγκριτική αξιολόγηση από αξιολογητές με δικαίωμα εγγραφής.",
