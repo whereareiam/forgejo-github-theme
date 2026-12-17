@@ -40,6 +40,8 @@
   "pulls.closed.description": "このプルリクエストはクローズされていますが、{branch} ブランチにはマージされていないコミットがあります。",
   "pulls.overview.conflict_title": "マージコンフリクト",
   "pulls.overview.conflict_description": "マージする前にマージコンフリクトを解決してください。",
+  "pulls.overview.resolve_conflicts": "コンフリクトを解決",
+  "pulls.overview.protected_files_title": "保護されたファイルの変更",
   "pulls.overview.review_required_title": "レビューが必要です",
   "pulls.overview.review_required_description": {
     "other": "書き込み権限を持つレビュアーによる承認レビューが少なくとも {count} 件必要です。"

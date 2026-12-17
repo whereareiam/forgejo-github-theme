@@ -40,6 +40,8 @@
   "pulls.closed.description": "此合併請求已關閉，但 {branch} 分支含有未合併的提交。",
   "pulls.overview.conflict_title": "合併衝突",
   "pulls.overview.conflict_description": "請先解決合併衝突，才可合併。",
+  "pulls.overview.resolve_conflicts": "解決衝突",
+  "pulls.overview.protected_files_title": "受保護檔案的變更",
   "pulls.overview.review_required_title": "需要審查",
   "pulls.overview.review_required_description": {
     "other": "至少需要 {count} 個來自具寫入權限審查者的批准審查。"

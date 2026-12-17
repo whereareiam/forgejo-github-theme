@@ -1897,9 +1897,19 @@ describe("Forgejo 15 native integration", () => {
     expect(read("templates", "repo", "issue", "view_content", "update_branch_buttons.tmpl")).toContain(
       '<div class="ui buttons update-button">'
     );
-    // Forgejo has no conflict editor: the conflict's next step opens the command line instructions and says so.
+    // Resolve conflicts leads to Forgejo's instructions, named in the tooltip and without the wording add-on.
+    expect(actions).toContain('{{$instructions := ctx.Locale.Tr "repo.pulls.cmd_instruction_hint"}}');
     expect(actions).toContain(
-      '<a class="ui button" href="#pull-merge-instructions" data-pull-overview-reveal>{{ctx.Locale.Tr "repo.pulls.cmd_instruction_hint"}}</a>'
+      '<a class="ui button" href="#pull-merge-instructions" data-pull-overview-reveal title="{{$instructions}}">{{template "theme/phrase" dict "Key" "pulls.overview.resolve_conflicts" "Fallback" $instructions}}</a>'
+    );
+    // Only the live merge form has a method menu. The disabled control has no caret.
+    const disabled = actions.split("{{else if $showDisabledMerge}}")[1].split("{{end}}")[0];
+    expect(disabled).toContain(
+      '<button class="ui button" disabled>{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}</button>'
+    );
+    expect(disabled.match(/<button /g)).toHaveLength(1);
+    expect(css).toMatch(
+      /\[data-merge-tone="danger"\].*\.github-pull-overview-header \{\s*& \.ui\.button \{\s*min-height: 28px;/
     );
     expect(read("templates", "repo", "issue", "view_content", "pull_merge_instruction.tmpl")).toContain(
       '<details class="collapsible" id="pull-merge-instructions">'
@@ -1908,7 +1918,10 @@ describe("Forgejo 15 native integration", () => {
       expect(pull.includes(`{{$next = "${next}"}}`), next).toBe(true);
     // Forgejo's merge box rows stay, folded away under the header.
     expect(pull).toContain('<details class="github-pull-overview-details">');
-    // Forgejo's title for changed protected files ends in a colon, so the reason line lists the files it announces.
+    // Both the short heading and Forgejo's explanation keep the protected paths visible.
+    expect(header).toContain(
+      '"Key" "pulls.overview.protected_files_title" "Fallback" (ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n")'
+    );
     const reason = pull.slice(
       pull.indexOf('<p class="github-pull-overview-reason">'),
       pull.indexOf("</p>", pull.indexOf('<p class="github-pull-overview-reason">'))

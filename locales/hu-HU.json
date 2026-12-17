@@ -45,6 +45,8 @@
   "pulls.closed.description": "Ez az egyesítési kérés lezárult, de a(z) {branch} ágban egyesítetlen commitok vannak.",
   "pulls.overview.conflict_title": "Egyesítési ütközések",
   "pulls.overview.conflict_description": "Oldd fel az egyesítési ütközéseket, mielőtt ez egyesíthető lenne.",
+  "pulls.overview.resolve_conflicts": "Ütközések feloldása",
+  "pulls.overview.protected_files_title": "Védett fájlok módosításai",
   "pulls.overview.review_required_title": "Áttekintés szükséges",
   "pulls.overview.review_required_description": {
     "one": "Legalább {count} jóváhagyó áttekintés szükséges írási joggal rendelkező áttekintőktől.",

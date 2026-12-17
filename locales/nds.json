@@ -45,6 +45,8 @@
   "pulls.closed.description": "Deeser Haalvörslag is dicht, man de Twieg {branch} hett nich tosamenföhrte Commits.",
   "pulls.overview.conflict_title": "Tosamenföhren-Konflikten",
   "pulls.overview.conflict_description": "Lööst de Tosamenföhren-Konflikten, ehr dat tosamenföhrt worden kann.",
+  "pulls.overview.resolve_conflicts": "Konflikten lösen",
+  "pulls.overview.protected_files_title": "Ännern an schuulten Dateien",
   "pulls.overview.review_required_title": "Nakieken nödig",
   "pulls.overview.review_required_description": {
     "one": "Tominnst {count} tostimmend Nakieken vun Nakiekers mit Schriev-Togang is nödig.",

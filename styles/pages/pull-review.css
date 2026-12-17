@@ -324,6 +324,18 @@
     padding: 0;
     justify-content: center;
   }
+  /* Blocked merges use GitHub's small controls. Keep the live update and merge menus at the same height. */
+  & .github-pull-overview[data-merge-tone="danger"]:not([data-merge-state="closed"]) .github-pull-overview-header {
+    & .ui.button {
+      min-height: 28px;
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+    & .ui.buttons > .ui.icon.button {
+      width: 28px;
+      padding: 0;
+    }
+  }
   /* GitHub's merge button is only its label. */
   & .github-pull-overview-header .merge-button > .ui.button:not(.dropdown, .icon) > svg {
     display: none;
@@ -331,7 +343,7 @@
   /*
    * The merge button and its caret: GitHub's button group in its default variant, or in its primary one where
    * pull-review.js, which alone decides, marks the controls data-merge-button="primary". Forgejo's own colour of the
-   * group (its grey, red or primary .ui.buttons) never shows here. The default variant also draws the disabled group
+   * group (its grey, red or primary .ui.buttons) never shows here. The default variant also draws the disabled button
    * the template renders for a draft or a conflict. Pressed and open (the caret while its menu shows) are GitHub's
    * active colour, and keyboard focus is GitHub's 2px ring inside the button.
    */

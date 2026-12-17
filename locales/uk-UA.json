@@ -50,6 +50,8 @@
   "pulls.closed.description": "Цей запит на злиття закрито, але гілка {branch} має незлиті коміти.",
   "pulls.overview.conflict_title": "Конфлікти злиття",
   "pulls.overview.conflict_description": "Розв’яжіть конфлікти злиття, перш ніж виконувати злиття.",
+  "pulls.overview.resolve_conflicts": "Розв’язати конфлікти",
+  "pulls.overview.protected_files_title": "Зміни в захищених файлах",
   "pulls.overview.review_required_title": "Потрібна рецензія",
   "pulls.overview.review_required_description": {
     "one": "Потрібна щонайменше {count} схвальна рецензія від рецензентів із правом запису.",

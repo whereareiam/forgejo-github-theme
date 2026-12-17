@@ -40,6 +40,8 @@
   "pulls.closed.description": "Permintaan tarik ini ditutup, tetapi cabang {branch} memiliki komit yang belum digabung.",
   "pulls.overview.conflict_title": "Konflik penggabungan",
   "pulls.overview.conflict_description": "Selesaikan konflik penggabungan sebelum ini dapat digabungkan.",
+  "pulls.overview.resolve_conflicts": "Selesaikan konflik",
+  "pulls.overview.protected_files_title": "Perubahan pada berkas terlindungi",
   "pulls.overview.review_required_title": "Tinjauan diperlukan",
   "pulls.overview.review_required_description": {
     "other": "Setidaknya {count} tinjauan yang menyetujui diperlukan dari peninjau dengan akses tulis."

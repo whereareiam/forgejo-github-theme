@@ -45,6 +45,8 @@
   "pulls.closed.description": "Este pull request está fechado, mas o branch {branch} tem commits sem merge.",
   "pulls.overview.conflict_title": "Conflitos de merge",
   "pulls.overview.conflict_description": "Resolva os conflitos de merge antes que isto possa ser mesclado.",
+  "pulls.overview.resolve_conflicts": "Resolver conflitos",
+  "pulls.overview.protected_files_title": "Alterações em arquivos protegidos",
   "pulls.overview.review_required_title": "Revisão necessária",
   "pulls.overview.review_required_description": {
     "one": "É necessária pelo menos {count} revisão de aprovação de revisores com acesso de escrita.",

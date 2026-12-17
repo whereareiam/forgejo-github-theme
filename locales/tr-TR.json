@@ -45,6 +45,8 @@
   "pulls.closed.description": "Bu değişiklik isteği kapatıldı, ancak {branch} dalında birleştirilmemiş işlemeler var.",
   "pulls.overview.conflict_title": "Birleştirme çakışmaları",
   "pulls.overview.conflict_description": "Bu birleştirilmeden önce birleştirme çakışmalarını çözün.",
+  "pulls.overview.resolve_conflicts": "Çakışmaları çöz",
+  "pulls.overview.protected_files_title": "Korunan dosyalardaki değişiklikler",
   "pulls.overview.review_required_title": "İnceleme gerekli",
   "pulls.overview.review_required_description": {
     "one": "Yazma erişimi olan inceleyicilerden en az {count} onaylayan inceleme gerekli.",

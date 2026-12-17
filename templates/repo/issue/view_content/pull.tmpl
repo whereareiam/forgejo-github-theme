@@ -105,7 +105,7 @@ knows checking (it is still testing the merge), ancestor, an empty pull request 
 				{{- else if eq $blocker "rejection"}}{{template "theme/phrase" dict "Key" "pulls.overview.changes_requested_title" "Fallback" (ctx.Locale.Tr "repo.pulls.blocked_by_rejection")}}
 				{{- else if eq $blocker "review_requests"}}{{ctx.Locale.Tr "repo.pulls.blocked_by_official_review_requests"}}
 				{{- else if eq $blocker "outdated_branch"}}{{ctx.Locale.Tr "repo.pulls.outdated_with_base_branch"}}
-				{{- else if eq $blocker "protected_files"}}{{ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n"}}
+				{{- else if eq $blocker "protected_files"}}{{template "theme/phrase" dict "Key" "pulls.overview.protected_files_title" "Fallback" (ctx.Locale.TrN $.ChangedProtectedFilesNum "repo.pulls.blocked_by_changed_protected_files_1" "repo.pulls.blocked_by_changed_protected_files_n")}}
 				{{- else if eq $blocker "checks_failed"}}{{template "theme/phrase" dict "Key" "pulls.checks.title_failure" "Fallback" (ctx.Locale.Tr "repo.pulls.required_status_check_failed")}}
 				{{- else if eq $blocker "checks_pending"}}{{template "theme/phrase" dict "Key" "pulls.checks.title_pending" "Fallback" (ctx.Locale.Tr "repo.pulls.required_status_check_missing")}}
 				{{- else if eq $blocker "signing"}}{{ctx.Locale.Tr "repo.pulls.require_signed_wont_sign"}}
@@ -138,7 +138,8 @@ knows checking (it is still testing the merge), ancestor, an empty pull request 
 			{{if eq $next "delete_branch"}}
 				<button class="delete-button ui button" data-url="{{.DeleteBranchLink}}" data-modal-id="delete-branch">{{ctx.Locale.Tr "repo.branch.delete_html"}}</button>
 			{{else if eq $next "instructions"}}
-				<a class="ui button" href="#pull-merge-instructions" data-pull-overview-reveal>{{ctx.Locale.Tr "repo.pulls.cmd_instruction_hint"}}</a>
+				{{$instructions := ctx.Locale.Tr "repo.pulls.cmd_instruction_hint"}}
+				<a class="ui button" href="#pull-merge-instructions" data-pull-overview-reveal title="{{$instructions}}">{{template "theme/phrase" dict "Key" "pulls.overview.resolve_conflicts" "Fallback" $instructions}}</a>
 			{{else if eq $next "ready"}}
 				<div class="toggle-wip" data-title="{{.Issue.Title}}" data-wip-prefixes="{{JsonUtils.EncodeToString .PullRequestWorkInProgressPrefixes}}" data-update-url="{{.Issue.Link}}/title">
 					<button class="ui button">{{template "theme/phrase" dict "Key" "pulls.overview.ready_for_review" "Fallback" (ctx.Locale.Tr "repo.pulls.remove_prefix" .WorkInProgressPrefix)}}</button>
@@ -241,9 +242,8 @@ knows checking (it is still testing the merge), ancestor, an empty pull request 
 					<span data-merge-style="manually-merged">{{template "theme/phrase" dict "Key" "pulls.merge_style.manually_merged_description" "Fallback" ""}}</span>
 				</template>
 			{{else if $showDisabledMerge}}
-				<div class="ui buttons merge-button">
+				<div class="merge-button">
 					<button class="ui button" disabled>{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}</button>
-					<button class="ui icon button" disabled aria-label="{{ctx.Locale.Tr "repo.pulls.merge_pull_request"}}">{{svg "octicon-triangle-down" 14}}</button>
 				</div>
 			{{end}}
 		</div>

@@ -55,6 +55,8 @@
   "pulls.closed.description": "Ta zahteva za združitev je zaprta, vendar ima veja {branch} nezdružene uveljavitve.",
   "pulls.overview.conflict_title": "Spori pri združevanju",
   "pulls.overview.conflict_description": "Pred združitvijo razrešite spore pri združevanju.",
+  "pulls.overview.resolve_conflicts": "Razreši spore",
+  "pulls.overview.protected_files_title": "Spremembe zaščitenih datotek",
   "pulls.overview.review_required_title": "Potreben je pregled",
   "pulls.overview.review_required_description": {
     "one": "Potreben je vsaj {count} odobritveni pregled pregledovalcev s pravico pisanja.",

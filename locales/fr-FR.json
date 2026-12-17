@@ -45,6 +45,8 @@
   "pulls.closed.description": "Cette demande d’ajout est fermée, mais la branche {branch} contient des commits non fusionnés.",
   "pulls.overview.conflict_title": "Conflits de fusion",
   "pulls.overview.conflict_description": "Résolvez les conflits de fusion avant de pouvoir fusionner.",
+  "pulls.overview.resolve_conflicts": "Résoudre les conflits",
+  "pulls.overview.protected_files_title": "Modifications de fichiers protégés",
   "pulls.overview.review_required_title": "Revue requise",
   "pulls.overview.review_required_description": {
     "one": "Au moins {count} revue d’approbation est requise de la part de relecteurs ayant un accès en écriture.",

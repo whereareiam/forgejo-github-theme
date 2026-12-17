@@ -40,6 +40,8 @@
   "pulls.closed.description": "此合并请求已关闭，但 {branch} 分支含有未合并的提交。",
   "pulls.overview.conflict_title": "合并冲突",
   "pulls.overview.conflict_description": "请先解决合并冲突，然后才能合并。",
+  "pulls.overview.resolve_conflicts": "解决冲突",
+  "pulls.overview.protected_files_title": "受保护文件的更改",
   "pulls.overview.review_required_title": "需要评审",
   "pulls.overview.review_required_description": {
     "other": "至少需要 {count} 个来自具有写入权限的评审者的批准评审。"
