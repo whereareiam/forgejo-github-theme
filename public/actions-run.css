@@ -100,7 +100,8 @@
   }
   /* GitHub's sidebar starts 8px out, like the back link: its dividers span it and its rows sit 8px in from both edges. */
   .action-view-left.action-view-left.action-view-left {
-    overflow: visible;
+    /* Leave room for Forgejo's 12px sticky offset so the last link scrolls fully into view. */
+    max-height: calc(100dvh - 12px);
     margin: 0 0 0 -8px;
     width: auto;
     min-width: 0;

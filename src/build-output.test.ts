@@ -156,7 +156,7 @@ it("sets each property once per rule in the themes", async () => {
   expect(repeated).toEqual([]);
 });
 
-it("spaces the run's job list like GitHub", () => {
+it("keeps the run's job list scrollable with GitHub's row spacing", () => {
   const theme = fs.readFileSync(path.join(DIST_DIR, "theme-github-light.css"), "utf-8");
   // Forgejo's own list has an 8px gap; the theme sheet owns the rows for both installs.
   expect(theme).toContain(
@@ -173,6 +173,9 @@ it("spaces the run's job list like GitHub", () => {
   // The sidebar starts 8px out so its dividers span 8px past the rows, as on GitHub.
   const sidebar = templates.match(/\.action-view-left\.action-view-left\.action-view-left \{([^{}]*)\}/)?.[1];
   expect(sidebar).toMatch(/\bmargin: 0 0 0 -8px;/);
+  // Forgejo scrolls the sticky sidebar with overflow-block: auto when the jobs exceed the viewport.
+  expect(sidebar).not.toMatch(/\boverflow(?:-block|-y)?\s*:/);
+  expect(sidebar).toContain("max-height: calc(100dvh - 12px);");
   // The "Run details" divider keeps GitHub's 8px under the last job, like the one above the first,
   // and its heading lines up with the rows' text.
   const details = templates.match(/\.actions-details-heading \{([^{}]*)\}/)?.[1];
