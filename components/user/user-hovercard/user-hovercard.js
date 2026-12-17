@@ -7,7 +7,9 @@
  */
 (() => {
   const words = document.currentScript.dataset;
-  const selector = "a.author, a.author-wrapper, a.mention, a.avatar, a.timeline-avatar, a.inline-timeline-avatar";
+  // Forgejo's translated issue and pull request events link the author without the wording add-on's .author class.
+  const selector =
+    ".issue-meta-event a, a.author, a.author-wrapper, a.mention, a.avatar, a.timeline-avatar, a.inline-timeline-avatar";
   const prefix = window.config?.appSubUrl ?? "";
   const profiles = new Map();
   let card = null;
