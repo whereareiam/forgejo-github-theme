@@ -544,17 +544,25 @@
   & .github-pull-overview-segment[open] .github-pull-overview-segment-chevron {
     transform: rotate(180deg);
   }
-  /* The bar: successful, then pending, then the rest (failing checks); approvals still missing are neutral. */
+  /* Firefox can paint a gradient's last stop even at 100%. Give pending and remaining checks their own
+     widths so a zero share paints nothing. Missing approvals use the same remaining share in neutral. */
   & .github-pull-overview-bar {
-    display: block;
+    display: flex;
+    justify-content: flex-end;
     height: 8px;
+    overflow: hidden;
     border-radius: 4px;
-    background: linear-gradient(
-      to right,
-      var(--github-bgColor-success-emphasis) 0 var(--segment-success),
-      var(--github-bgColor-attention-emphasis) var(--segment-success) var(--segment-pending),
-      var(--segment-rest) var(--segment-pending)
-    );
+    background: var(--github-bgColor-success-emphasis);
+    &::before {
+      content: "";
+      width: calc(var(--segment-pending) - var(--segment-success));
+      background: var(--github-bgColor-attention-emphasis);
+    }
+    &::after {
+      content: "";
+      width: calc(100% - var(--segment-pending));
+      background: var(--segment-rest);
+    }
   }
   & .github-pull-overview-approvals {
     --segment-rest: var(--color-secondary);
