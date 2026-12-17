@@ -101,9 +101,15 @@ function fixture(profiles: Record<string, Profile | number> = {}, language = "en
     },
     clearTimeout: (id: number) => timers.delete(id),
   });
-  const link = (name: string, rect = { top: 400, bottom: 420, left: 50, width: 40, height: 20 }) => {
+  const link = (
+    name: string,
+    rect = { top: 400, bottom: 420, left: 50, width: 40, height: 20 },
+    match = "a.author"
+  ) => {
     const node = Object.assign(new Node_("a"), { rect, pathname: `/${name}` });
-    return Object.assign(node, { closest: () => node });
+    return Object.assign(node, {
+      closest: (selector: string) => (selector.split(/,\s*/).includes(match) ? node : null),
+    });
   };
   const fire = (name: string, event: Record<string, unknown>) => listeners.get(name)!(event);
   const settle = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -146,6 +152,20 @@ describe("user hovercard", () => {
     expect(card.find("theme-user-hovercard-avatar")?.src).toBe("http://x/avatar");
     // Above the link (top 400, card 200 tall, 8px apart), in the page's coordinates (scrolled 100).
     expect([card.style.top, card.style.left]).toEqual(["292px", "50px"]);
+  });
+
+  it("opens on the plain author link in Forgejo's issue list wording", async () => {
+    const f = fixture({ sam });
+    const author = f.link("sam", undefined, ".issue-meta-event a");
+    f.over(author);
+    f.run(400);
+    await f.settle();
+    expect(f.requests).toEqual(["/api/v1/users/sam"]);
+    expect(f.body.find("theme-user-hovercard-login")?.href).toBe("/sam");
+    f.fire("keydown", { key: "Escape" });
+    f.fire("focusin", { target: author });
+    await f.settle();
+    expect(f.body.find("theme-user-hovercard-login")?.href).toBe("/sam");
   });
 
   it("goes below the link when there is no room above, and stays inside the window", async () => {
