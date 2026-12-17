@@ -2055,6 +2055,18 @@ describe("Forgejo 15 native integration", () => {
     expect(script).toContain('event.key !== "Escape"');
   });
 
+  it("gives absent check states zero width in the pull request overview", () => {
+    const css = fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "pull-review.css"), "utf-8");
+    const bar = css.slice(
+      css.indexOf("& .github-pull-overview-bar {"),
+      css.indexOf("& .github-pull-overview-approvals {")
+    );
+    // Both endpoints are 100% for successful and skipped checks. A gradient can still paint its last stop in Firefox.
+    expect(bar).toContain("background: var(--github-bgColor-success-emphasis);");
+    expect(bar).toContain("width: calc(var(--segment-pending) - var(--segment-success));");
+    expect(bar).toContain("width: calc(100% - var(--segment-pending));");
+  });
+
   it("counts approvals in the overview's Approvals segment with Forgejo's own numbers", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     // Missing approvals leave the bar neutral. With nothing required, and in Comments without conversations, it is
