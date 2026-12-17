@@ -8,6 +8,7 @@
 		{{template "components/repository/issue-sticky/issue-sticky" dict "Data" .}}
 		{{template "repo/issue/view_content" .}}
 	</div>
+	{{if not .Issue.IsPull}}{{template "components/repository/issue-timeline/activity" .}}{{end}}
 </div>
 <script src="{{AssetUrlPrefix}}/js/issue-conversation.js" defer></script>
 {{if .Issue.IsPull}}<script src="{{AssetUrlPrefix}}/js/pull-review.js" defer></script>{{end}}

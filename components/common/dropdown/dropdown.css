@@ -100,7 +100,7 @@
   color: var(--color-text);
 }
 
-.ui.form .theme-dropdown-panel > .theme-dropdown-option,
+:is(.ui.form, body) .theme-dropdown-panel > .theme-dropdown-option,
 .theme-dropdown-panel > .theme-dropdown-action {
   display: flex;
   align-items: center;
@@ -121,13 +121,13 @@
   cursor: pointer;
 }
 
-.ui.form .theme-dropdown-panel > .theme-dropdown-option:last-child,
+:is(.ui.form, body) .theme-dropdown-panel > .theme-dropdown-option:last-child,
 .theme-dropdown-panel > .theme-dropdown-action:last-child {
   border-bottom: 0;
 }
 
-.ui.form .theme-dropdown-option:hover,
-.ui.form .theme-dropdown-option:focus-within,
+:is(.ui.form, body) .theme-dropdown-option:hover,
+:is(.ui.form, body) .theme-dropdown-option:focus-within,
 .theme-dropdown-panel > .theme-dropdown-action:not(:disabled):hover,
 .theme-dropdown-panel > .theme-dropdown-action:focus-visible {
   background: var(--github-control-transparent-bgColor-hover);
@@ -166,7 +166,7 @@
 }
 
 /* GitHub's classic select menus use the browser checkbox, independent of form input styles. */
-.ui.form .theme-dropdown-panel input.theme-dropdown-checkbox {
+:is(.ui.form, body) .theme-dropdown-panel input.theme-dropdown-checkbox {
   appearance: auto;
   display: inline-block;
   flex: none;
@@ -182,8 +182,8 @@
   accent-color: auto;
 }
 
-.ui.form .theme-dropdown-panel input.theme-dropdown-checkbox::before,
-.ui.form .theme-dropdown-panel input.theme-dropdown-checkbox::after {
+:is(.ui.form, body) .theme-dropdown-panel input.theme-dropdown-checkbox::before,
+:is(.ui.form, body) .theme-dropdown-panel input.theme-dropdown-checkbox::after {
   content: none;
 }
 

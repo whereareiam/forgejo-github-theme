@@ -46,7 +46,12 @@
 								{{end}}
 								<span class="text grey muted-links">
 									{{template "shared/user/authorlink" .Poster}}
-									{{ctx.Locale.Tr "repo.issues.commented_at" .HashTag $createdStr}}
+									{{if .Issue.IsPull}}
+										{{ctx.Locale.Tr "repo.issues.commented_at" .HashTag $createdStr}}
+									{{else}}
+										{{$createdStr}}
+										<template class="comment-action">{{ctx.Locale.Tr "repo.issues.commented_at" .HashTag (DateUtils.TimeSince .CreatedUnix)}}</template>
+									{{end}}
 								</span>
 							{{end}}
 						</div>
@@ -80,7 +85,7 @@
 				</div>
 			</div>
 		{{else if eq .Type 1}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="status">
 				<span class="badge tw-bg-green tw-text-white">{{svg "octicon-dot-fill"}}</span>
 				{{if not .OriginalAuthor}}
 					{{template "shared/user/avatarlink" dict "user" .Poster}}
@@ -95,7 +100,7 @@
 				</span>
 			</div>
 		{{else if eq .Type 2}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="status">
 				<span class="badge tw-bg-red tw-text-white">{{if .Issue.IsPull}}{{svg "octicon-git-pull-request-closed"}}{{else}}{{svg "octicon-circle-slash"}}{{end}}</span>
 				{{if not .OriginalAuthor}}
 					{{template "shared/user/avatarlink" dict "user" .Poster}}
@@ -138,7 +143,7 @@
 			{{else if eq .RefAction 2}}
 				{{$refTr = "reopening"}}
 			{{end}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="reference">
 				<span class="badge">{{svg "octicon-bookmark"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				{{if eq .RefAction 3}}<del>{{end}}
@@ -149,11 +154,20 @@
 				{{if eq .RefAction 3}}</del>{{end}}
 
 				<div class="detail flex-text-block">
-					<span class="text grey muted-links"><a href="{{.RefIssueLink ctx}}"><b>{{RenderRefIssueTitle $.Context (.RefIssueTitle ctx)}}</b> {{.RefIssueIdent ctx}}</a></span>
+					{{$source := .RefIssueLink ctx}}
+					<span class="text grey muted-links"><a href="{{$source}}">
+						{{- if and (not $.Issue.IsPull) $source .RefIssue -}}
+							{{- with .RefIssue -}}
+								{{- if not (.LoadPullRequest ctx) -}}
+									<span class="issue-reference-state" role="img" aria-label="{{if and .IsPull .PullRequest.HasMerged}}{{ctx.Locale.Tr "repo.pulls.merged"}}{{else if .IsClosed}}{{ctx.Locale.Tr "repo.issues.closed_title"}}{{else if and .IsPull (.PullRequest.IsWorkInProgress ctx)}}{{ctx.Locale.Tr "repo.issues.draft_title"}}{{else}}{{ctx.Locale.Tr "repo.issues.open_title"}}{{end}}">{{template "shared/issueicon" .}}</span>
+								{{- end -}}
+							{{- end -}}
+						{{- end -}}
+						<b>{{RenderRefIssueTitle $.Context (.RefIssueTitle ctx)}}</b> {{.RefIssueIdent ctx}}</a></span>
 				</div>
 			</div>
 		{{else if eq .Type 4}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="commit">
 				<span class="badge">{{svg "octicon-bookmark"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -171,7 +185,7 @@
 			</div>
 		{{else if eq .Type 7}}
 			{{if or .AddedLabels .RemovedLabels}}
-				<div class="timeline-item event" id="{{.HashTag}}">
+				<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="label" data-label-action="{{if and .AddedLabels .RemovedLabels}}both{{else if .AddedLabels}}added{{else}}removed{{end}}">
 					<span class="badge">{{svg "octicon-tag"}}</span>
 					{{template "shared/user/avatarlink" dict "user" .Poster}}
 					<span class="text grey muted-links">
@@ -235,7 +249,7 @@
 				</span>
 			</div>
 		{{else if eq .Type 10}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="activity">
 				<span class="badge">{{svg "octicon-pencil"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -255,7 +269,7 @@
 				</span>
 			</div>
 		{{else if eq .Type 12}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="activity">
 				<span class="badge">{{svg "octicon-clock"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -264,7 +278,7 @@
 				</span>
 			</div>
 		{{else if eq .Type 13}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="activity">
 				<span class="badge">{{svg "octicon-clock"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -283,7 +297,7 @@
 				</div>
 			</div>
 		{{else if eq .Type 14}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="activity">
 				<span class="badge">{{svg "octicon-clock"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -302,7 +316,7 @@
 				</div>
 			</div>
 		{{else if eq .Type 15}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="activity">
 				<span class="badge">{{svg "octicon-clock"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -345,7 +359,7 @@
 				</span>
 			</div>
 		{{else if eq .Type 19}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="relationships">
 				<span class="badge">{{svg "octicon-package-dependents"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -369,7 +383,7 @@
 				{{end}}
 			</div>
 		{{else if eq .Type 20}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="relationships">
 				<span class="badge">{{svg "octicon-package-dependents"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -487,7 +501,7 @@
 				{{end}}
 			</div>
 		{{else if eq .Type 23}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="moderation">
 				<span class="badge">{{svg "octicon-lock"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				{{if .Content}}
@@ -503,7 +517,7 @@
 				{{end}}
 			</div>
 		{{else if eq .Type 24}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="moderation">
 				<span class="badge">{{svg "octicon-key"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -523,7 +537,7 @@
 				</span>
 			</div>
 		{{else if eq .Type 26}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="activity">
 				<span class="badge">{{svg "octicon-clock"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -595,7 +609,7 @@
 			{{end}}
 		{{else if eq .Type 30}}
 			{{if not $.UnitProjectsGlobalDisabled}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="activity">
 				<span class="badge">{{svg "octicon-project"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -701,7 +715,7 @@
 				</span>
 			</div>
 		{{else if or (eq .Type 36) (eq .Type 37)}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="moderation">
 				<span class="badge">{{svg "octicon-pin" 16}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				<span class="text grey muted-links">
@@ -711,7 +725,7 @@
 				</span>
 			</div>
 		{{else if eq .Type 38}}
-			<div class="timeline-item event" id="{{.HashTag}}">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="batch"{{if ne .Aggregator.PrevClosed .Aggregator.IsClosed}} data-status-change{{end}}>
 				<span class="badge">{{svg "octicon-list-unordered" 16}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 

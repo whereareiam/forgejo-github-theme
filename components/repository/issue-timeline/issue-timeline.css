@@ -1,0 +1,339 @@
+.theme-issue-timeline {
+  margin: 8px 0;
+}
+:is(.theme-issue-timeline, .issue-activity) {
+  color: var(--color-text);
+
+  & .issue-timeline-heading {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 24px;
+  }
+  & .issue-timeline-heading h2 {
+    margin: 0 auto 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+  & [data-fold][aria-pressed="false"] > svg:last-child,
+  & [data-fold][aria-pressed="true"] > svg:first-child {
+    display: none;
+  }
+  & > ol,
+  & .issue-mentions > ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  & .issue-timeline-heading .theme-dropdown-panel {
+    inset-inline: auto 0;
+    max-width: min(300px, 100vw - 32px);
+    width: 240px;
+    &:has(input[type="radio"]) {
+      width: 192px;
+    }
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: var(--github-shadow-floating-small);
+    & > .theme-dropdown-option {
+      padding: 6px 8px;
+      border: 0;
+      border-radius: var(--border-radius);
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+  & .issue-mentions {
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--border-radius);
+    & summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+    }
+    &[open] summary > svg {
+      transform: rotate(90deg);
+    }
+    & li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 8px 8px 40px;
+      &:not(:first-child) {
+        border-top: 1px solid var(--color-light-border);
+      }
+      & a {
+        color: var(--color-text-light-1);
+        overflow-wrap: anywhere;
+      }
+      & b {
+        color: var(--color-text);
+        font-weight: 600;
+      }
+      & relative-time {
+        margin-left: auto;
+        white-space: nowrap;
+        color: var(--color-text-light-1);
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+.page-content.repository.view.issue.github-issue-conversation[data-activity-open] {
+  --activity-width: min(452px, 45vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--activity-width);
+  & .theme-issue-sticky-bar {
+    right: var(--activity-width);
+  }
+  & .issue-title {
+    flex-wrap: wrap;
+  }
+  & > .ui.container {
+    min-width: 0;
+    width: calc(100% - 48px) !important;
+  }
+  & .theme-issue-sticky-content {
+    width: calc(100% - 48px);
+  }
+  & .issue-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & .issue-content-right.ui.segment {
+    position: static;
+  }
+}
+
+.issue-activity {
+  position: sticky;
+  inset: 0 auto auto;
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-inline-start: 1px solid var(--color-light-border);
+  background: var(--color-body);
+  color: var(--color-text);
+  &:modal {
+    position: fixed;
+    border: 0;
+  }
+  & > .issue-timeline-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-light-border);
+    background: var(--color-body);
+  }
+  & .issue-reference-state {
+    margin-right: 8px;
+  }
+  & > ol {
+    margin: 0 16px;
+    & > li {
+      position: relative;
+      padding: 12px 0 12px 44px;
+      color: var(--color-text-light-1);
+      font-size: 14px;
+      line-height: 21px;
+      overflow-wrap: anywhere;
+      &:first-child {
+        padding-top: 28px;
+      }
+      &:has(> details) {
+        padding-inline-start: 0;
+      }
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 20px;
+        width: 2px;
+        background: var(--color-timeline);
+      }
+      & > svg {
+        position: absolute;
+        left: 7px;
+        width: 28px;
+        height: 28px;
+        padding: 6px;
+        border-radius: 50%;
+        background: var(--color-box-header);
+        box-shadow: 0 0 0 4px var(--color-body);
+      }
+      & .avatar img {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+      }
+      & .text.grey {
+        color: var(--color-text-light-1) !important;
+      }
+      & .author {
+        color: var(--color-text) !important;
+        font-weight: 600;
+      }
+      & .detail {
+        margin-top: 8px;
+      }
+      & > div a:has(relative-time),
+      & .detail a {
+        text-decoration: underline;
+      }
+    }
+  }
+  & .activity-comment {
+    overflow: clip;
+    position: relative;
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--border-radius);
+    background: var(--color-body);
+    & > summary {
+      display: flex;
+      align-items: center;
+      padding: 8px;
+      cursor: pointer;
+      border-radius: var(--border-radius);
+      background: var(--color-box-header);
+      &::before {
+        content: "";
+        flex: none;
+        width: 7px;
+        height: 7px;
+        margin: 0 12px 0 6px;
+        border: solid var(--color-text-light-1);
+        border-width: 0 2px 2px 0;
+        transform: rotate(-45deg);
+      }
+      & .inline-timeline-avatar img {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+    }
+    &[open] > summary::before {
+      transform: rotate(45deg);
+    }
+    & > div {
+      padding: 16px;
+      color: var(--color-text);
+      border-top: 1px solid var(--color-light-border);
+    }
+    & .activity-reaction {
+      display: inline-flex;
+      gap: 4px;
+      margin: 12px 4px 0 0;
+      padding: 0 8px;
+      border: 1px solid var(--color-light-border);
+      border-radius: 20px;
+      font-size: 12px;
+    }
+  }
+  & > p {
+    padding: 16px;
+    color: var(--color-text-light-1);
+  }
+}
+body.issue-activity-modal {
+  overflow: hidden;
+}
+
+.github-issue-conversation .ui.timeline {
+  &:not([data-focused-timeline]) {
+    & .issue-label-batch,
+    & .issue-reference-state {
+      display: none;
+    }
+  }
+  &[data-focused-timeline] {
+    & .comment-editor-heading {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    & > [data-timeline-kind="activity"]:not([data-revealed], :target) {
+      display: none;
+    }
+    & .issue-reference-state {
+      display: inline-flex;
+      vertical-align: text-bottom;
+      margin-right: 8px;
+      & .octicon-issue-closed {
+        color: var(--github-fgColor-done) !important;
+      }
+    }
+    & > [data-grouped]:not([data-grouped="reference"], :target, [data-revealed]),
+    & > .event:has(> .issue-label-batch) > .text:not(.issue-label-batch) {
+      display: none;
+    }
+    & > [data-grouped="reference"]:not(:target, :focus-within, [data-revealed]) {
+      padding-top: 0;
+      & > :is(.badge, a.avatar, .text) {
+        display: none;
+      }
+    }
+    & > .theme-issue-timeline + .comment.form {
+      margin-block: 12px 20px;
+      &::before {
+        display: none;
+      }
+    }
+    & .render-content {
+      --preview-height: 512px;
+      & pre {
+        --preview-height: 320px;
+      }
+    }
+    & .issue-preview-collapsed {
+      max-height: calc(var(--preview-height) + var(--issue-code-space, 0px));
+      overflow-y: hidden;
+    }
+    & pre.issue-preview-collapsed {
+      --issue-code-space: 0px;
+    }
+    & .issue-preview-toggle {
+      margin-block: 8px;
+    }
+    & .issue-preview-toggle[hidden] {
+      display: none;
+    }
+  }
+}
+
+.github-issue-conversation [data-activity][hidden],
+.github-issue-conversation .issue-sort[hidden] {
+  display: none;
+}
+
+.github-issue-conversation [data-activity][aria-expanded="true"] {
+  background: var(--color-box-header);
+}
+.github-issue-conversation .issue-activity .activity-comment .comment-header-left > .text {
+  font-size: 14px;
+}
+@media (max-width: 767.98px) {
+  .github-issue-conversation .issue-title-header #issue-title-display > .button-row {
+    order: -1;
+    justify-content: flex-end;
+    & > .primary {
+      margin-inline-end: auto;
+    }
+  }
+}
