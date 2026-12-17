@@ -1849,6 +1849,24 @@ describe("Forgejo 15 native integration", () => {
     expect(pull.indexOf("{{$state := ")).toBeLessThan(pull.indexOf('<section id="pull-overview"'));
   });
 
+  it("aligns the pull request tabs, overview and conversation with avatars inside the comment headers", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(DIST_DIR, "forgejo", ...parts), "utf-8");
+    const tabs = read("templates", "repo", "pulls", "tab_menu.tmpl");
+    for (const page of ["Conversation", "Commits", "Files"])
+      expect(tabs).toContain(`{{if .PageIsPull${page}}}aria-current="page"{{end}}`);
+    expect(tabs).toContain('{{ctx.Locale.Tr "user.overview"}}');
+    expect(tabs).not.toContain(".NumComments");
+    expect(tabs).toContain('href="{{.Issue.Link}}#pull-checks"');
+    expect(tabs).toContain("(not .Repository.IsArchived) (not .Issue.IsClosed) (not .Issue.PullRequest.HasMerged)");
+    expect(tabs).toContain("(or .LatestCommitStatus .MissingRequiredChecks)");
+    expect(tabs).toContain('Eval $count "+" (len .MissingRequiredChecks)');
+    const css = read("public", "assets", "css", "components", "pages", "pull-review.css");
+    expect(css).toContain("background: var(--github-underlineNav-borderColor-active);");
+    expect(css).toMatch(/& \.github-pull-overview \{[^}]*margin: 0 0 16px;/);
+    // The shared conversation layout already places avatars inside the header at every width.
+    expect(css).not.toMatch(/\.timeline-avatar|\.inline-timeline-avatar|\.issue-content-left > \.ui\.timeline/);
+  });
+
   it("opens a pull request's conversation with GitHub's overview, reusing Forgejo's merge controls", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const css = read("styles", "pages", "pull-review.css");
@@ -2075,7 +2093,9 @@ describe("Forgejo 15 native integration", () => {
     expect(checks).toContain(
       '<details class="github-pull-overview-segment github-pull-overview-checks" name="pull-overview-segment"'
     );
-    expect(checks.indexOf("<summary>")).toBeLessThan(checks.indexOf('<div class="github-pull-overview-panel">'));
+    expect(checks.indexOf("<summary>")).toBeLessThan(
+      checks.indexOf('<div class="github-pull-overview-panel" id="pull-checks" tabindex="-1">')
+    );
     expect(checks).toContain('{{template "repo/issue/view_content/pull_merge_check_row" dict "Status" .');
     expect(checks).toContain('{{ctx.Locale.Tr "repo.pulls.status_checks_requested"}}');
     expect(checks).toContain("{{if .CommitStatus}}{{$state = .CommitStatus.State}}{{end}}");

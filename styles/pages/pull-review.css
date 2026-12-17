@@ -97,55 +97,53 @@
     vertical-align: middle;
     margin-left: 4px;
   }
-  & .ui.pull.tabs.container {
-    overflow: visible;
-    width: 100%;
-    margin-bottom: 16px;
-  }
-  & .ui.pull.tabular.menu {
-    scrollbar-width: none;
+  /* The active underline sits on the divider, 8px below the tab's 32px hit area. */
+  & .pull.tabs.container {
+    display: flex;
     align-items: flex-start;
-    height: 40px;
-    border: 0;
-    box-shadow: inset 0 -1px 0 var(--color-light-border) !important;
-    min-height: 40px;
-    margin: 0;
-    gap: 0;
-    background: transparent;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    box-shadow: inset 0 -1px 0 var(--color-light-border);
 
-    & > .item {
-      box-sizing: border-box;
-      height: 40px;
-      line-height: 21px;
+    & > a {
       display: inline-flex;
+      flex: none;
+      position: relative;
       align-items: center;
       gap: 8px;
-      padding: 8px 12px;
-      margin: 0;
-      border: 1px solid transparent;
-      min-height: 40px;
-      position: relative;
+      padding: 6px 8px;
+      border-radius: var(--border-radius);
       color: var(--color-text);
       font-size: 14px;
-      font-weight: 400;
-    }
-    & > .item.active {
-      background: var(--color-body);
-      font-weight: 400;
-      border-color: var(--color-light-border);
-      border-bottom-color: var(--color-body);
-      border-radius: var(--border-radius) var(--border-radius) 0 0;
-      margin-bottom: -1px;
-      z-index: 1;
-    }
-    & > .item:not(.active):hover {
-      background: var(--github-control-transparent-bgColor-hover);
-      border-radius: var(--border-radius);
-    }
-  }
+      line-height: 20px;
+      white-space: nowrap;
+      text-decoration: none;
 
-  & .pull.tabs > .ui.tabs.divider {
-    display: none;
+      & > svg {
+        color: var(--color-text-light-1);
+      }
+      &[href]:hover {
+        background: var(--github-control-transparent-bgColor-hover);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--github-borderColor-accent-emphasis);
+        outline-offset: -2px;
+      }
+      &[aria-current="page"] {
+        font-weight: 600;
+        &::after {
+          content: "";
+          position: absolute;
+          inset: auto 0 -8px;
+          height: 2px;
+          border-radius: var(--border-radius);
+          background: var(--github-underlineNav-borderColor-active);
+        }
+      }
+    }
   }
   & .pull-review-change-summary {
     margin-left: auto;
@@ -160,17 +158,6 @@
   &.github-conversation .issue-content {
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 24px;
-  }
-  &.github-conversation .issue-content-left > .ui.timeline {
-    margin-left: 40px;
-    padding-left: 16px;
-  }
-  &.github-conversation .timeline-item.comment > .timeline-avatar {
-    display: block;
-    left: -56px;
-  }
-  &.github-conversation .comment-header .inline-timeline-avatar {
-    display: none !important;
   }
   &.commits .commit-list .message {
     min-width: 0;
@@ -201,7 +188,7 @@
     --merge-section-divider: color-mix(in srgb, var(--color-light-border) 70%, transparent);
     position: relative;
     z-index: 3;
-    margin: 0 0 16px 56px;
+    margin: 0 0 16px;
     border: 1px solid var(--color-light-border);
     border-radius: var(--border-radius);
     background: var(--color-box-body);
@@ -916,23 +903,9 @@
     }
   }
   @media (max-width: 767.98px) {
-    & .github-pull-overview {
-      margin-left: 0;
-    }
     &.github-conversation .issue-content {
       grid-template-columns: minmax(0, 1fr);
     }
-    &.github-conversation .issue-content-left > .ui.timeline {
-      margin-left: 0;
-      padding-left: 0;
-    }
-    &.github-conversation .timeline-item.comment > .timeline-avatar {
-      display: none;
-    }
-    &.github-conversation .comment-header .inline-timeline-avatar {
-      display: inline-flex !important;
-    }
-
     & > .ui.container {
       width: calc(100% - 32px) !important;
       margin: 16px auto !important;
@@ -958,18 +931,6 @@
     & .issue-title h1 {
       font-size: 24px;
       line-height: 32px;
-    }
-    & .pull.tabs.container {
-      overflow-x: auto;
-    }
-    & .pull.tabular.menu {
-      width: max-content;
-      min-width: 100%;
-      flex-wrap: nowrap;
-    }
-    & .pull.tabular.menu > .item {
-      padding: 8px;
-      white-space: nowrap;
     }
     & .pull-review-change-summary {
       display: none;

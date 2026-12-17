@@ -47,7 +47,7 @@ Template Attributes:
 		</span>
 		<span class="github-pull-overview-bar" aria-hidden="true"></span>
 	</summary>
-	<div class="github-pull-overview-panel">
+	<div class="github-pull-overview-panel" id="pull-checks" tabindex="-1">
 		{{/* GitHub groups the checks: failing first, then those in progress, skipped and successful. */}}
 		{{if ne (print $failing) "0"}}
 			<details class="pull-merge-check-group" open>

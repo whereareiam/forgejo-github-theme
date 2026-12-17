@@ -1,23 +1,41 @@
-<div class="ui pull tabs container">
-	<div class="ui top attached pull tabular menu">
-		<a class="item {{if .PageIsPullConversation}}active{{end}}" href="{{.Issue.Link}}">
-			{{svg "octicon-comment-discussion"}}
-			{{ctx.Locale.Tr "repo.pulls.tab_conversation"}}
-			<span class="theme-counter theme-counter-tab">{{.Issue.NumComments}}</span>
+<nav class="pull tabs container" aria-label="{{ctx.Locale.Tr "repo.pulls"}}">
+	<a {{if .PageIsPullConversation}}aria-current="page"{{end}} href="{{.Issue.Link}}">
+		{{svg "octicon-tasklist"}}
+		{{ctx.Locale.Tr "user.overview"}}
+	</a>
+	<a {{if .PageIsPullCommits}}aria-current="page"{{end}} {{if .NumCommits}}href="{{.Issue.Link}}/commits"{{end}}>
+		{{svg "octicon-git-commit"}}
+		{{ctx.Locale.Tr "repo.pulls.tab_commits"}}
+		<span class="theme-counter theme-counter-tab">{{if .NumCommits}}{{.NumCommits}}{{else}}-{{end}}</span>
+	</a>
+	{{/* Forgejo lists checks in the open pull request's overview. A fragment inside the disclosure opens it. */}}
+	{{if and (not .Repository.IsArchived) (not .Issue.IsClosed) (not .Issue.PullRequest.HasMerged) (or .LatestCommitStatus .MissingRequiredChecks)}}
+		{{$count := 0}}
+		{{if .LatestCommitStatuses}}{{$count = len .LatestCommitStatuses}}{{end}}
+		{{if .MissingRequiredChecks}}{{$count = Eval $count "+" (len .MissingRequiredChecks)}}{{end}}
+		<a href="{{.Issue.Link}}#pull-checks">
+			{{svg "octicon-checklist"}}
+			{{template "theme/phrase" dict "Key" "pulls.overview.checks" "Fallback" (ctx.Locale.Tr "repo.pulls.status_checks_show_all")}}
+			<span class="theme-counter theme-counter-tab">{{$count}}</span>
 		</a>
-		<a class="item {{if .PageIsPullCommits}}active{{end}}" {{if .NumCommits}}href="{{.Issue.Link}}/commits"{{end}}>
-			{{svg "octicon-git-commit"}}
-			{{ctx.Locale.Tr "repo.pulls.tab_commits"}}
-			<span class="theme-counter theme-counter-tab">{{if .NumCommits}}{{.NumCommits}}{{else}}-{{end}}</span>
-		</a>
-		<a class="item {{if .PageIsPullFiles}}active{{end}}" href="{{.Issue.Link}}/files">
-			{{svg "octicon-diff"}}
-			{{ctx.Locale.Tr "repo.pulls.tab_files"}}
-			<span class="theme-counter theme-counter-tab">{{if .NumFiles}}{{.NumFiles}}{{else}}-{{end}}</span>
-		</a>
-		{{if or .Diff.TotalAddition .Diff.TotalDeletion}}
-        <span class="pull-review-change-summary">{{template "repo/diff/change_summary" dict "Addition" .Diff.TotalAddition "Deletion" .Diff.TotalDeletion}}</span>
-		{{end}}
-	</div>
-	<div class="ui tabs divider"></div>
-</div>
+	{{end}}
+	<a {{if .PageIsPullFiles}}aria-current="page"{{end}} href="{{.Issue.Link}}/files">
+		{{svg "octicon-file-diff"}}
+		{{ctx.Locale.Tr "repo.pulls.tab_files"}}
+		<span class="theme-counter theme-counter-tab">{{if .NumFiles}}{{.NumFiles}}{{else}}-{{end}}</span>
+	</a>
+	{{if or .Diff.TotalAddition .Diff.TotalDeletion}}
+		<span class="pull-review-change-summary">{{template "repo/diff/change_summary" dict "Addition" .Diff.TotalAddition "Deletion" .Diff.TotalDeletion}}</span>
+	{{end}}
+</nav>
+<script>
+	// On narrow screens bring the active tab into view without moving the page or its fragment target.
+	((tabs) => {
+		const current = tabs.querySelector('[aria-current="page"]');
+		if (!current || tabs.scrollWidth <= tabs.clientWidth) return;
+		const tab = current.getBoundingClientRect();
+		const row = tabs.getBoundingClientRect();
+		if (tab.right > row.right) tabs.scrollBy(tab.right - row.right, 0);
+		else if (tab.left < row.left) tabs.scrollBy(tab.left - row.left, 0);
+	})(document.currentScript.previousElementSibling);
+</script>
