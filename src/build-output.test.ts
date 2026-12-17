@@ -379,6 +379,20 @@ it("resets Fomantic's will-change on dropdown menus and modals", () => {
   }
 });
 
+it("shows the textarea focus ring immediately in every theme", () => {
+  const themes = fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name) && !name.endsWith("-auto.css"));
+  expect(themes.length).toBeGreaterThan(0);
+  for (const theme of themes) {
+    const css = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");
+    // A transition on all properties starts the outline at the text colour and the browser's default width.
+    const transitions = [...css.matchAll(/[^{}]*\btextarea\b[^{}]*\{[^{}]*?\btransition:([^;}]+)/g)];
+    expect(
+      transitions.map(match => match[1]),
+      theme
+    ).toEqual([expect.stringMatching(/^background-color [^,]*(?:cubic-bezier\([^)]+\))?$/)]);
+  }
+});
+
 it("keeps pressed buttons and the merge menu where GitHub has them", () => {
   // GitHub's buttons only change colour when pressed. A transform would also make the pressed button the
   // positioning parent of a menu inside it, which moved the open merge menu while its caret was held (#198).

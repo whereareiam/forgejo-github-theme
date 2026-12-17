@@ -76,10 +76,12 @@ this list in the same pull request. Never use file, component or style names as 
 | `dependencies`   | a dependency or build-tool update                 | Dependencies  |
 | `skip-changelog` | anything a reader of the release would not notice | not listed    |
 
-Apply exactly one of them; the pull request metadata check enforces it with the title format. A fix for a bug that only
-existed on `dev` is `skip-changelog`. Add `major` when admins must act on upgrade, for example a new minimum Forgejo
-version; it raises the major version and does not add a section. `suggestion` marks an idea that has not been decided on
-yet. `upstream` marks an issue that waits for a change in Forgejo before the theme can do it.
+Select exactly one category label in the Labels sidebar before opening the pull request if you have permission to label
+it. The metadata check validates the title and label as soon as the pull request opens. If you cannot apply labels, a
+maintainer can add one and GitHub will run the check again. A fix for a bug that only existed on `dev` is
+`skip-changelog`. Add `major` when admins must act on upgrade, for example a new minimum Forgejo version; it raises the
+major version and does not add a section. `suggestion` marks an idea that has not been decided on yet. `upstream` marks
+an issue that waits for a change in Forgejo before the theme can do it.
 
 #### Release notes and screenshots
 

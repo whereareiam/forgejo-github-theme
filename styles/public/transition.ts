@@ -58,10 +58,7 @@ const transition = css`
   /* Gitea 表单元素原始过渡覆盖 */
   /* 排除复选框和单选框 */
   input:not([type="checkbox"], [type="radio"]),
-  textarea,
   tr,
-  .ui.input textarea,
-  .ui.form textarea,
   .ui.form input:not([type]),
   .ui.form input[type="date"],
   .ui.form input[type="datetime-local"],
@@ -75,6 +72,12 @@ const transition = css`
   .ui.form input[type="file"],
   .ui.form input[type="url"] {
     transition: 80ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  /* Show the focus ring immediately. Animating the outline starts it at the text colour and the browser's width. */
+  textarea,
+  .ui.input textarea,
+  .ui.form textarea {
+    transition: background-color 80ms cubic-bezier(0.33, 1, 0.68, 1);
   }
   /* GitHub's buttons change colour when pressed and never move. */
   .ui.button {
