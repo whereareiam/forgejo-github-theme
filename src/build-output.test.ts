@@ -1870,6 +1870,10 @@ describe("Forgejo 15 native integration", () => {
     expect(tabs).toContain("(not .Repository.IsArchived) (not .Issue.IsClosed) (not .Issue.PullRequest.HasMerged)");
     expect(tabs).toContain("(or .LatestCommitStatus .MissingRequiredChecks)");
     expect(tabs).toContain('Eval $count "+" (len .MissingRequiredChecks)');
+    expect(tabs).toContain("{{if or .LatestCommitStatus .MissingRequiredChecks}}");
+    expect(tabs).toMatch(/\/js\/pull-favicon\.js\?v=[a-f0-9]{10}" defer/);
+    expect(tabs).toContain('data-state="{{if .LatestCommitStatus}}{{.LatestCommitStatus.State}}{{end}}"');
+    expect(tabs).toContain("{{if .MissingRequiredChecks}}data-missing-checks{{end}}");
     const css = read("public", "assets", "css", "components", "pages", "pull-review.css");
     expect(css).toContain("background: var(--github-underlineNav-borderColor-active);");
     expect(css).toMatch(/& \.github-pull-overview \{[^}]*margin: 0 0 16px;/);
