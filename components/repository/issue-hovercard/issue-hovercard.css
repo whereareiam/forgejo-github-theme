@@ -40,3 +40,37 @@
 .theme-hovercard-body.markdown :is(img, video, table, pre) {
   display: none;
 }
+
+/* Keep the author's link and its Markdown formatting intact. Only the icon carries the status colour. */
+a.ref-issue:has(> .theme-reference-status) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Inline blocks do not propagate a surrounding deletion's text decoration. */
+del a.ref-issue:has(> .theme-reference-status) {
+  text-decoration-line: line-through;
+}
+
+a.ref-issue > .theme-reference-status {
+  & > svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    vertical-align: text-bottom;
+    margin-inline-end: 3px;
+  }
+  & > :is(.octicon-issue-closed, .octicon-git-merge) {
+    color: var(--github-fgColor-done) !important;
+  }
+  & > :is(.octicon-issue-opened, .octicon-git-pull-request) {
+    color: var(--github-fgColor-success) !important;
+  }
+  & > .octicon-git-pull-request-closed {
+    color: var(--color-red) !important;
+  }
+  & > .octicon-git-pull-request-draft {
+    color: var(--color-text-light-1) !important;
+  }
+}
