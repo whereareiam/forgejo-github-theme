@@ -120,6 +120,27 @@
   font-weight: 500;
 }
 
+.github-org .org-fork-origin {
+  margin-top: 4px;
+  color: var(--color-text-light-1);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+
+  & a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  & a:hover {
+    color: var(--color-primary);
+  }
+}
+
 .github-org .profile-repositories .flex-item-body {
   margin: 8px 0;
   color: var(--color-text-light-1);
@@ -161,10 +182,12 @@
   margin-top: 4px;
 }
 
-.org-repository-view .profile-repositories .flex-item-trailing > * + *::before {
-  content: "·";
-  margin-right: 8px;
-  color: var(--color-text-light-1);
+@media (min-width: 768px) {
+  .org-repository-view .profile-repositories .flex-item-trailing > * + *::before {
+    content: "·";
+    margin-right: 8px;
+    color: var(--color-text-light-1);
+  }
 }
 
 .org-repository-view .profile-repositories .flex-item-title > a.name {

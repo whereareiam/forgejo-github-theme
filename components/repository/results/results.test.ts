@@ -219,3 +219,33 @@ describe("repository search enhancement", () => {
     expect(f.history.pushState).not.toHaveBeenCalled();
   });
 });
+
+describe("organization repository metadata", () => {
+  const list = readFileSync(new URL("./list.tmpl", import.meta.url), "utf8");
+  const counts = readFileSync(new URL("./open_counts.tmpl", import.meta.url), "utf8");
+
+  it("only requests counts for organization rows with known unit access", () => {
+    expect(list).toContain("and .PageIsViewRepositories .Org");
+    expect(list).toContain("or .IsAdmin .IsOrganizationOwner");
+    expect(list).toMatch(
+      /{{if and \$org \(or \$managesOrg \(and \$unrestricted \(not \.IsPrivate\)\)\)}}\s*{{template "components\/repository\/results\/open_counts" \./
+    );
+    expect(counts.match(/\.LoadUnits ctx/g)).toHaveLength(1);
+    expect(counts).toContain('eq .Type.String "TypeIssues"');
+    expect(counts).toContain('eq .Type.String "TypePullRequests"');
+    expect(counts).toMatch(/{{if \$issues}}\s*{{template .*"\/issues\?state=open".*\.NumOpenIssues ctx/);
+    expect(counts).toMatch(
+      /{{if and \$pulls \.CanEnablePulls}}\s*{{template .*"\/pulls\?state=open".*\.NumOpenPulls ctx/
+    );
+    expect(counts).toContain("{{CountFmt .Count}}");
+  });
+
+  it("requires a visible parent before replacing the fork icon with its origin", () => {
+    expect(list).toContain("and $org .IsFork (not (.GetBaseRepo ctx)) .BaseRepo");
+    expect(list).toContain("and $unrestricted (not .IsPrivate) (not (.LoadOwner ctx)) .Owner");
+    expect(list).toContain("or .Owner.Visibility.IsPublic (and $data.IsSigned .Owner.Visibility.IsLimited)");
+    expect(list).toMatch(/{{with \$origin}}\s*<div class="org-fork-origin">.*href="{{\.Link}}">{{\.FullName}}/);
+    expect(list).toContain("and .IsFork (not $origin)");
+    expect(list).not.toContain(".BaseRepo.FullName");
+  });
+});

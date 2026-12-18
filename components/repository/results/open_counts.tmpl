@@ -1,0 +1,24 @@
+{{/* The organization route has no UnitType constants. Load the enabled units once and use
+     Forgejo's unit names so external trackers and disabled features never get local counts. */}}
+{{if not (.LoadUnits ctx)}}
+	{{$issues := false}}
+	{{$pulls := false}}
+	{{range .Units}}
+		{{if eq .Type.String "TypeIssues"}}{{$issues = true}}{{end}}
+		{{if eq .Type.String "TypePullRequests"}}{{$pulls = true}}{{end}}
+	{{end}}
+	{{if $issues}}
+		{{template "components/repository/results/count" dict "Href" (print .Link "/issues?state=open") "Icon" "octicon-issue-opened" "Label" (ctx.Locale.Tr "repo.issues") "Count" (.NumOpenIssues ctx)}}
+	{{end}}
+	{{if and $pulls .CanEnablePulls}}
+		{{template "components/repository/results/count" dict "Href" (print .Link "/pulls?state=open") "Icon" "octicon-git-pull-request" "Label" (ctx.Locale.Tr "repo.pulls") "Count" (.NumOpenPulls ctx)}}
+	{{end}}
+{{end}}
+
+{{define "components/repository/results/count"}}
+	{{$label := printf "%s · %s %s" .Label (ctx.Locale.PrettyNumber .Count) (ctx.Locale.Tr "repo.issues.open_title")}}
+	<a class="flex-text-inline" href="{{.Href}}" aria-label="{{$label}}" data-tooltip-content="{{$label}}">
+		{{svg .Icon 16}}
+		{{CountFmt .Count}}
+	</a>
+{{end}}
