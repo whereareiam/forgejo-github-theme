@@ -85,7 +85,7 @@ const toggle = css`
         width: 44px;
       }
       &:after {
-        background: ${themeVars.color.input.background};
+        background: ${themeVars.color.input.toggleKnob};
         border-radius: ${otherThemeVars.border.radius};
         border: 1px solid ${themeVars.color.light.border};
         height: 21px;

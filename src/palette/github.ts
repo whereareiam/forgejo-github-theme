@@ -131,8 +131,9 @@ export function github2ThemeColor(githubColor: GitHubColor): ThemeColor {
     timeline: githubColor.borderColor.muted,
     input: {
       text: themeVars.color.text.self,
-      background: githubColor.bgColor.muted,
+      background: themeVars.color.body,
       toggleBackground: githubColor.bgColor.inset,
+      toggleKnob: githubColor.bgColor.muted,
       border: themeVars.color.light.border,
     },
     light: { self: themeVars.color.body, border: githubColor.borderColor.default },

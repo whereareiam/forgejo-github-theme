@@ -244,6 +244,7 @@ const other: Other = {
     text: themeVars.color.text.dark,
     background: "#fff",
     toggleBackground: "#d0d7de",
+    toggleKnob: themeVars.color.input.background,
     border: themeVars.color.secondary.dark.num1,
   },
   light: { self: "#00001706", border: "#0000171d" },

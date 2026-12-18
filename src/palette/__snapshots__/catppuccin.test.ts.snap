@@ -165,6 +165,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 1
       "border": "#45475a",
       "text": "var(--color-text)",
       "toggleBackground": "#181825",
+      "toggleKnob": "var(--color-input-background)",
     },
     "label": {
       "activeBg": "rgba(108, 112, 134, 0.5)",
@@ -815,6 +816,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 2
       "border": "#bcc0cc",
       "text": "var(--color-text)",
       "toggleBackground": "#e6e9ef",
+      "toggleKnob": "var(--color-input-background)",
     },
     "label": {
       "activeBg": "rgba(156, 160, 176, 0.5)",
@@ -1465,6 +1467,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 3
       "border": "#51576d",
       "text": "var(--color-text)",
       "toggleBackground": "#292c3c",
+      "toggleKnob": "var(--color-input-background)",
     },
     "label": {
       "activeBg": "rgba(115, 121, 148, 0.5)",
@@ -2115,6 +2118,7 @@ exports[`catppuccin 暗/亮模式语义 > light 主题 base.black 应为深色 4
       "border": "#494d64",
       "text": "var(--color-text)",
       "toggleBackground": "#1e2030",
+      "toggleKnob": "var(--color-input-background)",
     },
     "label": {
       "activeBg": "rgba(110, 115, 141, 0.5)",

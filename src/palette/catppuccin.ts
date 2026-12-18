@@ -110,6 +110,7 @@ export function catppuccin2ThemeColor(flavor: CatppuccinFlavor): ThemeColor {
       text: themeVars.color.text.self,
       background: flavor.colors.mantle.hex,
       toggleBackground: flavor.colors.mantle.hex,
+      toggleKnob: themeVars.color.input.background,
       border: flavor.colors.surface1.hex,
     },
     light: { self: themeVars.color.body, border: flavor.colors.surface1.hex },

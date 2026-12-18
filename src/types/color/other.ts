@@ -68,6 +68,7 @@ export const other = {
      * @example 管理设置中启用/禁用头像
      */
     toggleBackground: "color-input-toggle-background",
+    toggleKnob: "color-input-toggle-knob",
     border: null,
   },
   light: {
