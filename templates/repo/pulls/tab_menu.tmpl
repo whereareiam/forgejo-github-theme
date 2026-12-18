@@ -39,3 +39,9 @@
 		else if (tab.left < row.left) tabs.scrollBy(tab.left - row.left, 0);
 	})(document.currentScript.previousElementSibling);
 </script>
+{{/* All pull request tabs receive Forgejo's aggregate status and the checks still expected by branch protection. */}}
+{{if or .LatestCommitStatus .MissingRequiredChecks}}
+	<script src="{{AssetUrlPrefix}}/js/pull-favicon.js" defer
+		data-state="{{if .LatestCommitStatus}}{{.LatestCommitStatus.State}}{{end}}"
+		{{if .MissingRequiredChecks}}data-missing-checks{{end}}></script>
+{{end}}
