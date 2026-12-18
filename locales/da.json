@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Opret nyt arkiv",
+  "org.import": "Importér",
+  "org.new": "Nyt",
+  "org.first_repository": "Opret det første arkiv for {organization}",
   "pulls.checks.title_pending": "Nogle kontroller er ikke færdige endnu",
   "pulls.checks.title_failure": "Nogle kontroller lykkedes ikke",
   "pulls.checks.count_failing": "{count} mislykket",

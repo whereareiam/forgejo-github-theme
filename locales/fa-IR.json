@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "ایجاد مخزن جدید",
+  "org.import": "درون‌ریزی",
+  "org.new": "جدید",
+  "org.first_repository": "اولین مخزن {organization} را ایجاد کنید",
   "pulls.checks.title_pending": "برخی بررسی‌ها هنوز تمام نشده‌اند",
   "pulls.checks.title_failure": "برخی بررسی‌ها موفق نبودند",
   "pulls.checks.count_failing": "{count} ناموفق",

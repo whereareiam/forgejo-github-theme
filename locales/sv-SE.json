@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Skapa nytt arkiv",
+  "org.import": "Importera",
+  "org.new": "Nytt",
+  "org.first_repository": "Skapa det första arkivet för {organization}",
   "pulls.checks.title_pending": "Vissa kontroller är inte klara än",
   "pulls.checks.title_failure": "Vissa kontroller lyckades inte",
   "pulls.checks.count_failing": "{count} misslyckade",

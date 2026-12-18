@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Luo uusi tietovarasto",
+  "org.import": "Tuo",
+  "org.new": "Uusi",
+  "org.first_repository": "Luo organisaation {organization} ensimmäinen tietovarasto",
   "pulls.checks.title_pending": "Jotkin tarkistukset ovat vielä kesken",
   "pulls.checks.title_failure": "Jotkin tarkistukset eivät onnistuneet",
   "pulls.checks.count_failing": "{count} epäonnistunut",

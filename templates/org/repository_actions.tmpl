@@ -1,4 +1,21 @@
-{{if .CanCreateOrgRepo}}
-	{{if not .DisableMigrations}}<a class="secondary button theme-control org-migrate" href="{{AppSubUrl}}/repo/migrate?org={{.Org.ID}}&mirror=1" aria-label="{{ctx.Locale.Tr "new_migrate.link"}}" data-tooltip-content="{{ctx.Locale.Tr "new_migrate.link"}}">{{svg "octicon-repo-push" 16}}</a>{{end}}
-	<a class="primary button theme-control profile-new-repo" href="{{AppSubUrl}}/repo/create?org={{.Org.ID}}">{{if not (eq (printf "%s" (ExecuteTemplate .Context "org/view_mode" .)) "repositories")}}{{svg "octicon-repo" 16}}{{end}}{{ctx.Locale.Tr "new_repo.link"}}</a>
+{{/* GitHub's overview puts New beside the filters, or a full create action in the first-repository prompt. */}}
+{{if .Data.CanCreateOrgRepo}}
+	{{$first := eq .Placement "first"}}
+	{{$overview := eq .Placement "overview"}}
+	{{$migrate := print AppSubUrl "/repo/migrate?org=" .Data.Org.ID}}
+	{{if and (not $first) (not .Data.DisableMigrations)}}
+		<a class="secondary button theme-control org-migrate" href="{{$migrate}}&mirror=1" aria-label="{{ctx.Locale.Tr "new_migrate.link"}}" data-tooltip-content="{{ctx.Locale.Tr "new_migrate.link"}}">{{svg "octicon-repo-push" 16}}</a>
+	{{end}}
+	<a class="primary button theme-control profile-new-repo" href="{{AppSubUrl}}/repo/create?org={{.Data.Org.ID}}"{{if $overview}} aria-label="{{ctx.Locale.Tr "new_repo.link"}}"{{end}}>
+		{{if $overview}}
+			{{svg "octicon-repo" 16}}{{template "theme/phrase" dict "Key" "org.new" "Fallback" (ctx.Locale.Tr "new_repo.link")}}
+		{{else if $first}}
+			{{template "theme/phrase" dict "Key" "org.create_repository" "Fallback" (ctx.Locale.Tr "repo.create_repo")}}
+		{{else}}
+			{{ctx.Locale.Tr "new_repo.link"}}
+		{{end}}
+	</a>
+	{{if and $first (not .Data.DisableMigrations)}}
+		<a href="{{$migrate}}">{{template "theme/phrase" dict "Key" "org.import" "Fallback" (ctx.Locale.Tr "new_migrate.link")}}</a>
+	{{end}}
 {{end}}

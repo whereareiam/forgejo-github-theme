@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Створити репозиторій",
+  "org.import": "Імпорт",
+  "org.new": "Створити",
+  "org.first_repository": "Створіть перший репозиторій організації {organization}",
   "pulls.checks.title_pending": "Деякі перевірки ще не завершено",
   "pulls.checks.title_failure": "Деякі перевірки не пройшли",
   "pulls.checks.count_failing": "не пройдено: {count}",

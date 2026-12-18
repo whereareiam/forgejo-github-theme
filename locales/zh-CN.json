@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "创建新仓库",
+  "org.import": "导入",
+  "org.new": "新建",
+  "org.first_repository": "为 {organization} 创建第一个仓库",
   "pulls.checks.title_pending": "部分检测尚未完成",
   "pulls.checks.title_failure": "部分检测未通过",
   "pulls.checks.count_failing": "{count} 个失败",

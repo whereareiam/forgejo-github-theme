@@ -1,6 +1,6 @@
 {{template "base/component_assets" .}}
 {{$isUserProfile := and (not .Repository) .ContextUser .ContextUser.IsIndividual (or .PageIsUserProfile .PageIsViewProjects .IsPackagesPage .IsCodePage)}}
-{{$isOrganization := and (not .Repository) .Org}}
+{{$isOrganization := and (not .Repository) .OrgLink .Org}}
 {{if or $isUserProfile $isOrganization}}
 <header class="profile-global-header{{if $isOrganization}} organization-global-header{{end}}">
 {{end}}

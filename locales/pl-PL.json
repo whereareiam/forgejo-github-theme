@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Utwórz repozytorium",
+  "org.import": "Importuj",
+  "org.new": "Nowe",
+  "org.first_repository": "Utwórz pierwsze repozytorium organizacji {organization}",
   "pulls.checks.title_pending": "Niektóre kontrole jeszcze się nie zakończyły",
   "pulls.checks.title_failure": "Niektóre kontrole nie powiodły się",
   "pulls.checks.count_failing": "nieudane: {count}",

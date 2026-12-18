@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Új tároló létrehozása",
+  "org.import": "Importálás",
+  "org.new": "Új",
+  "org.first_repository": "Hozza létre a(z) {organization} első tárolóját",
   "pulls.checks.title_pending": "Néhány ellenőrzés még nem fejeződött be",
   "pulls.checks.title_failure": "Néhány ellenőrzés nem volt sikeres",
   "pulls.checks.count_failing": "{count} sikertelen",

@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "새 저장소 만들기",
+  "org.import": "가져오기",
+  "org.new": "새로 만들기",
+  "org.first_repository": "{organization}의 첫 번째 저장소 만들기",
   "pulls.checks.title_pending": "일부 확인이 아직 완료되지 않았습니다",
   "pulls.checks.title_failure": "일부 확인이 성공하지 못했습니다",
   "pulls.checks.count_failing": "실패 {count}개",

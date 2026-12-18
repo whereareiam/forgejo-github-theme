@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Create a new repository",
+  "org.import": "Import",
+  "org.new": "New",
+  "org.first_repository": "Create your first {organization} repository",
   "pulls.checks.title_pending": "Some checks haven't completed yet",
   "pulls.checks.title_failure": "Some checks were not successful",
   "pulls.checks.count_failing": "{count} failing",

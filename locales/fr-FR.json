@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Créer un dépôt",
+  "org.import": "Importer",
+  "org.new": "Nouveau",
+  "org.first_repository": "Créez le premier dépôt de {organization}",
   "pulls.checks.title_pending": "Certains contrôles ne sont pas encore terminés",
   "pulls.checks.title_failure": "Certains contrôles n'ont pas réussi",
   "pulls.checks.count_failing": "{count} en échec",

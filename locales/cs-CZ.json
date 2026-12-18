@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Vytvořit nový repozitář",
+  "org.import": "Importovat",
+  "org.new": "Nový",
+  "org.first_repository": "Vytvořte první repozitář organizace {organization}",
   "pulls.checks.title_pending": "Některé kontroly ještě neskončily",
   "pulls.checks.title_failure": "Některé kontroly nebyly úspěšné",
   "pulls.checks.count_failing": "neúspěšné: {count}",

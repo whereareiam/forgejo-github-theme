@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Създаване на ново хранилище",
+  "org.import": "Импортиране",
+  "org.new": "Ново",
+  "org.first_repository": "Създайте първото хранилище на {organization}",
   "pulls.checks.title_pending": "Някои проверки още не са завършили",
   "pulls.checks.title_failure": "Някои проверки не бяха успешни",
   "pulls.checks.count_failing": "{count} неуспешни",
