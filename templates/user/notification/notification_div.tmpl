@@ -1,113 +1,56 @@
 <div role="main" aria-label="{{.Title}}" class="page-content user notification theme-sidebar-layout github-notifications" id="notification_div" data-sequence-number="{{.SequenceNumber}}" data-theme-sidebar="notification_sidebar_collapsed">
-	{{$notificationUnreadCount := call .NotificationUnreadCount}}
-	{{$current := "unread"}}{{if eq .Status 2}}{{$current = "read"}}{{end}}
-	{{template "user/notification/sidebar" dict "Data" . "Current" $current}}
+	{{$unread := call .NotificationUnreadCount}}
+	{{template "user/notification/sidebar" dict "Data" . "Current" "inbox" "Unread" $unread}}
 	<div class="ui container theme-sidebar-main">
-		<div class="theme-list-heading">
-			<div class="theme-list-title">
-				<button type="button" class="theme-icon-button" data-theme-sidebar-toggle data-theme-sidebar-expand aria-expanded="false" aria-label="{{ctx.Locale.Tr "toggle_menu"}}">{{svg "octicon-sidebar-expand" 16}}</button>
-				<h1>{{if eq .Status 2}}{{ctx.Locale.Tr "notification.read"}}{{else}}{{ctx.Locale.Tr "notification.unread"}}{{end}}</h1>
-			</div>
-			{{if eq .Status 1}}
-				<form class="{{if not $notificationUnreadCount}}tw-hidden{{end}}" action="{{AppSubUrl}}/notifications/purge" method="post">
-					<button class="ui secondary button theme-control">{{svg "octicon-checklist" 16}}{{ctx.Locale.Tr "notification.mark_all_as_read"}}</button>
-				</form>
+		<div class="theme-box-list-toolbar">
+			<button type="button" class="theme-icon-button" data-theme-sidebar-toggle data-theme-sidebar-expand aria-expanded="false" aria-label="{{ctx.Locale.Tr "toggle_menu"}}">{{svg "octicon-sidebar-expand" 16}}</button>
+			<nav class="notification-filters" aria-label="{{ctx.Locale.Tr "notifications"}}">
+				<a href="{{AppSubUrl}}/notifications?q=unread"{{if eq .Status 1}} aria-current="page"{{end}}>{{ctx.Locale.Tr "notification.unread"}}</a>
+				<a href="{{AppSubUrl}}/notifications?q=read"{{if eq .Status 2}} aria-current="page"{{end}}>{{ctx.Locale.Tr "notification.read"}}</a>
+			</nav>
+			{{if .Notifications}}
+				{{template "components/common/search/search" dict "Kind" "icon" "Local" true "ID" "notification-filter" "Placeholder" (ctx.Locale.Tr "filter")}}
 			{{end}}
 		</div>
-		<div class="tw-p-0">
-			<div id="notification_table">
-				{{if not .Notifications}}
-					<div class="tw-flex tw-items-center tw-flex-col tw-p-4">
-						{{svg "octicon-inbox" 56 "tw-mb-4"}}
-						{{if eq .Status 1}}
-							{{ctx.Locale.Tr "notification.no_unread"}}
-						{{else}}
-							{{ctx.Locale.Tr "notification.no_read"}}
-						{{end}}
-					</div>
-				{{else}}
-					{{range $notification := .Notifications}}
-						<div class="notifications-item tw-flex tw-items-center tw-flex-wrap tw-gap-2 tw-p-2" id="notification_{{.ID}}" data-status="{{.Status}}">
-							<div class="notifications-icon tw-ml-2 tw-mr-1 tw-self-start tw-mt-1">
-								{{if .Issue}}
-									{{template "shared/issueicon" .Issue}}
-								{{else}}
-									{{svg "octicon-repo" 16 "text grey"}}
-								{{end}}
-							</div>
-							<a class="notifications-link tw-flex tw-flex-1 tw-flex-col silenced" href="{{.Link ctx}}">
-								<div class="notifications-top-row tw-text-13 tw-break-anywhere">
-									{{.Repository.FullName}} {{if .Issue}}<span class="text light-3">#{{.Issue.Index}}</span>{{end}}
-									{{if eq .Status 3}}
-										{{svg "octicon-pin" 13 "text blue tw-mt-0.5 tw-ml-1"}}
-									{{end}}
-								</div>
-								<div class="notifications-bottom-row tw-text-16 tw-py-0.5">
-									<span class="issue-title tw-break-anywhere">
-										{{if .Issue}}
-											{{RenderRefIssueTitle $.Context .Issue.Title}}
-										{{else}}
-											{{.Repository.FullName}}
-										{{end}}
-									</span>
-								</div>
-							</a>
-							<div class="notifications-updated tw-items-center tw-mr-2">
-								{{if .Issue}}
-									{{DateUtils.TimeSince .Issue.UpdatedUnix}}
-								{{else}}
-									{{DateUtils.TimeSince .UpdatedUnix}}
-								{{end}}
-							</div>
-							<div class="notifications-buttons tw-items-center tw-justify-end tw-gap-1 tw-px-1">
-								{{if ne .Status 3}}
-									<form action="{{AppSubUrl}}/notifications/status" method="post">
-										<input type="hidden" name="notification_id" value="{{.ID}}">
-										<input type="hidden" name="status" value="pinned">
-										<button class="btn interact-bg tw-p-2" title="{{ctx.Locale.Tr "notification.pin"}}"
-											data-url="{{AppSubUrl}}/notifications/status"
-											data-status="pinned"
-											data-page="{{$.Page.Paginater.Current}}"
-											data-notification-id="{{.ID}}"
-											data-q="{{$.Keyword}}">
-											{{svg "octicon-pin"}}
-										</button>
-									</form>
-								{{end}}
-								{{if or (eq .Status 1) (eq .Status 3)}}
-									<form action="{{AppSubUrl}}/notifications/status" method="post">
-										<input type="hidden" name="notification_id" value="{{.ID}}">
-										<input type="hidden" name="status" value="read">
-										<input type="hidden" name="page" value="{{$.Page.Paginater.Current}}">
-										<button class="btn interact-bg tw-p-2" title="{{ctx.Locale.Tr "notification.mark_as_read"}}"
-											data-url="{{AppSubUrl}}/notifications/status"
-											data-status="read"
-											data-page="{{$.Page.Paginater.Current}}"
-											data-notification-id="{{.ID}}"
-											data-q="{{$.Keyword}}">
-											{{svg "octicon-check"}}
-										</button>
-									</form>
-								{{else if eq .Status 2}}
-									<form action="{{AppSubUrl}}/notifications/status" method="post">
-										<input type="hidden" name="notification_id" value="{{.ID}}">
-										<input type="hidden" name="status" value="unread">
-										<input type="hidden" name="page" value="{{$.Page.Paginater.Current}}">
-										<button class="btn interact-bg tw-p-2" title="{{ctx.Locale.Tr "notification.mark_as_unread"}}"
-											data-url="{{AppSubUrl}}/notifications/status"
-											data-status="unread"
-											data-page="{{$.Page.Paginater.Current}}"
-											data-notification-id="{{.ID}}"
-											data-q="{{$.Keyword}}">
-											{{svg "octicon-bell"}}
-										</button>
-									</form>
-								{{end}}
-							</div>
-						</div>
-					{{end}}
+		<div id="notification_table" class="theme-box-list">
+			<div class="theme-box-list-header">
+				<h1 class="theme-box-list-title">{{ctx.Locale.Tr "notifications"}}</h1>
+				{{if eq .Status 1}}
+					<form data-notifications-all class="{{if not $unread}}tw-hidden{{end}}" action="{{AppSubUrl}}/notifications/purge" method="post">
+						<button class="ui button theme-control theme-control-small">{{svg "octicon-checklist" 16}}{{ctx.Locale.Tr "notification.mark_all_as_read"}}</button>
+					</form>
 				{{end}}
 			</div>
+			{{range .Notifications}}
+				<div class="notifications-item" id="notification_{{.ID}}" data-status="{{.Status}}">
+					<a class="notifications-link" href="{{.Link ctx}}">
+						<span class="notifications-icon">
+							{{if .Issue}}{{template "shared/issueicon" .Issue}}{{else}}{{svg "octicon-repo" 16}}{{end}}
+						</span>
+						<span class="notifications-top-row">{{.Repository.FullName}}{{if .Issue}} #{{.Issue.Index}}{{end}}
+							{{if eq .Status 3}}{{svg "octicon-pin" 14 "text blue"}}{{end}}
+						</span>
+						<span class="notifications-bottom-row issue-title">{{if .Issue}}{{RenderRefIssueTitle $.Context .Issue.Title}}{{else}}{{.Repository.FullName}}{{end}}</span>
+					</a>
+					<div class="notifications-updated">{{if .Issue}}{{DateUtils.TimeSince .Issue.UpdatedUnix}}{{else}}{{DateUtils.TimeSince .UpdatedUnix}}{{end}}</div>
+					<div class="notifications-buttons">
+						{{if ne .Status 3}}
+							{{template "user/notification/action" dict "Data" $ "ID" .ID "Status" "pinned" "Label" (ctx.Locale.Tr "notification.pin") "Icon" "octicon-pin"}}
+						{{end}}
+						{{if eq .Status 2}}
+							{{template "user/notification/action" dict "Data" $ "ID" .ID "Status" "unread" "Label" (ctx.Locale.Tr "notification.mark_as_unread") "Icon" "octicon-mail"}}
+						{{else}}
+							{{template "user/notification/action" dict "Data" $ "ID" .ID "Status" "read" "Label" (ctx.Locale.Tr "notification.mark_as_read") "Icon" "octicon-check"}}
+						{{end}}
+					</div>
+				</div>
+			{{else}}
+				<div class="theme-empty theme-empty-compact">
+					{{svg "octicon-inbox" 48}}
+					<h2>{{if eq .Status 1}}{{ctx.Locale.Tr "notification.no_unread"}}{{else}}{{ctx.Locale.Tr "notification.no_read"}}{{end}}</h2>
+				</div>
+			{{end}}
+			<div class="notification-no-matches" role="status" hidden>{{ctx.Locale.Tr "search.no_results"}}</div>
 		</div>
 		{{template "base/paginate" .}}
 	</div>

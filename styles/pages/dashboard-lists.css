@@ -5,60 +5,170 @@
   margin-bottom: 16px;
 }
 
-.github-notifications #notification_table {
-  overflow: hidden;
+.github-notifications .notification-filters {
+  display: flex;
+  padding: 2px;
+  background: var(--color-box-header);
   border: 1px solid var(--color-light-border);
   border-radius: var(--border-radius);
 }
 
+.notification-filters > a {
+  padding: 2px 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.notification-filters > a:hover {
+  background: var(--color-hover);
+  text-decoration: none;
+}
+
+.notification-filters > a[aria-current] {
+  border-color: var(--color-light-border);
+  background: var(--color-body);
+  font-weight: 600;
+}
+
+.github-notifications .theme-box-list-header {
+  flex-wrap: wrap;
+  padding-block: 8px;
+}
+
 .github-notifications .notifications-item {
-  min-height: 55px;
-  padding: 8px 16px !important;
-  background: var(--color-box-header);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  position: relative;
+  padding-inline: 16px;
+  gap: 12px;
+}
+
+.github-notifications .notifications-item[hidden] {
+  display: none;
 }
 
 .github-notifications .notifications-item + .notifications-item {
   border-top: 1px solid var(--color-light-border);
 }
 
-/* Read notifications recede: no tint and a muted title. */
-.github-notifications .notifications-item[data-status="2"] {
-  background: transparent;
+.github-notifications .notifications-item:hover,
+.github-notifications .notifications-item:focus-within {
+  background: var(--color-box-header);
 }
 
-.github-notifications .notifications-item[data-status="2"] .issue-title {
-  color: var(--color-text-light-1);
+.github-notifications .notifications-link {
+  display: grid;
+  grid-template-columns: 8px 16px minmax(0, 1fr);
+  column-gap: 8px;
+  padding-block: 10px;
+  text-decoration: none;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 
-.github-notifications .notifications-item:hover {
-  background: var(--color-hover);
+.github-notifications .notifications-link::before {
+  content: "";
+  margin-top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
-.github-notifications .notifications-top-row {
+.github-notifications [data-status="1"] .notifications-link::before {
+  background: var(--github-bgColor-accent-emphasis);
+}
+
+.github-notifications .notifications-icon {
+  margin-top: 1px;
+  line-height: 1;
+}
+
+.github-notifications .notifications-top-row,
+.github-notifications .notifications-updated {
   color: var(--color-text-light-1);
   font-size: 12px;
   line-height: 18px;
 }
 
 .github-notifications .notifications-bottom-row {
-  padding: 0;
+  grid-column: 3;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 21px;
+  font-weight: 600;
 }
 
+.github-notifications [data-status="2"] .notifications-bottom-row {
+  color: var(--color-text-light-1);
+  font-weight: 400;
+}
+
+.github-notifications .notifications-link:hover .notifications-bottom-row {
+  color: var(--github-fgColor-accent);
+}
+
+.github-notifications .notifications-buttons,
 .github-notifications .notifications-updated {
-  color: var(--color-text-light-1);
-  font-size: 12px;
+  display: flex;
+  grid-area: 1 / 2;
+  justify-content: flex-end;
+  min-width: 68px;
+  gap: 4px;
 }
 
-.github-notifications .notifications-buttons .btn {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border-radius: var(--border-radius);
+.github-notifications .notifications-buttons {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.github-notifications .notifications-item:is(:hover, :focus-within) .notifications-buttons {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .github-notifications .notifications-item:is(:hover, :focus-within) .notifications-updated {
+    visibility: hidden;
+  }
+}
+
+.github-notifications .notifications-buttons form {
+  margin: 0;
+}
+
+.github-notifications .notification-no-matches {
+  padding: 32px;
+  text-align: center;
   color: var(--color-text-light-1);
+}
+
+@media (hover: none), (max-width: 767.98px) {
+  .github-notifications .theme-box-list-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .github-notifications .notifications-item {
+    gap: 0 8px;
+    padding: 8px;
+  }
+
+  .github-notifications .notifications-link {
+    padding-block: 0;
+  }
+
+  .github-notifications .notifications-buttons {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .github-notifications .notifications-item .notifications-updated {
+    grid-area: 2 / 1;
+    justify-content: start;
+    margin-inline-start: 40px;
+  }
 }
 
 /* Subscriptions: the issue list sits in the box under its header instead of drawing its own border. As specific as

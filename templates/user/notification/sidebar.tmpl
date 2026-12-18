@@ -1,11 +1,10 @@
 {{/* The notifications sidebar, shared by the inbox and the subscription pages. Data is the page context; Current names
-the page (unread, read, subscriptions or watching). */}}
-{{$notificationUnreadCount := call .Data.NotificationUnreadCount}}
+the page (inbox, subscriptions or watching). */}}
+{{$notificationUnreadCount := .Unread}}
 <aside class="theme-sidebar" aria-label="{{ctx.Locale.Tr "notifications"}}">
 	<div class="theme-sidebar-content">
 		<nav aria-label="{{ctx.Locale.Tr "notifications"}}">
-			<a class="{{if eq .Current "unread"}}active{{end}}" href="{{AppSubUrl}}/notifications?q=unread">{{svg "octicon-inbox" 16}}<span>{{ctx.Locale.Tr "notification.unread"}}</span><span class="theme-counter notifications-unread-count{{if not $notificationUnreadCount}} tw-hidden{{end}}">{{$notificationUnreadCount}}</span></a>
-			<a class="{{if eq .Current "read"}}active{{end}}" href="{{AppSubUrl}}/notifications?q=read">{{svg "octicon-check" 16}}<span>{{ctx.Locale.Tr "notification.read"}}</span></a>
+			<a class="{{if eq .Current "inbox"}}active{{end}}" href="{{AppSubUrl}}/notifications">{{svg "octicon-inbox" 16}}<span>{{ctx.Locale.Tr "notifications"}}</span><span class="theme-counter notifications-unread-count{{if not $notificationUnreadCount}} tw-hidden{{end}}">{{$notificationUnreadCount}}</span></a>
 		</nav>
 		<hr>
 		<nav aria-label="{{ctx.Locale.Tr "notification.subscriptions"}}">
