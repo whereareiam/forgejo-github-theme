@@ -32,7 +32,6 @@ export default css`
       & .switch {
         display: flex;
         align-items: center;
-        gap: 8px;
         border: 0;
         box-shadow: none;
         background: transparent;
@@ -44,12 +43,21 @@ export default css`
         border: 0;
         box-shadow: none;
         background: transparent;
-        padding: 4px;
-        min-height: 32px;
+        /* Forgejo overlaps the neighbours of the active tab. Each hover surface needs its own full width. */
+        margin: 0;
+        padding: 0 8px;
+        min-height: 30px;
         color: ${themeVars.color.text.light.num1};
         font-size: 14px;
         font-weight: 400;
-        outline: none;
+        line-height: 30px;
+        text-decoration: none;
+        &:hover {
+          background: ${themeVars.github.control.transparent.bgColor.hover};
+        }
+        &:not(:focus-visible) {
+          outline: none;
+        }
       }
       & .switch > .item.active {
         color: ${themeVars.color.text.self};

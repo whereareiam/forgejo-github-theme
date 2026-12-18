@@ -1595,6 +1595,22 @@ describe("Forgejo 15 native integration", () => {
     expect(css).not.toContain(".flex-item-trailing{flex:0 0 auto");
   });
 
+  it("highlights the whole Open or Closed filter on hover without underlining the label and count (#323)", () => {
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}light.css`), "utf-8");
+    const list = css.slice(css.indexOf(":is(.github-issues,.github-pull-list)"));
+    const tab = list.slice(list.indexOf("& .switch>.item{"), list.indexOf("& .switch>.item.active{"));
+    expect(tab).toContain("margin:0");
+    expect(tab).toContain("padding:0 8px");
+    expect(tab).toContain("min-height:30px");
+    expect(tab).toContain("text-decoration:none");
+    expect(tab).toContain("&:hover{background:var(--github-control-transparent-bgColor-hover)}");
+    const page = fs.readFileSync(
+      path.join(DIST_DIR, "forgejo", "public", "assets", "css", "components", "pages", "issue-list.css"),
+      "utf-8"
+    );
+    expect(page).toContain(".issue-list-toolbar .issue-state-count {\n  min-width: 32px;\n  font-weight: 600;");
+  });
+
   it("colours and underlines a row's title on hover like GitHub's (#218)", () => {
     const list = fs.readFileSync(path.join(ROOT_DIR, "templates", "shared", "issuelist.tmpl"), "utf-8");
     // Forgejo's tw-no-underline forces the underline off with !important; the templates leave it out, so Forgejo's
