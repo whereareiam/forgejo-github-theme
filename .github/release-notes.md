@@ -1,19 +1,18 @@
 ---
-version: 1.8.0
+version: 1.9.0
 ---
 
-# Forgejo GitHub Theme 1.8.0 - GitHub's hover cards and sticky issue header
+# Forgejo GitHub Theme 1.9.0 - Which tab was failing again?
 
-Issues and pull requests gain GitHub's sticky header and sidebar and its hover cards for issues, pull requests and
-people, while the navbar, the editor toolbar, the review dialog, filter menus, buttons and releases now match GitHub
-more closely. A new opt-in switch brings the contribution heatmap back to Home; see
-[Templates (Optional)](https://github.com/whereareiam/forgejo-github-theme#templates-optional).
+Pull request tabs now show check status, so you can spot a failing build among your 47 open tabs. GitHub's focused issue
+timeline and a filterable inbox make it easier to catch up on the conversation.
 
 # Thanks
 
-Thank you again to [@alexanderadam](https://github.com/alexanderadam), who reported fourteen more issues for this
-release with the same clear steps and screenshots; most of the changes below started there. Thanks as well to
-[@ktran-1](https://github.com/ktran-1), whose report brought back the contribution heatmap.
+Thanks to [@alexanderadam](https://github.com/alexanderadam) for the detailed reports and screenshots,
+[@chadmayfield](https://github.com/chadmayfield) for spotting missing releases and packages on private repositories,
+[@Kariton](https://github.com/Kariton) for reporting the scrolling issue on long workflow runs, and
+[@nicestdev](https://github.com/nicestdev) for tracking down the unsaved changes warning in search.
 
 # Compatibility
 
