@@ -20,12 +20,13 @@
 import { css, cssCombine, themeVars } from "@lutinglt/gitea-github-theme/core";
 
 /*
- * GitHub's hovercard box, the one look of every card that opens over a link: 360px wide, 16px inside, GitHub's border,
- * radius and shadow. Forgejo's card for an issue or pull request comes in a tippy box (its content gets the padding),
+ * The shared hovercard surface. Profile and issue cards use the default size. Reaction lists set their own width,
+ * padding and radius. Forgejo's card for an issue or pull request comes in a tippy box (its content gets the padding),
  * the theme's own cards (.theme-hovercard, such as the user card) are the box themselves.
  */
 const hovercard = css`
-  :is(.theme-hovercard, .tippy-box:has(#issue-info-popup)) {
+  .theme-hovercard,
+  .tippy-box:has(#issue-info-popup) {
     width: 360px;
     max-width: calc(100vw - 16px) !important;
     border: 1px solid ${themeVars.color.light.border};

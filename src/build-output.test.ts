@@ -1418,6 +1418,16 @@ describe("Forgejo 15 native integration", () => {
     expect(button).toBeGreaterThan(segment);
     expect(pills).toBeGreaterThan(button);
     expect(partial.match(/repo\/issue\/view_content\/add_reaction/g)).toHaveLength(1);
+    // The list stays inert until hover so the browser does not request the avatars at page load.
+    const reaction = partial.slice(pills);
+    expect(reaction).toContain("data-reaction-users");
+    expect(reaction).toMatch(/<template>[\s\S]*ctx\.AvatarUtils\.Avatar[\s\S]*<\/template>/);
+    expect(reaction).toContain('href="{{.HomeLink}}"');
+    expect(reaction).toContain("{{.DisplayName}}");
+    expect(reaction).toContain('Eval (len $value) "-" $value.GetMoreUserCount');
+    expect(reaction).toContain("{{range slice $value 0 $shown}}");
+    expect(reaction).not.toContain("data-tooltip-content");
+    expect(reaction).not.toContain("title=");
     // Forgejo's script takes the first a[data-reaction-content] in the row as the user's reaction, so the picker that
     // now precedes the pills offers its emoji as divs.
     const picker = fs.readFileSync(
