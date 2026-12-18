@@ -61,6 +61,7 @@
 	{{end}}
 	<div class="issue-title-meta">
 		{{template "repo/issue/view_title_state" .}}
+		{{if not .Issue.IsPull}}{{template "components/repository/issue-timeline/closing-pulls"}}{{end}}
 		{{/* Shown in the side panel of organization and user projects, whose issues come from several repositories. */}}
 		<a class="github-issue-repository" href="{{.Repository.Link}}" target="_top">
 			{{svg "octicon-repo" 16}}

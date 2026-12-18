@@ -337,3 +337,46 @@ body.issue-activity-modal {
     }
   }
 }
+
+.issue-closing-pulls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18px;
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-text-light-1);
+    white-space: nowrap;
+    &:hover {
+      color: var(--color-text);
+      text-decoration: underline;
+    }
+  }
+  & .issue-reference-state {
+    display: inline-flex;
+    flex: none;
+  }
+}
+.issue-title-meta .issue-closing-pulls:not([hidden]) {
+  margin-inline-start: 8px;
+  flex-wrap: wrap;
+  & a {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--color-light-border);
+    border-radius: 20px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+.theme-issue-sticky-text .issue-closing-pulls {
+  overflow-x: auto;
+  scrollbar-width: none;
+  & a:focus-visible {
+    outline-offset: -2px;
+  }
+}

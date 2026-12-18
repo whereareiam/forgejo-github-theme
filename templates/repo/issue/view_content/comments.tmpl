@@ -143,7 +143,7 @@
 			{{else if eq .RefAction 2}}
 				{{$refTr = "reopening"}}
 			{{end}}
-			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="reference">
+			<div class="timeline-item event" id="{{.HashTag}}" data-timeline-kind="reference"{{if eq .RefAction 1}} data-pull-action="close"{{else if eq .RefAction 2}} data-pull-action="reopen"{{end}}>
 				<span class="badge">{{svg "octicon-bookmark"}}</span>
 				{{template "shared/user/avatarlink" dict "user" .Poster}}
 				{{if eq .RefAction 3}}<del>{{end}}
@@ -159,7 +159,9 @@
 						{{- if and (not $.Issue.IsPull) $source .RefIssue -}}
 							{{- with .RefIssue -}}
 								{{- if not (.LoadPullRequest ctx) -}}
-									<span class="issue-reference-state" role="img" aria-label="{{if and .IsPull .PullRequest.HasMerged}}{{ctx.Locale.Tr "repo.pulls.merged"}}{{else if .IsClosed}}{{ctx.Locale.Tr "repo.issues.closed_title"}}{{else if and .IsPull (.PullRequest.IsWorkInProgress ctx)}}{{ctx.Locale.Tr "repo.issues.draft_title"}}{{else}}{{ctx.Locale.Tr "repo.issues.open_title"}}{{end}}">{{template "shared/issueicon" .}}</span>
+									<span class="issue-reference-state" role="img"
+										{{if and .IsPull (or (not .IsClosed) .PullRequest.HasMerged)}}data-pull-label="{{if ne .RepoID $.Issue.RepoID}}{{.Repo.FullName}}{{end}}#{{.Index}}"{{end}}
+										aria-label="{{if and .IsPull .PullRequest.HasMerged}}{{ctx.Locale.Tr "repo.pulls.merged"}}{{else if .IsClosed}}{{ctx.Locale.Tr "repo.issues.closed_title"}}{{else if and .IsPull (.PullRequest.IsWorkInProgress ctx)}}{{ctx.Locale.Tr "repo.issues.draft_title"}}{{else}}{{ctx.Locale.Tr "repo.issues.open_title"}}{{end}}">{{template "shared/issueicon" .}}</span>
 								{{- end -}}
 							{{- end -}}
 						{{- end -}}

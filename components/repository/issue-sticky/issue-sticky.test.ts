@@ -83,12 +83,16 @@ describe("issue sticky header", () => {
       '<a class="theme-issue-sticky-link" href="#top">{{RenderRefIssueTitle ctx .Data.Issue.Title}}</a>'
     );
     expect(template).toContain('<span class="theme-issue-sticky-index">#{{.Data.Issue.Index}}</span>');
-    // The place for GitHub's linked pull request pill (#277), right after the number.
-    const title = template.slice(
-      template.indexOf("theme-issue-sticky-title"),
-      template.indexOf("theme-issue-sticky-meta")
+  });
+
+  it("shares the issue's closing pull requests beside the main state and below the sticky title", () => {
+    const title = read(templates + "repo/issue/view_title.tmpl");
+    const pulls = '{{template "components/repository/issue-timeline/closing-pulls"}}';
+    expect(title).toContain("{{if not .Issue.IsPull}}" + pulls + "{{end}}");
+    expect(template).toMatch(
+      /{{if not \.Data\.Issue\.IsPull}}\s*{{template "components\/repository\/issue-timeline\/closing-pulls"}}/
     );
-    expect(title).toContain("(#277)");
+    expect(template.indexOf(pulls)).toBeGreaterThan(template.indexOf("theme-issue-sticky-index"));
   });
 
   it("adds a pull request's branches under ids of its own, and an issue's Copy link button", () => {

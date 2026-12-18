@@ -218,6 +218,9 @@ alone the lists stay comfortable.
 With the templates installed, issues show comments oldest first. Choose **Newest** in the Comments sort menu to move the
 latest replies and the comment editor to the top. Without JavaScript, the original conversation stays visible.
 
+The issue header and its sticky bar link to open, draft and merged pull requests that Forgejo marks as closing the
+issue. They use the references visible in your timeline without fetching pull requests from the browser.
+
 **Mentioned in** lists the referring issues and pull requests with their current status. Related mentions and label
 changes appear together. Long comments and long code blocks can each be expanded independently.
 

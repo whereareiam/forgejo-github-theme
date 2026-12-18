@@ -57,3 +57,7 @@
 		{{template "components/common/dropdown/option" dict "Type" "checkbox" "Name" "activity" "Value" $category "Label" $label "Checked" true}}
 	{{end}}
 {{end}}
+
+{{define "components/repository/issue-timeline/closing-pulls"}}
+	<span class="issue-closing-pulls" hidden></span>
+{{end}}
