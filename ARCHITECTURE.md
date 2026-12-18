@@ -188,6 +188,11 @@ links that name a user in a timeline, a list or a text. It reads the profile fro
 public without a token) and shows it in a `.theme-hovercard`, the box that `styles/public/hovercard.ts` owns for every
 card, which Forgejo's issue card shares.
 
+The same script opens the list of people who reacted. The reaction template puts the first ten users (or fewer when the
+instance limits the list) in a `<template>` beside each button. The list uses the users Forgejo already loaded. Opening
+the card activates the avatar images without requesting profiles. When Forgejo replaces a reaction row, the new buttons
+carry the updated lists.
+
 ### File icons
 
 The optional file icons come from the `material-icon-theme` package, pinned in `package.json`. The assembly generates

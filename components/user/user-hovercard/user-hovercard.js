@@ -3,13 +3,14 @@
  * a timeline, a list or a text: the name and the avatar of an author, a mention. The pointer opens it after 400ms over
  * the link, keyboard focus on the link at once, and it closes when the pointer or the focus leaves, or on Escape. It
  * is read from Forgejo's API, which answers without a token for a public profile; a user that cannot be read, such as
- * a private one, gets no card.
+ * a private one, gets no card. Reactions carry their own user list in a template next to the button. Opening one
+ * instantiates that list without requesting profiles.
  */
 (() => {
   const words = document.currentScript.dataset;
   // Forgejo's translated issue and pull request events link the author without the wording add-on's .author class.
   const selector =
-    ".issue-meta-event a, a.author, a.author-wrapper, a.mention, a.avatar, a.timeline-avatar, a.inline-timeline-avatar";
+    ".issue-meta-event a, a.author, a.author-wrapper, a.mention, a.avatar, a.timeline-avatar, a.inline-timeline-avatar, [data-reaction-users]";
   const prefix = window.config?.appSubUrl ?? "";
   const profiles = new Map();
   let card = null;
@@ -131,7 +132,11 @@
     const link = trigger.getBoundingClientRect();
     const size = card.getBoundingClientRect();
     const root = document.documentElement;
-    const top = link.top >= size.height + 8 ? link.top - size.height - 8 : link.bottom + 8;
+    const above = link.top - 8;
+    const below = root.clientHeight - link.bottom - 8;
+    const placeAbove = above >= size.height || (card.popover && above > below);
+    if (card.popover) card.style.maxHeight = `${Math.max(above, below) - 8}px`;
+    const top = placeAbove ? link.top - card.getBoundingClientRect().height - 8 : link.bottom + 8;
     const left = Math.max(8, Math.min(link.left, root.clientWidth - size.width - 8));
     card.style.top = `${top + window.scrollY}px`;
     card.style.left = `${left + window.scrollX}px`;
@@ -147,8 +152,19 @@
   };
 
   const show = async link => {
+    if (link === trigger) return clearTimeout(hideTimer);
+    if (!link.isConnected) return;
+    if (link.hasAttribute("data-reaction-users")) {
+      hide();
+      trigger = link;
+      card = link.nextElementSibling.content.firstElementChild.cloneNode(true);
+      // Keep profile links next in Tab order and out of clipping containers, including code review threads.
+      link.after(card);
+      card.showPopover();
+      return place();
+    }
     const name = username(link);
-    if (!name || link === trigger) return;
+    if (!name) return;
     // The avatar and the name of one user sit side by side: the card they share moves to the link that is reached.
     if (card && name === shown) {
       clearTimeout(hideTimer);
@@ -176,7 +192,7 @@
     const link = event.target.closest?.(selector);
     if (card?.contains(event.target) || (link && link === trigger)) return clearTimeout(hideTimer);
     if (!link) return leave();
-    if (card && username(link) === shown) return show(link);
+    if (shown && username(link) === shown) return show(link);
     clearTimeout(showTimer);
     clearTimeout(hideTimer);
     showTimer = setTimeout(() => show(link), 400);
@@ -184,12 +200,24 @@
   document.addEventListener("pointerout", event => {
     if (!event.relatedTarget) leave();
   });
+  document.addEventListener("click", event => {
+    if (event.target.closest?.("[data-reaction-users]")) hide();
+  });
   document.addEventListener("focusin", event => {
+    if (card?.contains(event.target)) return clearTimeout(hideTimer);
     const link = event.target.closest?.(selector);
     if (link) show(link);
     else hide();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && card) hide();
+    // Forgejo looks up reactions by their anchor element, which has no native button activation.
+    if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-reaction-users]:not(.disabled)")) {
+      event.preventDefault();
+      if (!event.repeat) event.target.click();
+      return;
+    }
+    if (event.key !== "Escape" || !card) return;
+    if (card.contains(document.activeElement)) trigger.focus();
+    hide();
   });
 })();

@@ -7,6 +7,7 @@ const script = readFileSync(new URL("./user-hovercard.js", import.meta.url), "ut
 class Node_ {
   tag: string;
   className = "";
+  isConnected = true;
   children: (Node_ | string)[] = [];
   parent: Node_ | null = null;
   attributes = new Map<string, string>();
@@ -30,6 +31,9 @@ class Node_ {
   remove() {
     if (this.parent) this.parent.children = this.parent.children.filter(child => child !== this);
     this.parent = null;
+  }
+  hasAttribute(name: string) {
+    return this.attributes.has(name);
   }
   setAttribute(name: string, value: string) {
     this.attributes.set(name, value);
@@ -82,7 +86,7 @@ function fixture(profiles: Record<string, Profile | number> = {}, language = "en
   });
   const document = {
     currentScript: { dataset: wording(language) },
-    documentElement: { lang: language, clientWidth: 1000 },
+    documentElement: { lang: language, clientWidth: 1000, clientHeight: 800 },
     body,
     addEventListener: (name: string, listener: Listener) => listeners.set(name, listener),
     createElement: (tag: string) => new Node_(tag),
@@ -152,6 +156,46 @@ describe("user hovercard", () => {
     expect(card.find("theme-user-hovercard-avatar")?.src).toBe("http://x/avatar");
     // Above the link (top 400, card 200 tall, 8px apart), in the page's coordinates (scrolled 100).
     expect([card.style.top, card.style.left]).toEqual(["292px", "50px"]);
+  });
+
+  it("opens the reaction list from the template on hover or focus without looking up profiles", () => {
+    const f = fixture();
+    const card = Object.assign(new Node_("div"), { popover: "manual", showPopover: vi.fn() });
+    const cloneNode = vi.fn(() => card);
+    const button = Object.assign(f.link("", undefined, "[data-reaction-users]"), {
+      nextElementSibling: { content: { firstElementChild: { cloneNode } } },
+      after: (child: Node_) => f.body.append(child),
+    });
+    button.setAttribute("data-reaction-users", "");
+    f.over(button);
+    expect(cloneNode).not.toHaveBeenCalled();
+    f.run(400);
+    expect(cloneNode).toHaveBeenCalledWith(true);
+    expect(card.showPopover).toHaveBeenCalledOnce();
+    expect(card.style.top).toBe("292px");
+    f.fire("focusin", { target: card });
+    expect(f.body.children).toEqual([card]);
+    f.fire("keydown", { key: "Escape" });
+    expect(f.body.children).toHaveLength(0);
+    f.fire("focusin", { target: button });
+    expect(card.showPopover).toHaveBeenCalledTimes(2);
+    f.fire("click", { target: button });
+    expect(f.body.children).toHaveLength(0);
+    expect(f.requests).toEqual([]);
+  });
+
+  it("activates a reaction once per key press and leaves disabled reactions alone", () => {
+    const f = fixture();
+    const click = vi.fn();
+    const preventDefault = vi.fn();
+    const target = { click, matches: (selector: string) => selector === "[data-reaction-users]:not(.disabled)" };
+    for (const key of ["Enter", " "]) {
+      f.fire("keydown", { key, target, preventDefault });
+      f.fire("keydown", { key, target, preventDefault, repeat: true });
+      f.fire("keydown", { key, target: { click, matches: () => false }, preventDefault });
+    }
+    expect(click).toHaveBeenCalledTimes(2);
+    expect(preventDefault).toHaveBeenCalledTimes(4);
   });
 
   it("opens on the plain author link in Forgejo's issue list wording", async () => {

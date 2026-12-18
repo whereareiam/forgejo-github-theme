@@ -6,7 +6,7 @@
 {{range $key, $value := .Reactions}}
 	{{$hasReacted := $value.HasUser $.ctxData.SignedUserID}}
 	<a role="button" class="ui label basic{{if $hasReacted}} primary{{end}}{{if not $.ctxData.IsSigned}} disabled{{end}} comment-reaction-button"
-		title="{{$value.GetFirstUsers}}"
+		data-reaction-users tabindex="0"
 		aria-label="
 			{{if eq ($value.GetMoreUserCount) 0}}
 				{{ctx.Locale.Tr "repo.issues.reaction.alt_few" $value.GetFirstUsers $key}}
@@ -18,10 +18,34 @@
 			{{else}}
 				{{ctx.Locale.Tr "repo.issues.reaction.alt_add" $key}}
 			{{end}}"
-		data-tooltip-placement="bottom-start"
 		data-reaction-content="{{$key}}" data-has-reacted="{{$hasReacted}}">
 		<span class="reaction">{{ReactionToEmoji $key}}</span>
 		<span class="reaction-count">{{len $value}}</span>
 	</a>
+	{{/* Keep avatars inert until the card opens. Respect a smaller instance limit than GitHub's ten people. */}}
+	{{$shown := Eval (len $value) "-" $value.GetMoreUserCount}}
+	{{if gt $shown 10}}{{$shown = 10}}{{end}}
+	<template>
+		<div class="theme-hovercard theme-reaction-users" popover="manual" role="group" aria-label="{{$key}}">
+			<ul>
+				{{range slice $value 0 $shown}}
+					{{with .User}}
+						<li>
+							<a {{if gt .ID 0}}href="{{.HomeLink}}"{{end}}>
+								{{ctx.AvatarUtils.Avatar . 20}}
+								<span>
+									<strong>{{.Name}}</strong>
+									{{if ne .DisplayName .Name}}<span>{{.DisplayName}}</span>{{end}}
+								</span>
+							</a>
+						</li>
+					{{end}}
+				{{end}}
+			</ul>
+			{{if gt (len $value) $shown}}
+				<div class="theme-reaction-more">+{{Eval (len $value) "-" $shown}} {{ctx.Locale.Tr "more"}}</div>
+			{{end}}
+		</div>
+	</template>
 {{end}}
 </div>
