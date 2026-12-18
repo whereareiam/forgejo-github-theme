@@ -3356,6 +3356,8 @@ describe("Forgejo 15 native integration", () => {
     expect(commitSubjectTemplate).toContain(
       "{{- RenderCommitMessageLinkSubject .Context $subject .CommitLink .Metas}} ({{$renderedReference}})"
     );
+    expect(viewListTemplate).toContain('<span title="{{$commit.Message}}">{{template "repo/commit_message_subject"');
+    expect(latestCommitTemplate).toContain('class="message-wrapper" title="{{.LatestCommit.Message}}"');
     expect(viewListTemplate).not.toContain('{{template "repo/latest_commit" .}}');
     expect(viewListTemplate).toContain('template "repo/latest_commit_row"');
     expect(viewListStyle).toContain("min-height: 52px;");

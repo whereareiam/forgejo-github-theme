@@ -24,8 +24,26 @@
     if (element.style.getPropertyValue(name) !== value) element.style.setProperty(name, value);
   }
 
+  // Forgejo's relative-time owns the localized timestamp and refreshes it when the commit changes.
+  // Give the browser a native title on the text-sized hover target, as GitHub does for file dates.
+  function showTimestamp(time) {
+    const timestamp = time.dataset.tooltipContent;
+    if (!timestamp) return;
+    const current = time.parentElement;
+    const existing = current.classList.contains("repo-file-time");
+    if (existing && current.title === timestamp) return;
+    const label = document.createElement("span");
+    label.className = "repo-file-time";
+    label.title = timestamp;
+    const target = existing ? current : time;
+    target.replaceWith(label);
+    label.append(time);
+  }
+
   function paint() {
+    for (const time of table.querySelectorAll(".gitea-github-theme-latest-time relative-time")) showTimestamp(time);
     for (const time of table.querySelectorAll(".repo-file-cell.age [datetime]")) {
+      showTimestamp(time);
       const datetime = time.getAttribute("datetime");
       let age = ages.get(time);
       if (age?.datetime !== datetime) {
@@ -45,7 +63,7 @@
     subtree: true,
     childList: true,
     attributes: true,
-    attributeFilter: ["datetime", "style"],
+    attributeFilter: ["datetime", "style", "data-tooltip-content"],
   });
   paint();
 })();

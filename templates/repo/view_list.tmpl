@@ -54,13 +54,13 @@
 			<div class="repo-file-cell message commit-summary {{if not $commit}}notready{{end}}">
 				{{if $commit}}
 					{{$commitLink := printf "%s/commit/%s" $.RepoLink (PathEscape $commit.ID.String)}}
-					{{template "repo/commit_message_subject" dict
+					<span title="{{$commit.Message}}">{{template "repo/commit_message_subject" dict
 						"Context" $.Context
 						"Message" $commit.Message
 						"Summary" $commit.Summary
 						"CommitLink" $commitLink
 						"Metas" ($.Repository.ComposeMetas ctx)
-					}}
+					}}</span>
 				{{else}}
 					<span class="ui active tiny slow centered inline loader"></span>
 				{{end}}
