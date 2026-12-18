@@ -24,6 +24,16 @@ describe("shared search field", () => {
     expect(own).toEqual([component]);
   });
 
+  it("keeps search queries out of Forgejo's unsaved changes warning", ({ expect }) => {
+    for (const file of templates) {
+      const source = readFileSync(join(root, file), "utf8");
+      for (const [form] of source.matchAll(/<form\b[^>]*\brole="search"[^>]*>/g)) {
+        const classes = form.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/);
+        expect.soft(classes, file).toContain("ignore-dirty");
+      }
+    }
+  });
+
   it("renders every kind from one field", () => {
     const source = readFileSync(join(root, component), "utf8");
     expect(source.match(/<input /g)).toHaveLength(1);

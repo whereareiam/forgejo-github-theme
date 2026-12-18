@@ -9,7 +9,7 @@ as in Forgejo. */}}
 		<h1>{{ctx.Locale.Tr "error.not_found.title"}}</h1>
 		<p class="theme-status-text">{{if .NotFoundPrompt}}{{.NotFoundPrompt}}{{else}}{{ctx.Locale.Tr "error404"}}{{end}}</p>
 		{{if .NotFoundGoBackURL}}<a class="ui primary button" href="{{.NotFoundGoBackURL}}">{{ctx.Locale.Tr "go_back"}}</a>{{end}}
-		<form class="theme-status-search" action="{{AppSubUrl}}/explore/repos" method="get" role="search">
+		<form class="theme-status-search ignore-dirty" action="{{AppSubUrl}}/explore/repos" method="get" role="search">
 			{{template "components/common/search/search" dict "Kind" "plain" "Placeholder" (ctx.Locale.Tr "search.repo_kind")}}
 			<button class="ui button theme-control" type="submit">{{ctx.Locale.Tr "search.verb"}}</button>
 		</form>
