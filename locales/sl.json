@@ -122,6 +122,8 @@
   "home.greeting.evening": "Dober večer, {name}!",
   "repo.readme.code_of_conduct": "Kodeks ravnanja",
   "repo.readme.contributing": "Prispevanje",
+  "repo.forks.none_owned": "Nimate razcepov tega repozitorija.",
+  "repo.forks.create": "Ustvari nov razcep",
   "repo.forks.empty_title": "Tega repozitorija še nihče ni razcepil",
   "repo.forks.empty_description": "Razcepi so odličen način za prispevanje k repozitoriju. Ko razcepite repozitorij, lahko izvirnemu avtorju pošljete zahtevo za združitev.",
   "repo.sidebar.no_releases": "Ni objavljenih izdaj",

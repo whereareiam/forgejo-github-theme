@@ -943,6 +943,17 @@ describe("Forgejo 15 native integration", () => {
     expect(owner).toContain("{{ctx.AvatarUtils.Avatar .Owner 24}}");
   });
 
+  it("lists the viewer's forks and offers creation only when Forgejo permits it (#342)", () => {
+    const menu = fs.readFileSync(path.join(DIST_DIR, "forgejo", "templates", "repo", "header_fork_menu.tmpl"), "utf-8");
+    expect(menu).toMatch(/{{range \.UserAndOrgForks}}[^]*?href="{{\.Link}}"[^]*?{{\.FullName}}[^]*?{{end}}/);
+    expect(menu).toMatch(/{{if and \.CanSignedUserFork \(not \.UserAndOrgForks\)}}[^]*?"repo.forks.none_owned"/);
+    expect(menu).toContain("{{if or .HideRepoInfo .IsBlame (not (or .UserAndOrgForks .CanSignedUserFork))}}");
+    expect(menu).toContain('href="{{.Repository.Link}}/forks"');
+    expect(menu).toMatch(
+      /{{if \.CanSignedUserFork}}[^]*?role="separator"[^]*?href="{{\.RepoLink}}\/fork"[^]*?"repo.forks.create"/
+    );
+  });
+
   it("keeps the repository features Forgejo's own templates render", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const header = read("templates", "repo", "home_header.tmpl");

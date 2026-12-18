@@ -102,6 +102,8 @@
   "home.greeting.evening": "Boa noite, {name}!",
   "repo.readme.code_of_conduct": "Código de conduta",
   "repo.readme.contributing": "Contribuindo",
+  "repo.forks.none_owned": "Você não tem bifurcações deste repositório.",
+  "repo.forks.create": "Criar uma bifurcação",
   "repo.forks.empty_title": "Ninguém fez fork deste repositório ainda",
   "repo.forks.empty_description": "Forks são uma ótima forma de contribuir com um repositório. Depois de fazer o fork, você pode enviar um pull request ao autor original.",
   "repo.sidebar.no_releases": "Nenhum lançamento publicado",

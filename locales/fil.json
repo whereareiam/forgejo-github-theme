@@ -102,6 +102,8 @@
   "home.greeting.evening": "Magandang gabi, {name}!",
   "repo.readme.code_of_conduct": "Code of conduct",
   "repo.readme.contributing": "Pag-aambag",
+  "repo.forks.none_owned": "Wala kang fork ng repository na ito.",
+  "repo.forks.create": "Gumawa ng bagong fork",
   "repo.forks.empty_title": "Wala pang nag-fork sa repository na ito",
   "repo.forks.empty_description": "Magandang paraan ang mga fork para mag-ambag sa isang repository. Pagkatapos mag-fork, maaari kang magpadala ng hiling sa paghila sa orihinal na may-akda.",
   "repo.sidebar.no_releases": "Walang nailathalang release",

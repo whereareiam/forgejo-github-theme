@@ -112,6 +112,8 @@
   "home.greeting.evening": "Dobrý večer, {name}!",
   "repo.readme.code_of_conduct": "Kodex chování",
   "repo.readme.contributing": "Přispívání",
+  "repo.forks.none_owned": "Nemáte žádné forky tohoto repozitáře.",
+  "repo.forks.create": "Vytvořit nový fork",
   "repo.forks.empty_title": "Tento repozitář ještě nikdo neforkoval",
   "repo.forks.empty_description": "Forky jsou skvělý způsob, jak přispět do repozitáře. Po vytvoření forku můžete původnímu autorovi poslat žádost o sloučení.",
   "repo.sidebar.no_releases": "Žádná vydání nebyla zveřejněna",

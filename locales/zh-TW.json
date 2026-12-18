@@ -92,6 +92,8 @@
   "home.greeting.evening": "晚安，{name}！",
   "repo.readme.code_of_conduct": "行為準則",
   "repo.readme.contributing": "貢獻指南",
+  "repo.forks.none_owned": "你還沒有這個儲存庫的分叉。",
+  "repo.forks.create": "建立新分叉",
   "repo.forks.empty_title": "還沒有人分叉這個儲存庫",
   "repo.forks.empty_description": "分叉是為儲存庫貢獻的好方法。分叉儲存庫後，你可以向原作者發送合併請求。",
   "repo.sidebar.no_releases": "尚未發布任何版本",

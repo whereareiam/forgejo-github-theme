@@ -112,6 +112,8 @@
   "home.greeting.evening": "Labvakar, {name}!",
   "repo.readme.code_of_conduct": "Uzvedības kodekss",
   "repo.readme.contributing": "Līdzdalība",
+  "repo.forks.none_owned": "Tev nav šīs glabātavas atzarojumu.",
+  "repo.forks.create": "Izveidot jaunu atzarojumu",
   "repo.forks.empty_title": "Neviens vēl nav atzarojis šo glabātavu",
   "repo.forks.empty_description": "Atzarojumi ir lielisks veids, kā dot ieguldījumu glabātavā. Pēc atzarošanas varat sākotnējam autoram nosūtīt izmaiņu pieprasījumu.",
   "repo.sidebar.no_releases": "Nav publicētu laidienu",

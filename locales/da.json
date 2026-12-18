@@ -102,6 +102,8 @@
   "home.greeting.evening": "Godaften, {name}!",
   "repo.readme.code_of_conduct": "Adfærdskodeks",
   "repo.readme.contributing": "Bidrag",
+  "repo.forks.none_owned": "Du har ingen forks af dette depot.",
+  "repo.forks.create": "Opret en ny fork",
   "repo.forks.empty_title": "Ingen har forket dette depot endnu",
   "repo.forks.empty_description": "Forks er en god måde at bidrage til et depot på. Efter at have forket et depot kan du sende den oprindelige forfatter en pull-anmodning.",
   "repo.sidebar.no_releases": "Ingen udgivelser offentliggjort",

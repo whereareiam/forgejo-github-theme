@@ -92,6 +92,8 @@
   "home.greeting.evening": "晚上好，{name}！",
   "repo.readme.code_of_conduct": "行为准则",
   "repo.readme.contributing": "贡献指南",
+  "repo.forks.none_owned": "你还没有此仓库的派生。",
+  "repo.forks.create": "创建新派生",
   "repo.forks.empty_title": "还没有人派生此仓库",
   "repo.forks.empty_description": "派生是为仓库做贡献的好方法。派生仓库后，你可以向原作者发送合并请求。",
   "repo.sidebar.no_releases": "尚未发布任何版本",

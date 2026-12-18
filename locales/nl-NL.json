@@ -102,6 +102,8 @@
   "home.greeting.evening": "Goedenavond, {name}!",
   "repo.readme.code_of_conduct": "Gedragscode",
   "repo.readme.contributing": "Bijdragen",
+  "repo.forks.none_owned": "Je hebt geen forks van deze repository.",
+  "repo.forks.create": "Nieuwe fork maken",
   "repo.forks.empty_title": "Niemand heeft deze repository nog geforkt",
   "repo.forks.empty_description": "Forks zijn een goede manier om bij te dragen aan een repository. Na het forken van een repository kun je de oorspronkelijke auteur een pull request sturen.",
   "repo.sidebar.no_releases": "Geen releases gepubliceerd",

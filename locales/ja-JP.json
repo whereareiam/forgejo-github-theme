@@ -92,6 +92,8 @@
   "home.greeting.evening": "こんばんは、{name} さん！",
   "repo.readme.code_of_conduct": "行動規範",
   "repo.readme.contributing": "コントリビューション",
+  "repo.forks.none_owned": "このリポジトリのフォークはありません。",
+  "repo.forks.create": "新しいフォークを作成",
   "repo.forks.empty_title": "まだ誰もこのリポジトリをフォークしていません",
   "repo.forks.empty_description": "フォークはリポジトリに貢献するのに最適な方法です。フォークした後、元の作成者にプルリクエストを送ることができます。",
   "repo.sidebar.no_releases": "公開されたリリースはありません",

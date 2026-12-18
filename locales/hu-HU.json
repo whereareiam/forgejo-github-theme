@@ -102,6 +102,8 @@
   "home.greeting.evening": "Jó estét, {name}!",
   "repo.readme.code_of_conduct": "Magatartási kódex",
   "repo.readme.contributing": "Közreműködés",
+  "repo.forks.none_owned": "Nincs elágaztatásod ebből a tárolóból.",
+  "repo.forks.create": "Új elágaztatás létrehozása",
   "repo.forks.empty_title": "Még senki sem forkolta ezt a tárolót",
   "repo.forks.empty_description": "A forkok remek módot adnak egy tároló támogatására. Forkolás után egyesítési kérést küldhet az eredeti szerzőnek.",
   "repo.sidebar.no_releases": "Nincsenek közzétett kiadások",

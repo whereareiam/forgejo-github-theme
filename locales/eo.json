@@ -102,6 +102,8 @@
   "home.greeting.evening": "Bonan vesperon, {name}!",
   "repo.readme.code_of_conduct": "Kondutkodo",
   "repo.readme.contributing": "Kontribui",
+  "repo.forks.none_owned": "Vi ne havas forkojn de ĉi tiu deponejo.",
+  "repo.forks.create": "Krei novan forkon",
   "repo.forks.empty_title": "Neniu ankoraŭ forkis ĉi tiun deponejon",
   "repo.forks.empty_description": "Forkoj estas bonega maniero kontribui al deponejo. Post forko vi povas sendi tirpeton al la originala aŭtoro.",
   "repo.sidebar.no_releases": "Neniuj eldonoj publikigitaj",

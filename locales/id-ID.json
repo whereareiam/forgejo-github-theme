@@ -92,6 +92,8 @@
   "home.greeting.evening": "Selamat malam, {name}!",
   "repo.readme.code_of_conduct": "Kode etik",
   "repo.readme.contributing": "Berkontribusi",
+  "repo.forks.none_owned": "Anda tidak memiliki fork dari repositori ini.",
+  "repo.forks.create": "Buat fork baru",
   "repo.forks.empty_title": "Belum ada yang mem-fork repositori ini",
   "repo.forks.empty_description": "Fork adalah cara yang bagus untuk berkontribusi pada repositori. Setelah mem-fork, Anda dapat mengirim permintaan tarik kepada penulis aslinya.",
   "repo.sidebar.no_releases": "Tidak ada rilis yang diterbitkan",

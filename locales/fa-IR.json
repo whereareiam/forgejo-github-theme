@@ -102,6 +102,8 @@
   "home.greeting.evening": "شب بخیر، {name}!",
   "repo.readme.code_of_conduct": "آیین‌نامه رفتاری",
   "repo.readme.contributing": "مشارکت",
+  "repo.forks.none_owned": "شما هیچ انشعابی از این مخزن ندارید.",
+  "repo.forks.create": "ایجاد انشعاب جدید",
   "repo.forks.empty_title": "هنوز کسی از این مخزن انشعاب نگرفته است",
   "repo.forks.empty_description": "انشعاب راهی عالی برای مشارکت در یک مخزن است. پس از انشعاب، می‌توانید برای نویسنده اصلی تقاضای واکشی بفرستید.",
   "repo.sidebar.no_releases": "هیچ انتشاری منتشر نشده است",

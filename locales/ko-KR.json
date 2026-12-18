@@ -92,6 +92,8 @@
   "home.greeting.evening": "좋은 저녁입니다, {name} 님!",
   "repo.readme.code_of_conduct": "행동 강령",
   "repo.readme.contributing": "기여하기",
+  "repo.forks.none_owned": "이 저장소의 포크가 없습니다.",
+  "repo.forks.create": "새 포크 만들기",
   "repo.forks.empty_title": "아직 아무도 이 저장소를 포크하지 않았습니다",
   "repo.forks.empty_description": "포크는 저장소에 기여하는 좋은 방법입니다. 저장소를 포크한 뒤 원래 작성자에게 pull 요청을 보낼 수 있습니다.",
   "repo.sidebar.no_releases": "게시된 릴리스가 없습니다",
