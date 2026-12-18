@@ -25,7 +25,7 @@ const event = (id: number, kind: string) =>
 
 function fixture(rows: string, hash = "") {
   const { window, document } = parseHTML(
-    `<html><body><main><div class="timeline-item comment first" id="issue"></div>${controls}${rows}<div id="insert-timeline"></div><div class="comment form" id="composer"></div></main></body></html>`
+    `<html><body><span class="issue-closing-pulls" hidden></span><span class="issue-closing-pulls" hidden></span><main><div class="timeline-item comment first" id="issue"></div>${controls}${rows}<div id="insert-timeline"></div><div class="comment form" id="composer"></div></main></body></html>`
   );
   const find = (selector: string) => document.querySelector(selector)!;
   const dialog = find("dialog");
@@ -191,4 +191,61 @@ it("preserves Markdown and links in Activity without duplicating editable contro
   expect(find("[data-activity]").getAttribute("aria-expanded")).toBe("true");
   find("[data-activity]").click();
   expect(find("dialog").hasAttribute("open")).toBe(false);
+});
+
+function pull(id: number, number: number, action: string, state: string, repo = "acme/app") {
+  const name = (repo === "acme/app" ? "" : repo) + "#" + number;
+  return reference(id, number)
+    .replace('data-timeline-kind="reference"', 'data-timeline-kind="reference" data-pull-action="' + action + '"')
+    .replace("/acme/app/issues/", "/" + repo + "/pulls/")
+    .replace(
+      'aria-label="Open"',
+      'aria-label="' + state + '"' + (state === "Closed" ? "" : ' data-pull-label="' + name + '"')
+    )
+    .replace("Issue " + number, "<b>Fix bug</b> " + name);
+}
+
+it("shares active closing PRs between headers, keeping mentions and unmerged closures in the timeline", () => {
+  const { document, order } = fixture(
+    pull(1, 7, "close", "Open") +
+      pull(2, 7, "close", "Open") +
+      pull(3, 8, "close", "Draft") +
+      pull(4, 7, "close", "Merged", "other/repo") +
+      pull(5, 9, "close", "Closed") +
+      pull(6, 10, "", "Open") +
+      pull(7, 7, "", "Open") +
+      reference(8, 11)
+  );
+  for (const direction of ["newest", "oldest"]) {
+    order(direction);
+    const headers = document.querySelectorAll(".issue-closing-pulls");
+    expect(headers).toHaveLength(2);
+    for (const header of headers) {
+      expect(header.hidden).toBe(false);
+      expect(
+        [...header.querySelectorAll("a")].map(link => [
+          link.textContent,
+          link.getAttribute("href"),
+          link.querySelector(".issue-reference-state")?.getAttribute("aria-label"),
+        ])
+      ).toEqual([
+        ["other/repo#7", "/other/repo/pulls/7", "Merged"],
+        ["#8", "/acme/app/pulls/8", "Draft"],
+        ["#7", "/acme/app/pulls/7", "Open"],
+      ]);
+    }
+    expect(document.querySelectorAll(".issue-mentions a")).toHaveLength(6);
+  }
+});
+
+it("uses the last effective close or reopen action even after a live update", async () => {
+  const { document, find } = fixture(
+    pull(1, 7, "close", "Open") +
+      pull(2, 7, "reopen", "Open") +
+      pull(3, 8, "close", "Open").replace("<span", "<del></del><span")
+  );
+  expect(document.querySelectorAll(".issue-closing-pulls[hidden]")).toHaveLength(2);
+  find("#insert-timeline").insertAdjacentHTML("beforebegin", pull(4, 7, "close", "Open"));
+  await new Promise(resolve => setTimeout(resolve, 0));
+  expect([...document.querySelectorAll(".issue-closing-pulls a")].map(a => a.textContent)).toEqual(["#7", "#7"]);
 });

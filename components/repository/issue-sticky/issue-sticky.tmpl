@@ -16,10 +16,10 @@
 			<div class="theme-issue-sticky-title">
 				<a class="theme-issue-sticky-link" href="#top">{{RenderRefIssueTitle ctx .Data.Issue.Title}}</a>
 				<span class="theme-issue-sticky-index">#{{.Data.Issue.Index}}</span>
-				{{/* GitHub's pill of the pull request linked to an issue (#277) goes here, after the number, once Forgejo
-					exposes an issue's linked pull requests. */}}
 			</div>
-			{{if and .Data.Issue.IsPull (not .Inline)}}
+			{{if not .Data.Issue.IsPull}}
+				{{template "components/repository/issue-timeline/closing-pulls"}}
+			{{else if not .Inline}}
 				<div class="theme-issue-sticky-meta">
 					{{template "repo/issue/view_title_pull" dict "Data" .Data "Sticky" true}}
 				</div>

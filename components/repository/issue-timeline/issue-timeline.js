@@ -24,13 +24,29 @@
   const ordered = newest => (newest ? [...history].reverse() : history);
 
   // The issue view has already checked cross-repository permissions and rendered the current state icon.
-  function listMentions() {
+  function listReferences() {
     const links = new Map();
+    const actions = new Set();
+    const pulls = [];
     for (const row of ordered(true)) {
       const link = activeReference(row);
       if (!link) continue;
       const key = link.href.split("#")[0];
       if (!links.has(key)) links.set(key, { link, row });
+
+      // Forgejo resolves the latest close/reopen action per PR. A later plain mention changes neither.
+      const action = row.dataset.pullAction;
+      if (!action || actions.has(key)) continue;
+      actions.add(key);
+      const state = link.querySelector(".issue-reference-state[data-pull-label]");
+      if (action !== "close" || !state) continue;
+      const pull = document.createElement("a");
+      pull.href = key;
+      pull.target = "_blank";
+      pull.rel = "noopener";
+      pull.title = clean(link.querySelector("b"));
+      pull.append(state.cloneNode(true), state.dataset.pullLabel);
+      pulls.push(pull);
     }
     const items = [];
     for (const { link, row } of links.values()) {
@@ -43,6 +59,10 @@
     mentions.querySelector("ul").replaceChildren(...items);
     mentions.querySelector(".theme-counter").textContent = String(items.length);
     mentions.hidden = !items.length;
+    for (const header of document.querySelectorAll(".issue-closing-pulls")) {
+      header.replaceChildren(...pulls.map(pull => pull.cloneNode(true)));
+      header.hidden = !pulls.length;
+    }
   }
 
   // Group only adjacent updates with the same author and action. The original rows stay addressable in Activity.
@@ -357,7 +377,7 @@
     }
     toolbar.querySelector(".issue-sort").hidden = rows.length === 0;
     timeline.setAttribute("data-focused-timeline", "");
-    listMentions();
+    listReferences();
     groupEvents(order);
     for (const row of rows) {
       const body = row.querySelector(".comment-body .render-content");
