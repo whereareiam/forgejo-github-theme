@@ -1,7 +1,22 @@
 {{$data := .Data}}{{$view := .View}}
 {{with .Data}}
+{{$org := and .PageIsViewRepositories .Org}}
+{{$unrestricted := or (not .IsSigned) (not .SignedUser.IsRestricted)}}
+{{$managesOrg := or .IsAdmin .IsOrganizationOwner}}
 <div class="profile-repositories flex-list">
 	{{range .Repos}}
+		{{/* A fork can have a private parent or an owner with a restricted profile. The organization
+		     list has no permission object for that other repository. Only link a verifiable origin. */}}
+		{{$origin := false}}
+		{{if and $org .IsFork (not (.GetBaseRepo ctx)) .BaseRepo}}
+			{{with .BaseRepo}}
+				{{if or $data.IsAdmin (eq $data.SignedUserID .OwnerID) (and $data.IsOrganizationOwner (eq .OwnerID $data.Org.ID))}}
+					{{$origin = .}}
+				{{else if and $unrestricted (not .IsPrivate) (not (.LoadOwner ctx)) .Owner (or .Owner.Visibility.IsPublic (and $data.IsSigned .Owner.Visibility.IsLimited))}}
+					{{$origin = .}}
+				{{end}}
+			{{end}}
+		{{end}}
 		<div class="flex-item">
 			<div class="flex-item-main">
 				<div class="flex-item-header">
@@ -32,6 +47,9 @@
 						</span>
 					</div>
 				</div>
+				{{with $origin}}
+					<div class="org-fork-origin">{{ctx.Locale.Tr "repo.forked_from"}} <a href="{{.Link}}">{{.FullName}}</a></div>
+				{{end}}
 				{{$description := .DescriptionHTML $data.Context}}
 				{{if $description}}
 					<div class="flex-item-body">{{$description}}</div>
@@ -44,7 +62,7 @@
 					</div>
 				{{end}}
 				<div class="flex-item-trailing muted-links">
-					{{if or .IsMirror .IsFork}}
+					{{if or .IsMirror (and .IsFork (not $origin))}}
 						<span class="profile-repo-kind">{{template "repo/icon" .}}</span>
 					{{end}}
 					{{if .PrimaryLanguage}}
@@ -74,6 +92,10 @@
 							{{svg "octicon-repo-forked" 16}}
 							{{CountFmt .NumForks}}
 						</a>
+					{{end}}
+					{{/* Team membership alone does not grant access to every unit of a private repository. */}}
+					{{if and $org (or $managesOrg (and $unrestricted (not .IsPrivate)))}}
+						{{template "components/repository/results/open_counts" .}}
 					{{end}}
 					<span class="profile-repo-updated">{{ctx.Locale.Tr "org.repo_updated" (DateUtils.TimeSince .UpdatedUnix)}}</span>
 				</div>
