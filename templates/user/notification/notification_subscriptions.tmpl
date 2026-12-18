@@ -3,7 +3,7 @@ subscribed issues in a box headed by All, Open and Closed with Type and Sort, or
 {{template "base/head" .}}
 {{$current := "subscriptions"}}{{if eq .Status 2}}{{$current = "watching"}}{{end}}
 <div role="main" aria-label="{{.Title}}" class="page-content user notification theme-sidebar-layout github-notifications github-subscriptions" data-theme-sidebar="notification_sidebar_collapsed">
-	{{template "user/notification/sidebar" dict "Data" . "Current" $current}}
+	{{template "user/notification/sidebar" dict "Data" . "Current" $current "Unread" (call .NotificationUnreadCount)}}
 	<div class="ui container theme-sidebar-main">
 		<div class="theme-list-heading">
 			<div class="theme-list-title">

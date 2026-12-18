@@ -1,0 +1,11 @@
+{{/* Forgejo submits the row's status with its page and current inbox filter, then replaces #notification_div. */}}
+<form action="{{AppSubUrl}}/notifications/status" method="post">
+	<input type="hidden" name="notification_id" value="{{.ID}}">
+	<input type="hidden" name="status" value="{{.Status}}">
+	<input type="hidden" name="page" value="{{.Data.Page.Paginater.Current}}">
+	<button class="btn theme-icon-button" aria-label="{{.Label}}" data-tooltip-content="{{.Label}}"
+		data-url="{{AppSubUrl}}/notifications/status" data-status="{{.Status}}"
+		data-page="{{.Data.Page.Paginater.Current}}" data-notification-id="{{.ID}}" data-q="{{.Data.Keyword}}">
+		{{svg .Icon 16}}
+	</button>
+</form>

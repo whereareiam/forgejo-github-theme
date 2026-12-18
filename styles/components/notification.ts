@@ -143,8 +143,9 @@ const watchingList = css`
   }
 `;
 
+// The template pack owns its inbox layout in dashboard-lists.css.
 const notificationList = css`
-  .page-content.user.notification > .ui.container {
+  .page-content.user.notification:not([data-theme-sidebar]) > .ui.container {
     #notification_table {
       border: 1px solid ${themeVars.color.light.border};
       border-radius: 0 0 ${otherThemeVars.border.radius} ${otherThemeVars.border.radius};
