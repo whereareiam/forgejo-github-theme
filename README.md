@@ -229,6 +229,10 @@ conversation on desktop and fills the screen on phones. You can combine filters 
 relationships, references and moderation, reverse the order or expand all comments. Select a timestamp to jump to the
 original entry. Forgejo's permissions and your hidden event settings still apply.
 
+Markdown references show status icons when the issue timeline already contains the target. Opening a hovercard also
+updates matching references on the page. Other links keep their original appearance. This adds no requests and preserves
+any strikethrough you wrote.
+
 </details>
 
 ### GitHub's Wording (Optional)

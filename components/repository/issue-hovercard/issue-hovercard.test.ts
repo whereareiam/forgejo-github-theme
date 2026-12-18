@@ -1,93 +1,32 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
+import { parseHTML } from "linkedom";
 import { describe, expect, it, vi } from "vitest";
 
 const script = readFileSync(new URL("./issue-hovercard.js", import.meta.url), "utf8");
 
-class Node_ {
-  children: Node_[] = [];
-  parent: Node_ | null = null;
-  className = "";
-  dataset: Record<string, string> = {};
-  style = {
-    backgroundColor: "",
-    color: "",
-    properties: new Map<string, string>(),
-    setProperty(name: string, value: string) {
-      this.properties.set(name, value);
-    },
-  };
-  textContent = "";
-  innerHTML = "";
-  href = "";
-  tag: string;
-  selectors: string[];
-  constructor(tag: string, selectors: string[] = []) {
-    this.tag = tag;
-    this.selectors = selectors;
-  }
-  get classList() {
-    return this.className.split(" ").filter(Boolean);
-  }
-  removeAttribute(name: string) {
-    if (name === "class") this.className = "";
-  }
-  matches(selector: string) {
-    return this.selectors.includes(selector);
-  }
-  querySelector(selector: string): Node_ | null {
-    for (const child of this.children) {
-      if (child.tag === selector || child.selectors.includes(selector)) return child;
-      const inner = child.querySelector(selector);
-      if (inner) return inner;
-    }
-    return null;
-  }
-  append(...nodes: (Node_ | string)[]) {
-    for (const node of nodes) {
-      const child = typeof node === "string" ? Object.assign(new Node_("#text"), { textContent: node }) : node;
-      child.parent?.children.splice(child.parent.children.indexOf(child), 1);
-      child.parent = this;
-      this.children.push(child);
-    }
-  }
-  replaceChildren(...nodes: (Node_ | string)[]) {
-    this.children = [];
-    this.append(...nodes);
-  }
-  replaceWith(node: Node_) {
-    const parent = this.parent!;
-    parent.children[parent.children.indexOf(this)] = node;
-    node.parent = parent;
-    this.parent = null;
-  }
-}
-
+const { document: cards } = parseHTML("<html><body></body></html>");
 function card(icon: string, labels: { background: string; color: string; html: string }[] = []) {
-  const small = new Node_("small");
-  const header = new Node_("p");
-  header.append(small);
-  const svg = new Node_("svg");
-  svg.className = `svg ${icon} text green`;
-  const title = new Node_("p");
-  title.append(svg);
-  const description = new Node_("p");
-  const list = new Node_("div", [".labels-list"]);
+  const root = cards.createElement("div");
+  root.id = "issue-info-popup";
+  root.innerHTML = '<p><small></small></p><p><svg></svg></p><p></p><div class="labels-list"></div>';
+  const [header, title, description, list] = root.children;
+  const small = header.querySelector("small")!;
+  const svg = title.querySelector("svg")!;
+  svg.setAttribute("class", "svg " + icon + " text green");
   for (const label of labels) {
-    const item = new Node_("div");
+    const item = cards.createElement("div");
     item.style.backgroundColor = label.background;
     item.style.color = label.color;
     item.innerHTML = label.html;
     list.append(item);
   }
-  const root = new Node_("div", ["#issue-info-popup"]);
-  root.append(header, title, description, list);
   return { root, small, svg, title, description, list };
 }
 
 type Issue = Record<string, unknown>;
 
-function fixture(options: { issue?: Issue; html?: string; ok?: boolean; markupOk?: boolean } = {}) {
+function fixture(options: { issue?: Issue; html?: string; ok?: boolean; markupOk?: boolean; page?: string } = {}) {
   let observer: (records: { addedNodes: unknown[] }[]) => void = () => {};
   const issue = options.issue ?? {
     state: "open",
@@ -109,14 +48,17 @@ function fixture(options: { issue?: Issue; html?: string; ok?: boolean; markupOk
   });
   const popper = { update: vi.fn() };
   let owned: unknown = null;
-  const reference = (pathname: string, contains: (node: unknown) => boolean) =>
-    Object.assign(new Node_("a"), { pathname, _tippy: { popper: { contains }, popperInstance: popper } });
-  // Two links with a tippy instance each; only the one whose popper holds the card is its reference.
-  const links = [
-    reference("/acme/webapp/issues/1", () => false),
-    reference("/acme/webapp/issues/6#c1", node => node === owned),
-  ];
-  const document = {
+  const { document } = parseHTML(
+    '<html lang="en-US"><body><div class="markup"><a class="ref-issue" href="/acme/webapp/issues/1">#1</a><a class="ref-issue" href="/acme/webapp/issues/6#c1">#6</a></div>' +
+      (options.page ?? "") +
+      "</body></html>"
+  );
+  const [other, source] = document.querySelectorAll("a.ref-issue");
+  Object.assign(other, { _tippy: { popper: { contains: () => false } } });
+  Object.assign(source, {
+    _tippy: { popper: { contains: (node: unknown) => node === owned }, popperInstance: popper },
+  });
+  Object.assign(document, {
     currentScript: {
       dataset: {
         stateOpen: "Open",
@@ -126,11 +68,7 @@ function fixture(options: { issue?: Issue; html?: string; ok?: boolean; markupOk
         repositoryOnDate: "{repository} on {date}",
       },
     },
-    documentElement: { lang: "en-US" },
-    body: {},
-    querySelectorAll: (selector: string) => (selector === "a.ref-issue" ? links : []),
-    createElement: (tag: string) => new Node_(tag),
-  };
+  });
   class FormData_ extends Map<string, string> {}
   class MutationObserver_ {
     constructor(callback: typeof observer) {
@@ -140,20 +78,22 @@ function fixture(options: { issue?: Issue; html?: string; ok?: boolean; markupOk
   }
   runInNewContext(script, {
     document,
+    URL,
+    location: new URL("https://forge.test/"),
     window: { config: { csrfToken: "token" } },
     fetch,
     FormData: FormData_,
     MutationObserver: MutationObserver_,
     Date,
   });
-  const open = (root: Node_) => {
+  const open = (root: ReturnType<typeof card>["root"]) => {
     owned = root;
   };
-  const add = (root: Node_) => {
+  const add = (root: ReturnType<typeof card>["root"]) => {
     observer([{ addedNodes: [root] }]);
     return new Promise(resolve => setTimeout(resolve, 0));
   };
-  return { requests, open, add, popper };
+  return { requests, open, add, popper, document, source };
 }
 
 describe("issue hovercard", () => {
@@ -169,23 +109,23 @@ describe("issue hovercard", () => {
     expect(f.requests[1].init?.body?.get("text")).toBe("**bold**");
     expect(f.requests[1].init?.body?.get("context")).toBe("/acme/webapp");
     expect(f.requests[1].init?.headers).toEqual({ "X-Csrf-Token": "token" });
-    const [link, on, date] = c.small.children;
-    expect(link.className).toBe("theme-hovercard-repository");
-    expect([link.href, link.textContent, on.textContent, date.textContent]).toEqual([
-      "/acme/webapp",
-      "acme/webapp",
-      " on ",
-      "Mar 5, 2020",
-    ]);
+    const [link, on, date] = c.small.childNodes;
+    expect(c.small.querySelector("a")?.className).toBe("theme-hovercard-repository");
+    expect([
+      c.small.querySelector("a")?.getAttribute("href"),
+      link.textContent,
+      on.textContent,
+      date.textContent,
+    ]).toEqual(["/acme/webapp", "acme/webapp", " on ", "Mar 5, 2020"]);
     const state = c.title.children[0];
     expect(state.className).toBe("theme-hovercard-state octicon-issue-opened text green");
-    expect(state.children.map(child => child.textContent)).toEqual(["", "Open"]);
+    expect([...state.childNodes].map(child => child.textContent)).toEqual(["", "Open"]);
     expect(c.root.children[2].className).toBe("theme-hovercard-body markdown");
     expect(c.root.children[2].innerHTML).toBe("<p><strong>bold</strong></p>");
     const pill = c.list.children[0];
     expect(pill.className).toBe("repository-label");
-    expect(pill.style.properties.get("--repository-label-color")).toBe("rgb(215, 58, 74)");
-    expect(pill.style.properties.get("--repository-label-foreground")).toBe("rgb(255, 255, 255)");
+    expect(pill.style.getPropertyValue("--repository-label-color")).toBe("rgb(215, 58, 74)");
+    expect(pill.style.getPropertyValue("--repository-label-foreground")).toBe("rgb(255, 255, 255)");
     expect(f.popper.update).toHaveBeenCalled();
   });
 
@@ -201,7 +141,7 @@ describe("issue hovercard", () => {
     const c = card("octicon-git-merge");
     f.open(c.root);
     await f.add(c.root);
-    expect(c.title.children[0].children[1].textContent).toBe(word);
+    expect(c.title.children[0].childNodes[1].textContent).toBe(word);
     // No description leaves Forgejo's empty paragraph for the stylesheet to hide, and asks for no markup.
     expect(f.requests).toHaveLength(1);
     expect(c.root.children[2]).toBe(c.description);
@@ -213,7 +153,7 @@ describe("issue hovercard", () => {
       const c = card("octicon-issue-opened");
       f.open(c.root);
       await f.add(c.root);
-      expect(c.small.children).toEqual([]);
+      expect(c.small.children).toHaveLength(0);
       expect(c.title.children[0]).toBe(c.svg);
       expect(c.root.children[2]).toBe(c.description);
     }
@@ -228,5 +168,55 @@ describe("issue hovercard", () => {
     await f.add(c.root);
     await f.add(c.root);
     expect(f.requests).toHaveLength(2);
+  });
+});
+
+describe("Markdown reference status", () => {
+  const timeline =
+    '<div class="ui timeline"><div data-timeline-kind="reference"><div class="detail"><a href="/acme/webapp/pulls/6"><span class="issue-reference-state" aria-label="Draft"><svg class="octicon-git-pull-request-draft"></svg></span></a></div></div></div>';
+  const links =
+    '<div class="markdown"><del><a class="ref-issue" href="/Acme/webapp/pulls/6?x=1#note">!6</a></del><a class="ref-issue" href="/other/webapp/issues/6">other</a><a class="ref-issue" href="https://other.example/acme/webapp/issues/6">external</a><a class="ref-issue ref-external-issue" href="/acme/webapp/issues/6">tracker</a><a href="/acme/webapp/issues/6">custom label</a></div>';
+  const icon = ".theme-reference-status";
+  it("uses the timeline without fetching and respects repository, origin and Markdown formatting", () => {
+    const f = fixture({ page: timeline + links });
+    expect(f.requests).toEqual([]);
+    expect(f.source.querySelector(icon)?.getAttribute("aria-label")).toBe("Draft");
+    expect(f.document.querySelector("del .octicon-git-pull-request-draft")).toBeTruthy();
+    expect(f.document.querySelector("del")?.textContent).toBe("!6");
+    expect(f.document.querySelectorAll(icon)).toHaveLength(2);
+    expect(f.document.querySelector(".issue-reference-state svg")).toBeTruthy();
+  });
+  it("updates every matching link from one hovercard and reuses the result on dynamic content", async () => {
+    const f = fixture({ page: links });
+    expect(f.document.querySelector(icon)).toBeNull();
+    const c = card("octicon-issue-opened");
+    f.open(c.root);
+    await f.add(c.root);
+    expect(f.document.querySelectorAll(icon)).toHaveLength(2);
+    const added = f.document.createElement("div");
+    added.innerHTML = links;
+    f.document.body.append(added);
+    await f.add(added);
+    await f.add(added);
+    expect(added.querySelectorAll(icon)).toHaveLength(1);
+    expect(added.querySelector(icon)?.getAttribute("aria-label")).toBe("Open");
+    expect(f.requests.map(r => r.url)).toEqual(["/acme/webapp/issues/6/info", "/acme/webapp/markup"]);
+  });
+  it("uses later hovercard information even when rendering the body fails", async () => {
+    const f = fixture({ page: timeline, markupOk: false });
+    const c = card("octicon-issue-opened");
+    f.open(c.root);
+    await f.add(c.root);
+    expect(f.source.querySelectorAll(icon)).toHaveLength(1);
+    expect(f.source.querySelector(icon)?.getAttribute("aria-label")).toBe("Open");
+    expect(c.title.firstElementChild).toBe(c.svg);
+  });
+  it("keeps unavailable status unknown", async () => {
+    const f = fixture({ ok: false });
+    const c = card("octicon-issue-opened");
+    f.open(c.root);
+    await f.add(c.root);
+    expect(f.source.querySelector(icon)).toBeNull();
+    expect(f.requests).toHaveLength(1);
   });
 });

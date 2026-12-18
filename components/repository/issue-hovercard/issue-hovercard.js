@@ -11,7 +11,54 @@
 (() => {
   const words = document.currentScript.dataset;
   const popup = "#issue-info-popup";
-  const address = /^(.+)\/(?:issues|pulls)\/(\d+)/;
+  const markdownLink = ":is(.markup, .markdown) a.ref-issue[href]:not(.ref-external-issue)";
+  const timelineState = '.ui.timeline > [data-timeline-kind="reference"] > .detail a[href] > .issue-reference-state';
+  const states = new Map();
+
+  // Forgejo shares one number sequence between issues and PRs. Even a PR can be linked as /issues/N.
+  function reference(link) {
+    if (!link || link.classList.contains("ref-external-issue")) return;
+    const url = URL.parse(link.href, location.href);
+    if (url?.origin !== location.origin) return;
+    const match = /^(.+)\/(?:issues|pulls)\/(\d+)\/?$/.exec(url.pathname);
+    if (!match) return;
+    const [, base, index] = match;
+    return { base, index, key: base.toLowerCase() + "/" + index };
+  }
+
+  function decorate(link) {
+    const status = states.get(reference(link)?.key);
+    if (!status) return;
+    const current = link.querySelector(":scope > .theme-reference-status");
+    if (current?.isEqualNode(status)) return;
+    if (current) current.replaceWith(status.cloneNode(true));
+    else link.prepend(status.cloneNode(true));
+  }
+
+  function remember(key, icon, label) {
+    const status = document.createElement("span");
+    status.className = "theme-reference-status";
+    status.setAttribute("role", "img");
+    status.setAttribute("aria-label", label);
+    status.append(icon.cloneNode(true));
+    states.set(key, status);
+  }
+
+  // Read only the original timeline events. Their copies in Activity and Mentioned in can be rebuilt on sort.
+  function scan(root) {
+    const statesBefore = states.size;
+    const read = node => {
+      const ref = reference(node.parentElement);
+      const icon = node.querySelector("svg");
+      if (ref && icon && !states.has(ref.key)) remember(ref.key, icon, node.getAttribute("aria-label"));
+    };
+    if (root.matches?.(timelineState)) read(root);
+    for (const node of root.querySelectorAll(timelineState)) read(node);
+    if (!states.size) return;
+    if (root.matches?.(markdownLink)) decorate(root);
+    const scope = states.size === statesBefore ? root : document;
+    for (const link of scope.querySelectorAll(markdownLink)) decorate(link);
+  }
 
   // Forgejo opens the card with tippy on the link, so the link carries the instance whose popper holds the card.
   const referenceOf = card =>
@@ -81,18 +128,21 @@
 
   const enhance = async card => {
     const source = referenceOf(card);
-    const match = address.exec(source?.pathname ?? "");
+    const match = reference(source);
     if (!match || "themeEnhanced" in card.dataset) return;
     card.dataset.themeEnhanced = "";
-    const [, base, index] = match;
+    const { base, index, key } = match;
     try {
       const response = await fetch(`${base}/issues/${index}/info`, { headers: { Accept: "application/json" } });
       if (!response.ok) return;
       const issue = await response.json();
-      const html = issue.body ? await render(base, issue.body) : "";
       const [header, title, description, labels] = card.children;
+      const icon = title.querySelector("svg");
+      remember(key, icon, state(issue));
+      for (const link of document.querySelectorAll(markdownLink)) decorate(link);
+      const html = issue.body ? await render(base, issue.body) : "";
       header.querySelector("small").replaceChildren(...repository(issue, base));
-      stateLabel(title.querySelector("svg"), issue);
+      stateLabel(icon, issue);
       if (html) {
         const rendered = document.createElement("div");
         rendered.className = "theme-hovercard-body markdown";
@@ -106,10 +156,13 @@
     }
   };
 
+  scan(document);
   new MutationObserver(records => {
     for (const record of records)
       for (const node of record.addedNodes) {
-        const card = node.matches?.(popup) ? node : node.querySelector?.(popup);
+        if (node.nodeType !== 1 || node.classList.contains("theme-reference-status")) continue;
+        scan(node);
+        const card = node.matches(popup) ? node : node.querySelector(popup);
         if (card) enhance(card);
       }
   }).observe(document.body, { childList: true, subtree: true });
