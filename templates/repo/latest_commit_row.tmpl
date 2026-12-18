@@ -50,7 +50,7 @@
 						{{end}}
 					</div>
 					<div class="repo-latest-commit-message">
-						<span class="message-wrapper" title="{{.LatestCommit.Summary}}">{{template "repo/commit_message_subject" dict
+						<span class="message-wrapper" title="{{.LatestCommit.Message}}">{{template "repo/commit_message_subject" dict
 							"Context" $.Context
 							"Message" .LatestCommit.Message
 							"Summary" .LatestCommit.Summary

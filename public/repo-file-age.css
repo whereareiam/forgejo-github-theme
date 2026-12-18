@@ -11,3 +11,8 @@
   );
   opacity: calc(1 - var(--theme-file-age-dim, 0) * var(--custom-file-age-color, 0));
 }
+
+/* Only the native title on the date should respond to hover, not a second tooltip on relative-time. */
+#repo-files-table .repo-file-time > relative-time {
+  pointer-events: none;
+}

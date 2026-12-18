@@ -7,11 +7,24 @@ const now = Date.parse("2026-12-01T12:00:00Z");
 const day = 24 * 60 * 60 * 1000;
 
 /** A relative-time element in an age cell, with the inline style the script writes. */
+class Label {
+  title = "";
+  className = "";
+  classList = { contains: (name: string) => this.className === name };
+  append(time: { parentElement: Label }) {
+    time.parentElement = this;
+  }
+  replaceWith() {}
+}
+
 function date(datetime: string) {
   const style = new Map<string, string>();
   let writes = 0;
   return {
     datetime,
+    dataset: { tooltipContent: "" },
+    parentElement: new Label(),
+    replaceWith() {},
     getAttribute: () => datetime,
     style: {
       getPropertyValue: (name: string) => style.get(name) ?? "",
@@ -28,9 +41,12 @@ function date(datetime: string) {
 
 function run(dates: ReturnType<typeof date>[]) {
   let changed = () => {};
-  const table = { querySelectorAll: () => dates };
+  const table = { querySelectorAll: (selector: string) => (selector.includes(".age") ? dates : []) };
   runInNewContext(script, {
-    document: { getElementById: (id: string) => (id === "repo-files-table" ? table : null) },
+    document: {
+      createElement: () => new Label(),
+      getElementById: (id: string) => (id === "repo-files-table" ? table : null),
+    },
     MutationObserver: class {
       constructor(callback: () => void) {
         changed = callback;
@@ -105,4 +121,19 @@ describe("file age colours", () => {
     run(dates);
     expect(dates[0].age()).toEqual([undefined, undefined]);
   });
+});
+
+it("uses the localized date as a native title and refreshes it when a file row changes", () => {
+  const time = date(ago(day));
+  const { changed } = run([time]);
+  time.dataset.tooltipContent = "Nov 30, 2026, 12:00 PM UTC";
+  changed();
+  const first = time.parentElement;
+  expect(first.className).toBe("repo-file-time");
+  expect(first.title).toBe(time.dataset.tooltipContent);
+  changed();
+  expect(time.parentElement).toBe(first);
+  time.dataset.tooltipContent = "1. Dez. 2026, 13:00 MEZ";
+  changed();
+  expect(time.parentElement.title).toBe(time.dataset.tooltipContent);
 });
