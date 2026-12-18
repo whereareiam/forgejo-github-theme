@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
+exports[`github2ThemeColor > dark 全链快照 1`] = `
 {
   "color": {
     "accent": "var(--color-primary-light-1)",
@@ -161,10 +161,11 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
       "text": "#4493f8",
     },
     "input": {
-      "background": "#151b23",
+      "background": "var(--color-body)",
       "border": "var(--color-light-border)",
       "text": "var(--color-text)",
       "toggleBackground": "#010409",
+      "toggleKnob": "#151b23",
     },
     "label": {
       "activeBg": "var(--color-label-hover-bg)",
@@ -650,7 +651,7 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 1`] = `
 }
 `;
 
-exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
+exports[`github2ThemeColor > light 全链快照 1`] = `
 {
   "color": {
     "accent": "var(--color-primary-light-1)",
@@ -811,10 +812,11 @@ exports[`github2ThemeColor > dark isDarkTheme 为 true 2`] = `
       "text": "#0969da",
     },
     "input": {
-      "background": "#f6f8fa",
+      "background": "var(--color-body)",
       "border": "var(--color-light-border)",
       "text": "var(--color-text)",
       "toggleBackground": "#f6f8fa",
+      "toggleKnob": "#f6f8fa",
     },
     "label": {
       "activeBg": "var(--color-label-hover-bg)",

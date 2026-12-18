@@ -19,6 +19,7 @@
 
 import defaultPrimer from "@lutinglt/gitea-github-theme/primer";
 import { describe, expect, it } from "vitest";
+import { themeVars } from "../types";
 import { github2ThemeColor } from "./github";
 import { primer2GitHubColor } from "./primer";
 import { theme2ThemeVars, type ThemeColor } from "./theme";
@@ -108,12 +109,20 @@ function assertThemeColorStructure(themeColor: ThemeColor, flavor: string) {
 // ============================================================================
 
 describe("github2ThemeColor", () => {
-  it("dark 全链快照", () => {
+  it.each(["light", "dark"] as const)("uses the page background for %s inputs", mode => {
+    const palette = primer2GitHubColor(defaultPrimer[mode], mode === "dark");
+    const { input, button } = github2ThemeColor(palette).other;
+    expect(input.background).toBe(themeVars.color.body);
+    expect(input.toggleKnob).toBe(palette.bgColor.muted);
+    expect(button).toBe(palette.control.bgColor.rest);
+  });
+
+  it("dark 全链快照", ({ expect }) => {
     const githubColor = primer2GitHubColor(defaultPrimer.dark, true);
     expect(theme2ThemeVars(github2ThemeColor(githubColor))).toMatchSnapshot();
   });
 
-  it("light 全链快照", () => {
+  it("light 全链快照", ({ expect }) => {
     const githubColor = primer2GitHubColor(defaultPrimer.light);
     expect(theme2ThemeVars(github2ThemeColor(githubColor))).toMatchSnapshot();
   });
