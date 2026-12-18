@@ -102,6 +102,8 @@
   "home.greeting.evening": "İyi akşamlar, {name}!",
   "repo.readme.code_of_conduct": "Davranış kuralları",
   "repo.readme.contributing": "Katkıda bulunma",
+  "repo.forks.none_owned": "Bu deponun hiç çatalına sahip değilsiniz.",
+  "repo.forks.create": "Yeni çatal oluştur",
   "repo.forks.empty_title": "Henüz kimse bu depoyu çatallamadı",
   "repo.forks.empty_description": "Çatallar bir depoya katkıda bulunmanın harika bir yoludur. Bir depoyu çatalladıktan sonra özgün yazara değişiklik isteği gönderebilirsiniz.",
   "repo.sidebar.no_releases": "Yayımlanmış sürüm yok",

@@ -102,6 +102,8 @@
   "home.greeting.evening": "Guten Abend, {name}!",
   "repo.readme.code_of_conduct": "Verhaltenskodex",
   "repo.readme.contributing": "Mitwirken",
+  "repo.forks.none_owned": "Du hast keine Forks dieses Repositorys.",
+  "repo.forks.create": "Neuen Fork erstellen",
   "repo.forks.empty_title": "Noch niemand hat dieses Repository geforkt",
   "repo.forks.empty_description": "Forks sind eine gute Möglichkeit, zu einem Repository beizutragen. Nach dem Forken eines Repositorys kann dem ursprünglichen Autor ein Pull-Request gesendet werden.",
   "repo.sidebar.no_releases": "Keine Releases veröffentlicht",

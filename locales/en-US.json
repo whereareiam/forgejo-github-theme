@@ -102,6 +102,8 @@
   "home.greeting.evening": "Good evening, {name}!",
   "repo.readme.code_of_conduct": "Code of conduct",
   "repo.readme.contributing": "Contributing",
+  "repo.forks.none_owned": "You don't have any forks of this repository.",
+  "repo.forks.create": "Create a new fork",
   "repo.forks.empty_title": "No one has forked this repository yet",
   "repo.forks.empty_description": "Forks are a great way to contribute to a repository. After forking a repository, you can send the original author a pull request.",
   "repo.sidebar.no_releases": "No releases published",

@@ -102,6 +102,8 @@
   "home.greeting.evening": "God kväll, {name}!",
   "repo.readme.code_of_conduct": "Uppförandekod",
   "repo.readme.contributing": "Bidra",
+  "repo.forks.none_owned": "Du har inga förgreningar av det här kodförrådet.",
+  "repo.forks.create": "Skapa en ny förgrening",
   "repo.forks.empty_title": "Ingen har forkat det här kodförrådet ännu",
   "repo.forks.empty_description": "Forkar är ett bra sätt att bidra till ett kodförråd. När du har forkat ett kodförråd kan du skicka en ändringsförfrågan till den ursprungliga författaren.",
   "repo.sidebar.no_releases": "Inga utgåvor publicerade",

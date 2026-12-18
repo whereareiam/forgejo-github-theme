@@ -102,6 +102,8 @@
   "home.greeting.evening": "Hyvää iltaa, {name}!",
   "repo.readme.code_of_conduct": "Toimintaohjeet",
   "repo.readme.contributing": "Osallistuminen",
+  "repo.forks.none_owned": "Sinulla ei ole tämän repon haarukoita.",
+  "repo.forks.create": "Luo uusi haarukka",
   "repo.forks.empty_title": "Kukaan ei ole vielä haarukoinut tätä repoa",
   "repo.forks.empty_description": "Haarukat ovat hyvä tapa osallistua repoon. Haarukoinnin jälkeen voit lähettää alkuperäiselle tekijälle vetopyynnön.",
   "repo.sidebar.no_releases": "Ei julkaisuja",

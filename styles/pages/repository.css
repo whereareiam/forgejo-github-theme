@@ -1,3 +1,26 @@
+/* The Fork menu lists full repository names and separates the create action from the viewer's forks. */
+.repo-header-fork .theme-dropdown[data-theme-dropdown="actions"] > .theme-dropdown-panel {
+  width: 320px;
+  overflow-wrap: anywhere;
+}
+
+.repo-header-fork .theme-dropdown-action > .svg {
+  flex: none;
+  color: var(--color-text-light-1);
+}
+
+.repo-fork-empty {
+  padding: 6px 8px;
+  color: var(--color-text-light-1);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.repo-fork-divider {
+  margin: 8px -8px;
+  border-top: 1px solid var(--color-light-border);
+}
+
 /* The repository's Code tab as the theme's templates render it: the toolbar and Code menu above the files
    (view_content.tmpl), the file list with its latest commit (view_list.tmpl) and the overview's grid and sidebar
    (home.tmpl). These rules were part of the theme stylesheets; they load right after the theme, before the component

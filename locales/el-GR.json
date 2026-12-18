@@ -102,6 +102,8 @@
   "home.greeting.evening": "Καλησπέρα, {name}!",
   "repo.readme.code_of_conduct": "Κώδικας δεοντολογίας",
   "repo.readme.contributing": "Συνεισφορά",
+  "repo.forks.none_owned": "Δεν έχετε διακλαδώσεις αυτού του αποθετηρίου.",
+  "repo.forks.create": "Δημιουργία νέας διακλάδωσης",
   "repo.forks.empty_title": "Κανείς δεν έχει κάνει ακόμη fork αυτού του αποθετηρίου",
   "repo.forks.empty_description": "Τα forks είναι ένας εξαιρετικός τρόπος να συνεισφέρετε σε ένα αποθετήριο. Αφού κάνετε fork, μπορείτε να στείλετε ένα pull request στον αρχικό συντάκτη.",
   "repo.sidebar.no_releases": "Δεν έχουν δημοσιευτεί κυκλοφορίες",

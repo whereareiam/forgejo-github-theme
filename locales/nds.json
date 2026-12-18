@@ -102,6 +102,8 @@
   "home.greeting.evening": "Goden Avend, {name}!",
   "repo.readme.code_of_conduct": "Verhollensregeln",
   "repo.readme.contributing": "Mitmaken",
+  "repo.forks.none_owned": "Du hest keen Gabel vun dit Repositorium.",
+  "repo.forks.create": "Ne’e Gabel maken",
   "repo.forks.empty_title": "Noch keeneen hett deeses Repositorium gafelt",
   "repo.forks.empty_description": "Gafeln is en goode Aart, to en Repositorium bitodragen. Na dat Gafeln kannst du de Ur-Autor en Haalvörslag schicken.",
   "repo.sidebar.no_releases": "Keen Publikaties publizeert",

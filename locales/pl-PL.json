@@ -112,6 +112,8 @@
   "home.greeting.evening": "Dobry wieczór, {name}!",
   "repo.readme.code_of_conduct": "Kodeks postępowania",
   "repo.readme.contributing": "Współtworzenie",
+  "repo.forks.none_owned": "Nie masz żadnych forków tego repozytorium.",
+  "repo.forks.create": "Utwórz nowy fork",
   "repo.forks.empty_title": "Nikt jeszcze nie utworzył forka tego repozytorium",
   "repo.forks.empty_description": "Forki to świetny sposób na wkład w repozytorium. Po utworzeniu forka możesz wysłać autorowi pull request.",
   "repo.sidebar.no_releases": "Brak opublikowanych wydań",

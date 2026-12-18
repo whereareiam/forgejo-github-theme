@@ -102,6 +102,8 @@
   "home.greeting.evening": "Bonsoir, {name} !",
   "repo.readme.code_of_conduct": "Code de conduite",
   "repo.readme.contributing": "Contribuer",
+  "repo.forks.none_owned": "Vous n’avez aucune bifurcation de ce dépôt.",
+  "repo.forks.create": "Créer une bifurcation",
   "repo.forks.empty_title": "Personne n’a encore bifurqué ce dépôt",
   "repo.forks.empty_description": "Les bifurcations sont un excellent moyen de contribuer à un dépôt. Après avoir bifurqué un dépôt, vous pouvez envoyer une demande d’ajout à l’auteur original.",
   "repo.sidebar.no_releases": "Aucune publication",

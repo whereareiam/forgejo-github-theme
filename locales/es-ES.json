@@ -102,6 +102,8 @@
   "home.greeting.evening": "¡Buenas noches, {name}!",
   "repo.readme.code_of_conduct": "Código de conducta",
   "repo.readme.contributing": "Contribuir",
+  "repo.forks.none_owned": "No tienes ningún fork de este repositorio.",
+  "repo.forks.create": "Crear un nuevo fork",
   "repo.forks.empty_title": "Nadie ha hecho un fork de este repositorio todavía",
   "repo.forks.empty_description": "Los forks son una gran forma de contribuir a un repositorio. Tras hacer un fork de un repositorio, puedes enviar un pull request al autor original.",
   "repo.sidebar.no_releases": "No hay lanzamientos publicados",

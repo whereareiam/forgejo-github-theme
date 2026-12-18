@@ -102,6 +102,8 @@
   "home.greeting.evening": "Boa noite, {name}!",
   "repo.readme.code_of_conduct": "Código de conduta",
   "repo.readme.contributing": "Contribuir",
+  "repo.forks.none_owned": "Não tem bifurcações deste repositório.",
+  "repo.forks.create": "Criar uma nova bifurcação",
   "repo.forks.empty_title": "Ainda ninguém fez uma derivação deste repositório",
   "repo.forks.empty_description": "As derivações são uma ótima forma de contribuir para um repositório. Depois de derivar um repositório, pode enviar um pedido de integração ao autor original.",
   "repo.sidebar.no_releases": "Nenhum lançamento publicado",

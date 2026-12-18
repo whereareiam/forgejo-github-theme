@@ -1,4 +1,15 @@
-<a class="theme-dropdown-action" href="{{.Repository.Link}}/forks">{{svg "octicon-repo-forked" 16}}{{ctx.Locale.Tr "repo.forks"}}</a>
+{{/* Forgejo has already found the viewer's forks, including those owned by their organizations. */}}
+{{range .UserAndOrgForks}}
+	<a class="theme-dropdown-action" href="{{.Link}}">{{svg "octicon-repo-forked" 16}}<span>{{.FullName}}</span></a>
+{{end}}
+{{if and .CanSignedUserFork (not .UserAndOrgForks)}}
+	<div class="repo-fork-empty">{{template "theme/phrase" dict "Key" "repo.forks.none_owned" "Fallback" "You don't have any forks of this repository."}}</div>
+{{end}}
+{{/* About links to the full fork list. Keep it here when About is hidden or there are no personal actions. */}}
+{{if or .HideRepoInfo .IsBlame (not (or .UserAndOrgForks .CanSignedUserFork))}}
+	<a class="theme-dropdown-action" href="{{.Repository.Link}}/forks">{{svg "octicon-repo-forked" 16}}{{ctx.Locale.Tr "repo.forks"}}</a>
+{{end}}
 {{if .CanSignedUserFork}}
-	<a class="theme-dropdown-action" href="{{.RepoLink}}/fork">{{svg "octicon-plus" 16}}{{ctx.Locale.Tr "repo.fork_repo"}}</a>
+	<div class="repo-fork-divider" role="separator"></div>
+	<a class="theme-dropdown-action" href="{{.RepoLink}}/fork">{{svg "octicon-plus" 16}}{{template "theme/phrase" dict "Key" "repo.forks.create" "Fallback" (ctx.Locale.Tr "repo.fork_repo")}}</a>
 {{end}}

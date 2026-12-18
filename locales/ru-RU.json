@@ -112,6 +112,8 @@
   "home.greeting.evening": "Добрый вечер, {name}!",
   "repo.readme.code_of_conduct": "Кодекс поведения",
   "repo.readme.contributing": "Участие",
+  "repo.forks.none_owned": "У вас нет форков этого репозитория.",
+  "repo.forks.create": "Создать новый форк",
   "repo.forks.empty_title": "Никто ещё не сделал форк этого репозитория",
   "repo.forks.empty_description": "Форки — отличный способ внести вклад в репозиторий. Сделав форк, вы можете отправить автору запрос на слияние.",
   "repo.sidebar.no_releases": "Нет опубликованных выпусков",

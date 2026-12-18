@@ -102,6 +102,8 @@
   "home.greeting.evening": "Добър вечер, {name}!",
   "repo.readme.code_of_conduct": "Кодекс на поведение",
   "repo.readme.contributing": "Допринасяне",
+  "repo.forks.none_owned": "Нямате разклонения на това хранилище.",
+  "repo.forks.create": "Създаване на ново разклонение",
   "repo.forks.empty_title": "Все още никой не е разклонил това хранилище",
   "repo.forks.empty_description": "Разклоненията са чудесен начин да допринесете за хранилище. След като разклоните хранилище, можете да изпратите заявка за сливане на оригиналния автор.",
   "repo.sidebar.no_releases": "Няма публикувани издания",
