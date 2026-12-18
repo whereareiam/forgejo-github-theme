@@ -17,6 +17,7 @@
  * limitations under the License.
  */
 
+import { transform } from "lightningcss";
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -123,9 +124,8 @@ it("scopes the repository file grid to the optional div template", () => {
   expect(gridSelectors).toEqual(["div#repo-files-table", "div#repo-files-table"]);
 });
 
-it("sets each property once per rule in the themes", async () => {
+it("sets each property once per rule in the themes", () => {
   // A property set twice in one rule only ever shows its last value; the first one is dead weight in every theme.
-  const { transform } = await import("lightningcss");
   const themes = fs.readdirSync(DIST_DIR).filter(name => name.startsWith("theme-") && name.endsWith(".css"));
   const repeated: string[] = [];
   for (const theme of themes) {
@@ -183,8 +183,7 @@ it("keeps the run's job list scrollable with GitHub's row spacing", () => {
   expect(details).toMatch(/\bpadding: 14px 16px 0;/);
 });
 
-it("ships component stylesheets unchanged with valid CSS and a template reference", async () => {
-  const { transform } = await import("lightningcss");
+it("ships component stylesheets unchanged with valid CSS and a template reference", () => {
   const templates = fs
     .readdirSync(path.join(ROOT_DIR, "templates"), { recursive: true })
     .filter(file => String(file).endsWith(".tmpl"))
@@ -251,22 +250,34 @@ const TEMPLATE_ONLY_SCOPES: Record<string, string[]> = {
   "issue-new.css": ["github-issue-new", "theme-issue-form", "theme-issue-choose"],
 };
 
-it("keeps rules for template-only markup out of the theme stylesheets", () => {
-  // A class inside :not() only excludes the template markup, so the rule still styles Forgejo's own.
-  const withoutNegations = (css: string): string => {
-    let out = css;
-    for (let start = out.indexOf(":not("); start !== -1; start = out.indexOf(":not(")) {
-      let depth = 0;
-      let end = start + 4;
-      for (; end < out.length; end++) {
-        if (out[end] === "(") depth++;
-        else if (out[end] === ")" && --depth === 0) break;
-      }
-      out = out.slice(0, start) + out.slice(end + 1);
+// A class inside :not() only excludes the template markup. Copy the intervening spans once, even when a
+// minified theme has hundreds of exclusions with nested selectors.
+function withoutNegations(css: string): string {
+  const spans: string[] = [];
+  let cursor = 0;
+  for (let start = css.indexOf(":not("); start !== -1; start = css.indexOf(":not(", cursor)) {
+    spans.push(css.slice(cursor, start));
+    cursor = start + ":not(".length;
+    let depth = 1;
+    while (cursor < css.length && depth > 0) {
+      if (css[cursor] === "(") depth++;
+      if (css[cursor] === ")") depth--;
+      cursor++;
     }
-    return out;
-  };
-  const themes = fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name) && !name.endsWith("-auto.css"));
+  }
+  spans.push(css.slice(cursor));
+  return spans.join("");
+}
+
+it("keeps selectors around adjacent and nested exclusions", () => {
+  expect(withoutNegations(".a:not(:is(.b,.c)):not(.d) .e,.f:not(.g:has(.h)) .i{}")).toBe(".a .e,.f .i{}");
+});
+
+it("keeps rules for template-only markup out of the theme stylesheets", () => {
+  const themes = fs
+    .readdirSync(DIST_DIR)
+    .filter(name => /^theme-.+\.css$/.test(name) && !name.endsWith("-auto.css"))
+    .map(theme => ({ theme, css: withoutNegations(fs.readFileSync(path.join(DIST_DIR, theme), "utf-8")) }));
   expect(themes.length).toBeGreaterThan(0);
   for (const [sheet, scopes] of Object.entries(TEMPLATE_ONLY_SCOPES)) {
     const shipped = fs.readFileSync(
@@ -276,9 +287,9 @@ it("keeps rules for template-only markup out of the theme stylesheets", () => {
     for (const scope of scopes) {
       const selector = new RegExp(`\\.${scope}(?![\\w-])`);
       expect(shipped, `${sheet} should style .${scope}`).toMatch(selector);
-      for (const theme of themes)
+      for (const { theme, css } of themes)
         expect(
-          withoutNegations(fs.readFileSync(path.join(DIST_DIR, theme), "utf-8")),
+          css,
           `${theme} styles .${scope}, which only the template pack renders; move the rule to styles/pages/${sheet}`
         ).not.toMatch(selector);
     }
@@ -379,18 +390,43 @@ it("resets Fomantic's will-change on dropdown menus and modals", () => {
   }
 });
 
+// Start at a rule boundary so a long custom-property block is scanned once instead of from every byte.
+function textareaTransitions(css: string): string[] {
+  return [...css.matchAll(/(?:^|[{}])[^{}]*\btextarea\b[^{}]*\{[^{}]*?\btransition:([^;}]+)/g)].map(match => match[1]);
+}
+
+it("finds textarea transitions in first, adjacent and nested rules", () => {
+  expect(
+    textareaTransitions(
+      "textarea{transition:all}.a textarea{transition:none}@media print{input,textarea{transition:color 1s}}"
+    )
+  ).toEqual(["all", "none", "color 1s"]);
+});
+
 it("shows the textarea focus ring immediately in every theme", () => {
   const themes = fs.readdirSync(DIST_DIR).filter(name => /^theme-.+\.css$/.test(name) && !name.endsWith("-auto.css"));
   expect(themes.length).toBeGreaterThan(0);
   for (const theme of themes) {
     const css = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");
     // A transition on all properties starts the outline at the text colour and the browser's default width.
-    const transitions = [...css.matchAll(/[^{}]*\btextarea\b[^{}]*\{[^{}]*?\btransition:([^;}]+)/g)];
-    expect(
-      transitions.map(match => match[1]),
-      theme
-    ).toEqual([expect.stringMatching(/^background-color [^,]*(?:cubic-bezier\([^)]+\))?$/)]);
+    expect(textareaTransitions(css), theme).toEqual([
+      expect.stringMatching(/^background-color [^,]*(?:cubic-bezier\([^)]+\))?$/),
+    ]);
   }
+});
+
+function movingPressedSelectors(css: string): string[] {
+  return [...css.matchAll(/(?:^|[{};])([^{};]*:active[^{};]*)\{[^{}]*\b(?:transform|translate):(?!none)/g)].map(
+    ([, list]) => list.trim()
+  );
+}
+
+it("detects pressed selectors at the start of a sheet and after a nested declaration", () => {
+  expect(
+    movingPressedSelectors(
+      ".a:active{translate:1px}.b{color:red;&:active{transform:scale(.9)}}.c:active{transform:none}"
+    )
+  ).toEqual([".a:active", "&:active"]);
 });
 
 it("keeps pressed buttons and the merge menu where GitHub has them", () => {
@@ -400,10 +436,7 @@ it("keeps pressed buttons and the merge menu where GitHub has them", () => {
   expect(themes.length).toBeGreaterThan(0);
   for (const theme of themes) {
     const css = fs.readFileSync(path.join(DIST_DIR, theme), "utf-8");
-    const pressed = [...css.matchAll(/([^{};]*:active[^{};]*)\{[^{}]*\b(?:transform|translate):(?!none)/g)].map(
-      ([, list]) => list.trim()
-    );
-    expect(pressed, theme).toEqual([]);
+    expect(movingPressedSelectors(css), theme).toEqual([]);
     const buttonTransition = css.match(/\.ui\.button\{transition:([^;}]*)/)?.[1];
     expect(buttonTransition, theme).toContain("background-color");
     expect(buttonTransition, theme).not.toContain("transform");
