@@ -897,6 +897,17 @@ describe("Forgejo 15 native integration", () => {
       expect(read(...page)).not.toContain('template "repo/header"');
   });
 
+  it("links uploaded repository logos to the repository and keeps the owner avatar otherwise (#326)", () => {
+    const header = fs.readFileSync(path.join(DIST_DIR, "forgejo", "templates", "repo", "home_header.tmpl"), "utf-8");
+    const avatar = header.slice(header.indexOf('class="flex-item-leading"'), header.indexOf('class="flex-item-main"'));
+    expect(avatar).toContain("{{if and .Avatar (ne .Avatar (print .ID))}}");
+    const [upload, owner] = avatar.split("{{else}}");
+    expect(upload).toContain('href="{{$.RepoLink}}" aria-label="{{.FullName}}"');
+    expect(upload).toContain('{{template "repo/icon" .}}');
+    expect(owner).toContain('href="{{.Owner.HomeLink}}" aria-label="{{.Owner.Name}}"');
+    expect(owner).toContain("{{ctx.AvatarUtils.Avatar .Owner 24}}");
+  });
+
   it("keeps the repository features Forgejo's own templates render", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     const header = read("templates", "repo", "home_header.tmpl");

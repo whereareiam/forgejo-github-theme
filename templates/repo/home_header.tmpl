@@ -5,9 +5,16 @@
 		<div class="repo-header">
 			<div class="flex-item tw-items-center">
 				<div class="flex-item-leading">
-					<a class="repository-content-owner-avatar" href="{{.Owner.HomeLink}}" aria-label="{{.Owner.Name}}">
-						{{ctx.AvatarUtils.Avatar .Owner 24}}
-					</a>
+					{{/* Forgejo names an automatically generated avatar after the repository ID. Only an upload replaces the owner. */}}
+					{{if and .Avatar (ne .Avatar (print .ID))}}
+						<a class="repository-content-avatar" href="{{$.RepoLink}}" aria-label="{{.FullName}}">
+							{{template "repo/icon" .}}
+						</a>
+					{{else}}
+						<a class="repository-content-avatar" href="{{.Owner.HomeLink}}" aria-label="{{.Owner.Name}}">
+							{{ctx.AvatarUtils.Avatar .Owner 24}}
+						</a>
+					{{end}}
 				</div>
 				<div class="flex-item-main">
 					<div class="flex-item-title">
