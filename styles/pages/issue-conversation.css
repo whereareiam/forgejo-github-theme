@@ -603,6 +603,44 @@
   gap: 4px;
 }
 /* GitHub's header actions are 4px apart: New issue or Code, then the copy button. */
-.issue-title-header .issue-title > .button-row {
+.issue-title-header #issue-title-display > .button-row {
   gap: 4px;
+}
+
+/* The shared title editor also appears on the Commits and Files tabs of a pull request. */
+#issue-title-editor {
+  gap: 8px;
+  min-height: 32px;
+
+  & > .ui.input {
+    min-width: 0;
+    align-self: stretch;
+  }
+  & > .ui.input > input {
+    padding: 5px 12px;
+    font: 400 14px/20px var(--fonts-proportional);
+  }
+  & > .button-row {
+    margin: 0;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  & .button {
+    font-weight: 500;
+  }
+  & .primary.button {
+    padding-inline-end: 6px;
+  }
+  & kbd {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: rgb(0 0 0 / 15%);
+    box-shadow: none;
+    color: inherit;
+  }
 }

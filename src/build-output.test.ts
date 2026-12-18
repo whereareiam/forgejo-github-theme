@@ -2342,6 +2342,19 @@ describe("Forgejo 15 native integration", () => {
     );
     expect(heading).toContain('{{svg "octicon-pencil" 16}}');
     expect(heading).toContain('"Fallback" (ctx.Locale.Tr "repo.issues.edit")');
+    // The editor keeps Forgejo's quick-submit handler and the shared control sizes on every tab.
+    const editor = title.slice(
+      title.indexOf('id="issue-title-editor"'),
+      title.indexOf('<div class="issue-title-meta">')
+    );
+    expect(editor).toContain('class="js-quick-submit"');
+    expect(editor).toContain('class="ui basic cancel button theme-control"');
+    expect(editor).toContain('class="ui primary button theme-control"');
+    expect(editor).toContain('<kbd aria-hidden="true">');
+    expect(editor).toContain('/js/issue-title.js" defer');
+    expect(read("styles", "pages", "issue-conversation.css")).toMatch(
+      /#issue-title-editor\s*\{[^]*?font: 400 14px\/20px var\(--fonts-proportional\)/
+    );
     // The header's copy button is the one owner of Forgejo's reference; the sidebar no longer shows it.
     const actions = title.slice(
       title.indexOf('<div class="button-row">'),
