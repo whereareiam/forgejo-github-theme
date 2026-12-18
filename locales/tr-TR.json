@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Yeni depo oluştur",
+  "org.import": "İçe aktar",
+  "org.new": "Yeni",
+  "org.first_repository": "{organization} için ilk depoyu oluşturun",
   "pulls.checks.title_pending": "Bazı kontroller henüz tamamlanmadı",
   "pulls.checks.title_failure": "Bazı kontroller başarılı olmadı",
   "pulls.checks.count_failing": "{count} başarısız",

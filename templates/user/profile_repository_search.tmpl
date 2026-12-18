@@ -11,5 +11,5 @@
 	{{if and .IsSigned (eq .SignedUserID .ContextUser.ID) (eq .TabName "repositories")}}
 		<a class="primary button theme-control theme-control-wide profile-new-repo" href="{{AppSubUrl}}/repo/create">{{svg "octicon-repo" 16}}{{ctx.Locale.Tr "new_repo.link"}}</a>
 	{{end}}
-	{{if .Org}}{{template "org/repository_actions" .}}{{end}}
+	{{if .Org}}{{template "org/repository_actions" dict "Data" . "Placement" "overview"}}{{end}}
 </div>

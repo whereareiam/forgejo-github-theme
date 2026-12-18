@@ -793,6 +793,8 @@ describe("Forgejo 15 native integration", () => {
       "utf-8"
     );
 
+    // On the migration page .Org is the numeric owner ID. Only the organization context supplies .OrgLink.
+    expect(navbar).toContain("{{$isOrganization := and (not .Repository) .OrgLink .Org}}");
     // A repository's owner, an organization and a profile each get the caret; signed out, the owner stays a link.
     expect(navbar.indexOf('"base/navbar_owner_switcher"')).toBeGreaterThan(navbar.indexOf("repository-navbar-owner"));
     expect(navbar.indexOf('"base/navbar_owner_switcher"')).toBeLessThan(navbar.indexOf("repository-navbar-separator"));
@@ -3134,6 +3136,41 @@ describe("Forgejo 15 native integration", () => {
     expect(sidebar).not.toContain("teal");
     expect(sidebar).toContain('class="ui button theme-control theme-team-settings"');
     expect(read("navbar.tmpl")).toContain('<span class="theme-counter theme-counter-tab">{{.Team.NumMembers}}</span>');
+  });
+
+  it("keeps one repository list on the organization overview and offers creation in the empty state", () => {
+    const read = (file: string) => fs.readFileSync(path.join(ROOT_DIR, "templates", file + ".tmpl"), "utf-8");
+    const home = read("org/home");
+    expect(home).toContain("{{else if and .CanCreateOrgRepo (not .RepoCount) (not .Repos)}}");
+    expect(home).toContain('"Key" "org.first_repository"');
+    expect(home.match(/"components\/repository\/results\/results"/g)).toHaveLength(1);
+    expect(home.slice(home.indexOf('<aside class="org-overview-sidebar">'))).not.toMatch(/\.Repos\b|org\/repository/);
+    for (const [file, placement] of [
+      ["org/home", "first"],
+      ["org/repository_list", "repositories"],
+      ["user/profile_repository_search", "overview"],
+    ]) {
+      expect(read(file)).toContain(`{{template "org/repository_actions" dict "Data" . "Placement" "${placement}"}}`);
+    }
+    const actions = read("org/repository_actions");
+    expect(actions.trim()).toMatch(/^[^<]*{{if \.Data\.CanCreateOrgRepo}}[\s\S]*{{end}}$/);
+    expect(actions).toContain("/repo/create?org={{.Data.Org.ID}}");
+    expect(actions).toContain('print AppSubUrl "/repo/migrate?org=" .Data.Org.ID');
+    expect(actions).toContain('"Key" "org.new"');
+    expect(actions.match(/not \.Data\.DisableMigrations/g)).toHaveLength(2);
+  });
+
+  it("gives organization actions a full row below the avatar and details on phones", () => {
+    const header = fs.readFileSync(path.join(ROOT_DIR, "templates/org/header.tmpl"), "utf8");
+    const styles = fs.readFileSync(path.join(ROOT_DIR, "styles/pages/organization.css"), "utf8");
+    expect(header).toContain('ctx.AvatarUtils.Avatar .Org 100 "org-avatar"');
+    expect(header.indexOf('class="org-actions"')).toBeGreaterThan(header.indexOf('class="text light meta"'));
+    expect(header).toContain('{{template "org/follow_unfollow" .}}');
+    expect(header).toMatch(/{{if \.IsOrganizationMember}}\s*<a [^>]*href="{{\.OrgLink}}\/dashboard"/);
+    expect(styles).toMatch(
+      /@media \(max-width: 767px\)[\s\S]*?\.org-identity \.org-actions \{\s*grid-column: 1 \/ -1;/
+    );
+    expect(styles).toContain("font-size: 22px;");
   });
 
   it("keeps Forgejo's organization blocks: team privacy, invitations, empty members and funding", () => {

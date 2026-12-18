@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "新しいリポジトリを作成",
+  "org.import": "インポート",
+  "org.new": "新規",
+  "org.first_repository": "{organization} の最初のリポジトリを作成",
   "pulls.checks.title_pending": "一部のチェックがまだ完了していません",
   "pulls.checks.title_failure": "一部のチェックが成功しませんでした",
   "pulls.checks.count_failing": "{count} 件失敗",

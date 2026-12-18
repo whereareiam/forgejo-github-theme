@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Krei novan deponejon",
+  "org.import": "Importi",
+  "org.new": "Nova",
+  "org.first_repository": "Kreu la unuan deponejon de {organization}",
   "pulls.checks.title_pending": "Kelkaj kontroloj ankoraŭ ne finiĝis",
   "pulls.checks.title_failure": "Kelkaj kontroloj ne sukcesis",
   "pulls.checks.count_failing": "{count} malsukcesaj",

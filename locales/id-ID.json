@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Buat repositori baru",
+  "org.import": "Impor",
+  "org.new": "Baru",
+  "org.first_repository": "Buat repositori pertama untuk {organization}",
   "pulls.checks.title_pending": "Beberapa pemeriksaan belum selesai",
   "pulls.checks.title_failure": "Beberapa pemeriksaan tidak berhasil",
   "pulls.checks.count_failing": "{count} gagal",

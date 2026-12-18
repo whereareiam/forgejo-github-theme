@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Nieuwe repository maken",
+  "org.import": "Importeren",
+  "org.new": "Nieuw",
+  "org.first_repository": "Maak de eerste repository voor {organization}",
   "pulls.checks.title_pending": "Sommige controles zijn nog niet voltooid",
   "pulls.checks.title_failure": "Sommige controles zijn niet geslaagd",
   "pulls.checks.count_failing": "{count} mislukt",

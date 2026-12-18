@@ -14,11 +14,12 @@
   margin-inline: auto;
 }
 
+/* Keep the actions beside the identity on desktop and below both columns on phones. */
 .page-content.organization .ui.container.org-identity {
-  align-items: flex-start;
-  gap: 24px;
-  /* Forgejo's tw-gap-x-4 utility would otherwise narrow the gap beside the avatar. */
-  column-gap: 24px !important;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) fit-content(50%);
+  align-items: start;
+  gap: 16px 24px;
   min-height: 141px;
   margin-bottom: 16px;
   padding-bottom: 24px;
@@ -26,7 +27,6 @@
 }
 
 .page-content.organization .ui.container.org-identity > img.org-avatar {
-  flex: none;
   width: 100px;
   height: 100px;
   margin: 0;
@@ -35,41 +35,49 @@
 }
 
 .page-content.organization .ui.container.org-identity > #org-info {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  gap: 12px;
-}
-
-.page-content.organization .org-title,
-.page-content.organization .org-header {
-  align-items: center;
   gap: 8px;
+  overflow-wrap: anywhere;
 }
 
-.page-content.organization .org-title h1 {
+.page-content.organization .org-identity .org-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 32px;
+}
+
+.page-content.organization .ui.container.org-identity #org-info .org-title h1 {
   margin: 0;
   font-size: 24px;
-  line-height: 32px;
-  overflow-wrap: anywhere;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .page-content.organization .ui.container.org-identity #org-info > .meta {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 0;
+  gap: 8px 16px;
+  margin: 8px 0 0;
   font-size: 12px;
   line-height: 18px;
 }
 
-.page-content.organization .ui.container.org-identity #org-info > .meta svg {
-  margin-top: 1px;
-}
-
 .page-content.organization .ui.container.org-identity #org-info > .render-content,
 .page-content.organization .ui.container.org-identity #org-info > .render-content p {
+  color: var(--color-text-light-1);
   font-size: 14px;
   line-height: 21px;
+}
+
+.page-content.organization .org-identity .org-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 /* The visibility badge is the shared outlined label; it only loses Forgejo's margin here. */
@@ -140,6 +148,10 @@
   border: 1px solid var(--color-secondary);
   border-radius: var(--border-radius);
   overflow: auto;
+}
+
+.github-org .profile-repo-toolbar {
+  display: flex;
 }
 
 .github-org .profile-repo-toolbar .org-migrate {
@@ -501,25 +513,18 @@
   }
 
   .page-content.organization .ui.container.org-identity {
+    grid-template-columns: 100px minmax(0, 1fr);
     gap: 16px;
     min-height: 0;
-    margin-bottom: 24px;
-    padding-bottom: 24px;
   }
 
-  .page-content.organization .ui.container.org-identity > img.org-avatar {
-    width: 64px;
-    height: 64px;
+  .page-content.organization .ui.container.org-identity #org-info .org-title h1 {
+    font-size: 22px;
   }
 
-  .page-content.organization .org-header {
-    flex-wrap: wrap;
-  }
-
-  .page-content.organization .org-header .button-sequence {
-    flex-wrap: wrap;
-    margin-left: 0;
-    white-space: normal;
+  .page-content.organization .org-identity .org-actions {
+    grid-column: 1 / -1;
+    margin-top: 0;
   }
 
   .org-overview-grid {
@@ -829,6 +834,10 @@
     order: 1;
   }
 
+  .github-org .profile-repo-toolbar > .profile-new-repo:only-of-type {
+    grid-column: 1 / -1;
+  }
+
   .github-org .profile-repo-toolbar > .org-migrate {
     order: 0;
   }
@@ -836,29 +845,7 @@
   .github-org .profile-repo-toolbar > #repo-search-form {
     grid-column: 1 / -1;
     order: 2;
-    flex-wrap: wrap;
   }
-
-  .github-org #repo-search-form .profile-repo-query {
-    flex-basis: 100%;
-  }
-}
-
-/* Header typography and controls follow the organization identity, not the form defaults. */
-.page-content.organization .ui.container.org-identity .org-header {
-  align-items: flex-start;
-}
-
-.page-content.organization .ui.container.org-identity .org-title h1 {
-  font-weight: 600;
-  line-height: 30px;
-}
-
-.page-content.organization .ui.container.org-identity .org-actions {
-  align-items: flex-start;
-  align-self: flex-start;
-  gap: 8px;
-  margin-top: 0;
 }
 
 .page-content.organization .org-actions > .button,
@@ -887,12 +874,6 @@
   width: 34px;
   min-width: 34px;
   padding: 5px;
-}
-
-.page-content.organization .ui.container.org-identity #org-info > .markup {
-  color: var(--color-text-light-1);
-  font-size: 16px;
-  line-height: 24px;
 }
 
 .page-content.organization .org-identity .markup > :first-child {
@@ -946,6 +927,12 @@
   gap: 8px;
 }
 
+.org-first-repository .org-repository-actions {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
 .org-repository-search {
   margin: 0;
 }
@@ -978,7 +965,7 @@
 }
 
 @media (max-width: 767px) {
-  .org-repository-actions {
+  .theme-list-heading .org-repository-actions {
     margin-left: auto;
   }
 

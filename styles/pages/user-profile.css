@@ -399,7 +399,6 @@
 }
 
 :is(.github-profile, .github-org) .profile-repo-toolbar {
-  display: flex;
   align-items: start;
   gap: 8px;
   padding-bottom: 16px;
@@ -407,6 +406,7 @@
 
 /* A profile's list is unboxed and starts at this line; an organization's list has its own box. */
 .github-profile .profile-repo-toolbar {
+  display: flex;
   border-bottom: 1px solid var(--color-secondary);
 }
 
@@ -430,17 +430,18 @@
 
 /* The organization overview keeps GitHub's wider padding; its repository list uses the standard control. */
 .github-org .profile-repo-toolbar > .profile-new-repo.button {
+  gap: 4px;
   padding: 5px 16px;
 }
 
 @media (max-width: 767px) {
-  :is(.github-profile, .github-org) .profile-repo-toolbar {
+  .github-profile .profile-repo-toolbar {
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
   }
 
-  :is(.github-profile, .github-org) .profile-repo-toolbar > .profile-new-repo {
+  .github-profile .profile-repo-toolbar > .profile-new-repo {
     order: -1;
   }
 

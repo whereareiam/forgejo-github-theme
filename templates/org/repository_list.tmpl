@@ -1,6 +1,6 @@
 <div class="theme-list-heading">
 	<div class="theme-list-title"><button type="button" class="theme-icon-button" data-theme-sidebar-toggle data-theme-sidebar-expand aria-expanded="false" aria-label="{{ctx.Locale.Tr "toggle_menu"}}">{{svg "octicon-sidebar-expand" 16}}</button><h1>{{template "org/repository_title" .}}</h1></div>
-	<div class="org-repository-actions">{{template "org/repository_actions" .}}</div>
+	<div class="org-repository-actions">{{template "org/repository_actions" dict "Data" . "Placement" "repositories"}}</div>
 </div>
 <form id="repo-search-form" class="ui form ignore-dirty org-repository-search" role="search" data-theme-repository-search>
 	<input type="hidden" name="tab" value="repositories">

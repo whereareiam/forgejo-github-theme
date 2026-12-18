@@ -45,6 +45,12 @@
 				{{end}}
 				{{if $repositories}}
 					{{template "org/repository_list" .}}
+				{{else if and .CanCreateOrgRepo (not .RepoCount) (not .Repos)}}
+					<section class="theme-empty org-first-repository">
+						{{svg "octicon-repo" 32}}
+						<h2>{{template "theme/phrase" dict "Key" "org.first_repository" "Organization" .Org.DisplayName "Fallback" (ctx.Locale.Tr "new_repo.title")}}</h2>
+						<div class="org-repository-actions">{{template "org/repository_actions" dict "Data" . "Placement" "first"}}</div>
+					</section>
 				{{else}}
 					<h2 class="org-section-title">{{svg "octicon-repo" 16}} {{ctx.Locale.Tr "user.repositories"}}</h2>
 					{{template "user/profile_repository_search" .}}

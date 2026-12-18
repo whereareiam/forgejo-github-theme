@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Izveidot jaunu repozitoriju",
+  "org.import": "Importēt",
+  "org.new": "Jauns",
+  "org.first_repository": "Izveidojiet organizācijas {organization} pirmo repozitoriju",
   "pulls.checks.title_pending": "Dažas pārbaudes vēl nav pabeigtas",
   "pulls.checks.title_failure": "Dažas pārbaudes neizdevās",
   "pulls.checks.count_failing": "neizdevās: {count}",

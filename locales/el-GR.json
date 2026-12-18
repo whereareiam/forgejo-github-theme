@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Δημιουργία νέου αποθετηρίου",
+  "org.import": "Εισαγωγή",
+  "org.new": "Νέο",
+  "org.first_repository": "Δημιουργήστε το πρώτο αποθετήριο για τον οργανισμό {organization}",
   "pulls.checks.title_pending": "Κάποιοι έλεγχοι δεν έχουν ολοκληρωθεί ακόμη",
   "pulls.checks.title_failure": "Κάποιοι έλεγχοι δεν ήταν επιτυχείς",
   "pulls.checks.count_failing": "{count} απέτυχαν",

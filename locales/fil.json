@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Gumawa ng bagong repositoryo",
+  "org.import": "Mag-import",
+  "org.new": "Bago",
+  "org.first_repository": "Gumawa ng unang repositoryo ng {organization}",
   "pulls.checks.title_pending": "Hindi pa tapos ang ilang pagsusuri",
   "pulls.checks.title_failure": "Hindi nagtagumpay ang ilang pagsusuri",
   "pulls.checks.count_failing": "{count} nabigo",

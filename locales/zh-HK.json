@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "建立新儲存庫",
+  "org.import": "匯入",
+  "org.new": "新增",
+  "org.first_repository": "為 {organization} 建立第一個儲存庫",
   "pulls.checks.title_pending": "部分檢查尚未完成",
   "pulls.checks.title_failure": "部分檢查未通過",
   "pulls.checks.count_failing": "{count} 個失敗",

@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Ustvari nov repozitorij",
+  "org.import": "Uvozi",
+  "org.new": "Nov",
+  "org.first_repository": "Ustvarite prvi repozitorij organizacije {organization}",
   "pulls.checks.title_pending": "Nekatera preverjanja še niso končana",
   "pulls.checks.title_failure": "Nekatera preverjanja niso uspela",
   "pulls.checks.count_failing": "neuspešna: {count}",

@@ -1,4 +1,8 @@
 {
+  "org.create_repository": "Nejes Repositorium anleggen",
+  "org.import": "Importeren",
+  "org.new": "Nee",
+  "org.first_repository": "Dat eerste Repositorium för {organization} anleggen",
   "pulls.checks.title_pending": "Eenige Överprüfens sünd noch nich klaar",
   "pulls.checks.title_failure": "Eenige Överprüfens weren nich mit Spood",
   "pulls.checks.count_failing": "{count} fehlslagen",
