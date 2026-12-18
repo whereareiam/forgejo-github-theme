@@ -219,11 +219,11 @@ const repositoryHeader = css`
     padding: 0;
   }
 
-  .page-content.repository > .repository-content-header .repository-content-owner-avatar {
+  .page-content.repository > .repository-content-header .repository-content-avatar {
     display: flex;
   }
 
-  .page-content.repository > .repository-content-header .repository-content-owner-avatar img {
+  .page-content.repository > .repository-content-header .repository-content-avatar img {
     border-radius: 9999px;
     height: 24px;
     margin: 0 !important;
