@@ -2095,6 +2095,25 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("breaks every explore card's lines in the same place, in both installs", () => {
+    const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
+    // Without the templates: a repository's metadata on its own line under the name, a user's facts one per line.
+    const theme = fs.readFileSync(path.join(DIST_DIR, "theme-github-dark.css"), "utf-8");
+    expect(theme).toContain("&>.flex-item-header{flex-direction:column;align-items:flex-start;gap:8px;");
+    expect(theme).toContain(
+      "overflow-wrap:anywhere;flex-direction:column;align-items:flex-start;gap:4px;font-size:12px;& svg{width:12px;min-width:12px}"
+    );
+    // With the templates: explore and the watched repositories draw the profiles' list, metadata after the content.
+    const repoList = read("templates", "explore", "repo_list.tmpl");
+    expect(repoList).toContain('{{template "components/repository/results/list" dict "Data" . "View" .TabName}}');
+    expect(repoList).not.toContain("flex-item");
+    const results = read("components", "repository", "results", "results.css");
+    expect(results).toMatch(
+      /:is\(\.page-content\.explore\.repositories, \.github-subscriptions\) \.profile-repositories \.flex-item-trailing \{\s*gap: 8px 16px;\s*margin-top: 8px;/
+    );
+    expect(results).not.toContain("margin-top: auto");
+  });
+
   it("draws Forgejo's grey buttons, such as the merge of a pull request that adds no changes, as default buttons", () => {
     const theme = fs.readFileSync(path.join(DIST_DIR, "theme-github-dark.css"), "utf-8");
     expect(theme).toContain(".ui.grey.button,.ui.grey.buttons .button{background-color:var(--color-button);");

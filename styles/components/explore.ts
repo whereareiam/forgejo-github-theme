@@ -42,7 +42,12 @@ const repositoryList = css`
         color: ${themeVars.color.text.light.num1};
       }
       > .flex-item-main {
+        /* Language, stars and forks on a line of their own under the name, on every card, rather than beside the
+           name until a long name or a label wraps them. */
         > .flex-item-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
           > .flex-item-title {
             gap: 8px;
           }
@@ -102,8 +107,13 @@ const userList = css`
             font-size: 12px;
           }
         }
+        /* Location, email and join date one per line, so every card breaks them in the same place. */
         > .flex-item-body {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
           font-size: 12px;
+          overflow-wrap: anywhere;
           svg {
             width: 12px;
             min-width: 12px;
