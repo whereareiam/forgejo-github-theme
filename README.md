@@ -118,6 +118,7 @@ in a user stylesheet.
     --custom-own-highlight: 1;
     --custom-list-avatars: inline-block;
     --custom-home-heatmap: 1;
+    --custom-unfinished-comments: 1;
   }
 </style>
 ```
@@ -194,6 +195,21 @@ months with the count of each day on hover, and the feed of a day on click. Unti
 
 It needs the templates, and Forgejo's `[service] ENABLE_USER_HEATMAP`, which is on unless an admin turned it off; with
 the theme stylesheets alone Forgejo's own dashboard keeps its heatmap.
+
+</details>
+
+<details>
+<summary><b>Unsent comments in the tab title</b>: <code>--custom-unfinished-comments: 1;</code></summary>
+
+With the templates, a tab you leave while a comment is still unsent shows "✏️ Comment - " in front of its title, like
+the [Refined GitHub](https://github.com/refined-github/refined-github) extension's `unfinished-comments`, so you can
+find the tab with the draft again; the title is restored when you come back. It covers an issue's or pull request's new
+comment, an edit of an existing comment or description, and review comments and replies, on issue and pull request pages
+and the pages that open a new issue or pull request. A comment counts as unsent once its text differs from what the box
+started with: the saved text for an edit, otherwise the box's initial text, so an untouched issue template or an opened
+but unchanged edit is not a draft. "Comment" is Forgejo's own word for it, in the reader's language.
+
+It needs the templates; with the theme stylesheets alone the title never changes.
 
 </details>
 
