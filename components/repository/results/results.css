@@ -19,26 +19,61 @@
   border-radius: 0;
 }
 
-.github-profile .profile-repositories .flex-item-title {
+/* The repository list wherever it is drawn: name and labels, description, topics, then one line of metadata. */
+.profile-repositories .flex-item-title {
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.profile-repositories .flex-item-title .label {
+  border: 1px solid var(--color-secondary);
+  background: transparent;
+  border-radius: 2em;
+  color: var(--color-text-light-1);
+  font-size: 12px;
+}
+
+.profile-repositories .flex-item-body {
+  color: var(--color-text-light-1);
+}
+
+.profile-repositories .flex-item-trailing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 16px;
+  color: var(--color-text-light-1);
+  font-size: 12px;
+}
+
+.profile-repositories .color-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.profile-repo-kind {
+  display: inline-flex;
+  align-items: center;
+}
+
+.profile-repo-kind .svg {
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+}
+
+.github-profile .profile-repositories .flex-item-title {
   font-size: 20px;
   line-height: 30px;
 }
 
 .github-profile .profile-repositories .flex-item-title .label {
   padding: 0 6px;
-  border: 1px solid var(--color-secondary);
-  background: transparent;
-  border-radius: 2em;
-  color: var(--color-text-light-1);
-  font-size: 12px;
   line-height: 18px;
 }
 
 .github-profile .profile-repositories .flex-item-body {
   margin-top: 4px;
-  color: var(--color-text-light-1);
   font-size: 14px;
   line-height: 21px;
 }
@@ -51,31 +86,13 @@
 }
 
 .github-profile .profile-repositories .flex-item-trailing {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
   gap: 8px 16px;
   margin-top: 16px;
-  color: var(--color-text-light-1);
-  font-size: 12px;
   line-height: 18px;
 }
 
 .github-profile .profile-repositories .color-icon {
-  width: 12px;
-  height: 12px;
   margin-right: 0 !important;
-}
-
-.github-profile .profile-repo-kind {
-  display: inline-flex;
-  align-items: center;
-}
-
-.github-profile .profile-repo-kind .svg {
-  width: 16px;
-  min-width: 16px;
-  height: 16px;
 }
 
 :is(.github-profile, .github-org) .profile-repositories > .profile-empty {
@@ -106,17 +123,11 @@
 }
 
 .github-org .profile-repositories .flex-item-title {
-  gap: 8px;
   font-size: 16px;
   font-weight: 600;
 }
 
 .github-org .profile-repositories .flex-item-title .label {
-  background: transparent;
-  border: 1px solid var(--color-secondary);
-  border-radius: 2em;
-  color: var(--color-text-light-1);
-  font-size: 12px;
   font-weight: 500;
 }
 
@@ -143,22 +154,10 @@
 
 .github-org .profile-repositories .flex-item-body {
   margin: 8px 0;
-  color: var(--color-text-light-1);
 }
 
 .github-org .profile-repositories .flex-item-trailing {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 16px;
   margin-top: 8px;
-  color: var(--color-text-light-1);
-  font-size: 12px;
-}
-
-.github-org .profile-repositories .color-icon {
-  width: 12px;
-  height: 12px;
 }
 
 .org-repository-view .profile-repositories {
@@ -205,4 +204,17 @@
 
 .org-repository-view .profile-repositories > .flex-item:last-child {
   border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+/* Explore and watched repositories, drawn by templates/explore/repo_list.tmpl. On explore each repository is a card
+   in the theme stylesheet's grid; its metadata follows the content, so a card stretched to a taller neighbour keeps
+   its free space at the bottom rather than between the name and the metadata. */
+:is(.page-content.explore.repositories, .github-subscriptions) .profile-repositories .flex-item-title .label {
+  padding: 0 6px;
+  line-height: 18px;
+}
+
+:is(.page-content.explore.repositories, .github-subscriptions) .profile-repositories .flex-item-trailing {
+  gap: 8px 16px;
+  margin-top: 8px;
 }

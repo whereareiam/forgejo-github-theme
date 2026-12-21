@@ -1,0 +1,4 @@
+{{/* Forgejo's explore and watched repository lists, drawn by the theme's repository list as the profiles are: name and
+labels, description, topics, then language, stars, forks and the update time on one line below, as on GitHub's pinned
+repositories, so a long name never pushes them onto a line of their own. */}}
+{{template "components/repository/results/list" dict "Data" . "View" .TabName}}
