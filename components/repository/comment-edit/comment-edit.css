@@ -1,0 +1,25 @@
+/*
+ * GitHub's edit form: the editor 8px inside the comment's box and the buttons 8px below it, without the reactions. The
+ * conversation's own padding reads the variable, and styles/pages/issue-conversation.css hides its reaction button.
+ */
+.comment-body:has(> .edit-content-zone:not(.tw-hidden)) {
+  --comment-body-padding: 8px;
+  padding: 8px;
+  /* The hidden reactions would otherwise be the end of the comment's box. */
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+
+  & + .segment.reactions {
+    display: none;
+  }
+}
+
+.theme-comment-edit {
+  margin: 0;
+}
+
+.theme-comment-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}

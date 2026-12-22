@@ -299,7 +299,7 @@
     font-size: 12px;
   }
   & .comment .comment-body {
-    padding: 16px;
+    padding: var(--comment-body-padding, 16px);
 
     & .markup {
       font-size: 14px;
@@ -346,8 +346,9 @@
   & .comment.form > .timeline-avatar {
     top: 0 !important;
   }
-  /* GitHub leaves 20px between the last timeline entry and the comment heading. */
-  & .comment.form {
+  /* GitHub leaves 20px between the last timeline entry and the comment heading. The form that edits a comment has
+     Forgejo's same classes (components/repository/comment-edit). */
+  & .comment.form:not(.theme-comment-edit) {
     z-index: 1;
     margin-top: 20px;
     padding: 0;
@@ -430,7 +431,8 @@
         line-height: 1;
       }
     }
-    &:has(> .reactions .comment-reaction-button) .conversation-body-actions {
+    &:has(> .reactions .comment-reaction-button) .conversation-body-actions,
+    & .edit-content-zone:not(.tw-hidden) ~ .conversation-body-actions {
       display: none;
     }
   }
@@ -479,7 +481,7 @@
       font-size: 12px;
     }
     & .comment .comment-body {
-      padding: 12px;
+      padding: var(--comment-body-padding, 12px);
     }
   }
   /* Forgejo forces .text.grey to --color-text-light, which this theme maps to the default text colour. */

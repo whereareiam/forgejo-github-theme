@@ -1,0 +1,20 @@
+{{/* The form that Forgejo's "Edit" clones into a description, a comment or a code comment. Called with the page data by
+the conversation and the diff, which Forgejo gives a copy each. The attach line sits inside the editor's box, as in the
+theme's other comment editors. Forgejo's script finds the template by its id, and the buttons by data-button-name. */}}
+{{$upload := false}}
+{{if .IsAttachmentEnabled}}{{$upload = .}}{{end}}
+<template id="issue-comment-editor-template">
+	<div class="ui comment form theme-comment-edit">
+		{{template "shared/combomarkdowneditor" (dict
+			"MarkdownPreviewUrl" (print .Repository.Link "/markup")
+			"MarkdownPreviewContext" .RepoLink
+			"TextareaName" "content"
+			"DropzoneParentContainer" ".ui.form"
+			"Upload" $upload
+		)}}
+		<div class="theme-comment-edit-actions">
+			<button class="ui cancel button theme-control" data-button-name="cancel-edit">{{ctx.Locale.Tr "repo.issues.cancel"}}</button>
+			<button class="ui primary save button theme-control" data-button-name="save-edit">{{ctx.Locale.Tr "repo.issues.save"}}</button>
+		</div>
+	</div>
+</template>
