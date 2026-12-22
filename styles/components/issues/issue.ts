@@ -171,8 +171,14 @@ const reactions = css`
   .repository .code-comment > .content:has(> .segment.reactions) > .header .select-reaction {
     display: none;
   }
-  /* GitHub's description has its reactions 24px below the text, a comment 12px, both 16px above the bottom. */
-  .repository .comment .comment-container > .ui.attached.segment.comment-body:has(+ .ui.attached.segment.reactions) {
+  /* GitHub's description has its reactions 24px below the text, a comment 12px, both 16px above the bottom. An open
+     edit form keeps the space below its buttons. */
+  .repository
+    .comment
+    .comment-container
+    > .ui.attached.segment.comment-body:not(:has(> .edit-content-zone:not(.tw-hidden))):has(
+      + .ui.attached.segment.reactions
+    ) {
     padding-bottom: 0;
   }
   .repository .comment .comment-container > .segment.reactions {

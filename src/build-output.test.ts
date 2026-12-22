@@ -1503,9 +1503,9 @@ describe("Forgejo 15 native integration", () => {
       `.repository .segment.reactions .ui.label.basic.primary,${codeComment} .ui.label.basic.primary{border-color:var(--github-borderColor-accent-emphasis)!important;color:var(--color-text)!important}`
     );
     expect(css).not.toContain(".segment.reactions .ui.ui.ui.label");
-    // 24px below a description, 12px below a comment, 16px above the bottom.
+    // 24px below a description, 12px below a comment, 16px above the bottom; an open edit form keeps its own padding.
     expect(css).toContain(
-      ".repository .comment .comment-container>.ui.attached.segment.comment-body:has(+.ui.attached.segment.reactions){padding-bottom:0}"
+      ".repository .comment .comment-container>.ui.attached.segment.comment-body:not(:has(>.edit-content-zone:not(.tw-hidden))):has(+.ui.attached.segment.reactions){padding-bottom:0}"
     );
     expect(css).toContain(".repository .comment .comment-container>.segment.reactions{padding:12px 16px 16px}");
     expect(css).toContain(".repository .comment.first .comment-container>.segment.reactions{padding-top:24px}");
@@ -1873,7 +1873,7 @@ describe("Forgejo 15 native integration", () => {
       expect(css).not.toMatch(/timeline-item[^{]*::?(before|after)/);
       expect(css).not.toContain("--rail");
     }
-    expect(conversation).toMatch(/& \.comment\.form \{[^}]*margin-top: 20px;/);
+    expect(conversation).toMatch(/& \.comment\.form:not\(\.theme-comment-edit\) \{[^}]*margin-top: 20px;/);
     expect(conversation).toContain("& .ui.timeline {\n    --timeline-line-start: 16px;\n  }");
     expect(conversation).toContain("& .ui.timeline {\n      --timeline-line-start: 20px;\n    }");
     expect(conversation).toContain("& .ui.timeline > .timeline-item.comment {\n    --timeline-entry-start: 0px;");
