@@ -2114,6 +2114,22 @@ describe("Forgejo 15 native integration", () => {
     expect(results).not.toContain("margin-top: auto");
   });
 
+  it("draws Sort as the same button on every Explore tab and keeps it highlighted while open (#359)", () => {
+    const theme = fs.readFileSync(path.join(DIST_DIR, "theme-github-dark.css"), "utf-8");
+    const rule = (selector: string) => {
+      const start = theme.indexOf(selector);
+      expect(start, selector).toBeGreaterThan(-1);
+      return theme.slice(start + selector.length, theme.indexOf("}", start));
+    };
+    // Repositories has Forgejo's filter menu; Users and Organizations a <details> beside the search field.
+    const button = rule(".ui.small.secondary.filter.menu{& .ui.small.dropdown.item{");
+    const summary = rule(".list-header>.button-row>details.dropdown{&>summary.options{");
+    expect(button).toContain("background-color:var(--color-button)");
+    expect(summary.startsWith(button.split("&:hover")[0])).toBe(true);
+    expect(theme).toContain("height:32px;min-height:32px;padding:0 12px;font-size:13px;font-weight:500}");
+    expect(theme).toContain("&[open]>summary.options{background:var(--github-button-default-bgColor-active)}");
+  });
+
   it("draws Forgejo's grey buttons, such as the merge of a pull request that adds no changes, as default buttons", () => {
     const theme = fs.readFileSync(path.join(DIST_DIR, "theme-github-dark.css"), "utf-8");
     expect(theme).toContain(".ui.grey.button,.ui.grey.buttons .button{background-color:var(--color-button);");

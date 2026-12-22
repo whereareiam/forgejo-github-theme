@@ -100,4 +100,27 @@ const secondarySmallFilterMenu = css`
   }
 `;
 
-export default cssCombine(secondaryMenu, secondarySmallFilterMenu);
+/* The same Sort button on the Explore tabs for users and organizations, where Forgejo draws it as a <details> beside
+   the search field instead of an item of the filter menu above. */
+const listHeaderDropdown = css`
+  .list-header > .button-row > details.dropdown {
+    > summary.options {
+      ${basicButtonStyle}
+      font-size: 13px;
+      font-weight: 500;
+      height: 32px;
+      min-height: 32px;
+      padding: 0 12px;
+    }
+    /* The button style outranks Forgejo's own highlight of an open dropdown. */
+    &[open] > summary.options {
+      background: ${themeVars.github.button.default.bgColor.active};
+    }
+  }
+  /* The space the filter menu leaves above the divider, so it stays in place from tab to tab. */
+  .page-content.explore .list-header {
+    margin-bottom: 14px;
+  }
+`;
+
+export default cssCombine(secondaryMenu, secondarySmallFilterMenu, listHeaderDropdown);
