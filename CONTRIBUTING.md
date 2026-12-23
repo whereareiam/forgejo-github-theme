@@ -24,6 +24,7 @@
 | scripts                    | Build and utility scripts, including the template pack assembly       |
 | dev                        | Local Forgejo preview and its fixtures                                |
 | .github/assets/screenshots | Theme screenshots                                                     |
+| .github/assets/showcase    | README film in a dark and a light version, with a still picture       |
 
 [ARCHITECTURE.md](ARCHITECTURE.md) explains how these parts are built into the theme stylesheets and the template pack.
 
