@@ -12,7 +12,12 @@ A Forgejo theme that pursues GitHub style not only in colors but also in styling
 
 </h4>
 
-![Dashboard](.github/assets/screenshots/dashboard.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/showcase/showcase-still.png">
+  <source media="(prefers-color-scheme: light)" type="image/avif" srcset=".github/assets/showcase/showcase-light.avif">
+  <source media="(prefers-color-scheme: dark)" type="image/avif" srcset=".github/assets/showcase/showcase-dark.avif">
+  <img alt="A repository page changing part by part from Forgejo's default look to the GitHub theme" src=".github/assets/showcase/showcase-still.png">
+</picture>
 
 ## Compatibility
 
