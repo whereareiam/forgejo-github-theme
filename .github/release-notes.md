@@ -1,19 +1,23 @@
 ---
-version: 1.9.0
+version: 2.0.0
 ---
 
-# Forgejo GitHub Theme 1.9.0 - Which tab was failing again?
+# Forgejo GitHub Theme 2.0.0 - Did I ever send that comment?
 
-Pull request tabs now show check status, so you can spot a failing build among your 47 open tabs. GitHub's focused issue
-timeline and a filterable inbox make it easier to catch up on the conversation.
+An optional ✏️ in the tab title now reminds you of the comment you wrote and never sent; the README shows how to turn it
+on. Editing a comment uses GitHub's compact form, and the cards on Explore finally agree on where to break their lines.
+
+# Before you upgrade
+
+The templates now need Forgejo `17.0.3` or newer, so upgrade Forgejo first. On an older version, an organization's
+overview fails to load for members who do not own it. The themes on their own work as before.
 
 # Thanks
 
-Thanks to [@alexanderadam](https://github.com/alexanderadam) for the detailed reports and screenshots,
-[@chadmayfield](https://github.com/chadmayfield) for spotting missing releases and packages on private repositories,
-[@Kariton](https://github.com/Kariton) for reporting the scrolling issue on long workflow runs, and
-[@nicestdev](https://github.com/nicestdev) for tracking down the unsaved changes warning in search.
+Thanks to [@alexanderadam](https://github.com/alexanderadam) for the ideas, detailed reports and screenshots, and
+[@nunoh](https://github.com/nunoh) for tracking down the Sort button on Explore and contributing its fix.
 
 # Compatibility
 
-This release targets Forgejo `17`. It was tested against Forgejo `17.0.2`, including the bundled template overrides.
+This release targets Forgejo `17`, from `17.0.3` with the templates. It was tested against Forgejo `17.0.5`, including
+the bundled template overrides.
