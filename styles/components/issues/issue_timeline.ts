@@ -119,8 +119,8 @@ const timeline = css`
             line-height: 21px;
             vertical-align: baseline;
           }
-          /* A review's 40px avatar in the gutter, 72px before the event, centred on the badge as on GitHub, with or
-             without a comment. Like the badge it keeps its place from the sentence's line, not from the event's edge,
+          /* A review's 40px avatar in the gutter of Forgejo's own layout, 72px before the event, centred on the badge,
+             with or without a comment. The template pack has no gutter and puts it beside the name (comments.tmpl). Like the badge it keeps its place from the sentence's line, not from the event's edge,
              so it stays there where Forgejo takes the padding off the first event of a review, and not 48px lower,
              where Forgejo's offset puts it beside a review's comment. */
           > .timeline-avatar {
