@@ -2111,6 +2111,13 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("lists a member only their own teams on an organization's overview, and an owner all of them", () => {
+    const home = fs.readFileSync(path.join(ROOT_DIR, "templates", "org", "home.tmpl"), "utf-8");
+    expect(home).toMatch(
+      /\{\{range \.Teams\}\}\s*\{\{if or \$\.IsOrganizationOwner \(index \$\.DoerIsMember \.ID\)\}\}\s*<div class="item">/
+    );
+  });
+
   it("breaks every explore card's lines in the same place, in both installs", () => {
     const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT_DIR, ...parts), "utf-8");
     // Without the templates: a repository's metadata on its own line under the name, a user's facts one per line.
