@@ -1814,6 +1814,22 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("shows a reviewer's avatar beside the name, as in every other event, where the page has no gutter (#363)", () => {
+    const comments = fs.readFileSync(
+      path.join(ROOT_DIR, "templates", "repo", "issue", "view_content", "comments.tmpl"),
+      "utf-8"
+    );
+    const events = comments.split('<div class="timeline-item event"').slice(1);
+    expect(events.length).toBeGreaterThan(20);
+    for (const event of events) {
+      const row = event.slice(0, event.indexOf('<span class="text grey muted-links">'));
+      expect(row).not.toContain("timeline-avatar");
+    }
+    const avatar = '{{template "shared/user/avatarlink" dict "user" .Poster}}';
+    for (const icon of ['(printf "octicon-%s" .Review.Type.Icon)', '"octicon-x" 16}}</span>'])
+      expect(comments.slice(comments.indexOf(icon)).split('<span class="text grey')[0]).toContain(avatar);
+  });
+
   it("lays out a timeline event as GitHub's in both installs, the templates only placing it on their line", () => {
     // GitHub's row: a 32px badge 8px down, 21px lines from 13px down, 8px below, at least 48px; a second line starts
     // under the 16px avatar because the badge is out of the flow. An event starts on the timeline line, so its badge
@@ -1822,8 +1838,8 @@ describe("Forgejo 15 native integration", () => {
     expect(css).toContain(
       "&.event{min-height:48px;padding:13px 0 8px 23px;&>.badge{width:32px;height:32px;margin:-5px 0 0;position:absolute;inset-inline-start:-15px}&>a.avatar>img.ui.avatar{width:16px;height:16px;margin-inline-end:4px}&>.text{vertical-align:baseline;line-height:21px}"
     );
-    // A review's 40px avatar sits in the gutter 72px before the event, centred on the badge like GitHub's, from the
-    // sentence's line rather than the event's edge, with or without the review's comment.
+    // In Forgejo's own layout a review's 40px avatar sits in the gutter 72px before the event, centred on the badge,
+    // from the sentence's line rather than the event's edge, with or without the review's comment.
     expect(css).toContain("&>.timeline-avatar{margin-top:-9px;inset-inline-start:-72px}");
     expect(css).not.toMatch(/\.timeline-avatar\{top:4px\}/);
     // The issue page only moves the row onto its own line, 20px in; sizes, colours, the time and the badge are the
