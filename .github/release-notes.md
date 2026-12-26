@@ -1,14 +1,15 @@
 ---
-version: 2.0.1
+version: 2.0.2
 ---
 
-# Forgejo GitHub Theme 2.0.1 - Verified means verified
+# Forgejo GitHub Theme 2.0.2 - Tidy to the edges
 
-The "Verified" label on commits now matches how far Forgejo trusts the signature.
+Three small visual fixes for the file list, the file tree and labels.
 
 # Thanks
 
-Thanks to [@kimberlyeet](https://github.com/kimberlyeet) for the report and for finding the cause.
+Thanks to [@mra1exei](https://github.com/mra1exei) and [@alexanderadam](https://github.com/alexanderadam) for the reports
+and screenshots.
 
 # Compatibility
 
