@@ -41,7 +41,8 @@ const repoFileList = css`
   /* Stock Forgejo renders a table with the same ID. */
   div#repo-files-table {
     display: grid;
-    grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 136px;
+    /* 136px holds the age in English; other languages need up to 209px for it, and it never wraps. */
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr) minmax(136px, max-content);
   }
 
   @media (max-width: 767.98px) {

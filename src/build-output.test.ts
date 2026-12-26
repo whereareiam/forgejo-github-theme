@@ -124,6 +124,13 @@ it("scopes the repository file grid to the optional div template", () => {
   expect(gridSelectors).toEqual(["div#repo-files-table", "div#repo-files-table"]);
 });
 
+it("widens the file list's age column for languages with longer dates (#371)", () => {
+  const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
+  expect(css).toMatch(
+    /div#repo-files-table\{[^}]*grid-template-columns:minmax\(0,40%\) minmax\(0,1fr\) minmax\(136px,max-content\)/
+  );
+});
+
 it("sets each property once per rule in the themes", () => {
   // A property set twice in one rule only ever shows its last value; the first one is dead weight in every theme.
   const themes = fs.readdirSync(DIST_DIR).filter(name => name.startsWith("theme-") && name.endsWith(".css"));
