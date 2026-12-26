@@ -64,6 +64,11 @@
   min-width: 0;
 }
 
+/* Forgejo underlines every link under the pointer; a label is a pill, which GitHub leaves as it is. */
+a:hover:has(> :is(.repository-label, .repository-label-scoped)) {
+  text-decoration-line: none;
+}
+
 /* A label in a choice menu (components/repository/label/dot), as GitHub's: a 14px dot of the label's colour on the
    first line, the name beside it, and the description below the name in 12px muted text, 4px apart. "No label" is an
    empty dot in the muted border colour. */

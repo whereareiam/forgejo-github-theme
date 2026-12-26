@@ -43,3 +43,9 @@ it("lists the label menu's labels as shared options", () => {
   // As GitHub's, a label in the menu is its colour dot, name and description.
   expect(option).toContain('{{template "components/repository/label/dot" .}}');
 });
+
+it("does not underline a linked label under the pointer (#370)", () => {
+  expect(read("components", "repository", "label", "label.css")).toContain(
+    "a:hover:has(> :is(.repository-label, .repository-label-scoped)) {\n  text-decoration-line: none;\n}"
+  );
+});
