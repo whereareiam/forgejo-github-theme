@@ -7,6 +7,11 @@ export default css`
     margin: 0;
     padding: 0;
   }
+  /* Forgejo keeps 80px between the page and the footer; the divider beside the file tree ended above it. It runs down to
+     the footer, as on GitHub, and the file keeps 40px. */
+  .full.height:has(> .page-content.repo-has-source-browser) {
+    padding-bottom: 0;
+  }
   #repo-source-browser {
     display: grid;
     grid-template-columns: var(--repo-file-tree-width, 320px) 1px minmax(0, 1fr);
@@ -32,7 +37,7 @@ export default css`
     grid-column: 3;
     grid-row: 1;
     min-width: 0;
-    padding: 16px;
+    padding: 16px 16px 40px;
   }
   .repo-source-title {
     display: flex;

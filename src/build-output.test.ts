@@ -3522,6 +3522,12 @@ describe("Forgejo 15 native integration", () => {
     );
   });
 
+  it("runs the divider beside the file tree down to the footer (#372)", () => {
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
+    expect(css).toContain(".full.height:has(>.page-content.repo-has-source-browser){padding-bottom:0}");
+    expect(css).toContain("#repo-source-browser>.repo-source-main{grid-area:1/3;min-width:0;padding:16px 16px 40px}");
+  });
+
   it("wraps long diff lines inside their column between words, as GitHub does (#243)", () => {
     // The diff table has fixed columns: a line that does not wrap runs over the other half of a split diff.
     for (const install of [DIST_DIR, path.join(DIST_DIR, "forgejo", "public", "assets", "css")]) {
