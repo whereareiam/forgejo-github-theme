@@ -3508,6 +3508,20 @@ describe("Forgejo 15 native integration", () => {
     expect(badge).toContain("color: var(--github-fgColor-success);");
   });
 
+  it("labels a commit's signature by the trust status that colours it (#367)", () => {
+    const signBadge = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "commit_sign_badge.tmpl"), "utf-8");
+
+    // The instance's own key has no user, and a user's signature can be untrusted: who signed must not pick the label.
+    expect(signBadge).not.toContain("SigningUser");
+    const labels = signBadge.slice(signBadge.indexOf('<span class="ui label commit-sign-badge'));
+    expect(
+      labels.replace(/<span data-tooltip-content.*?"Key" "([^"]+)".*?<\/span>/g, "$1").replace(/\s+/g, "")
+    ).toContain(
+      '{{-if$verified-}}{{-ifeq$verification.TrustStatus"trusted"-}}commits.verified' +
+        "{{-else-}}commits.partially_verified{{-end-}}{{-else-}}commits.unverified{{-end-}}"
+    );
+  });
+
   it("wraps long diff lines inside their column between words, as GitHub does (#243)", () => {
     // The diff table has fixed columns: a line that does not wrap runs over the other half of a split diff.
     for (const install of [DIST_DIR, path.join(DIST_DIR, "forgejo", "public", "assets", "css")]) {
