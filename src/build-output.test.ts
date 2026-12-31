@@ -1400,6 +1400,12 @@ describe("Forgejo 15 native integration", () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
+  it("gives each assignee of an issue GitHub's 32px row (#377)", () => {
+    expect(fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "issue-conversation.css"), "utf-8")).toMatch(
+      /&\.github-issue-conversation \.assignees > \.selected > \.item \{\s*min-height: 32px;/
+    );
+  });
+
   it("shows participants at GitHub's size, 20px on an issue and 26px on a pull request, 4px apart", () => {
     // Both installs render Forgejo's own participants template, so the theme files style its markup.
     expect(

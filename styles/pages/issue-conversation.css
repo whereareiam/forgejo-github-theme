@@ -64,6 +64,11 @@
     top: calc(var(--issue-sticky-height) + 16px);
     align-self: start;
   }
+  /* GitHub's rows on an issue: 32px each, so the avatars of several assignees stand 12px apart. A pull request's
+     assignees follow each other without a gap there. */
+  &.github-issue-conversation .assignees > .selected > .item {
+    min-height: 32px;
+  }
   & .issue-content-right {
     &.ui.segment {
       width: auto;
