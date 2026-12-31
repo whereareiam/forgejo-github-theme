@@ -23,25 +23,17 @@
 		{{end}}
 		<div id="navbar-drawer-extra-links" class="navbar-drawer-group navbar-drawer-links" hidden></div>
 		{{if .IsSigned}}
+			{{/* GitHub's drawer ends with your top repositories. They load when the drawer opens; the account and what you can
+			create are in the avatar's menu. */}}
 			{{if not .HideNavbarLinks}}
-				<div class="navbar-drawer-group">
-					<details class="navbar-drawer-create">
-						<summary>{{svg "octicon-plus" 16}}<span>{{ctx.Locale.Tr "create_new"}}</span>{{svg "octicon-chevron-down" 16 "navbar-drawer-chevron"}}</summary>
-						<div class="navbar-drawer-links">{{template "base/navbar_create_items" .}}</div>
-					</details>
-				</div>
+				<section class="navbar-drawer-group navbar-drawer-repositories" aria-labelledby="navbar-drawer-repositories-title">
+					<div class="navbar-drawer-heading">
+						<h2 id="navbar-drawer-repositories-title">{{template "theme/phrase" dict "Key" "home.top_repositories" "Fallback" (ctx.Locale.Tr "home.my_repos")}}</h2>
+						<button type="button" class="theme-icon-button" data-theme-repo-picker-toggle aria-controls="navbar-drawer-repositories" aria-label="{{ctx.Locale.Tr "search.repo_kind"}}">{{svg "octicon-search" 16}}</button>
+					</div>
+					{{template "components/repository/picker/picker" dict "ID" "navbar-drawer-repositories" "UID" .SignedUser.ID "FullName" true "Limit" 5 "More" true "Deferred" true "Label" (ctx.Locale.Tr "home.my_repos")}}
+				</section>
 			{{end}}
-			<div class="navbar-drawer-group navbar-drawer-links">
-				<div class="navbar-drawer-account">{{ctx.AvatarUtils.Avatar .SignedUser 24}}<strong>{{.SignedUser.Name}}</strong></div>
-				{{if not .HideNavbarLinks}}
-					<a href="{{.SignedUser.HomeLink}}">{{svg "octicon-person" 16}}<span>{{ctx.Locale.Tr "your_profile"}}</span></a>
-					{{if not .DisableStars}}<a href="{{.SignedUser.HomeLink}}?tab=stars">{{svg "octicon-star" 16}}<span>{{ctx.Locale.Tr "your_starred"}}</span></a>{{end}}
-					<a href="{{AppSubUrl}}/notifications/subscriptions">{{svg "octicon-bell" 16}}<span>{{ctx.Locale.Tr "notification.subscriptions"}}</span></a>
-					<a href="{{AppSubUrl}}/user/settings">{{svg "octicon-tools" 16}}<span>{{ctx.Locale.Tr "your_settings"}}</span></a>
-					{{if .IsAdmin}}<a href="{{AppSubUrl}}/admin">{{svg "octicon-server" 16}}<span>{{ctx.Locale.Tr "admin_panel"}}</span></a>{{end}}
-				{{end}}
-				<a class="link-action" href data-url="{{AppSubUrl}}/user/logout">{{svg "octicon-sign-out" 16}}<span>{{ctx.Locale.Tr "sign_out"}}</span></a>
-			</div>
 		{{else}}
 			<div class="navbar-drawer-group navbar-drawer-links">
 				{{if .ShowRegistrationButton}}<a href="{{AppSubUrl}}/user/sign_up">{{svg "octicon-person" 16}}<span>{{ctx.Locale.Tr "register"}}</span></a>{{end}}

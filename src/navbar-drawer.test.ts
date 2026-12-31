@@ -25,7 +25,8 @@ function events() {
   };
 }
 
-function fixture() {
+/** The panel with this ID and its button: the navigation drawer, or the account menu. */
+function fixture(id = "navbar-drawer") {
   const attributes = new Map<string, string>();
   const classes = new Set<string>();
   const closeButton = events();
@@ -58,8 +59,8 @@ function fixture() {
   const customLink = { nodeType: 1, textContent: "Custom link", nextSibling: end };
   const slot = { hidden: true, append: vi.fn() };
   const elements: Record<string, unknown> = {
-    "navbar-drawer": drawer,
-    "navbar-drawer-toggle": toggle,
+    [id]: drawer,
+    [`${id}-toggle`]: toggle,
     "navbar-extra-links-start": { nextSibling: customLink },
     "navbar-extra-links-end": end,
     "navbar-drawer-extra-links": slot,
@@ -160,5 +161,16 @@ describe("navigation drawer", () => {
     expect(f.drawer.open).toBe(false);
     expect(f.drawer.showModal).toHaveBeenCalledOnce();
     expect(f.classes.has("navbar-drawer-open")).toBe(false);
+  });
+
+  it("opens the account menu the same way, without the custom links, and closes it once the window is wide", () => {
+    const f = fixture("navbar-account");
+    f.toggle.emit("click");
+    expect(f.drawer.showModal).toHaveBeenCalledOnce();
+    expect(f.slot.append).not.toHaveBeenCalled();
+    f.media.matches = false;
+    f.media.emit("change");
+    expect(f.drawer.open).toBe(false);
+    expect(f.attributes.get("aria-expanded")).toBe("false");
   });
 });

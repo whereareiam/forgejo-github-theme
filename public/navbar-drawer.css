@@ -75,8 +75,7 @@ html.navbar-drawer-open {
       display: none;
     }
   }
-  .navbar-drawer-links a,
-  .navbar-drawer-create > summary {
+  .navbar-drawer-links a {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -109,33 +108,106 @@ html.navbar-drawer-open {
     outline: 2px solid var(--color-primary);
     outline-offset: -2px;
   }
-  .navbar-drawer-create {
-    > summary {
-      list-style: none;
-      &::-webkit-details-marker {
-        display: none;
-      }
-    }
-    .navbar-drawer-chevron {
-      margin-left: auto;
-    }
-    &[open] .navbar-drawer-chevron {
-      transform: rotate(180deg);
-    }
-    > .navbar-drawer-links {
-      padding-left: 24px;
-    }
-  }
-  .navbar-drawer-account {
+  /* GitHub's "Top repositories": a small heading with the filter's button, over the list. */
+  .navbar-drawer-heading {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px;
-    font-size: 14px;
+    justify-content: space-between;
+    min-height: 32px;
+    margin-bottom: 4px;
+    padding-left: 8px;
+    h2 {
+      margin: 0;
+      color: var(--color-text-light-1);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 18px;
+    }
+    .theme-icon-button {
+      color: var(--color-text-light-1);
+    }
+  }
+  /* Long names wrap, as in Home's list. */
+  .theme-repo-picker-item {
+    align-items: flex-start;
+    > .svg {
+      margin-top: 2px;
+    }
+  }
+  .theme-repo-picker-name {
     overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+/* GitHub's account menu covers a phone's whole page. */
+.navbar-drawer.navbar-account {
+  inset: 0;
+  width: 100%;
+  border-radius: 0;
+  &[open] {
+    animation: none;
+  }
+  .navbar-drawer-header {
+    gap: 0;
+    padding-bottom: 8px;
+  }
+  .navbar-drawer-content {
+    padding: 0 0 16px;
+  }
+  .navbar-account-name {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    border-radius: var(--border-radius);
+    color: var(--color-text);
+    font-size: 14px;
+    text-decoration: none;
+    &:hover {
+      background: none;
+    }
     img {
       flex: none;
       border-radius: 50%;
+    }
+    strong {
+      overflow: hidden;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  .navbar-account-create {
+    > summary {
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      padding: 0;
+      color: var(--color-text-light-1);
+    }
+    > .theme-dropdown-panel {
+      width: 240px;
+      padding: 8px;
+      border-radius: 12px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 6px 8px;
+      border-radius: var(--border-radius);
+      color: var(--color-text);
+      font-size: 14px;
+      line-height: 20px;
+      text-decoration: none;
+      .svg {
+        flex: none;
+        color: var(--color-text-light-1);
+      }
     }
   }
 }
@@ -152,12 +224,5 @@ html.navbar-drawer-open {
 @media (prefers-reduced-motion: reduce) {
   .navbar-drawer[open] {
     animation: none;
-  }
-}
-
-/* On desktop the avatar and create menus stay in the header, as on GitHub, so the drawer only navigates. */
-@media (min-width: 768px) {
-  .navbar-drawer .navbar-drawer-group:has(> .navbar-drawer-create, > .navbar-drawer-account) {
-    display: none;
   }
 }

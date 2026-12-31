@@ -9,7 +9,7 @@
 <nav id="navbar"{{if .Repository}} class="repository-navbar"{{end}} aria-label="{{ctx.Locale.Tr "aria.navbar"}}">
 	<div class="navbar-left">
 		{{/* GitHub opens its navigation drawer from a button before the logo on every width. */}}
-		<button type="button" id="navbar-drawer-toggle" aria-controls="navbar-drawer" aria-haspopup="dialog" aria-expanded="false" aria-label="{{ctx.Locale.Tr "toggle_menu"}}">{{svg "octicon-three-bars" 16}}</button>
+		<button type="button" id="navbar-drawer-toggle" aria-controls="navbar-drawer" aria-haspopup="dialog"{{if .IsSigned}} data-theme-repo-picker-load="navbar-drawer-repositories"{{end}} aria-expanded="false" aria-label="{{ctx.Locale.Tr "toggle_menu"}}">{{svg "octicon-three-bars" 16}}</button>
 		<!-- the logo -->
 		<a class="item" id="navbar-logo" href="{{AppSubUrl}}/" aria-label="{{if .IsSigned}}{{ctx.Locale.Tr "dashboard"}}{{else}}{{ctx.Locale.Tr "home"}}{{end}}">
 			<img width="30" height="30" src="{{AssetUrlPrefix}}/img/logo.svg" alt="{{ctx.Locale.Tr "logo"}}" aria-hidden="true">
@@ -18,14 +18,14 @@
 		<!-- mobile right menu, it must be here because in mobile view, each item is a flex column, the first item is a full row column -->
 		<div class="ui secondary menu navbar-mobile-right only-mobile">
 			{{template "base/head_navbar_icons" dict "Data" .}}
+			{{if .IsSigned}}<button type="button" id="navbar-account-toggle" aria-controls="navbar-account" aria-haspopup="dialog" aria-expanded="false" aria-label="{{ctx.Locale.Tr "user_profile_and_more"}}">{{ctx.AvatarUtils.Avatar .SignedUser 32}}</button>{{end}}
 		</div>
 
 		<!-- navbar links non-mobile -->
 		{{if .Repository}}
 			{{with .Repository}}
 			<div class="repository-navbar-breadcrumb not-mobile">
-				{{/* On narrow screens GitHub folds the owner into a menu before the slash. */}}
-				{{template "components/common/dropdown/dropdown" dict "Kind" "actions" "Icon" "octicon-kebab-horizontal" "IconOnly" true "Small" true "Quiet" true "Label" .Owner.Name "Items" "base/navbar_breadcrumb_items" "Data" $}}
+				{{/* On phones GitHub sets the owner in small type above the repository, without the slash. */}}
 				<a class="repository-navbar-owner" href="{{.Owner.HomeLink}}">
 					<span>{{.Owner.Name}}</span>
 				</a>
@@ -50,7 +50,7 @@
 		{{else if .IsSigned}}
 			{{/* GitHub names the page here; Explore stays in the navigation drawer. */}}
 			{{if .PageIsDashboard}}
-				<a class="item navbar-context-title not-mobile" href="{{AppSubUrl}}/">{{ctx.Locale.Tr "dashboard"}}</a>
+				<a class="item navbar-context-title navbar-context-home not-mobile" href="{{AppSubUrl}}/">{{ctx.Locale.Tr "dashboard"}}</a>
 			{{else if .PageIsIssues}}
 				<a class="item navbar-context-title not-mobile" href="{{AppSubUrl}}/issues">{{ctx.Locale.Tr "issues"}}</a>
 			{{else if .PageIsPulls}}
@@ -218,7 +218,7 @@
 	{{end}}
 </nav>
 {{if or $isUserProfile $isOrganization}}
-	<div class="profile-navigation">
+	<div class="profile-navigation" style="--theme-tabs-more: '{{template "theme/phrase" dict "Key" "repo.tabs.more" "Fallback" "⋯"}}'">
 		{{if $isOrganization}}{{template "org/menu" .}}{{else}}{{template "user/overview/header" .}}{{end}}
 	</div>
 </header>
@@ -230,4 +230,5 @@
 {{end}}
 
 {{template "base/navbar_drawer" .}}
+{{if .IsSigned}}{{template "base/navbar_account" .}}{{end}}
 <script src="{{AssetUrlPrefix}}/js/navbar-drawer.js" defer></script>

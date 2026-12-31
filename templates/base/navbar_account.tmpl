@@ -1,0 +1,29 @@
+{{/* GitHub's account menu on phones, which the avatar in the header opens over the whole page: the account with a "+" for
+everything that can be created and a close button, then the links of the desktop's avatar menu. Wider windows have the
+avatar menu itself. navbar-drawer.js opens and closes it like the navigation drawer. */}}
+<dialog id="navbar-account" class="navbar-drawer navbar-account" aria-label="{{ctx.Locale.Tr "user_profile_and_more"}}">
+	<div class="navbar-drawer-header">
+		<a class="navbar-account-name" href="{{.SignedUser.HomeLink}}">{{ctx.AvatarUtils.Avatar .SignedUser 32}}<strong>{{.SignedUser.Name}}</strong></a>
+		{{if not .HideNavbarLinks}}{{template "components/common/dropdown/dropdown" dict "Kind" "actions" "Icon" "octicon-plus" "IconOnly" true "Quiet" true "Label" (ctx.Locale.Tr "create_new") "Class" "navbar-account-create" "Items" "base/navbar_account_create" "Data" (dict "Context" ctx "Page" .)}}{{end}}
+		<button type="button" class="navbar-drawer-close" aria-label="{{ctx.Locale.Tr "modal.close"}}" autofocus>{{svg "octicon-x" 16}}</button>
+	</div>
+	<nav class="navbar-drawer-content" aria-label="{{ctx.Locale.Tr "user_profile_and_more"}}">
+		{{if not .HideNavbarLinks}}
+			<div class="navbar-drawer-group navbar-drawer-links">
+				<a href="{{AppSubUrl}}/repo/create">{{svg "octicon-repo" 16}}<span>{{ctx.Locale.Tr "new_repo.link"}}</span></a>
+			</div>
+			<div class="navbar-drawer-group navbar-drawer-links">
+				<a href="{{.SignedUser.HomeLink}}">{{svg "octicon-person" 16}}<span>{{ctx.Locale.Tr "your_profile"}}</span></a>
+				{{if not .DisableStars}}<a href="{{.SignedUser.HomeLink}}?tab=stars">{{svg "octicon-star" 16}}<span>{{ctx.Locale.Tr "your_starred"}}</span></a>{{end}}
+				<a href="{{AppSubUrl}}/notifications/subscriptions">{{svg "octicon-bell" 16}}<span>{{ctx.Locale.Tr "notification.subscriptions"}}</span></a>
+			</div>
+			<div class="navbar-drawer-group navbar-drawer-links">
+				<a href="{{AppSubUrl}}/user/settings">{{svg "octicon-gear" 16}}<span>{{ctx.Locale.Tr "your_settings"}}</span></a>
+				{{if .IsAdmin}}<a href="{{AppSubUrl}}/admin">{{svg "octicon-server" 16}}<span>{{ctx.Locale.Tr "admin_panel"}}</span></a>{{end}}
+			</div>
+		{{end}}
+		<div class="navbar-drawer-group navbar-drawer-links">
+			<a class="link-action" href data-url="{{AppSubUrl}}/user/logout">{{svg "octicon-sign-out" 16}}<span>{{ctx.Locale.Tr "sign_out"}}</span></a>
+		</div>
+	</nav>
+</dialog>

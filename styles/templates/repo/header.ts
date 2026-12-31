@@ -98,16 +98,6 @@ const repositoryHeader = css`
     }
   }
 
-  /* The owner menu only replaces the owner on narrow screens. */
-  #navbar .repository-navbar-breadcrumb > .theme-dropdown {
-    display: none;
-  }
-  @media (max-width: 767.98px) {
-    #navbar .repository-navbar-breadcrumb > .theme-dropdown {
-      display: block;
-    }
-  }
-
   #navbar .repository-navbar-separator {
     align-items: center;
     box-sizing: border-box;
@@ -159,6 +149,64 @@ const repositoryHeader = css`
     padding-right: 16px;
     padding-top: 8px !important;
     width: 100%;
+  }
+
+  /* GitHub's "More" after a divider, in place of Forgejo's "…" button, with the word from the
+     template, for a repository's, a profile's and an organization's tabs. Forgejo's
+     script keeps only 38px free for its button, measured from the menu's right edge. So the menu ends 80px early and the
+     button stands in that space: 16px from the window's edge, up to 90px wide. */
+  :is(.repository-tab-nav.page-content.repository > .secondary-nav, .profile-global-header > .profile-navigation) {
+    position: relative;
+    > overflow-menu.ui.container {
+      width: calc(100% - 80px);
+    }
+    .overflow-menu-button {
+      position: absolute;
+      top: 8px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      max-width: 90px;
+      padding: 0 8px 0 12px !important;
+      border-radius: ${otherThemeVars.border.radius};
+      color: ${themeVars.color.text.self};
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+      /* Forgejo's dots become the divider, 24px tall and 8px before the button. */
+      > svg {
+        position: absolute;
+        top: 4px;
+        left: -9px;
+        width: 1px;
+        min-width: 0;
+        height: 24px;
+        background: ${themeVars.color.light.border};
+        color: transparent;
+      }
+      &::before {
+        content: var(--theme-tabs-more);
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      /* GitHub's triangle-down, 16px. */
+      &::after {
+        content: "";
+        flex: none;
+        width: 16px;
+        height: 16px;
+        background: ${themeVars.color.text.light.num1};
+        clip-path: polygon(27% 44%, 73% 44%, 50% 68%);
+      }
+      &:hover,
+      &[aria-expanded="true"] {
+        background: ${themeVars.github.control.transparent.bgColor.hover};
+      }
+    }
   }
 
   .repository-tab-nav.page-content.repository .ui.secondary.pointing.menu .overflow-menu-items {
@@ -387,17 +435,22 @@ const repositoryHeader = css`
     #navbar.repository-navbar .navbar-left {
       min-width: 0;
     }
+    /* GitHub stacks the owner, 12px, over the repository, 14px, each line 20px tall, with the switcher after the name. */
     #navbar.repository-navbar .repository-navbar-breadcrumb.not-mobile {
-      display: flex !important;
+      display: grid !important;
       order: 1;
       flex: 1;
+      grid-template-columns: minmax(0, max-content) 20px;
+      grid-template-rows: 20px 20px;
+      height: 40px;
+      margin: -4px 0;
       min-width: 0;
     }
-    #navbar.repository-navbar .repository-navbar-owner {
-      display: none;
-    }
-    #navbar.repository-navbar .repository-navbar-name {
+    #navbar.repository-navbar .repository-navbar-breadcrumb > a {
+      height: 20px;
       min-width: 0;
+      line-height: 16px;
+      padding: 2px 6px;
       & > span {
         white-space: nowrap;
         overflow: hidden;
@@ -405,6 +458,42 @@ const repositoryHeader = css`
       }
       & > svg {
         flex: none;
+      }
+    }
+    #navbar.repository-navbar .repository-navbar-breadcrumb > a.repository-navbar-owner {
+      grid-area: 1 / 1 / 2 / 3;
+      justify-self: start;
+      max-width: 100%;
+      font-size: 12px;
+    }
+    #navbar.repository-navbar .repository-navbar-breadcrumb > a.repository-navbar-name {
+      grid-area: 2 / 1;
+      gap: 4px;
+      padding-right: 4px;
+      font-size: 14px;
+    }
+    #navbar.repository-navbar .repository-navbar-separator {
+      display: none;
+    }
+    #navbar.repository-navbar .repository-navbar-switcher:not(.navbar-owner-switcher) {
+      grid-area: 2 / 2;
+      align-items: flex-start;
+      height: 20px;
+      margin: 0;
+      > .theme-dropdown > summary.theme-control {
+        width: 20px;
+        min-width: 20px;
+        height: 20px;
+        min-height: 20px;
+        padding: 0;
+      }
+      /* From the window's edge, 8px in, as GitHub's. */
+      > .theme-dropdown {
+        display: flex;
+        position: static;
+      }
+      .theme-dropdown-panel {
+        inset: 56px auto auto 8px;
       }
     }
     #navbar.repository-navbar .navbar-mobile-right {
@@ -415,6 +504,17 @@ const repositoryHeader = css`
     /* GitHub drops the tab icons once the tabs run out of room; with Forgejo's longer tab list that is mobile. */
     .repository-tab-nav.page-content.repository .ui.secondary.pointing.menu .overflow-menu-items > .item > svg {
       display: none;
+    }
+    /* The menu behind "More" stands outside the tabs; only a tab's label is a resize-for-semibold. GitHub's has no icons
+       either, and the counts at its right edge. */
+    .tippy-target > .item > svg:has(+ .resize-for-semibold) {
+      display: none;
+    }
+    .tippy-target > .item > .resize-for-semibold {
+      min-width: 110px;
+      + :is(.theme-counter, .label) {
+        margin-left: auto;
+      }
     }
 
     .page-content.repository > .repository-content-header {

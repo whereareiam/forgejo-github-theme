@@ -857,6 +857,32 @@ describe("Forgejo 15 native integration", () => {
     }
   });
 
+  it("follows GitHub's header on phones: owner over repository, and an avatar opening the account menu (#380)", () => {
+    const base = (name: string) => fs.readFileSync(path.join(ROOT_DIR, "templates", "base", name), "utf-8");
+    const navbar = base("head_navbar.tmpl");
+    expect(navbar).toContain('id="navbar-account-toggle" aria-controls="navbar-account" aria-haspopup="dialog"');
+    expect(navbar).toContain('{{if .IsSigned}}{{template "base/navbar_account" .}}{{end}}');
+    const account = base("navbar_account.tmpl");
+    expect(account).toContain('<dialog id="navbar-account"');
+    // Everything the desktop's avatar menu and create menu reach.
+    for (const target of [
+      "/repo/create",
+      "/notifications/subscriptions",
+      "/user/settings",
+      "/admin",
+      "/user/logout",
+      "base/navbar_account_create",
+    ])
+      expect(account).toContain(target);
+    // The drawer only navigates; its repositories load once it opens.
+    const drawer = base("navbar_drawer.tmpl");
+    expect(drawer).not.toContain("/user/logout");
+    expect(drawer).toContain('"ID" "navbar-drawer-repositories"');
+    expect(navbar).toContain('data-theme-repo-picker-load="navbar-drawer-repositories"');
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
+    expect(css).toContain("grid-template-rows:20px 20px");
+  });
+
   it("names the current page after the logo as GitHub does, keeping Explore in the drawer", () => {
     const navbar = fs.readFileSync(path.join(ROOT_DIR, "templates", "base", "head_navbar.tmpl"), "utf-8");
     const drawer = fs.readFileSync(path.join(ROOT_DIR, "templates", "base", "navbar_drawer.tmpl"), "utf-8");
@@ -1404,6 +1430,17 @@ describe("Forgejo 15 native integration", () => {
     expect(fs.readFileSync(path.join(ROOT_DIR, "styles", "pages", "issue-conversation.css"), "utf-8")).toMatch(
       /&\.github-issue-conversation \.assignees > \.selected > \.item \{\s*min-height: 32px;/
     );
+  });
+
+  it('names the button for the tabs that do not fit "More", as GitHub does (#380)', () => {
+    const tabs = fs.readFileSync(path.join(ROOT_DIR, "templates", "repo", "global_header.tmpl"), "utf-8");
+    expect(tabs).toContain(
+      `style="--theme-tabs-more: '{{template "theme/phrase" dict "Key" "repo.tabs.more" "Fallback" "⋯"}}'"`
+    );
+    const css = fs.readFileSync(path.join(DIST_DIR, `${PREFIX}dark.css`), "utf-8");
+    expect(css).toContain("content:var(--theme-tabs-more)");
+    // Forgejo's script reserves 38px for its own button; the menu ends early to make room for the wider one.
+    expect(css).toContain("width:calc(100% - 80px)");
   });
 
   it("shows participants at GitHub's size, 20px on an issue and 26px on a pull request, 4px apart", () => {

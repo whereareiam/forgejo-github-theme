@@ -129,7 +129,7 @@
 
   for (const picker of document.querySelectorAll("[data-theme-repo-picker]")) {
     const api = setup(picker);
-    if (!("lazy" in picker.dataset)) api.open();
+    if (!("lazy" in picker.dataset || "deferred" in picker.dataset)) api.open();
   }
 
   // A lazy picker loads when the dropdown around it opens, then focuses its field.
@@ -146,6 +146,13 @@
     },
     true
   );
+
+  // The navigation drawer's list loads the first time the drawer opens.
+  document.addEventListener("click", event => {
+    const button = event.target.closest?.("[data-theme-repo-picker-load]");
+    const picker = button && document.getElementById(button.dataset.themeRepoPickerLoad);
+    if (picker) setup(picker).open();
+  });
 
   // A button outside the picker reveals its filter field (the search icon beside "Top repositories").
   document.addEventListener("click", event => {
