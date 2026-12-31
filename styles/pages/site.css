@@ -75,6 +75,146 @@
   line-height: 18px;
 }
 
+/* The 404 page with GitHub's scene (status/404_scene.tmpl, --custom-404-scene: 1): 508px across the page, right below the
+   navbar, then the reason, a 980px search and the links. The code and the heading are drawn in the scene; the page's own
+   stay for screen readers. The stage is 1280px wide, GitHub's layout of the scene, and is scaled down on phones. */
+.theme-status.theme-status-with-scene {
+  max-width: none;
+  margin-top: 0 !important; /* Forgejo's 16px above a page's first element. */
+  padding: 0 0 40px;
+}
+
+.theme-status-with-scene > :is(.error-code, h1) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.theme-status-with-scene > .theme-status-text {
+  max-width: 980px;
+  margin-top: 16px;
+  padding: 0 16px;
+}
+
+.theme-status-with-scene > .theme-status-search {
+  box-sizing: border-box;
+  max-width: 1012px;
+  padding: 0 16px;
+}
+
+.theme-status-with-scene > .theme-status-links {
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.theme-status-with-scene > .theme-status-links > a + a::before {
+  content: "–";
+  display: inline-block;
+  margin-right: 16px;
+}
+
+.theme-404-scene {
+  position: relative;
+  align-self: stretch;
+  height: 508px;
+  overflow: hidden;
+  background: linear-gradient(#4f86bd, #a9cbe6 40%, #f6d9b0 200px);
+}
+
+.theme-404-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1280px;
+  height: 508px;
+  margin-left: -640px;
+}
+
+.theme-404-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transform: translate(
+    calc(var(--pointer-x, 0) * var(--theme-404-shift, 0px)),
+    calc(var(--pointer-y, 0) * var(--theme-404-shift, 0px) / 2)
+  );
+  transition: transform 200ms ease-out;
+}
+
+.theme-404-layer[data-depth="1"] {
+  --theme-404-shift: -3px;
+}
+
+.theme-404-layer[data-depth="2"] {
+  --theme-404-shift: -6px;
+}
+
+.theme-404-layer[data-depth="3"] {
+  --theme-404-shift: -10px;
+}
+
+.theme-404-layer[data-depth="4"] {
+  --theme-404-shift: -15px;
+}
+
+.theme-404-layer[data-depth="5"] {
+  --theme-404-shift: -21px;
+}
+
+.theme-404-message {
+  inset: 94px auto auto 245px;
+  width: 252px;
+}
+
+.theme-404-code {
+  margin: 0;
+  color: #fff;
+  font: 800 126px/120px var(--fonts-proportional);
+  letter-spacing: -2px;
+  text-align: center;
+  text-shadow: 3px 3px 0 rgb(0 0 0 / 25%);
+}
+
+.theme-404-bubble {
+  position: relative;
+  box-sizing: border-box;
+  margin: 8px 0 0;
+  padding: 16px 24px;
+  border-radius: 12px;
+  background: #fff;
+  color: #2d4a66;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 34px;
+  text-align: left;
+}
+
+.theme-404-bubble::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 100%;
+  border: solid transparent;
+  border-width: 14px 0 14px 15px;
+  border-left-color: #fff;
+}
+
+/* GitHub scales the same scene down on phones, with the message at the left edge. */
+@media (max-width: 767.98px) {
+  .theme-404-scene {
+    height: 280px;
+  }
+  .theme-404-stage {
+    left: 0;
+    margin-left: 0;
+    transform: translateX(-128px) scale(0.55);
+    transform-origin: 0 0;
+  }
+}
+
 /* The 500 page's error in a box, as GitHub shows details. */
 .theme-status-error {
   box-sizing: border-box;

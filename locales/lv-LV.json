@@ -277,5 +277,6 @@
   "search.type_shortcut": "Nospiediet {shortcut}, lai meklētu",
   "navbar.all_repositories": "Visas repozitorijas",
   "navbar.all_issues": "Visas problēmas",
-  "navbar.all_pull_requests": "Visi izmaiņu pieprasījumi"
+  "navbar.all_pull_requests": "Visi izmaiņu pieprasījumi",
+  "not_found.message": "Šī nav tīmekļa lapa, kuru meklējat."
 }

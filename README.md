@@ -124,6 +124,7 @@ in a user stylesheet.
     --custom-list-avatars: inline-block;
     --custom-home-heatmap: 1;
     --custom-unfinished-comments: 1;
+    --custom-404-scene: 1;
   }
 </style>
 ```
@@ -215,6 +216,18 @@ started with: the saved text for an edit, otherwise the box's initial text, so a
 but unchanged edit is not a draft. "Comment" is Forgejo's own word for it, in the reader's language.
 
 It needs the templates; with the theme stylesheets alone the title never changes.
+
+</details>
+
+<details>
+<summary><b>GitHub's scene on the 404 page</b>: <code>--custom-404-scene: 1;</code></summary>
+
+With the templates, the "Page not found" page is GitHub's without its illustration. It can have GitHub's layout with one
+instead: a landscape across the page, a large 404 beside a character with a speech bubble, moving a little with the
+pointer, and a wide search below. The drawing is the theme's own, a small robot at its forge, as GitHub's artwork cannot
+be shipped with the theme. With the [GitHub wording](#githubs-wording-optional) add-on the bubble has GitHub's sentence.
+
+It needs the templates; with the theme stylesheets alone Forgejo's own page stays as it is.
 
 </details>
 

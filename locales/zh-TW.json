@@ -241,5 +241,6 @@
   "search.type_shortcut": "輸入 {shortcut} 進行搜尋",
   "navbar.all_repositories": "所有儲存庫",
   "navbar.all_issues": "所有議題",
-  "navbar.all_pull_requests": "所有合併請求"
+  "navbar.all_pull_requests": "所有合併請求",
+  "not_found.message": "這不是您要找的網頁。"
 }

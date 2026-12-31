@@ -241,5 +241,6 @@
   "search.type_shortcut": "输入 {shortcut} 进行搜索",
   "navbar.all_repositories": "所有仓库",
   "navbar.all_issues": "所有议题",
-  "navbar.all_pull_requests": "所有合并请求"
+  "navbar.all_pull_requests": "所有合并请求",
+  "not_found.message": "这不是您要找的网页。"
 }

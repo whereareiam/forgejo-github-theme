@@ -259,5 +259,6 @@
   "search.type_shortcut": "Keresés: {shortcut} gomb",
   "navbar.all_repositories": "Összes tároló",
   "navbar.all_issues": "Összes hibajegy",
-  "navbar.all_pull_requests": "Összes pull request"
+  "navbar.all_pull_requests": "Összes pull request",
+  "not_found.message": "Nem ez az a weboldal, amelyet keres."
 }
