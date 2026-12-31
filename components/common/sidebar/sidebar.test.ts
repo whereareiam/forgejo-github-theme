@@ -153,6 +153,20 @@ describe("shared theme components", () => {
     );
   });
 
+  it("is as wide as GitHub's sidebar unless --custom-sidebar-width says otherwise (#381)", () => {
+    const css = readFileSync(new URL("./sidebar.css", import.meta.url), "utf8");
+    expect(css).toContain("grid-template-columns: var(--custom-sidebar-width, 256px) minmax(0, 1fr);");
+    // The theme only reads the variable: a value of its own would override the admin's.
+    expect(css).not.toMatch(/--custom-sidebar-width\s*:/);
+  });
+
+  it("wraps long names in Home's repository list instead of cutting them off (#381)", () => {
+    const css = readFileSync(new URL("../../../styles/pages/dashboard-home.css", import.meta.url), "utf8");
+    expect(css).toMatch(
+      /\.github-home-repositories \.theme-repo-picker-name \{\s*overflow-wrap: anywhere;\s*white-space: normal;/
+    );
+  });
+
   it("fits the sidebar beneath the navbar so its collapse toggle stays in view, and refits while scrolling", () => {
     const f = fixture();
     expect(f.aside.style.setProperty).toHaveBeenLastCalledWith("--theme-sidebar-offset", "65px");

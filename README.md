@@ -411,6 +411,7 @@ Add the following code at the beginning or end of the theme's CSS file
 | :-------------------------------- | :------------------------------------------------------- | :------ | :----- | :-------- | :---- | :---- |
 | --custom-branch-menu-width        | Branch menu width                                        | 320px   | 320px  | 320px     | Gitea | 640px |
 | --custom-user-menu-width          | User menu width                                          | 192px   | 200px  |           | Gitea | 320px |
+| --custom-sidebar-width            | Width of the collapsible sidebars (needs the templates)  | 256px   | 256px  |           |       |       |
 | --custom-owner-switcher           | Owner switcher in the navbar; `none` hides it            | flex    | flex   |           |       |       |
 | --custom-footer-credit            | Theme name and version in the footer; `none` hides it    | inline  | inline |           |       |       |
 | --custom-explore-repolist-columns | Number of repository list columns on explore page        | 2       | 2      | 2         |       |       |

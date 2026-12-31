@@ -60,6 +60,20 @@
   display: none;
 }
 
+/* Long names wrap instead of being cut off, so similar ones can be told apart; the icon stays beside the first line. */
+.github-home-repositories .theme-repo-picker-item {
+  align-items: flex-start;
+}
+
+.github-home-repositories .theme-repo-picker-item > :is(.svg, .ui.avatar) {
+  margin-top: 2px;
+}
+
+.github-home-repositories .theme-repo-picker-name {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .github-home-organizations .ui.avatar {
   flex: none;
   border-radius: 4px;

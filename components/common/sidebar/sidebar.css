@@ -1,6 +1,7 @@
+/* GitHub's sidebar is 256px wide; --custom-sidebar-width on :root changes it. */
 .page-content.theme-sidebar-layout[data-theme-sidebar] {
   display: grid;
-  grid-template-columns: 256px minmax(0, 1fr);
+  grid-template-columns: var(--custom-sidebar-width, 256px) minmax(0, 1fr);
   min-height: 100dvh;
   padding-top: 0;
 }
