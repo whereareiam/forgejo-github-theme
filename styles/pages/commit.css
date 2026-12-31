@@ -73,11 +73,16 @@ a.ui.label.commit-id-short.gitea-github-theme-commit-sha {
   }
 }
 
+/* Forgejo keeps 80px between the page and the footer, and the container added its own 24px; the divider beside the file
+   tree ended above both. It runs down to the footer, as on a pull request's files; the files keep their own 24px. */
+.full.height:has(> .page-content.commit-page) {
+  padding-bottom: 0;
+}
 .page-content.repository.diff.commit-page {
   & > .commit-page-container.ui.container.fluid.padded {
     margin: 0;
     max-width: none;
-    padding: 24px;
+    padding: 24px 24px 0;
     width: 100%;
   }
 
@@ -458,7 +463,7 @@ a.ui.label.commit-id-short.gitea-github-theme-commit-sha {
 
   @media (max-width: 767.98px) {
     & > .commit-page-container.ui.container.fluid.padded {
-      padding: 16px;
+      padding: 16px 16px 0;
     }
 
     & .commit-title-row {
