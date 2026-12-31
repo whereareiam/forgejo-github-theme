@@ -258,5 +258,6 @@
   "search.type_shortcut": "Tryck på {shortcut} för att söka",
   "navbar.all_repositories": "Alla repositories",
   "navbar.all_issues": "Alla ärenden",
-  "navbar.all_pull_requests": "Alla pull requests"
+  "navbar.all_pull_requests": "Alla pull requests",
+  "not_found.message": "Det här är inte webbsidan du letar efter."
 }

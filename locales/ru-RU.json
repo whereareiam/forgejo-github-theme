@@ -276,5 +276,6 @@
   "search.type_shortcut": "Нажмите {shortcut} для поиска",
   "navbar.all_repositories": "Все репозитории",
   "navbar.all_issues": "Все задачи",
-  "navbar.all_pull_requests": "Все запросы на слияние"
+  "navbar.all_pull_requests": "Все запросы на слияние",
+  "not_found.message": "Это не та страница, которую вы ищете."
 }

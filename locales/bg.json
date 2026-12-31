@@ -258,5 +258,6 @@
   "search.type_shortcut": "Натиснете {shortcut} за търсене",
   "navbar.all_repositories": "Всички хранилища",
   "navbar.all_issues": "Всички задачи",
-  "navbar.all_pull_requests": "Всички заявки за сливане"
+  "navbar.all_pull_requests": "Всички заявки за сливане",
+  "not_found.message": "Това не е страницата, която търсите."
 }

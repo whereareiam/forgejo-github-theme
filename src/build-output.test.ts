@@ -3850,6 +3850,11 @@ describe("Forgejo 15 native integration", () => {
     expect(notFound).toContain('href="{{.NotFoundGoBackURL}}"');
     expect(notFound).toContain('{{if .IsRepo}}{{template "repo/header" .}}{{end}}');
     expect(notFound).toContain('action="{{AppSubUrl}}/explore/repos" method="get" role="search"');
+    // GitHub's scene is optional: it waits in a template until the switch is 1, and hides from screen readers.
+    expect(notFound).toContain('{{template "status/404_scene" .}}');
+    const scene = read("status", "404_scene.tmpl");
+    expect(scene.indexOf("<template>")).toBeLessThan(scene.indexOf('class="theme-404-scene" aria-hidden="true"'));
+    expect(scene).toContain('getPropertyValue("--custom-404-scene").trim()) !== 1) return;');
     const quota = read("status", "413.tmpl");
     expect(quota).toContain('{{ctx.Locale.Tr "error413"}}');
     for (const page of [notFound, quota]) {

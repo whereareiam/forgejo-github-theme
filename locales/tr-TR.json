@@ -258,5 +258,6 @@
   "search.type_shortcut": "Aramak için {shortcut} yazın",
   "navbar.all_repositories": "Tüm depolar",
   "navbar.all_issues": "Tüm sorunlar",
-  "navbar.all_pull_requests": "Tüm çekme istekleri"
+  "navbar.all_pull_requests": "Tüm çekme istekleri",
+  "not_found.message": "Aradığınız web sayfası bu değil."
 }

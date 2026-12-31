@@ -258,5 +258,6 @@
   "search.type_shortcut": "Mit {shortcut} söken",
   "navbar.all_repositories": "All Repositories",
   "navbar.all_issues": "All Gefohren",
-  "navbar.all_pull_requests": "All Haalverlangen"
+  "navbar.all_pull_requests": "All Haalverlangen",
+  "not_found.message": "Dat is nich de Websied, de du söchst."
 }

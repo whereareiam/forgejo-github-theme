@@ -258,5 +258,6 @@
   "search.type_shortcut": "Πατήστε {shortcut} για αναζήτηση",
   "navbar.all_repositories": "Όλα τα αποθετήρια",
   "navbar.all_issues": "Όλα τα ζητήματα",
-  "navbar.all_pull_requests": "Όλα τα pull requests"
+  "navbar.all_pull_requests": "Όλα τα pull requests",
+  "not_found.message": "Αυτή δεν είναι η σελίδα που ψάχνετε."
 }

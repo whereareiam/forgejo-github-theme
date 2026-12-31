@@ -258,5 +258,6 @@
   "search.type_shortcut": "Tapez {shortcut} pour rechercher",
   "navbar.all_repositories": "Tous les dépôts",
   "navbar.all_issues": "Tous les tickets",
-  "navbar.all_pull_requests": "Toutes les demandes d'ajout"
+  "navbar.all_pull_requests": "Toutes les demandes d'ajout",
+  "not_found.message": "Ce n’est pas la page web que vous recherchez."
 }

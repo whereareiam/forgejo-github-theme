@@ -1,0 +1,76 @@
+{{/* GitHub's 404 scene as an option: a landscape across the page, a large 404 with a speech bubble and the character
+who says it, moving a little with the pointer. The drawing is the theme's own, as GitHub's artwork is not ours to ship.
+
+It is off unless an admin or a user stylesheet sets --custom-404-scene: 1 on :root. It waits inert in a template: the
+script runs as soon as the parser reaches it, and puts the scene in the page only while the switch is 1. The page's own
+code and heading stay for screen readers, so the scene is hidden from them. */}}
+<template>
+	<div class="theme-404-scene" aria-hidden="true">
+		<div class="theme-404-stage">
+			<svg class="theme-404-layer" data-depth="1" viewBox="0 0 1280 508" fill="none">
+				<circle cx="1010" cy="84" r="34" fill="#ffe3a3"/>
+				<path d="M-1200 190L-960 96L-780 170L-560 70L-330 168L-120 92L70 158L250 88L420 160L640 60L850 158L1020 98L1200 166L1420 74L1640 170L1850 90L2480 190V230H-1200Z" fill="#7f93b8"/>
+				<path d="M602 81L640 60L682 80L662 92L642 82L624 94ZM-598 87L-560 70L-520 88L-544 98L-562 90L-580 100ZM1382 91L1420 74L1462 92L1440 102L1420 94L1402 104Z" fill="#eef3fb"/>
+			</svg>
+			<svg class="theme-404-layer" data-depth="2" viewBox="0 0 1280 508" fill="none">
+				<path d="M-1200 200Q-900 150 -600 192T0 184T560 190T1130 178T1720 190T2480 180V520H-1200Z" fill="#8fb07a"/>
+				<g fill="#5d8560"><path d="M1090 188l16-44 16 44zM1116 190l13-34 13 34zM150 190l15-42 15 42zM178 192l12-32 12 32zM1190 184l14-38 14 38zM-120 188l16-44 16 44zM1420 188l16-44 16 44z"/></g>
+			</svg>
+			<svg class="theme-404-layer" data-depth="3" viewBox="0 0 1280 508" fill="none">
+				<path d="M-1200 232Q-700 196 -200 226T760 214T1500 226T2480 214V900H-1200Z" fill="#a9c487"/>
+				<path d="M-1200 420Q-300 372 640 410T2480 400V900H-1200Z" fill="#97b577"/>
+				<g fill="#e9eef5"><circle cx="897" cy="66" r="11" opacity=".9"/><circle cx="914" cy="46" r="15" opacity=".75"/><circle cx="938" cy="22" r="20" opacity=".55"/></g>
+				<path d="M880 84h34v70h-34z" fill="#7d6a63"/><path d="M874 78h46v12h-46z" fill="#63534e"/>
+				<path d="M724 154h206v98H724z" fill="#c9b8a0"/>
+				<path d="M724 154h206v16H724z" fill="#a8967e"/>
+				<path d="M700 158L752 100h154l50 58z" fill="#8c4a3c"/>
+				<path d="M714 143h229l5 6H708zM727 128h203l6 6H721zM741 113h176l6 6H735z" fill="#743b30"/>
+				<path d="M826 252v-46a30 30 0 0 1 60 0v46z" fill="#4a3a35"/>
+				<path d="M834 252v-44a22 22 0 0 1 44 0v44z" fill="#e8743b"/><path d="M843 252v-26q13-26 26 0v26z" fill="#ffc861"/>
+				<path d="M750 186h42v34h-42z" fill="#5b7f9e"/><path d="M768 186h5v34h-5zM750 201h42v4h-42z" fill="#a8967e"/>
+			</svg>
+			<svg class="theme-404-layer" data-depth="4" viewBox="0 0 1280 508" fill="none">
+				<ellipse cx="880" cy="346" rx="180" ry="17" fill="#7f9d62"/>
+				<path d="M764 300h46v44h-46z" fill="#8a6240"/><ellipse cx="787" cy="300" rx="23" ry="7" fill="#b98a5e"/>
+				<path d="M736 264h94q-4 13-28 15v8l12 13h-54l12-13v-8q-29-2-36-15z" fill="#4d5766"/><path d="M736 264h94l-1 5h-91z" fill="#77849a"/>
+				<path d="M880 276h150l-14 44H894z" fill="#a8703f"/><path d="M880 276h150l-3 10H883z" fill="#c58a54"/>
+				<path d="M1018 300l58-20 3 8-58 22z" fill="#8a5a31"/>
+				<path d="M900 276l9-16h36l9 16zM950 276l9-16h36l9 16zM925 260l9-16h36l9 16z" fill="#f0a23e"/><path d="M909 260h36l3 5h-42zM959 260h36l3 5h-42zM934 244h36l3 5h-42z" fill="#ffc76f"/>
+				<circle cx="945" cy="324" r="26" fill="#6b4525"/><circle cx="945" cy="324" r="19" fill="#a9c487"/><path d="M942 299h6v50h-6zM920 321h50v6h-50z" fill="#6b4525"/><circle cx="945" cy="324" r="6" fill="#c58a54"/>
+			</svg>
+			<svg class="theme-404-layer" data-depth="5" viewBox="0 0 1280 508" fill="none">
+				<ellipse cx="615" cy="366" rx="84" ry="19" fill="#7f9d62"/>
+				<path d="M588 316h20v42h-20zM622 316h20v42h-20z" fill="#5a6675"/><path d="M578 354q0-10 12-10h20v18h-32zM652 354q0-10-12-10h-20v18h32z" fill="#38424f"/>
+				<path d="M566 262Q540 268 535 246" stroke="#7b8999" stroke-width="13" stroke-linecap="round"/><path d="M526 248q-6-14 5-19l3 8 6-9q12 6 5 20z" fill="#38424f"/>
+				<path d="M664 262Q692 268 696 242" stroke="#7b8999" stroke-width="13" stroke-linecap="round"/>
+				<path d="M692 252l7-66 7 1-7 66z" fill="#9a6b3f"/><path d="M680 168l42 5-3 24-42-5z" fill="#4d5766"/><path d="M680 168l42 5-1 7-42-5z" fill="#77849a"/><circle cx="697" cy="241" r="9" fill="#38424f"/>
+				<rect x="564" y="244" width="102" height="82" rx="20" fill="#93a2b3"/>
+				<path d="M582 252h66v58q0 14-14 14h-38q-14 0-14-14z" fill="#9c5a34"/><path d="M596 286h38v20q0 6-6 6h-26q-6 0-6-6z" fill="#7f4526"/><path d="M586 244l6 10h-9zM644 244l-6 10h9z" fill="#7f4526"/>
+				<path d="M613 150h4v-20h-4z" fill="#5a6675"/><circle cx="615" cy="127" r="8" fill="#ff8a3d"/>
+				<path d="M540 186h10v26h-10zM680 186h10v26h-10z" fill="#5a6675"/>
+				<rect x="547" y="148" width="136" height="98" rx="28" fill="#aebccb"/>
+				<rect x="560" y="164" width="110" height="66" rx="20" fill="#1f2733"/>
+				<circle cx="592" cy="194" r="11" fill="#ffb454"/><circle cx="638" cy="194" r="11" fill="#ffb454"/><circle cx="595" cy="190" r="4" fill="#fff3dd"/><circle cx="641" cy="190" r="4" fill="#fff3dd"/>
+				<path d="M606 216q9-7 18 0" stroke="#ffb454" stroke-width="4" stroke-linecap="round"/><path d="M582 176l14-4M648 176l-14-4" stroke="#ffb454" stroke-width="4" stroke-linecap="round"/>
+			</svg>
+			<div class="theme-404-message theme-404-layer" data-depth="5">
+				<p class="theme-404-code">404</p>
+				<p class="theme-404-bubble">{{template "theme/phrase" dict "Key" "not_found.message" "Fallback" (ctx.Locale.Tr "error.not_found.title")}}</p>
+			</div>
+		</div>
+	</div>
+</template>
+<script>
+	((template) => {
+		if (Number(getComputedStyle(document.documentElement).getPropertyValue("--custom-404-scene").trim()) !== 1) return;
+		const scene = template.content.firstElementChild;
+		template.parentElement.classList.add("theme-status-with-scene");
+		template.replaceWith(scene);
+		// The layers follow the pointer, the near ones further, unless the reader asked for less motion.
+		if (matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches) return;
+		addEventListener("pointermove", (event) => {
+			scene.style.setProperty("--pointer-x", (event.clientX / innerWidth * 2 - 1).toFixed(3));
+			scene.style.setProperty("--pointer-y", (event.clientY / innerHeight * 2 - 1).toFixed(3));
+		}, {passive: true});
+	})(document.currentScript.previousElementSibling);
+</script>

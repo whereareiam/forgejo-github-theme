@@ -276,5 +276,6 @@
   "search.type_shortcut": "Hledejte stisknutím {shortcut}",
   "navbar.all_repositories": "Všechny repozitáře",
   "navbar.all_issues": "Všechny úkoly",
-  "navbar.all_pull_requests": "Všechny pull requesty"
+  "navbar.all_pull_requests": "Všechny pull requesty",
+  "not_found.message": "Toto není stránka, kterou hledáte."
 }

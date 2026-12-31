@@ -240,5 +240,6 @@
   "search.type_shortcut": "{shortcut} を入力して検索",
   "navbar.all_repositories": "すべてのリポジトリ",
   "navbar.all_issues": "すべての課題",
-  "navbar.all_pull_requests": "すべてのプルリクエスト"
+  "navbar.all_pull_requests": "すべてのプルリクエスト",
+  "not_found.message": "これはお探しのページではありません。"
 }

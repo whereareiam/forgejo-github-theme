@@ -258,5 +258,6 @@
   "search.type_shortcut": "Digita {shortcut} per cercare",
   "navbar.all_repositories": "Tutti i repository",
   "navbar.all_issues": "Tutte le issue",
-  "navbar.all_pull_requests": "Tutte le pull request"
+  "navbar.all_pull_requests": "Tutte le pull request",
+  "not_found.message": "Questa non è la pagina web che stai cercando."
 }

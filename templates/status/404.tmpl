@@ -1,10 +1,12 @@
 {{/* GitHub's not-found page without its illustration: the status code and a heading in the middle of the page, the
-reason below, a repository search and the site's links. A missing page inside a repository keeps the repository header,
+reason below, a repository search and the site's links. --custom-404-scene: 1 turns GitHub's layout with a scene on
+(status/404_scene). A missing page inside a repository keeps the repository header,
 as in Forgejo. */}}
 {{template "base/head" .}}
 <div role="main" aria-label="{{.Title}}" class="page-content ui {{if .IsRepo}}repository{{end}}">
 	{{if .IsRepo}}{{template "repo/header" .}}{{end}}
 	<section class="theme-status">
+		{{template "status/404_scene" .}}
 		<p class="error-code">404</p>
 		<h1>{{ctx.Locale.Tr "error.not_found.title"}}</h1>
 		<p class="theme-status-text">{{if .NotFoundPrompt}}{{.NotFoundPrompt}}{{else}}{{ctx.Locale.Tr "error404"}}{{end}}</p>

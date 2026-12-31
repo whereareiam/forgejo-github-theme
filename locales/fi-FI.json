@@ -258,5 +258,6 @@
   "search.type_shortcut": "Hae painamalla {shortcut}",
   "navbar.all_repositories": "Kaikki repositoriot",
   "navbar.all_issues": "Kaikki ongelmat",
-  "navbar.all_pull_requests": "Kaikki vetopyynnöt"
+  "navbar.all_pull_requests": "Kaikki vetopyynnöt",
+  "not_found.message": "Tämä ei ole etsimäsi verkkosivu."
 }

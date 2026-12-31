@@ -258,5 +258,6 @@
   "search.type_shortcut": "Pindutin ang {shortcut} para maghanap",
   "navbar.all_repositories": "Lahat ng repository",
   "navbar.all_issues": "Lahat ng issue",
-  "navbar.all_pull_requests": "Lahat ng pull request"
+  "navbar.all_pull_requests": "Lahat ng pull request",
+  "not_found.message": "Hindi ito ang web page na hinahanap mo."
 }
