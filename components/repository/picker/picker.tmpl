@@ -4,8 +4,8 @@ an owner's repositories. UID and Team select the repositories as Forgejo's dashb
 repositories UID owns. Current marks a repository with a check. FullName shows "owner/name" instead of the name. Limit
 is the page size; More adds a Show more button. Search shows the filter field from the start; otherwise a button with
 data-theme-repo-picker-toggle and aria-controls naming the picker's ID reveals it. Lazy waits for the enclosing dropdown
-to open, then shows the field. */ -}}
-<div{{if .ID}} id="{{.ID}}"{{end}} class="theme-repo-picker" data-theme-repo-picker data-url="{{AppSubUrl}}/repo/search" data-uid="{{.UID}}"{{if .Team}} data-team="{{.Team}}"{{end}}{{if .Exclusive}} data-exclusive{{end}}{{if .Current}} data-current="{{.Current}}"{{end}}{{if .FullName}} data-full-name{{end}} data-limit="{{or .Limit 10}}"{{if .Lazy}} data-lazy{{end}}>
+to open, then shows the field. Deferred waits for a click on a button whose data-theme-repo-picker-load names the ID. */ -}}
+<div{{if .ID}} id="{{.ID}}"{{end}} class="theme-repo-picker" data-theme-repo-picker data-url="{{AppSubUrl}}/repo/search" data-uid="{{.UID}}"{{if .Team}} data-team="{{.Team}}"{{end}}{{if .Exclusive}} data-exclusive{{end}}{{if .Current}} data-current="{{.Current}}"{{end}}{{if .FullName}} data-full-name{{end}} data-limit="{{or .Limit 10}}"{{if .Lazy}} data-lazy{{end}}{{if .Deferred}} data-deferred{{end}}>
 	<div class="theme-repo-picker-search"{{if not .Search}} hidden{{end}}>
 		{{template "components/common/search/search" dict "Kind" "icon" "Local" true "Placeholder" (ctx.Locale.Tr "search.repo_kind")}}
 	</div>

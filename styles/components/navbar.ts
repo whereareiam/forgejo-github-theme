@@ -242,11 +242,48 @@ const navbarRight = css`
         display: none;
       }
     }
-    /* On mobile GitHub keeps only search and the inbox on the right; the drawer has the dashboard links. */
-    .navbar-mobile-right {
+    /* On phones GitHub keeps search, the inbox and the avatar on the right; the drawer has the dashboard links. The
+       menu's own 14px margin made the header taller than its 64px. */
+    .navbar-mobile-right.ui.secondary.menu {
+      flex: none;
+      order: 2;
+      align-items: center;
       gap: 8px;
+      margin: 0 0 0 auto;
       > .navbar-dashboard-link {
         display: none !important;
+      }
+    }
+    #navbar-account-toggle {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      &:focus-visible {
+        outline: 2px solid ${themeVars.github.borderColor.accent.emphasis};
+        outline-offset: 2px;
+      }
+      img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+      }
+    }
+    /* The name of the page or the profile stays in the header on phones, except on Home. */
+    @media (max-width: 767.98px) {
+      .navbar-left > .navbar-context-title.not-mobile:not(.navbar-context-home) {
+        display: block !important;
+        flex: 0 1 auto;
+        box-sizing: border-box;
+        height: 32px;
+        padding-block: 0;
+        line-height: 32px;
       }
     }
     /* GitHub drops the logo below 600px. */

@@ -1,5 +1,6 @@
 {{/* Repository tabs adapted to Forgejo 15 routes and permissions. */}}
-<div class="secondary-nav">
+{{/* Forgejo's script puts the tabs that do not fit behind a "…" button; the word is for GitHub's "More" in its place. */}}
+<div class="secondary-nav" style="--theme-tabs-more: '{{template "theme/phrase" dict "Key" "repo.tabs.more" "Fallback" "⋯"}}'">
 	<overflow-menu class="ui container secondary pointing tabular top attached borderless menu tw-pt-0 tw-my-0">
 		{{if not (or .Repository.IsBeingCreated .Repository.IsBroken)}}
 			<div class="overflow-menu-items">
