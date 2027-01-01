@@ -51,12 +51,13 @@ Choose one of the following ways to obtain the assets:
 - Build the assets locally with the commands in
   [Using the Development Version](#using-the-development-version-of-the-theme).
 
-The theme has three parts, each installed into your Forgejo data directory (commonly `data/gitea` in the official
+The theme has four parts, each installed into your Forgejo data directory (commonly `data/gitea` in the official
 container), shown below as `<forgejo-data>`:
 
 - [Themes](#themes): the colour themes people choose in their settings.
 - [Templates](#templates-optional), optional: GitHub's page layout, on top of the themes.
 - [GitHub's wording](#githubs-wording-optional), optional: GitHub's text, on top of the templates.
+- [Brand icons](#brand-icons-optional), optional: Primer-styled monochrome Forgejo site logo and favicons.
 
 ### Themes
 
@@ -281,6 +282,21 @@ overview. It covers every language Forgejo enables by default; readers in any ot
 
 Each templates update restores Forgejo's wording, so extract `theme-github-wording.tar.gz` again after it. To remove the
 add-on, extract `theme-github-templates.tar.gz` again and restart Forgejo.
+
+### Brand Icons (Optional)
+
+The brand icons add-on replaces Forgejo's default orange site logo and favicons with monochrome GitHub Primer variants
+that keep Forgejo's mark geometry (`logo.svg`, `favicon.svg`, `logo.png`, `favicon.png`, and `apple-touch-icon.png`). It
+works with or without the templates and is packaged separately so template upgrades never overwrite an existing custom
+instance logo.
+
+1. Extract `theme-github-icons.tar.gz` into `<forgejo-data>`. It places the five icon files and `BRAND-ICONS-NOTICE.txt`
+   under `<forgejo-data>/public/assets/img/`.
+2. Hard-refresh the browser (Forgejo serves `/assets/img/*` with a 6-hour cache by default).
+
+`logo.svg` and `favicon.svg` switch between light and dark colours via `@media (prefers-color-scheme: dark)`, following
+the operating system colour scheme rather than a manually overridden Forgejo theme. To remove the add-on, delete those
+five icon files and `BRAND-ICONS-NOTICE.txt` from `<forgejo-data>/public/assets/img/`.
 
 ## Screenshots
 

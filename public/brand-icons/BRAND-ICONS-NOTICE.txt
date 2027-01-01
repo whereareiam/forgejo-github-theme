@@ -1,0 +1,11 @@
+Forgejo GitHub Theme — Optional Brand Icons Pack
+
+Original work: Official Forgejo logo by the Forgejo contributors
+Source: https://forgejo.org/
+Changes made: Recolored the Forgejo mark geometry with GitHub Primer monochrome
+tokens (#1f2328 / #656d76 for light mode; #f0f6fc / #8b949e for dark mode via
+prefers-color-scheme) and rendered matching PNG fallback and Apple touch icons
+(logo.svg, favicon.svg, logo.png, favicon.png, apple-touch-icon.png).
+
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/

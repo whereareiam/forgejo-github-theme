@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { writeBrandIcons } from "./brandIcons.ts";
 import { fileIconPackageDirectory, writeFileIcons } from "./fileIcons.ts";
 import { buildPhraseTemplate, forgejoWordingTemplate, readPhrases } from "./phrases.ts";
 
@@ -41,6 +42,11 @@ const githubWording = join(root, "dist", "github-wording", "templates", "theme")
 rmSync(join(root, "dist", "github-wording"), { recursive: true, force: true });
 mkdirSync(githubWording, { recursive: true });
 writeFileSync(join(githubWording, "phrase.tmpl"), buildPhraseTemplate(readPhrases(join(root, "locales"))));
+
+// Optional Primer-styled Forgejo site icons, packaged separately so template updates never overwrite custom logos.
+const githubIcons = join(root, "dist", "github-icons");
+rmSync(githubIcons, { recursive: true, force: true });
+writeBrandIcons(join(root, "public", "brand-icons"), join(githubIcons, "public", "assets", "img"));
 
 for (const directory of readdirSync(join(root, "components"))) {
   const source = join(root, "components", directory);

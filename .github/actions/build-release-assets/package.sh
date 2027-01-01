@@ -41,3 +41,6 @@ tar -zcf dist/theme-github-templates.tar.gz -C "$template_stage" templates publi
 
 # The optional GitHub wording replaces one template of the pack, so it extracts over it.
 tar -zcf dist/theme-github-wording.tar.gz -C dist/github-wording templates
+
+# Optional Primer-styled Forgejo site icons, shipped separately so upgrades do not overwrite custom instance logos.
+tar -zcf dist/theme-github-icons.tar.gz -C dist/github-icons public
