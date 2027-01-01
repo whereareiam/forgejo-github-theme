@@ -1,0 +1,18 @@
+<!-- Derived from the official Forgejo logo (https://forgejo.org/), recolored with GitHub Primer monochrome tokens. Licensed under CC-BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 212" width="32" height="32">
+  <style>
+    .p { fill: none; stroke: #1f2328; }
+    .s { fill: none; stroke: #656d76; }
+    @media (prefers-color-scheme: dark) {
+      .p { stroke: #f0f6fc; }
+      .s { stroke: #8b949e; }
+    }
+  </style>
+  <g transform="translate(6,6)">
+    <path d="M58 168 v-98 a50 50 0 0 1 50-50 h20" stroke-width="25" class="s"/>
+    <path d="M58 168 v-30 a50 50 0 0 1 50-50 h20" stroke-width="25" class="p"/>
+    <circle cx="142" cy="20" r="18" stroke-width="15" class="s"/>
+    <circle cx="142" cy="88" r="18" stroke-width="15" class="p"/>
+    <circle cx="58" cy="180" r="18" stroke-width="15" class="p"/>
+  </g>
+</svg>
